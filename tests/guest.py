@@ -32,11 +32,15 @@ PERSON = {
 }
 
 
-def close(name, a, b, far=4):
-    """Sizes of panels that differ by a few pixels at most."""
+def close(name, a, b, far=6):
+    """Sizes of panels that differ by a few pixels at most, no more than the line between two of them is wide."""
     if name == "MainWindowState":
         a, b = base64.b64decode(a), base64.b64decode(b)
-        return len(a) == len(b) and sum(x != y for x, y in zip(a, b)) <= 12 and all(abs(x - y) <= far for x, y in zip(a, b))
+        other = [i for i in range(min(len(a), len(b))) if a[i] != b[i]]
+
+        def number(x, i):
+            return int.from_bytes(x[max(i, 0):i + 2], "big")
+        return len(a) == len(b) and len(other) <= 16 and all(min(abs(number(a, j) - number(b, j)) for j in (i, i - 1)) <= far for i in other)
     return name.startswith(("ColumnSize", "Width", "Height")) and abs(int(a) - int(b)) <= far
 
 

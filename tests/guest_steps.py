@@ -35,7 +35,8 @@ def classic():
     check("Eksen is not here", shell() is None and "Eksen" not in main.windowTitle(), main.windowTitle())
     check("FreeCAD's bars are here", len(bars()) > 5, bars())
     check("the bars that were put away are not", not {"Macro", "Clipboard"} & set(bars()) or not theirs(), bars())
-    check("FreeCAD's menus are here", main.menuBar().isVisible() and main.menuBar().height() > 10, main.menuBar().height())
+    bar, menus = main.menuBar(), sum(a.isVisible() and a.menu() is not None for a in main.menuBar().actions())
+    check("FreeCAD's menus are here", menus > 5 and (bar.isNativeMenuBar() or bar.isVisible() and bar.height() > 10), menus, bar.isNativeMenuBar(), bar.height())     # macOS shows them at the top of the screen
     check("FreeCAD's own style", "eksen" not in str(main.property("fc_currentStyleSheet")).lower(), main.property("fc_currentStyleSheet"))
     check("the panels are here", any(d.isVisible() for d in main.findChildren(QtWidgets.QDockWidget)))
     check("FreeCAD's area is here", main.centralWidget() is not None and main.centralWidget().inherits("QMdiArea"))
