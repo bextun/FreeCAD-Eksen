@@ -94,6 +94,18 @@ jobs:
           [ -z "$(find "$HOME/Library/Application Support/FreeCAD-Eksen" -maxdepth 1 -name 'install.*')" ]
           echo "PROGRAM=/Applications/FreeCAD Eksen.app/Contents/MacOS/freecad-eksen" >> "$GITHUB_ENV"
           echo "FREECAD=$HOME/Library/Application Support/FreeCAD-Eksen/FreeCAD.app" >> "$GITHUB_ENV"
+      - name: The line for PowerShell
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $server = Start-Process python -ArgumentList '-m', 'http.server', '8123', '--bind', '127.0.0.1', '--directory', 'installers' -PassThru -WindowStyle Hidden
+          Start-Sleep 3
+          $env:EKSEN_RELEASE = 'http://127.0.0.1:8123'
+          Get-Content install/windows.ps1 -Raw | iex
+          Start-Sleep 4
+          $setup = Get-Process FreeCAD-Eksen-Setup
+          "opened: $($setup.MainWindowTitle)"
+          Stop-Process -Id $setup.Id, $server.Id
       - name: Install on Windows
         if: runner.os == 'Windows'
         shell: pwsh

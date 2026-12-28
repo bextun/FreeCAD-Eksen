@@ -9,8 +9,10 @@
 You need FreeCAD 26.3. This makes a profile of its own and leaves yours alone:
 
 ```bash
-EKSEN_FREECAD=/path/to/freecad install/linux.sh      # or install/mac.sh, install/windows.ps1
+EKSEN_FREECAD=/path/to/freecad install/linux.sh      # or install/mac.sh
 ```
+
+For Windows, `install/windows/build.sh` makes the setup on Linux.
 
 `Eksen/` is an ordinary FreeCAD add-on. It changes nothing in FreeCAD itself; everything is done through its Python interface.
 
