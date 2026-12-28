@@ -52,6 +52,7 @@ def nearest(value, values):
 # ---------------------------------------------------------------- the pages
 def look():
     from . import viewport
+    from .shell import shell
     s = Segment([("dark", tr("Koyu"), "ay"), ("light", tr("Açık"), "gunes"), ("system", tr("Sistem"), "ekran")], theme.choice(), name="setTheme")
     s.changed.connect(guard(theme.choose))
     bus.theme.connect(Later(lambda: s.set_value(theme.choice()), 0, s))
@@ -69,6 +70,8 @@ def look():
         Group(tr("Renk ve dil"), [
             Row(tr("Tema"), s, tr("Sistem seçiliyken gündüz ve gece ayarını bilgisayarından alır."), "dark light koyu açık renk", 270),
             Row(tr("Dil"), lang, tr("Programı kapatıp açınca değişir."), "language türkçe english ingilizce", 210)]),
+        Group(tr("Üst bar"), [
+            Row(tr("İkonların altında adları göster"), own_switch("ToolNames", True, lambda _: shell.ribbon.names()), tr("Kapatınca üst bar incelir. Üzerine gelince adı yine görünür."), "ribbon toolbar labels names text isim")]),
         Group(tr("Model görünümü"), [
             Row(tr("Yer ızgarası"), own_switch("Grid", True, show_grid), tr("Modelin altında ölçüye göre sıklaşan çizgiler."), "grid"),
             Row(tr("Görünüm küpü"), own_switch("Cube", True, lambda _: show_cube()), tr("Sağ üstteki küp; yüzüne tıklayınca oradan bakar."), "cube navigation"),

@@ -864,7 +864,10 @@
 "“{}” zaten var.": "„{}“ gibt es bereits.",
 "“{}”: FreeCAD'in ayarlarında ara": "„{}“: FreeCAD-Einstellungen durchsuchen",
 "Son kullanılan dosyalar": "Zuletzt verwendete Dateien",
-"Açtığın ve kaydettiğin dosyalar burada resimleriyle sıralanır.": "Dateien, die du öffnest und speicherst, werden hier mit ihren Vorschaubildern angezeigt."
+"Açtığın ve kaydettiğin dosyalar burada resimleriyle sıralanır.": "Dateien, die du öffnest und speicherst, werden hier mit ihren Vorschaubildern angezeigt.",
+"Üst bar": "Symbolleiste",
+"İkonların altında adları göster": "Namen unter den Symbolen anzeigen",
+"Kapatınca üst bar incelir. Üzerine gelince adı yine görünür.": "Ohne sie ist die Symbolleiste schmaler. Der Name wird weiterhin angezeigt, wenn du auf ein Symbol zeigst."
 },
 "commands": {
 "Assembly_CreateAssembly": [

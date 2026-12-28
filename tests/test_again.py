@@ -76,6 +76,9 @@ def job():
         check(f"{layout}: F11 again: as before", back(), mw.size(), size)
         key(shell.hands.viewer, Qt.Key.Key_V); key(shell.hands.viewer, Qt.Key.Key_U); yield 200
         check(f"{layout}: the view stays", len(shell.mdi.subWindowList()) == 1)
+    if sys.platform == "darwin":
+        yield 4000
+    check("the window has its size back, and keeps it", back(), mw.geometry(), size)
     # what a person asks for is shown, and stays when the workbench changes
     layouts.choose("fusion")
     mw.activateWindow()

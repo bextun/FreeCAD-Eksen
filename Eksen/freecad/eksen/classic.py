@@ -16,12 +16,15 @@ KEEP, MET = "eksenKeep", "eksenMet"      # properties of these parts: a person w
 class Classic(QtCore.QObject):
     def __init__(self, shell):
         super().__init__(shell)
-        self.shell, self.mw, self.wide = shell, shell.mw, False
+        self.shell, self.mw, self.before = shell, shell.mw, None
         self.again = Later(self.hide, 0, self)
         self.gliding, self.twice = QtCore.QTimer(self), False
         self.gliding.setSingleShot(True)
         self.gliding.setInterval(1800)
         self.gliding.timeout.connect(guard(self._arrived))
+        self.way_back = QtCore.QTimer(self)
+        self.way_back.setInterval(350)
+        self.way_back.timeout.connect(guard(self._back))
         # Where FreeCAD's panels were when it was closed. It would put its task panel back there, out of our card, to the edge of the window.
         params("MainWindow").RemString("MainWindowState")
         self.mw.installEventFilter(self)
@@ -86,6 +89,17 @@ class Classic(QtCore.QObject):
         if self.twice:
             self.large()
 
+    def _back(self):
+        """macOS gives the window another size than it had, and does not listen before it has arrived: asked for until it is so."""
+        now, was = self.mw.geometry(), self.before
+        near = max(abs(now.x() - was.x()), abs(now.y() - was.y()), abs(now.width() - was.width()), abs(now.height() - was.height())) < 4
+        self.rounds += 1
+        self.calm = self.calm + 1 if near else 0
+        if self.calm > 3 or self.rounds > 16:
+            self.way_back.stop()
+        elif not near and self.rounds > 2:
+            self.mw.setGeometry(was)
+
     def large(self):
         """The whole window on the whole screen, and back to what it was."""
         W, now = Qt.WindowState, self.mw.windowState()
@@ -93,14 +107,17 @@ class Classic(QtCore.QObject):
             self.mw.setWindowState(now ^ W.WindowFullScreen)
             return
         if self.gliding.isActive():     # macOS does not listen while the window is on its way: then once it has arrived
-            self.twice = True
+            self.twice = not self.twice
             return
         self.twice = False
         self.gliding.start()
-        if now & W.WindowFullScreen:      # macOS forgets that the window was maximized, and takes its time for the way back
+        if now & W.WindowFullScreen:
             self.mw.setWindowState(W.WindowNoState)
-            if self.wide:
-                QtCore.QTimer.singleShot(1400, self.mw, lambda: self.mw.windowState() & W.WindowFullScreen or self.mw.setWindowState(W.WindowMaximized))
+            if self.before is not None:
+                self.rounds = self.calm = 0
+                self.way_back.start()
         else:
-            self.wide = bool(now & W.WindowMaximized)
+            if not self.way_back.isActive():
+                self.before = QtCore.QRect(self.mw.geometry())
+            self.way_back.stop()
             self.mw.setWindowState(W.WindowFullScreen)

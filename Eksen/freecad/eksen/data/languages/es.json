@@ -864,7 +864,10 @@
 "“{}” zaten var.": "«{}» ya existe.",
 "“{}”: FreeCAD'in ayarlarında ara": "«{}»: buscar en los ajustes de FreeCAD",
 "Son kullanılan dosyalar": "Archivos recientes",
-"Açtığın ve kaydettiğin dosyalar burada resimleriyle sıralanır.": "Los archivos que abras y guardes aparecerán aquí con sus imágenes."
+"Açtığın ve kaydettiğin dosyalar burada resimleriyle sıralanır.": "Los archivos que abras y guardes aparecerán aquí con sus imágenes.",
+"Üst bar": "Barra de herramientas",
+"İkonların altında adları göster": "Mostrar nombres debajo de los iconos",
+"Kapatınca üst bar incelir. Üzerine gelince adı yine görünür.": "Sin ellos, la barra de herramientas es más estrecha. El nombre sigue apareciendo al pasar el cursor por un icono."
 },
 "commands": {
 "Assembly_CreateAssembly": [

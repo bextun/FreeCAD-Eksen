@@ -5,12 +5,12 @@ from PySide6.QtCore import QRectF, QSize, Qt
 
 from . import commands, purpose
 from .commands import trigger
-from .core import complain, guard, paints, soon, tr
+from .core import complain, guard, paints, pref, soon, tr
 from .events import bus
 from .theme import T, text_width
 from .widgets import Button, Hinted, Menu, draw_icon, draw_text, rounded
 
-HEIGHT, TABS_H, TOOL_H = 116, 34, 56
+TABS_H = 34
 P = "PartDesign_CompPrimitiveAdditive:"
 # (id, name, workbench, [(group, tools in sight, more under the arrow), …])
 TABS = [
@@ -63,6 +63,19 @@ TABS = [
 SAME = {"PartWorkbench": "surface", **{wb: id for id, _, wb, _ in reversed(TABS)}}
 
 
+def named():
+    """Whether the names stand below the icons. Without them the ribbon is lower, and the name comes with the pointer."""
+    return pref("ToolNames", True)
+
+
+def tool_height():
+    return 54 if named() else 36
+
+
+def height():
+    return TABS_H + tool_height() + 28
+
+
 class Tool(Hinted, QtWidgets.QAbstractButton):
     """A tool of the ribbon: icon above, name below."""
 
@@ -73,7 +86,8 @@ class Tool(Hinted, QtWidgets.QAbstractButton):
         self.setAttribute(Qt.WidgetAttribute.WA_Hover)
         self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.key()
-        self.setFixedSize(max(58, round(text_width(cmd.name, 11.5, 500)) + 12), 54)
+        self.named = named()
+        self.setFixedSize(max(58, round(text_width(cmd.name, 11.5, 500)) + 12) if self.named else 42, tool_height())
         self.clicked.connect(guard(lambda *_: trigger(cmd.id)))
 
     def key(self):
@@ -94,7 +108,8 @@ class Tool(Hinted, QtWidgets.QAbstractButton):
             draw_icon(p, name, x, y, 28, self)
         else:
             p.drawPixmap(QtCore.QPointF(x + 2, y + 2), self.cmd.pixmap(24, self.devicePixelRatioF()))
-        draw_text(p, QRectF(0, 34, self.width(), 16), self.cmd.name, T.tx, 11.5, 500, Qt.AlignmentFlag.AlignHCenter)
+        if self.named:
+            draw_text(p, QRectF(0, 34, self.width(), 16), self.cmd.name, T.tx, 11.5, 500, Qt.AlignmentFlag.AlignHCenter)
 
 
 class GroupName(Button):
@@ -118,32 +133,33 @@ class Group(QtWidgets.QWidget):
         self.title, self.seen, self.more, self.folded = title, seen, more, False
         self.tools = [Tool(c, self) for c in seen]
         self.name = GroupName(title, None, "ghost", 20, px=11.5, weight=400, radius=6, parent=self, name=f"group-{title}", clicked=self.open)
-        self.fold = Button(title, seen[0].icon if seen and commands.icons.has(seen[0].icon) else "izgara", "ghost", 54, 26, radius=8, parent=self, clicked=self.open)
+        self.fold = Button(title, seen[0].icon if seen and commands.icons.has(seen[0].icon) else "izgara", "ghost", tool_height(), 26, radius=8, parent=self, clicked=self.open)
         self.fold.hide()
         self.full = 12 + sum(t.width() + 2 for t in self.tools)
         self.set_folded(False)
 
     def set_folded(self, folded):
-        self.folded = folded
+        self.folded, h = folded, tool_height()
         for t in self.tools:
             t.setVisible(not folded)
         self.fold.setVisible(folded)
         if folded:
             w = max(80, self.fold.sizeHint().width())
-            self.fold.setGeometry(6, 0, w, 54)
-            self.setFixedSize(w + 13, 78)
+            self.fold.setGeometry(6, 0, w, h)
+            self.setFixedSize(w + 13, h + 24)
         else:
-            x = 6
+            wide = 11 + sum(t.width() + 2 for t in self.tools)
+            self.setFixedSize(max(wide, round(text_width(self.title, 11.5)) + 40), h + 24)
+            x = 6 + (self.width() - wide) // 2
             for t in self.tools:
                 t.move(x, 0)
                 x += t.width() + 2
-            self.setFixedSize(max(x + 5, round(text_width(self.title, 11.5)) + 40), 78)
         w = round(text_width(self.title, 11.5)) + 28
-        self.name.setGeometry((self.width() - w) // 2, 55, w, 20)
+        self.name.setGeometry((self.width() - w) // 2, h + 1, w, 20)
 
     @paints
     def paintEvent(self, _):
-        QtGui.QPainter(self).fillRect(self.width() - 1, 2, 1, 73, T.ln)
+        QtGui.QPainter(self).fillRect(self.width() - 1, 2, 1, self.height() - 5, T.ln)
 
     def open(self):
         m = Menu(self)
@@ -274,7 +290,7 @@ class Finish(Button):
     """"Eskizi bitir": always in the same place, always in sight while a sketch is open."""
 
     def sizeHint(self):
-        return QSize(132, 54)
+        return QSize(132, tool_height())
 
 
 class Ribbon(QtWidgets.QWidget):
@@ -282,7 +298,7 @@ class Ribbon(QtWidgets.QWidget):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setFixedHeight(HEIGHT)
+        self.setFixedHeight(height())
         self.row = TabRow(self)
         self.row.picked.connect(self.pick)
         self.pages, self.page, self.current, self.before_sketch, self.quiet, self.active, self.held = {}, None, "", None, False, "", set()
@@ -311,6 +327,11 @@ class Ribbon(QtWidgets.QWidget):
         self.row.set_extra(*self.row.extra)
         self.show_page(now)
 
+    def names(self):
+        """The names below the icons come or go."""
+        self.setFixedHeight(height())
+        self._purpose()
+
     def _theme(self):
         for w in self.findChildren(QtWidgets.QWidget):
             w.update()
@@ -318,9 +339,9 @@ class Ribbon(QtWidgets.QWidget):
 
     def resizeEvent(self, _):
         self.row.setGeometry(0, 0, self.width(), TABS_H)
-        self.finish.setGeometry(self.width() - 146, 38, 132, 54)
+        self.finish.setGeometry(self.width() - 146, TABS_H + 4 if named() else TABS_H + 2, 132, tool_height())
         if self.page:
-            self.page.setGeometry(0, TABS_H, self.width(), HEIGHT - TABS_H - 1)
+            self.page.setGeometry(0, TABS_H, self.width(), height() - TABS_H - 1)
 
     @paints
     def paintEvent(self, _):
@@ -366,7 +387,7 @@ class Ribbon(QtWidgets.QWidget):
             self.page.hide()
         self.page, self.current = page, id
         page.reserve = 150 if not self.finish.isHidden() else 0
-        page.setGeometry(0, TABS_H, self.width(), HEIGHT - TABS_H - 1)
+        page.setGeometry(0, TABS_H, self.width(), height() - TABS_H - 1)
         page.lay()
         page.show()
         self.finish.raise_()

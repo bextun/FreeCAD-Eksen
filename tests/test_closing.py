@@ -27,6 +27,24 @@ def job():
         s.show(); yield 60
         s.hide(); s.deleteLater(); yield 60
     check("still there after 96 designs", True)
+    # FreeCAD refreshes its buttons at the very moment a design closes: its view has no camera any more, and macOS does not forgive the error
+    mw = Gui.getMainWindow()
+    timer, rounds = mw.findChild(QtCore.QTimer, "activityTimer"), []
+    check("FreeCAD's timer is known", timer is not None)
+    timer.timeout.connect(lambda: rounds.append(1))
+    for _ in range(3):
+        d = App.newDocument(); yield 300
+        timer.start(150); rounds.clear()
+        QtCore.QCoreApplication.sendEvent(timer, QtCore.QTimerEvent(timer.timerId()))
+        check("with a design open the buttons are refreshed", rounds)
+        App.closeDocument(d.Name)
+        timer.start(150); rounds.clear()
+        QtCore.QCoreApplication.sendEvent(timer, QtCore.QTimerEvent(timer.timerId()))
+        check("not while the design is closing", mw.getActiveWindow() is not None and timer.isActive())
+        yield from until(lambda: rounds, 2000)
+        check("but right after", rounds)
+    with open(C + "/out.txt", errors="replace") as f:
+        check("no view was asked for a camera it does not have", "Could not find reference to 3D View camera" not in f.read())
 
 
 test(job)

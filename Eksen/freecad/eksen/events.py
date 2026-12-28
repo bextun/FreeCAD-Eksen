@@ -10,6 +10,20 @@ STRUCTURE = {"Group", "Tip", "BaseFeature", "Profile", "Originals", "AttachmentS
 FACE = {"Label", "Visibility", "Suppressed", "Label2"}
 
 
+class _Refresh(QtCore.QObject):
+    """Whenever FreeCAD refreshes its buttons it asks the view in front for its camera. The view of a design that is closing at that very moment has
+    none any more: FreeCAD throws an error, and on macOS the whole program goes down with it. Such a round is left out; the next one comes at once."""
+
+    def eventFilter(self, _, e):
+        if e.type() != QtCore.QEvent.Type.Timer:
+            return False
+        try:
+            v = Gui.getMainWindow().getActiveWindow()
+            return v is not None and hasattr(v, "getCameraNode") and v.getCameraNode() is None
+        except Exception:
+            return False
+
+
 class Bus(QtCore.QObject):
     structure = Signal()        # objects of the active document came, went or changed places
     gone = Signal(object)       # this object is about to be deleted, at once; None: a whole document
@@ -48,6 +62,10 @@ class Bus(QtCore.QObject):
         App.addDocumentObserver(self._app)
         Gui.addDocumentObserver(self._gui)
         Gui.Selection.addObserver(self._sel)
+        timer = Gui.getMainWindow().findChild(QtCore.QTimer, "activityTimer")
+        if timer is not None:
+            self._refresh = _Refresh(self)
+            timer.installEventFilter(self._refresh)
 
     def deaf(self):
         for stop, who in ((App.removeDocumentObserver, self._app), (Gui.removeDocumentObserver, self._gui), (Gui.Selection.removeObserver, self._sel)):

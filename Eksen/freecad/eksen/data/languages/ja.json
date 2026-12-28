@@ -864,7 +864,10 @@
 "“{}” zaten var.": "「{}」はすでにあります。",
 "“{}”: FreeCAD'in ayarlarında ara": "「{}」：FreeCADの設定を検索",
 "Son kullanılan dosyalar": "最近使ったファイル",
-"Açtığın ve kaydettiğin dosyalar burada resimleriyle sıralanır.": "開いて保存したファイルが、画像と一緒にここに表示されます。"
+"Açtığın ve kaydettiğin dosyalar burada resimleriyle sıralanır.": "開いて保存したファイルが、画像と一緒にここに表示されます。",
+"Üst bar": "ツールバー",
+"İkonların altında adları göster": "アイコンの下に名前を表示",
+"Kapatınca üst bar incelir. Üzerine gelince adı yine görünür.": "名前がないと、ツールバーが細くなります。アイコンにカーソルを合わせると、名前は引き続き表示されます。"
 },
 "commands": {
 "Assembly_CreateAssembly": [
