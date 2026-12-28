@@ -45,7 +45,7 @@ main() {
   arch=$(uname -m); [ "$(sysctl -in sysctl.proc_translated 2>/dev/null || true)" != 1 ] || arch=arm64      # a terminal that runs through Rosetta
   file=FILE_$arch; file=${!file:-}; sum=SUM_$arch; sum=${!sum:-}; size=SIZE_$arch; size=${!size:-}
   [ -n "$sum" ] || stop "FreeCAD $FREECAD is not made for $arch." "FreeCAD $FREECAD $arch için yok."
-  mkdir -p "$data" "$apps"; work=$(mktemp -d "$data/install.XXXXXX"); trap 'hdiutil detach -quiet "'"$work"'/disk" 2>/dev/null; rm -rf "'"$work"'"' EXIT
+  mkdir -p "$data" "$apps"; work=$(mktemp -d "$data/install.XXXXXX"); trap 'hdiutil detach -quiet "'"$work"'/disk" 2>/dev/null || true; rm -rf "'"$work"'"' EXIT
 
   # Eksen itself: from the folder this script lies in, else the newest release
   here=$(cd "$(dirname "${BASH_SOURCE[0]:-/}")" 2>/dev/null && pwd || true)

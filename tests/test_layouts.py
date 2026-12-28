@@ -78,9 +78,11 @@ def job():
             key(v, k, mods); yield 30
             check(f"{id}: {layouts.shown(wanted)} starts {wanted}", done == [wanted], done)
     layouts.choose("onshape")
-    e = QtGui.QKeyEvent(QtCore.QEvent.Type.KeyPress, KEY.Key_Exclam, SHIFT, 10, 0, 0, "!")
+    # the numbers of the keys 1 and E on this system
+    one, letter = ((0, 18), (0, 14)) if sys.platform == "darwin" else ((2, 0), (18, 0)) if sys.platform == "win32" else ((10, 0), (26, 0))
+    e = QtGui.QKeyEvent(QtCore.QEvent.Type.KeyPress, KEY.Key_Exclam, SHIFT, *one, 0, "!")
     check("Shift and a digit are known by their place", layouts.pressed(e) == "Shift+1", layouts.pressed(e))
-    e = QtGui.QKeyEvent(QtCore.QEvent.Type.KeyPress, 0x0423, NO, 26, 0, 0, "у")
+    e = QtGui.QKeyEvent(QtCore.QEvent.Type.KeyPress, 0x0423, NO, *letter, 0, "у")
     check("a Russian keyboard as well", layouts.pressed(e) == "E", layouts.pressed(e))
 
     # own choices on top

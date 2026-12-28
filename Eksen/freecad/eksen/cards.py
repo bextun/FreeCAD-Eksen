@@ -2,6 +2,7 @@
 Frequent steps get a short panel of ours (panels.py) that drives FreeCAD's fields; everything else shows FreeCAD's own panel in the same card."""
 import gc
 import time
+from contextlib import contextmanager
 
 import FreeCADGui as Gui
 import shiboken6
@@ -86,6 +87,7 @@ class Host(QObject):
         params("General").SetBool("ShowTaskWatcher", False)     # the lists of commands that FreeCAD shows while nothing is open
         self.dock, self.view = None, None
         self.current, self.key, self.last, self.known = None, None, (None, 0.0), set()
+        self.busy = False       # FreeCAD is in the middle of opening something
         self.check = Later(self._check, 0, self)
 
     def attach(self, mw):
@@ -106,6 +108,16 @@ class Host(QObject):
         d = state.doc()
         self.last, self.known = (command, time.monotonic()), {o.Name for o in d.Objects} if d else set()
 
+    @contextmanager
+    def opening(self):
+        """While a sketch opens, FreeCAD turns the camera, and events go on meanwhile; what is open it says only at the end. We look then."""
+        self.busy = True
+        try:
+            yield
+        finally:
+            self.busy = False
+            self.check()
+
     def _gone(self, *_):
         self.key = None
         self.check()
@@ -122,26 +134,30 @@ class Host(QObject):
         return next((b for b in page.findChildren(Box) if area is None or not area.isAncestorOf(b)), None)
 
     def _check(self):
-        if self.view is None:
+        if self.view is None or self.busy:
             return
         self._sweep()
         page, box = self.view.currentWidget(), None
         if page is not None and Gui.ActiveDocument is not None and Gui.Control.activeDialog():
             box = self._buttons(page)
         key = shiboken6.getCppPointer(box)[0] if box is not None else None
-        if key is not None and key == self.key:
+        before, obj = self.current, state.open_object()
+        same = key is not None and key == self.key
+        if same and (before is None or before.obj is not None or obj is None):
             return
-        if self.current is not None:
+        if before is not None:
             self.current = None
             self.closed.emit()
             tidy()
         self.key = key
         if box is None:
             return
-        box.destroyed.connect(self._gone)
-        command, when = self.last
-        obj = state.open_object()
-        fresh = time.monotonic() - when < 8
+        if same:        # opened by FreeCAD itself, which tells only now what it is about
+            command, fresh = before.command, before.command is not None
+        else:
+            box.destroyed.connect(self._gone)
+            command, when = self.last
+            fresh = time.monotonic() - when < 8
         self.last = (None, 0.0)
         self.current = Dialog(page, box, obj, command if fresh else None, fresh and obj is not None and obj.Name not in self.known)
         for w in (box, *self.current.groups()):     # FreeCAD may open the next one before we are asked again

@@ -5,7 +5,7 @@ from pivy import coin
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import Qt
 
-from . import commands, measures, state, variables
+from . import commands, measures, overlay, state, variables
 from .commands import trigger
 from .core import Later, guard, paints, params, soon, tr
 from .events import bus
@@ -265,17 +265,29 @@ class Section(Sheet):
         self.turn = Switch(tr("Öbür yarıyı göster"), False, name="cutFlip")
         self.inner.addWidget(self.turn)
         self.inner.addWidget(Button(tr("Kesiti kaldır"), None, "plain", 34, radius=9, clicked=self.shut, name="cutOff"))
-        self.plane, self.view, self.low, self.high = None, None, 0.0, 1.0
+        self.plane, self.view, self.low, self.high, self.cut = None, None, 0.0, 1.0, overlay.Cut()
+        self.fill, self.rest = Later(self._fill, 0, self), Later(self._fill, 160, self)
         self.axis.changed.connect(guard(lambda _: self._range(True)))
         self.slide.valueChanged.connect(guard(lambda n: self._move(self.low + (self.high - self.low) * n / 1000, True)))
         self.at.edited.connect(guard(lambda x: self._move(x)))
         self.at.rejected.connect(self.shut)
         self.turn.toggled.connect(guard(lambda _: self._move(self.at.value())))
         bus.document.connect(self._other)
+        bus.recomputed.connect(self._changed)
+        bus.theme.connect(self._changed)
 
     def _other(self):
         if self.isVisible() and state.view() is not self.view:
             self.shut()
+
+    def _changed(self, *_):
+        if self.isVisible() and self.plane is not None:
+            self.cut.read()
+            self.rest.again()
+
+    def _fill(self):
+        if self.plane is not None:
+            self.cut.show(self.view, "xyz".index(self.axis.value()), self.at.value())
 
     def spot(self, r):
         return 12, 12
@@ -293,6 +305,7 @@ class Section(Sheet):
         a.setInterest(coin.SoSearchAction.LAST)
         a.apply(self.view.getSceneGraph())
         self.plane = a.getPath().getTail() if a.getPath() is not None else None
+        self.cut.read()
         super().open()
         self._range(True)
         if len(p.flat_faces) == 1:
@@ -321,9 +334,17 @@ class Section(Sheet):
             self.slide.setValue(round((x - self.low) / max(self.high - self.low, 1e-6) * 1000))
             self.slide.blockSignals(False)
         self.at.set_value(x)
+        if self.cut.cost < .07:
+            self.fill()
+        else:       # a large design: as soon as the hand rests
+            overlay.drop(self.view, self.cut.NAME)
+            self.rest.again()
 
     def gone(self):
         v, self.plane = self.view, None
+        if v is not None:
+            overlay.drop(v, self.cut.NAME)
+        self.cut.shapes = []
         try:
             if v is not None and v.hasClippingPlane():
                 v.toggleClippingPlane(0)

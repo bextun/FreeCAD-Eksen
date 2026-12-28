@@ -114,7 +114,7 @@ def job():
     App.closeDocument(d.Name); yield 200
     updates.reopen(); yield 300
     d = App.ActiveDocument
-    check("and opened again", d is not None and d.FileName == f and core.pref("Reopen", "") == "")
+    check("and opened again", d is not None and os.path.samefile(d.FileName, f) and core.pref("Reopen", "") == "", d and d.FileName, f)
     direction = lambda s: [round(float(x), 3) for x in s.split("orientation")[1].split()[:4]]      # noqa: E731
     check("seen from the same side", direction(Gui.activeDocument().activeView().getCamera()) == direction(cam), direction(cam))
     if start:

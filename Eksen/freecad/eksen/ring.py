@@ -364,8 +364,8 @@ class Ring(QtWidgets.QWidget):
             x, y = SIDE / 2 + MID * math.cos(a), SIDE / 2 + MID * math.sin(a)
             ink = T.acct if on else T.tx
             draw_icon(p, c.icon, x - 14, y - 23, 28, self, ink)
-            name = NAMES.get(c.id, c.name)
-            draw_text(p, QRectF(x - 44, y + 7, 88, 18), tr(name), ink, 12, 600, Qt.AlignmentFlag.AlignHCenter)
+            name = tr(NAMES[c.id]) if c.id in NAMES else c.name
+            draw_text(p, QRectF(x - 44, y + 7, 88, 18), name, ink, 12, 600, Qt.AlignmentFlag.AlignHCenter)
 
 
 NAMES = {"Sketcher_ToggleConstruction": "Yardımcı", "y.finish": "Bitir"}

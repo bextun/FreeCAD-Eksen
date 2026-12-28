@@ -86,6 +86,9 @@ def job():
     near("the weight", float(card.lines["Weight"].detail.split()[-2].replace(",", ".")), vol / 1000 * 1.24, 1)
     overlay = [n for n in map(root.getChild, range(root.getNumChildren())) if n.getName().getString() == "EksenPrintCheck"]
     check("they are painted on the model", len(overlay) == 1 and overlay[0].getNumChildren() >= 1)
+    eye = card.solid.lookout()
+    facing = (card.solid.normal[card.solid.leans] @ [eye.x, eye.y, eye.z] > .2)
+    check("there is a side from which they are seen", (card.solid.area[card.solid.leans] * facing).sum() > card.solid.leaning * .3, eye, facing.sum(), len(facing))
     click(card.lines["Support"].button); yield 500
     grab("alttan")
     commands.trigger("y.printcheck"); yield 60
@@ -158,8 +161,8 @@ def job():
         fake = bin_ + "/orca-slicer"
         open(fake, "w").write(f'#!/bin/sh\necho "$1" > {C}/got.txt\nenv > {C}/env.txt\n')
         os.chmod(fake, os.stat(fake).st_mode | stat.S_IXUSR)
-        path_ = os.environ["PATH"]
-        os.environ["PATH"] = bin_ + ":" + path_
+        before = {k: os.environ.get(k) for k in ("PATH", "XDG_DATA_HOME")}
+        os.environ["PATH"], os.environ["XDG_DATA_HOME"] = bin_ + ":" + before["PATH"], C + "/data"
         apps = f'{os.environ["XDG_DATA_HOME"]}/applications'; os.makedirs(apps, exist_ok=True)
         open(apps + "/com.bambulab.BambuStudio.desktop", "w").write(f"[Desktop Entry]\nName=Bambu Studio\nExec={bin_}/orca-slicer --file-forwarding x @@ %F @@\n")
         found = printing.slicers()
@@ -176,7 +179,8 @@ def job():
         near("gets the part", Mesh.Mesh(got).Volume, o.Shape.Volume, 30)
         env = open(C + "/env.txt").read()
         check("and nothing of FreeCAD's own", "PYTHONHOME" not in env and "squashfs" not in env.replace("FC=", "").replace(os.environ.get("FC", "?"), "") and "FREECAD_USER_HOME" not in env and "PATH=" in env, [x for x in env.splitlines() if "squashfs" in x])
-        os.environ["PATH"] = path_
+        for k, v in before.items():
+            os.environ.pop(k) if v is None else os.environ.update({k: v})
 
     # ---- what one makes: tabs and tools change places, none goes away
     every = lambda: sorted(c.id for t in ("solid", "make") for g in (shell.ribbon.show_page(t), shell.ribbon.page.groups)[1] for c in g.seen + [x for x in g.more if x != "-"])      # noqa: E731

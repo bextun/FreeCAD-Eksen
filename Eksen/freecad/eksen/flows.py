@@ -243,11 +243,12 @@ def edit(o):
         settle(_C)
     shell().card.host.note_command(None)
     b = state.body_of(o)
-    if state.is_sketch(o) and b is not None:
-        state.activate(b)
-        g.setEdit(b, 0, o.Name + ".")
-    elif o.ViewObject is not None and not o.ViewObject.doubleClicked():
-        g.setEdit(o)
+    with shell().card.host.opening():
+        if state.is_sketch(o) and b is not None:
+            state.activate(b)
+            g.setEdit(b, 0, o.Name + ".")
+        elif o.ViewObject is not None and not o.ViewObject.doubleClicked():
+            g.setEdit(o)
 
 
 def tool_active():

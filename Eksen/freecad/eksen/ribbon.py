@@ -374,6 +374,10 @@ class Ribbon(QtWidgets.QWidget):
         self.mark(self.active)
         self.changed.emit(id)
 
+    def tools(self):
+        """The ids of the tools in sight."""
+        return {id for i, _, _, groups in TABS if i == self.current for _, seen, _ in groups for id in seen.split()}
+
     def pick(self, id):
         """A tab was clicked: the page comes at once, FreeCAD's workbench right after."""
         self.show_page(id)

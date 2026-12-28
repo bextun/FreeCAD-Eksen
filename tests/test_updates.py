@@ -95,7 +95,7 @@ def job():
     def next_start(text, last):
         os.makedirs(updates.place(), exist_ok=True)
         if text:
-            open(updates.place("result.txt"), "w").write(text)
+            open(updates.place("result.txt"), "w", encoding="utf-8").write(text)
         core.set_pref("LastVersion", last)
         u.state, u.found = "", {}
         shell.toast.hide()

@@ -45,6 +45,12 @@ def job():
     check("solid is valid", b.Shape.isValid() and b.Shape.Volume > 100 and len(b.Shape.Faces) == 7, len(b.Shape.Faces))
     near("height", b.Shape.BoundBox.ZLength, 25)
     grab("bitti")
+    # the sketch once more: from our tree, and the way FreeCAD opens it by itself
+    for way in (lambda: flows.edit(s), lambda: Gui.ActiveDocument.setEdit(b, 0, s.Name + ".")):
+        way(); yield 700
+        check("opened again it has our card", state.in_sketch() and type(shell.card.panel).__name__ == "Sketch" and shell.card.title.text() == "Eskiz", shell.card.title.text(), type(shell.card.panel).__name__)
+        shell.card.accept(); yield 500
+        check("and it can be left", not state.in_sketch() and not shell.card.isVisible())
 
 
 test(job)

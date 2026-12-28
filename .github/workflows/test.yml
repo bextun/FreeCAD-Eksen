@@ -91,6 +91,7 @@ jobs:
           export EKSEN_RELEASE=file://$PWD/installers EKSEN_FREECAD_PAGE=file://$PWD/fc
           bash < install/mac.sh
           plutil -lint "/Applications/FreeCAD Eksen.app/Contents/Info.plist"
+          [ -z "$(find "$HOME/Library/Application Support/FreeCAD-Eksen" -maxdepth 1 -name 'install.*')" ]
           echo "PROGRAM=/Applications/FreeCAD Eksen.app/Contents/MacOS/freecad-eksen" >> "$GITHUB_ENV"
           echo "FREECAD=$HOME/Library/Application Support/FreeCAD-Eksen/FreeCAD.app" >> "$GITHUB_ENV"
       - name: Install on Windows

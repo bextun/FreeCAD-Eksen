@@ -152,10 +152,11 @@ class Palette(Card):
         m, value, usable = _number.match(text), None, None
         if m and commands.search(m[1], 1, usable=_takes_number):
             text, value, usable = m[1], float(m[2].replace(",", ".")), _takes_number
-        inside = state.in_sketch()
+        from .shell import shell
+        inside, tools = state.in_sketch(), shell.ribbon.tools()
 
         def boost(id):
-            return (12 if inside == id.startswith(("Sketcher_", "y.line")) else 0) + (6 if id in self.recent else 0)
+            return (12 if inside == id.startswith(("Sketcher_", "y.line")) else 0) + (6 if id in self.recent else 0) + (10 if id in tools else 0)
         out = [self._command(c, value) for c in commands.search(text, SEEN, boost, usable)]
         q = fold(text)
         things = []

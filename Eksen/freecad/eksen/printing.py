@@ -15,13 +15,12 @@ from pivy import coin
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QRectF, Qt
 
-from . import measures, state
+from . import measures, overlay, state
 from .camera import camera
 from .core import MAC, Later, complain, guard, outside, paints, pref, set_pref, soon, tr
 from .events import bus
 from .sheets import Sheet
 from .theme import SEMANTIC, T, font, text_width
-from .viewport import signed
 from .widgets import Button, Combo, Menu, draw_icon, draw_text
 
 V = App.Vector
@@ -144,8 +143,7 @@ class Plate:
         shell().ribbon.hold("y.bed", b is not None)
         if v is None:
             return
-        root = v.getSceneGraph()
-        old = next((n for n in map(root.getChild, range(root.getNumChildren())) if n.getName().getString() == self.NAME), None)
+        old = overlay.has(v, self.NAME)
         if state.in_sketch():
             b = None
         good = True
@@ -153,54 +151,26 @@ class Plate:
             r = room([o for o in state.bodies() if o.Visibility and o.Tip is not None and not o.Shape.isNull()])
             good = not r.isValid() or fits(b, r.XLength, r.YLength, r.ZLength)
         key = (state.doc().Name, b, good, T.dark, measures.now().name)
-        if old is not None and key == self.key:
+        if old and key == self.key:
             return
-        if old is not None:
-            root.removeChild(old)
+        overlay.drop(v, self.NAME)
         self.key = key
         if b is not None:
-            root.insertChild(self._draw(b, good), 0)
+            v.getSceneGraph().insertChild(self._draw(b, good), 0)
 
     def _draw(self, b, good):
         ink = QtGui.QColor(T.focus) if good else QtGui.QColor(SEMANTIC[T.dark]["cut"][1])
-        rgb = (ink.red() << 24) | (ink.green() << 16) | (ink.blue() << 8)
-        g = coin.SoType.fromName("SoSkipBoundingGroup").createInstance()
-        g.setName(self.NAME)
-        sep = coin.SoSeparator()
-        for n, field, value in ((coin.SoPickStyle(), "style", coin.SoPickStyle.UNPICKABLE), (coin.SoLightModel(), "model", coin.SoLightModel.BASE_COLOR),
-                                (coin.SoTransparencyType(), "value", coin.SoTransparencyType.BLEND), (coin.SoDepthBuffer(), "write", False)):
-            setattr(n, field, value)
-            sep.addChild(n)
+        see = coin.SoDepthBuffer()
+        see.write = False
         x, y, h, low = b.x / 2, b.y / 2, b.z, -.05
         floor = [(-x, -y, low), (x, -y, low), (x, y, low), (-x, y, low)]
         top = [(a, c, h) for a, c, _ in floor]
-        self._faces(sep, floor, rgb | (22 if good else 34))
-        line = lambda p, alpha, wide: self._lines(sep, p, rgb | alpha, wide)      # noqa: E731
-        line([p for i in range(4) for p in (floor[i], floor[(i + 1) % 4])], 170, 2)
-        line([p for i in range(4) for p in (floor[i], top[i])] + [p for i in range(4) for p in (top[i], top[(i + 1) % 4])], 52, 1)
-        self._name(sep, b, ink, -x, -y, low)
-        g.addChild(sep)
-        return g
-
-    @staticmethod
-    def _faces(sep, corners, color):
-        p, f = coin.SoVertexProperty(), coin.SoFaceSet()
-        p.vertex.setValues(0, len(corners), corners)
-        p.orderedRGBA.setValues(0, 1, [signed(color)])
-        f.vertexProperty = p
-        f.numVertices.setValue(len(corners))
-        sep.addChild(f)
-
-    @staticmethod
-    def _lines(sep, ends, color, wide):
-        s, p, f = coin.SoDrawStyle(), coin.SoVertexProperty(), coin.SoLineSet()
-        s.lineWidth = wide
-        p.vertex.setValues(0, len(ends), ends)
-        p.orderedRGBA.setValues(0, 1, [signed(color)])
-        f.vertexProperty = p
-        f.numVertices.setValues(0, len(ends) // 2, [2] * (len(ends) // 2))
-        sep.addChild(s)
-        sep.addChild(f)
+        name = coin.SoSeparator()
+        self._name(name, b, ink, -x, -y, low)
+        return overlay.group(
+            self.NAME, see, *overlay.faces(floor, overlay.rgba(ink, 22 if good else 34), 4),
+            *overlay.lines([p for i in range(4) for p in (floor[i], floor[(i + 1) % 4])], overlay.rgba(ink, 170), 2),
+            *overlay.lines([p for i in range(4) for p in (floor[i], top[i])] + [p for i in range(4) for p in (top[i], top[(i + 1) % 4])], overlay.rgba(ink, 52)), name)
 
     @staticmethod
     def _name(sep, b, ink, x, y, z):
@@ -221,7 +191,7 @@ class Plate:
         high = min(b.x * .045, b.x * .8 * h / w)
         wide, gap = high * w / h, b.x * .012
         prop.vertex.setValues(0, 4, [(x, y - gap - high, z), (x + wide, y - gap - high, z), (x + wide, y - gap, z), (x, y - gap, z)])
-        prop.orderedRGBA.setValues(0, 1, [signed(0xFFFFFFFF)])
+        prop.orderedRGBA.setValues(0, 1, [overlay.rgba("#FFFFFF")])
         quad.vertexProperty = prop
         quad.numVertices.setValue(4)
         for n in (tex, at, quad):
@@ -315,8 +285,8 @@ class Solid:
         self.low, self.high = (self.tri.min(axis=(0, 1)), self.tri.max(axis=(0, 1))) if len(self.tri) else (np.zeros(3), np.zeros(3))
         flat = self.tri[:, :, 2].max(axis=1) < self.low[2] + .06
         self.contact = float(self.area[flat & (self.normal[:, 2] < -.999)].sum())
-        leans = ~flat & (self.normal[:, 2] < -STEEP)
-        self.leaning, self.under = float(self.area[leans].sum()), self.tri[leans]
+        self.leans = ~flat & (self.normal[:, 2] < -STEEP)
+        self.leaning, self.under = float(self.area[self.leans].sum()), self.tri[self.leans]
 
     # Walls: from many points a line goes straight inwards; where it comes out again on a wall that runs alongside, that is the thickness.
     def start(self):
@@ -336,8 +306,48 @@ class Solid:
             t, n = t[pick], n[pick]
         self.spots, self.inward, self.middle = t, -n, t.mean(axis=1)
         self.wall = np.full(len(t), np.inf)
-        self.a, self.e1, self.e2 = self.tri[:, 0], self.tri[:, 1] - self.tri[:, 0], self.tri[:, 2] - self.tri[:, 0]
         self.at, self.many = 0, max(4, 220_000 // max(1, len(self.tri)))
+
+    def _hits(self, points, rays):
+        """How far each ray goes until it meets the part, and the triangle it meets."""
+        np, a = self.np, self.tri[:, 0]
+        e1, e2 = self.tri[:, 1] - a, self.tri[:, 2] - a
+        s = points[:, None] - a[None]
+        h = np.cross(rays[:, None], e2[None])
+        det = (e1[None] * h).sum(-1)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            f = 1 / det
+            u = f * (s * h).sum(-1)
+            q = np.cross(s, e1[None])
+            v = f * (rays[:, None] * q).sum(-1)
+            t = f * (e2[None] * q).sum(-1)
+            t = np.where((abs(det) > 1e-12) & (u >= -1e-7) & (v >= -1e-7) & (u + v <= 1 + 1e-7) & (t > 1e-3), t, np.inf)
+        k = t.argmin(axis=1)
+        return t[np.arange(len(k)), k], k
+
+    def lookout(self):
+        """From where most of the leaning places are seen: the way from the part to the eye. From high above rather than from below the floor."""
+        np = self.np
+        size = self.area[self.leans]
+        pick = np.argsort(-size)[:max(8, min(48, 400_000 // max(1, len(self.tri))))]
+        spots, n, size = self.under[pick].mean(axis=1), self.normal[self.leans][pick], size[pick]
+        ways = []
+        for up, dear in ((12, 1), (-12, .9), (-35, .8), (-65, .6)):
+            for turn in range(-45, 315, 30):
+                w, a = np.radians(turn), np.radians(up)
+                eye = np.array([np.cos(a) * np.cos(w), np.cos(a) * np.sin(w), np.sin(a)])
+                facing = np.clip(n @ eye, 0, None) * size * dear
+                ways.append((float(facing.sum()), eye, facing))
+        best, out = 0.0, V(-.35, -.6, -.72)
+        for most, eye, facing in sorted(ways, key=lambda w: -w[0]):
+            if most <= best:        # even with nothing in the way it would not be better
+                break
+            i = np.flatnonzero(facing > 0)
+            far, _ = self._hits(spots[i] + n[i] * 1e-3, np.repeat(eye[None], len(i), 0))
+            seen = float(facing[i][np.isinf(far)].sum())
+            if seen > best:
+                best, out = seen, V(*map(float, eye))
+        return out
 
     def step(self):
         """A few points more; False when all are done. One step takes some hundredths of a second."""
@@ -345,18 +355,7 @@ class Solid:
         d = self.inward[i]
         if not len(d):
             return False
-        s = (self.middle[i] + d * 1e-4)[:, None] - self.a[None]
-        h = np.cross(d[:, None], self.e2[None])
-        det = (self.e1[None] * h).sum(-1)
-        with np.errstate(divide="ignore", invalid="ignore"):
-            f = 1 / det
-            u = f * (s * h).sum(-1)
-            q = np.cross(s, self.e1[None])
-            v = f * (d[:, None] * q).sum(-1)
-            t = f * (self.e2[None] * q).sum(-1)
-            t = np.where((abs(det) > 1e-12) & (u >= -1e-7) & (v >= -1e-7) & (u + v <= 1 + 1e-7) & (t > 1e-3), t, np.inf)
-        k = t.argmin(axis=1)
-        far = t[np.arange(len(k)), k]
+        far, k = self._hits(self.middle[i] + d * 1e-4, d)
         beside = (self.normal[k] * d).sum(-1) > .85
         self.wall[i] = np.where(beside, far, np.inf)
         self.at += self.many
@@ -486,7 +485,7 @@ class Check(Sheet):
             put("Support", "ok", tr("Destek gerekmiyor"), "")
         else:
             lean = f"{measures.number(s.leaning / 100, 1)} cm²" if measures.now() is measures.MM else measures.area(s.leaning)
-            put("Support", "warn", tr("Destek isteyebilir"), tr("Sarı yerler 45°'den yatık: {}").format(lean), tr("Alttan bak"), lambda: camera.face(V(-.35, -.6, -.72)))
+            put("Support", "warn", tr("Destek isteyebilir"), tr("Sarı yerler 45°'den yatık: {}").format(lean), tr("Göster"), lambda: camera.face(s.lookout()))
         put("Wall", "busy", tr("İnce yer aranıyor …"))
         self._weight()
         s.start()
@@ -527,37 +526,16 @@ class Check(Sheet):
 
     # ---- colours on the model
     def _clear(self):
-        try:
-            root = self.view.getSceneGraph()
-            for i in reversed(range(root.getNumChildren())):
-                if root.getChild(i).getName().getString() == self.NAME:
-                    root.removeChild(i)
-        except (RuntimeError, ReferenceError, AttributeError):
-            pass
+        if self.view is not None:
+            overlay.drop(self.view, self.NAME)
 
     def _paint(self, under, thin):
         self._clear()
-        g = coin.SoType.fromName("SoSkipBoundingGroup").createInstance()
-        g.setName(self.NAME)
-        for tris, tone in ((under, "mod"), (thin, "cut")):
-            if not len(tris):
-                continue
-            c = QtGui.QColor(SEMANTIC[T.dark][tone][1])
-            sep = coin.SoSeparator()
-            for n, field, value in ((coin.SoPickStyle(), "style", coin.SoPickStyle.UNPICKABLE), (coin.SoLightModel(), "model", coin.SoLightModel.BASE_COLOR)):
-                setattr(n, field, value)
-                sep.addChild(n)
-            off, prop, faces = coin.SoPolygonOffset(), coin.SoVertexProperty(), coin.SoFaceSet()
-            off.factor, off.units = -.5, -1
-            points = tris.reshape(-1, 3)
-            prop.vertex.setValues(0, len(points), points.tolist())
-            prop.orderedRGBA.setValues(0, 1, [signed((c.red() << 24) | (c.green() << 16) | (c.blue() << 8) | 0xFF)])
-            faces.vertexProperty = prop
-            faces.numVertices.setValues(0, len(tris), [3] * len(tris))
-            sep.addChild(off)
-            sep.addChild(faces)
-            g.addChild(sep)
-        self.view.getSceneGraph().addChild(g)
+        nodes = []
+        for n, (tris, tone) in enumerate(((under, "mod"), (thin, "cut")), 1):
+            if len(tris):
+                nodes += overlay.nearer(n) + overlay.faces(tris.reshape(-1, 3).tolist(), overlay.rgba(SEMANTIC[T.dark][tone][1]))
+        self.view.getSceneGraph().addChild(overlay.group(self.NAME, *nodes))
 
     def _theme(self):
         super()._theme()
