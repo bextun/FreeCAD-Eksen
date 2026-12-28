@@ -185,7 +185,7 @@ class Ring(QtWidgets.QWidget):
         self.setObjectName("eksenRing")
         self.setMouseTracking(True)
         self.setAttribute(Qt.WidgetAttribute.WA_NoSystemBackground)
-        self.items, self.hot, self.best, self.pulling, self.at = [], None, None, False, QPointF()
+        self.items, self.hot, self.best, self.pulling, self.left, self.at = [], None, None, False, False, QPointF()
         self.resize(SIDE, SIDE)
         self.last, self.pinned, self.up = None, False, False
         self.away = QtCore.QTimer(self)
@@ -209,7 +209,7 @@ class Ring(QtWidgets.QWidget):
         """`at` is the pointer in the stage; the ring lies around it. The list is left out while the ring is pulled."""
         if not self.isVisible():
             self._fill()
-        self.hot, self.pulling, self.at = None, pulling, QPointF(at)
+        self.hot, self.pulling, self.left, self.at = None, pulling, False, QPointF(at)
         r = self.parentWidget().rect()
         x, y = round(at.x()) - SIDE // 2, round(at.y()) - SIDE // 2
         if not pulling:     # a ring that is pulled stays under the hand even at the edge
@@ -279,6 +279,7 @@ class Ring(QtWidgets.QWidget):
 
     def track(self, stage_pos):
         self._hover(self._at(self.mapFrom(self.parentWidget(), stage_pos.toPoint())))
+        self.left = self.left or self.hot is not None       # back in the middle after that means: nothing
 
     def _hover(self, i):
         if i != self.hot:

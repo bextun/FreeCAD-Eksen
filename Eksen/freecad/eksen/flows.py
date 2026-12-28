@@ -42,6 +42,7 @@ def run(id, value=None):
     if not c.id.startswith(FREE) and not settle(c):
         return
     shell().recent(c)
+    shell().voice.expect()
     if value is not None:
         when_open(lambda p: p.link() and p.link().put(value))
     own = OWN.get(c.id)

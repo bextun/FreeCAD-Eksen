@@ -116,7 +116,8 @@ def next_label(d, word):
 
 
 def broken(o):
-    return "Invalid" in o.State or not o.isValid()
+    from . import state
+    return ("Invalid" in o.State or not o.isValid()) and o is not state.open_object()       # the card of an open step says itself what is missing
 
 
 def off(o):

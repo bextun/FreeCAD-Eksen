@@ -41,7 +41,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ fromJSON(inputs.systems || '["ubuntu-24.04", "windows-2025", "macos-15"]') }}
+        os: ${{ fromJSON(inputs.systems || (github.event.repository.private && '["ubuntu-24.04"]' || '["ubuntu-24.04", "windows-2025", "macos-15"]')) }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     defaults:
@@ -85,7 +85,7 @@ jobs:
           export EKSEN_RELEASE=file://$PWD/installers EKSEN_FREECAD_PAGE=file://$PWD/fc
           bash < install/mac.sh
           plutil -lint "/Applications/FreeCAD Eksen.app/Contents/Info.plist"
-          echo "PROGRAM=/Applications/FreeCAD Eksen.app/Contents/MacOS/eksen" >> "$GITHUB_ENV"
+          echo "PROGRAM=/Applications/FreeCAD Eksen.app/Contents/MacOS/freecad-eksen" >> "$GITHUB_ENV"
           echo "FREECAD=$HOME/Library/Application Support/FreeCAD-Eksen/FreeCAD.app" >> "$GITHUB_ENV"
       - name: Install on Windows
         if: runner.os == 'Windows'
@@ -114,22 +114,23 @@ jobs:
       - name: Start what was installed
         run: python tests/installed.py "$PROGRAM" out/installed
       - name: Start it from the Finder
-        if: runner.os == 'macOS' && !cancelled()
+        if: ${{ runner.os == 'macOS' && !cancelled() && env.PROGRAM != '' }}
         run: |
           open "/Applications/FreeCAD Eksen.app"; sleep 20
           lsappinfo info -only name,bundleid,pid "$(lsappinfo front)" | tee out/front.txt
           screencapture -x out/finder.png; pkill -f Resources/bin/freecad || true
           grep -q "FreeCAD Eksen" out/front.txt
       - name: Tests
-        if: ${{ !cancelled() && inputs.names != 'none' }}
+        if: ${{ !cancelled() && env.FREECAD != '' && inputs.names != 'none' }}
         run: python tests/run.py "$FREECAD" out --jobs ${{ runner.os == 'Linux' && 2 || 1 }} ${{ inputs.names }}
       - name: Remove it again
-        if: ${{ !cancelled() }}
+        timeout-minutes: 4
+        if: ${{ !cancelled() && env.PROGRAM != '' }}
         run: |
           case $RUNNER_OS in
             Linux) bash -s -- remove < install/linux.sh; [ ! -e "$PROGRAM" ] && [ ! -e "$FREECAD" ];;
             macOS) bash -s -- remove < install/mac.sh; [ ! -e "$PROGRAM" ] && [ ! -e "$FREECAD" ];;
-            Windows) "$(dirname "$(cygpath "$PROGRAM")")/Uninstall.exe" /remove /S; for i in $(seq 60); do [ -e "$PROGRAM" ] || [ -e "$FREECAD" ] || break; sleep 2; done; [ ! -e "$PROGRAM" ] && [ ! -e "$FREECAD" ];;
+            Windows) MSYS_NO_PATHCONV=1 "$(dirname "$(cygpath "$PROGRAM")")/Uninstall.exe" /remove /S; for i in $(seq 60); do [ -e "$PROGRAM" ] || [ -e "$FREECAD" ] || break; sleep 2; done; [ ! -e "$PROGRAM" ] && [ ! -e "$FREECAD" ];;
           esac
       - uses: actions/upload-artifact@v7
         if: always()

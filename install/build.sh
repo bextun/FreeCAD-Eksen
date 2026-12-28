@@ -6,6 +6,7 @@
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); OUT=$(mkdir -p "$1" && cd "$1" && pwd); W=$(mktemp -d); trap 'rm -rf "$W"' EXIT
 "$HERE/../tools/pack.sh" "$W/pack" ${2:+"$2"}
+[ -z "$(cd "$W/pack" && find . | tr A-Z a-z | sort | uniq -d)" ] || { echo "two names differ only in their capitals" >&2; exit 1; }
 tar -C "$W/pack" --sort=name --owner=0 --group=0 --numeric-owner -czf "$OUT/eksen.tar.gz" .
 "$HERE/windows/build.sh" "$OUT" ${2:+"$2"} >/dev/null
 cd "$OUT"; sha256sum FreeCAD-Eksen-Setup.exe eksen.tar.gz | tee SHA256SUMS

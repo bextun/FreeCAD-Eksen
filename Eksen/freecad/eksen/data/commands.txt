@@ -247,8 +247,8 @@ Std_SelectAll | cerceve | Ctrl+A | Hepsini seç | Her şeyi seçer. | select all
 Std_Refresh | yenile | Ctrl+R | Yeniden hesapla | Değişen adımları yeniden hesaplar. | compute recompute refresh
 y.move | tasi | M | Taşı | Gövdeyi ok ve halkalarla taşır, döndürür. | move transform rotate
 y.visible | goz | V | Göster ya da gizle | Seçilenin görünürlüğünü değiştirir. | show hide visibility
-y.home | ev | | Ana görünüm | Modeli köşeden, ekrana sığmış gösterir. | home isometric
-Std_ViewFitAll | sigdir | F6 | Sığdır | Bütün modeli ekrana sığdırır. | fit all
+y.home | ev | | Ana görünüm | Modeli köşeden bakışa çevirir ve ekrana sığdırır. | home isometric
+Std_ViewFitAll | sigdir | F6 | Sığdır | Bakış açısı değişmez; bütün model ekrana sığar. | fit all
 Std_ViewFitSelection | durbun | | Seçime yaklaş | Seçileni ekrana sığdırır. | fit selection zoom
 Std_ViewFront | on | 1 | Önden | Modele önden bakar. | front view
 Std_ViewTop | on | 2 | Üstten | Modele üstten bakar. | top view

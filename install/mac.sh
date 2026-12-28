@@ -43,7 +43,7 @@ main() {
   # Eksen itself: from the folder this script lies in, else the newest release
   here=$(cd "$(dirname "${BASH_SOURCE[0]:-/}")" 2>/dev/null && pwd || true)
   mkdir "$work/eksen"
-  if [ -f "$here/mac/eksen" ] && [ -d "$here/../Eksen" ]; then "$here/../tools/pack.sh" "$work/eksen"
+  if [ -f "$here/mac/freecad-eksen" ] && [ -d "$here/../Eksen" ]; then "$here/../tools/pack.sh" "$work/eksen"
   else
     say "Getting FreeCAD Eksen …" "FreeCAD Eksen indiriliyor …"
     get "$RELEASE/eksen.tar.gz" "$work/eksen.tar.gz"; get "$RELEASE/SHA256SUMS" "$work/SHA256SUMS"
@@ -68,7 +68,7 @@ main() {
   fi
 
   mkdir -p "$work/app/Contents/MacOS" "$work/app/Contents/Resources"
-  cp "$work/eksen/mac/eksen" "$work/app/Contents/MacOS/eksen"; chmod +x "$work/app/Contents/MacOS/eksen"
+  cp "$work/eksen/mac/freecad-eksen" "$work/app/Contents/MacOS/"; chmod +x "$work/app/Contents/MacOS/freecad-eksen"
   sed "s/VERSION/$(cut -d' ' -f1 "$work/eksen/Eksen/build")/" "$work/eksen/mac/Info.plist" > "$work/app/Contents/Info.plist"
   cp "$work/eksen/Eksen/freecad/eksen/brand/eksen.icns" "$work/app/Contents/Resources/"
   mv "$work/eksen/Eksen" "$work/app/Contents/Resources/Eksen"; printf '%s\n' "$fc" > "$work/app/Contents/Resources/freecad"

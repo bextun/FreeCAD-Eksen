@@ -87,7 +87,7 @@ class Shell(QtCore.QObject):
 
     def parts(self):
         """Everything that floats over the model."""
-        from . import cards, chooser, flows, hands, palette, ring, sheets, start, valuebox, viewport
+        from . import cards, chooser, flows, hands, palette, ring, sheets, start, valuebox, viewport, voice
         self.flows = flows
         self.cube, self.nav = viewport.begin(self.stage)
         self.prompt = self.stage.add(chooser.Prompt(self.stage))
@@ -98,7 +98,7 @@ class Shell(QtCore.QObject):
         self.hints = self.stage.add(chooser.Hint(self.stage))
         self.start = self.stage.add(start.Start(self.stage, self.mdi))
         self.sheets = {}
-        self.hands = hands.Hands(self)
+        self.hands, self.voice = hands.Hands(self), voice.Voice(self)
         self.header.menu_wanted.connect(guard(sheets.main_menu))
         self.header.search_wanted.connect(guard(self.search_top))
         bus.editing.connect(guard(self._editing))

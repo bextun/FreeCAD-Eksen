@@ -72,6 +72,7 @@ FIRST = {
 }
 # Bars and panels of the classic window that Eksen replaces. {group under BaseApp: {name: value}}
 CLASSIC_OFF = {
+    "Preferences/NotificationArea": {"NotificationAreaEnabled": False, "NonIntrusiveNotificationsEnabled": False},     # a black box over our header; voice.py says what matters
     "MainWindow/DockWindows": {n: False for n in ("Std_ReportView", "Std_SelectionView", "Std_ComboView", "Std_TaskView", "Std_PythonView", "Std_TreeView", "Std_PropertyView")},
     # FreeCAD lays its task panel over the model unless told otherwise; ours sits in a card
     **{f"MainWindow/DockWindows/Overlay{side}": {"Widgets": ","} for side in ("Left", "Right", "Top", "Bottom")},

@@ -136,25 +136,24 @@ class Hands(QtCore.QObject):
             view.setPopupMenuEnabled(False)
 
     def _right(self, t, e):
-        """Right button: the ring. While a tool is drawing it ends the tool, as FreeCAD does it."""
+        """Right button: the ring, as soon as the button is down. Pulled to a command it starts there; let go at once, it stays.
+        While a tool is drawing the button ends the tool, as FreeCAD does it."""
         ring, at = self.shell.ring, QtCore.QPointF(self.gl.mapTo(self.shell.stage, e.position().toPoint()))
         if t == E.MouseButtonPress:
             if e.buttons() != B.RightButton or self.shell.flows.tool_active():
                 return False
             self.right = at
+            ring.open(at, pulling=True)
         elif self.right is None:
             return False
         elif self.right is False:       # given up with a key: letting go must not open anything any more
             if t == E.MouseButtonRelease:
                 self.right = None
         elif t == E.MouseMove:
-            if not ring.pulling and (at - self.right).manhattanLength() > 14:
-                ring.open(self.right, pulling=True)
-            if ring.pulling:
-                ring.track(at)
+            ring.track(at)
         else:
             self.right = None
-            ring.release() if ring.pulling else ring.open(at)
+            ring.release() if ring.left else ring.open(at)
         return True
 
     def _wheel(self, e):

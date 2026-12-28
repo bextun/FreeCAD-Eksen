@@ -44,7 +44,7 @@ main() {
 
   # Eksen itself: from the folder this script lies in, else the newest release
   here=$(cd "$(dirname "${BASH_SOURCE[0]:-/}")" 2>/dev/null && pwd || true)
-  if [ -f "$here/linux/eksen" ] && [ -d "$here/../Eksen" ]; then
+  if [ -f "$here/linux/freecad-eksen" ] && [ -d "$here/../Eksen" ]; then
     mkdir "$work/eksen"; "$here/../tools/pack.sh" "$work/eksen"
   else
     say "Getting FreeCAD Eksen …" "FreeCAD Eksen indiriliyor …"
@@ -77,10 +77,11 @@ main() {
     rm -rf "$program/freecad"; mv "$work/squashfs-root" "$program/freecad"; echo "$sum" > "$program/freecad.version"
   fi
 
-  rm -rf "$program/Eksen" "$work/eksen/mac"; cp -R "$work/eksen/." "$program/"
+  rm -rf "$program/Eksen"; mv "$work/eksen/Eksen" "$program/Eksen"
+  cp "$work/eksen/linux/freecad-eksen" "$work/eksen/LICENSE" "$work/eksen/NOTICE.md" "$program/"; chmod +x "$program/freecad-eksen"
   mkdir -p "$(dirname "$menu")" "$(dirname "$icon")" "$(dirname "$bin")"
-  cp "$program/eksen.svg" "$icon"
-  [ ! -e "$bin" ] || [ -L "$bin" ] && ln -sfn "$program/eksen" "$bin"
+  cp "$program/Eksen/freecad/eksen/brand/eksen.svg" "$icon"
+  [ ! -e "$bin" ] || [ -L "$bin" ] && ln -sfn "$program/freecad-eksen" "$bin"
   cat > "$menu" <<END
 [Desktop Entry]
 Type=Application
@@ -89,7 +90,7 @@ GenericName=3D design
 GenericName[tr]=3B tasarım
 Comment=FreeCAD with a clear, modern interface
 Comment[tr]=Sade ve modern arayüzlü FreeCAD
-Exec="$program/eksen" %F
+Exec="$program/freecad-eksen" %F
 Icon=$ID
 Terminal=false
 StartupNotify=true

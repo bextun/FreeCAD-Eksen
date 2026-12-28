@@ -293,10 +293,10 @@ class NavBar(Card):
             x.setCheckable(name in ("navOrbit", "navPan", "navGrid"))
             row.addWidget(x)
             return x
-        b("ev", tr("Ana görünüm"), tr("Modeli köşeden, ekrana sığmış gösterir."), lambda: camera.home(), name="navHome")
+        b("ev", tr("Ana görünüm"), tr("Modeli köşeden bakışa çevirir ve ekrana sığdırır."), lambda: camera.home(), name="navHome")
         self.orbit = b("orbit", tr("Döndür"), tr("Sol tuşla sürükleyerek döndür. Kısa yol: Shift ile orta tuş."), lambda: self.mode("orbit"), name="navOrbit")
         self.pan = b("pan", tr("Kaydır"), tr("Sol tuşla sürükleyerek kaydır. Kısa yol: orta tuş."), lambda: self.mode("pan"), name="navPan")
-        b("sigdir", tr("Sığdır"), tr("Bütün modeli ekrana sığdırır."), lambda: camera.fit(), "F6", name="navFit")
+        b("sigdir", tr("Sığdır"), tr("Bakış açısı değişmez; bütün model ekrana sığar."), lambda: camera.fit(), "F6", name="navFit")
         self.eye = b("goz", tr("Görünüm biçimi"), tr("Kenarlar, tel kafes, perspektif, göster ve gizle."), self.menu, name="navStyle")
         self.grid = b("izgara", tr("Yer ızgarası"), "", self.toggle_grid, name="navGrid")
         self.grid.setChecked(pref("Grid", True))

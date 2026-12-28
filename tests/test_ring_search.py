@@ -29,6 +29,16 @@ def job():
     key(v, Qt.Key.Key_S); yield 200
     check("S puts the search in its place", shell.palette.isVisible() and not shell.ring.isVisible())
     T.keyClick(shell.palette.line, Qt.Key.Key_Escape); yield 150
+    T.mousePress(gl, RB, NO, pt(600, 380)); yield 60
+    check("the ring is there as soon as the button is down", shell.ring.isVisible() and not shell.ring.bar.isVisible())
+    move(gl, 640, 380, RB); yield 60
+    move(gl, 602, 380, RB); yield 60
+    T.mouseRelease(gl, RB, NO, pt(602, 380)); yield 120
+    check("back in the middle it goes without doing anything", not shell.ring.isVisible() and shell.card.panel is None)
+    T.mousePress(gl, RB, NO, pt(600, 380)); yield 400
+    T.mouseRelease(gl, RB, NO, pt(600, 380)); yield 120
+    check("held and let go in place it stays, with its list", shell.ring.isVisible() and shell.ring.bar.isVisible())
+    key(v, Qt.Key.Key_Escape); yield 80
     T.mousePress(gl, RB, NO, pt(600, 380))
     move(gl, 600, 340, RB); yield 60
     move(gl, 600, 310, RB); yield 60
