@@ -2,6 +2,7 @@
 import math
 
 import FreeCAD as App
+import FreeCADGui as Gui
 from pivy import coin
 from PySide6 import QtCore
 from PySide6.QtCore import Signal
@@ -315,10 +316,7 @@ class Camera(QtCore.QObject):
 
 def dpr(v):
     """Device pixels per pixel of the view."""
-    try:
-        return v.graphicsView().devicePixelRatioF()
-    except Exception:
-        return 1.0
+    return (state.page(v) or Gui.getMainWindow()).devicePixelRatioF()
 
 
 camera = Camera()

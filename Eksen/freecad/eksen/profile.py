@@ -111,6 +111,16 @@ def native_icons(folder):
             f.write(f'<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24">{body}</svg>')
 
 
+def title_icons(folder):
+    """The small signs in the title of a panel; FreeCAD's are black. One grey that can be seen on dark and on white."""
+    place = os.path.join(folder, "Gui", "Stylesheets", "overlay", "icons")
+    os.makedirs(place, exist_ok=True)
+    for name, d in (("close", "M3 3l6 6M9 3l-6 6"), ("float", "M4.5 4.500V2.500h5v5h-2M2.500 4.500h5v5h-5z"), ("overlay", "M2 2.500h8v7H2zM7 2.500v7")):
+        with open(os.path.join(place, name + ".svg"), "w", encoding="utf-8") as f:
+            f.write('<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12">'
+                    f'<path d="{d}" fill="none" stroke="#8A9299" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+
 def make(folder, dark=None, linked=False, known=False):
     os.makedirs(folder, exist_ok=True)
     source, addon, images = os.path.dirname(os.path.dirname(HERE)), os.path.join(folder, "Mod", "Eksen"), os.path.join(folder, "Gui", "Stylesheets", "eksen")
@@ -122,6 +132,7 @@ def make(folder, dark=None, linked=False, known=False):
         copy(source, addon, folder)
         copy(os.path.join(HERE, "style", "img"), images, folder)
     native_icons(folder)
+    title_icons(folder)
     file = os.path.join(folder, "user.cfg")
     doc = root = None
     if os.path.exists(file):

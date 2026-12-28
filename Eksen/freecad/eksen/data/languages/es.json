@@ -562,7 +562,6 @@
 "SolidWorks gibi": "Como SolidWorks",
 "Son dosyalar": "Archivos recientes",
 "Son yüze kadar": "Hasta la última cara",
-"Son çalıştıkların": "Trabajo reciente",
 "Sona git": "Ir al final",
 "Sonuna kadar": "A través de todo",
 "Süpür": "Barrido",
@@ -863,7 +862,9 @@
 "“{}” kullanılıyor: {}. Önce orada değiştir.": "«{}» está en uso: {}. Cambia primero esa asignación.",
 "“{}” yine ilk tuşunda.": "«{}» vuelve a tener su tecla inicial.",
 "“{}” zaten var.": "«{}» ya existe.",
-"“{}”: FreeCAD'in ayarlarında ara": "«{}»: buscar en los ajustes de FreeCAD"
+"“{}”: FreeCAD'in ayarlarında ara": "«{}»: buscar en los ajustes de FreeCAD",
+"Son kullanılan dosyalar": "Archivos recientes",
+"Açtığın ve kaydettiğin dosyalar burada resimleriyle sıralanır.": "Los archivos que abras y guardes aparecerán aquí con sus imágenes."
 },
 "commands": {
 "Assembly_CreateAssembly": [

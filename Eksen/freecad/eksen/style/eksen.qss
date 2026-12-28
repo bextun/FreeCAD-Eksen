@@ -22,7 +22,7 @@ QPushButton:focus { border: 1px solid @Focus; }
 QPushButton:default { background: @Accent; color: @OnAccent; border: 1px solid @Accent; }
 QPushButton:default:hover { background: @AccentSoft; border: 1px solid @AccentSoft; }
 QPushButton:disabled { color: @InkOff; background: @Field; border: 1px solid @Line; }
-QPushButton:flat { background: transparent; border: 0; }
+QPushButton:flat { background: transparent; border: 0; color: @Ink; }
 QToolButton { background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 3px; }
 QToolButton:hover { background: @Hover; }
 QToolButton:pressed, QToolButton:checked { background: @Selected; }
@@ -115,6 +115,13 @@ QMenu::icon { padding-left: 8px; }
 QMenu::separator { height: 1px; background: @Line; margin: 5px 8px; }
 QMenu::right-arrow { image: url(qss:eksen/@Shade/right.svg); width: 11px; height: 11px; right: 8px; }
 QMenu::indicator:non-exclusive { width: 14px; height: 14px; margin-left: 8px; } 
+
+/* boxes with a question: our signs, and buttons that are only words */
+QDialogButtonBox { dialogbuttonbox-buttons-have-icons: 0; }
+QMessageBox { dialogbuttonbox-buttons-have-icons: 0;
+  messagebox-question-icon: url(qss:eksen/@Shade/question.svg); messagebox-information-icon: url(qss:eksen/@Shade/info.svg);
+  messagebox-warning-icon: url(qss:eksen/@Shade/warning.svg); messagebox-critical-icon: url(qss:eksen/@Shade/error.svg); }
+QLineEdit { lineedit-clear-button-icon: url(qss:eksen/@Shade/close.svg); }
 
 /* the rest */
 QProgressBar { background: @Field; border: 0; border-radius: 4px; min-height: 8px; text-align: center; color: @Muted; }

@@ -711,6 +711,7 @@ class Settings(Page):
         box.addWidget(_Edge())
         box.addWidget(self.scroll, 1)
         self.cross = Button(icon="carpi", height=30, icon_size=15, tip=tr("Kapat"), key="Esc", clicked=self.shut, name="settingsClose", parent=self.sheet)
+        self.cross.adjustSize()     # no layout does it for us
         self.nav.picked.connect(guard(self.show_part))
         self.find.textChanged.connect(guard(self._look))
         self.words = []

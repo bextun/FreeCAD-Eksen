@@ -1,6 +1,7 @@
 """What is going on right now: document, view, active body, selection. Short questions with short answers."""
 import FreeCAD as App
 import FreeCADGui as Gui
+import shiboken6
 
 from .core import soon, tr
 from .events import bus
@@ -16,6 +17,17 @@ def view():
     g = Gui.ActiveDocument
     v = g.ActiveView if g else None
     return v if v is not None and hasattr(v, "getSceneGraph") else None
+
+
+def page(v):
+    """The widget of a 3D view, or None while FreeCAD cannot give it. When a design has closed a moment ago and the new view lies at the same place
+    in memory, FreeCAD hands out the dead entry of the old one: PySide has to drop it first."""
+    for _ in range(3):
+        w = v.graphicsView() if v is not None else None
+        if w is None or shiboken6.isValid(w):
+            return w
+        shiboken6.invalidate(w)
+    return None
 
 
 def is_a(o, *types):

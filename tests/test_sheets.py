@@ -28,7 +28,9 @@ def job():
                 hatch = w.cut._hatch(axis, x, edges)
                 inside = [b.Shape.isInside((V(*hatch[i]) + V(*hatch[i + 1])) / 2, .01, True) for i in range(0, len(hatch), 2)]
                 check(f"hatching only in the material {axis}", len(inside) > 20 and all(inside), len(inside), inside.count(False))
-                check("it is in the picture, once", [v.getSceneGraph().getChild(i).getName().getString() for i in range(v.getSceneGraph().getNumChildren())].count("EksenCut") == 1)
+                seen = lambda: [v.getSceneGraph().getChild(i).getName().getString() for i in range(v.getSceneGraph().getNumChildren())].count("EksenCut")      # noqa: E731
+                yield from until(lambda: seen() == 1)       # a slow one is only drawn when the slider rests
+                check("it is in the picture, once", seen() == 1, seen())
                 grab(f"kesit{axis}")
             log("      a cut takes", round(w.cut.cost * 1000, 1), "ms")
         grab(n)

@@ -9,12 +9,13 @@ from PySide6.QtCore import QEvent, Qt
 
 from . import commands, layouts, state
 from .camera import V, camera, dpr
-from .core import Later, alive, complain, guard, params, pref, soon
+from .core import Later, complain, guard, params, pref, soon
 from .events import bus
 
 E, B, M, K = QEvent.Type, Qt.MouseButton, Qt.KeyboardModifier, Qt.Key
 WHILE_DRAWING = "LCDTX"     # the other letters belong to the tool that is drawing (M changes its way of working, …)
 DOWN = (E.MouseButtonPress, E.MouseButtonDblClick)
+OURS = DOWN + (E.MouseButtonRelease, E.MouseMove, E.Wheel, E.NativeGesture, E.ShortcutOverride, E.KeyPress)
 STILL, WAIT = 4, 220        # pixels a hand may shake; ms until a button held still means the ring
 
 
@@ -33,9 +34,9 @@ class SheetKeys(QtCore.QObject):
         if e.type() in (E.ShortcutOverride, E.KeyPress) and pref("Letters", True):
             id = layouts.table(False).get(layouts.pressed(e))
             if id in ("search", "y.fullscreen"):
-                e.accept()
-                if e.type() == E.KeyPress and not e.isAutoRepeat():
-                    self.parent().shell.search_here() if id == "search" else commands.trigger(id)
+                e.accept()      # the sheet keeps the key itself for its own use, so the question before it has to do
+                if e.type() == E.ShortcutOverride and not e.isAutoRepeat():
+                    soon(self.parent().shell.search_here if id == "search" else lambda: commands.trigger(id))
                 return True
         return False
 
@@ -64,33 +65,44 @@ class Hands(QtCore.QObject):
         bus.editing.connect(self.hint)
         bus.view.connect(self.attach)
         bus.document.connect(self.attach)
+        self.settle, self.settled = Later(self.attach, 25, self), Later(self.attach, 400, self)
         self.attach()
 
     def attach(self):
         """Listens to the 3D view that is in front."""
-        s = self.shell.mdi.currentSubWindow()       # also while another program is in front: then none is active
-        w = s.widget() if s is not None else None
-        page = alive(lambda: w.findChild(QtWidgets.QGraphicsView)) if w is not None else None
-        gl = alive(page.viewport) if page is not None else None
-        model = state.view() is not None
-        if page is not None and not model and not page.property("eksenHands"):       # on a drawing sheet: the search; the other keys are FreeCAD's
-            page.setProperty("eksenHands", True)
-            page.installEventFilter(self.sheet)
-            gl.installEventFilter(self.sheet)
-        viewer = page if model else None
-        if viewer is self.viewer:
+        view = state.view()
+        if view is None:
+            s = self.shell.mdi.currentSubWindow()       # also while another program is in front: then none is active
+            w = s.widget() if s is not None else None
+            if w is not None and not w.property("eksenHands"):
+                w.setProperty("eksenHands", True)       # a drawing sheet: the search; the other keys are FreeCAD's
+                w.installEventFilter(self.sheet)
+        # FreeCAD hands these out itself and lets go of them when the view closes. Looking for them with findChild leaves dead entries behind in
+        # PySide, and the next widget that lies at the same place in memory brings the program down.
+        viewer = state.page(view)
+        if viewer is None and view is not None:     # still the entry of a design that closed a moment ago; FreeCAD drops it in its next round, if we do not hold it
+            self._let_go()
+            self.viewer = self.gl = None
+            self.settle()
+            return
+        if viewer is None and self.viewer is None:
+            return
+        # A new view may lie where the old one lay, and Python then sees no difference: only our mark on the widget itself tells them apart.
+        if viewer is not None and viewer is self.viewer and shiboken6.isValid(self.gl) and viewer.property("eksenHands"):
             return
         self._let_go()
-        self.viewer, self.gl = viewer, gl if model else None
+        self.viewer, self.gl = viewer, viewer.viewport() if viewer is not None else None
         if viewer is not None:
             reach()
+            self.settle()       # an old entry may still be dropped under our hands: then take the new one
+            self.settled.again()
         if viewer is not None and not viewer.property("eksenHands"):
             viewer.setProperty("eksenHands", True)
             viewer.installEventFilter(self)
-            gl.installEventFilter(self)
-            gl.setMouseTracking(True)
-            state.view().setPopupMenuEnabled(False)
-            state.view().setNavigationType("Gui::RevitNavigationStyle")     # what we leave to FreeCAD: clicks, dragging things, the selection box
+            self.gl.installEventFilter(self)
+            self.gl.setMouseTracking(True)
+            view.setPopupMenuEnabled(False)
+            view.setNavigationType("Gui::RevitNavigationStyle")     # what we leave to FreeCAD: clicks, dragging things, the selection box
 
     def keyboard(self, *leaving):
         """Takes the keyboard to the model before the box that has it goes away. Left alone, Qt hands it to whatever comes next;
@@ -104,6 +116,8 @@ class Hands(QtCore.QObject):
     def eventFilter(self, w, e):
         t = e.type()
         try:
+            if t in OURS and w is not self.shell.tree.rows and not (self.gl is not None and shiboken6.isValid(self.gl) and shiboken6.isValid(self.viewer)):
+                self.attach()       # nobody may ever notice that the entry of the view was dropped
             if self.passing and (t in DOWN or t == E.MouseButtonRelease):
                 self.passing = t in DOWN
                 return False
@@ -118,7 +132,7 @@ class Hands(QtCore.QObject):
                     e.accept()
                     return True
             elif t == E.KeyPress:
-                return self._key(e) if w is self.viewer or w is self.gl else self._start(e)
+                return self._start(e) if w is self.shell.tree.rows else self._key(e)
         except Exception:
             complain("mouse and keys")
         return False

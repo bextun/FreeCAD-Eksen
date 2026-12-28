@@ -8,14 +8,13 @@ from PySide6.QtCore import QRectF, Qt
 from . import layouts
 from .commands import trigger
 from .core import Later, complain, keys, paints, soon, tr
-from .credit import HIGH, Credit
 from .events import bus
 from .theme import T, elide
 from .widgets import draw_icon, draw_text, rounded
 
 WAYS = (("y.sketch", "eskiz", "Yeni tasarım", "Bir düzlem seç ve çizmeye başla."), ("Std_Open", "klasor", "Dosya aç", "FreeCAD tasarımı aç."),
         ("Std_Import", "step", "İçe al", "STEP, STL, DXF, SVG …"))
-TILE_W, TILE_H, GAP = 208, 176, 16
+TILE_W, TILE_H, GAP = 208, 160, 16
 
 
 class Start(QtWidgets.QWidget):
@@ -24,7 +23,6 @@ class Start(QtWidgets.QWidget):
         self.setObjectName("eksenStart")
         self.mdi, self.files, self.pictures, self.over, self.spots = mdi, [], {}, None, []
         self.setMouseTracking(True)
-        self.credit = Credit(self)
         self.check = Later(self._check, 0, self)
         for s in (bus.document, bus.view):
             s.connect(self.check)
@@ -77,10 +75,8 @@ class Start(QtWidgets.QWidget):
         cols = max(2, min(4, (w - 48 + GAP) // (TILE_W + GAP)))
         wide = cols * (TILE_W + GAP) - GAP
         left = (w - wide) // 2
-        rows = -(-len(self.files) // cols)
-        room = max(1, (h - 300) // (TILE_H + GAP)) if self.files else 0
-        rows = min(rows, room)
-        total = 86 + 112 + (56 + rows * (TILE_H + GAP) if rows else 0)
+        rows = min(-(-len(self.files) // cols), max(1, (h - 270) // (TILE_H + GAP)))
+        total = 86 + 112 + 56 + (rows * (TILE_H + GAP) if rows else 112)
         top = max(24, (h - total) // 2)
         self.left, self.top, self.wide, self.below = left, top, wide, top + 86 + 112
         self.spots = []
@@ -90,8 +86,8 @@ class Start(QtWidgets.QWidget):
             self.spots.append((QRectF(left + i * (ww + GAP), top + 86, ww, 96), "way", i))
         for i in range(min(len(self.files), rows * cols)):
             self.spots.append((QRectF(left + (i % cols) * (TILE_W + GAP), self.below + 44 + (i // cols) * (TILE_H + GAP), TILE_W, TILE_H), "file", i))
-        self.credit.move(left, h - HIGH - 36)
-        self.credit.setVisible(max(s[0].bottom() for s in self.spots) + HIGH < self.credit.y())
+        if not self.files:
+            self.spots.append((QRectF(left, self.below + 44, wide, 96), "sample", 0))
 
     # ---- mouse
     def _at(self, pos):
@@ -114,6 +110,9 @@ class Start(QtWidgets.QWidget):
             return
         if s[1] == "way":
             soon(lambda: trigger(WAYS[s[2]][0]))
+        elif s[1] == "sample":
+            from .welcome import open_sample
+            soon(open_sample)
         else:
             from .sheets import open_file
             soon(lambda: open_file(self.files[s[2]]))
@@ -129,8 +128,7 @@ class Start(QtWidgets.QWidget):
         p.setRenderHint(QtGui.QPainter.RenderHint.SmoothPixmapTransform)
         draw_text(p, QRectF(self.left, self.top, self.wide, 40), tr("Ne tasarlıyoruz?"), T.tx, 28, 700)
         draw_text(p, QRectF(self.left, self.top + 42, self.wide, 22), tr("Çiz, uzat, köşeleri yuvarla. Aradığını bulamazsan {} tuşuna bas.").format(keys(layouts.search_key())), T.mu, 14)
-        if len(self.spots) > len(WAYS):
-            draw_text(p, QRectF(self.left, self.below + 8, self.wide, 24), tr("Son çalıştıkların"), T.tx, 14, 600)
+        draw_text(p, QRectF(self.left, self.below + 8, self.wide, 24), tr("Son kullanılan dosyalar"), T.tx, 14, 600)
         for s in self.spots:
             r, kind, i = s
             hot = s is self.over
@@ -140,6 +138,10 @@ class Start(QtWidgets.QWidget):
                 draw_icon(p, icon, r.x() + 18, r.y() + 28, 40, self, T.mu)
                 draw_text(p, QRectF(r.x() + 72, r.y() + 24, r.width() - 84, 24), tr(name), T.tx, 15, 600)
                 draw_text(p, QRectF(r.x() + 72, r.y() + 48, r.width() - 84, 22), elide(tr(text), r.width() - 84, 12), T.mu, 12)
+            elif kind == "sample":
+                draw_icon(p, "parca", r.x() + 18, r.y() + 28, 40, self)
+                draw_text(p, QRectF(r.x() + 72, r.y() + 24, r.width() - 84, 24), tr("Örnek parçayı aç"), T.tx, 15, 600)
+                draw_text(p, QRectF(r.x() + 72, r.y() + 48, r.width() - 84, 22), elide(tr("Açtığın ve kaydettiğin dosyalar burada resimleriyle sıralanır."), r.width() - 84, 12), T.mu, 12)
             else:
                 self._tile(p, r, self.files[i])
 

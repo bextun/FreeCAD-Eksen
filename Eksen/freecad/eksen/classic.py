@@ -1,5 +1,7 @@
 """FreeCAD's own bars and panels. They stay out of sight, whatever brings them back: a workbench, FreeCAD's settings window, a saved
 window. What a person asks for by name or key is shown, and stays until they close it. The task panel lives in our card."""
+import sys
+
 import FreeCADGui as Gui
 from PySide6 import QtCore, QtWidgets
 from PySide6.QtCore import QEvent, Qt
@@ -14,7 +16,7 @@ KEEP, MET = "eksenKeep", "eksenMet"      # properties of these parts: a person w
 class Classic(QtCore.QObject):
     def __init__(self, shell):
         super().__init__(shell)
-        self.shell, self.mw = shell, shell.mw
+        self.shell, self.mw, self.wide = shell, shell.mw, False
         self.again = Later(self.hide, 0, self)
         # Where FreeCAD's panels were when it was closed. It would put its task panel back there, out of our card, to the edge of the window.
         params("MainWindow").RemString("MainWindowState")
@@ -78,4 +80,13 @@ class Classic(QtCore.QObject):
 
     def large(self):
         """The whole window on the whole screen, and back to what it was."""
-        self.mw.setWindowState(self.mw.windowState() ^ Qt.WindowState.WindowFullScreen)
+        W, now = Qt.WindowState, self.mw.windowState()
+        if sys.platform != "darwin":
+            self.mw.setWindowState(now ^ W.WindowFullScreen)
+        elif now & W.WindowFullScreen:      # macOS forgets that the window was maximized, and takes its time for the way back
+            self.mw.setWindowState(W.WindowNoState)
+            if self.wide:
+                QtCore.QTimer.singleShot(1200, self.mw, lambda: self.mw.windowState() & W.WindowFullScreen or self.mw.setWindowState(W.WindowMaximized))
+        else:
+            self.wide = bool(now & W.WindowMaximized)
+            self.mw.setWindowState(W.WindowFullScreen)

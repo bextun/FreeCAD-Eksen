@@ -81,6 +81,24 @@ def apply_app(dark):
         q.setAlphaF(.55)
         pal.setColor(P.ColorGroup.Disabled, role, q)
     app.setPalette(pal)
+    icon_theme(dark)
+
+
+_themes = []
+
+
+def icon_theme(dark):
+    """The desktop's own icons (in message boxes, in FreeCAD's windows) come as a black set and a white one. Takes the one that can be seen here."""
+    I = QtGui.QIcon
+    if not _themes:
+        _themes.append(I.themeName())
+    own = _themes[0]
+    bare = own[:-5] if own.lower().endswith("-dark") else own
+    there = {n.lower(): n for folder in I.themeSearchPaths() if os.path.isdir(folder) for n in os.listdir(folder) if os.path.exists(os.path.join(folder, n, "index.theme"))}
+    for name in (bare + "-dark", "breeze-dark") if dark else (bare, "breeze"):
+        if name.lower() in there:
+            I.setThemeName(there[name.lower()])
+            break
 
 
 def choice():

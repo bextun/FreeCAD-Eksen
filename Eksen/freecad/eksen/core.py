@@ -113,17 +113,6 @@ class Later(QtCore.QTimer):
             self.start()
 
 
-def alive(get):
-    """What `get` finds in FreeCAD's windows. Python may still keep the shell of an older window that lay at the same place in memory, and
-    hand that out: then it is dropped and `get` asked again."""
-    for _ in range(3):
-        w = get()
-        if w is None or shiboken6.isValid(w):
-            return w
-        shiboken6.invalidate(w)
-    return None
-
-
 def outside():
     """The surroundings for another program: without what FreeCAD's start has put there for itself."""
     root = os.path.realpath(App.getHomePath()).rstrip("/\\")

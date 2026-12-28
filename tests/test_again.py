@@ -64,6 +64,7 @@ def job():
     # the view stays in our window: F11 makes the whole window large, "V, U" does nothing
     v = shell.hands.viewer
     size = mw.size()
+    back = lambda: not mw.isFullScreen() and abs(mw.width() - size.width()) < 4 and abs(mw.height() - size.height()) < 4      # noqa: E731   macOS: 2 px
     for layout in ("fusion", "solidworks", "freecad"):
         layouts.choose(layout); yield 50
         key(shell.hands.viewer, Qt.Key.Key_F11); yield 400
@@ -71,8 +72,8 @@ def job():
         check(f"{layout}: F11 makes the whole window large", mw.isFullScreen() and len(shell.mdi.subWindowList()) == 1 and shell.stage.isVisible())
         yield from ours(f"{layout}: large")
         key(shell.hands.viewer, Qt.Key.Key_F11); yield 400
-        yield from until(lambda: not mw.isFullScreen() and mw.size() == size, 9000)
-        check(f"{layout}: F11 again: as before", not mw.isFullScreen() and mw.size() == size, mw.size(), size)
+        yield from until(back, 9000)
+        check(f"{layout}: F11 again: as before", back(), mw.size(), size)
         key(shell.hands.viewer, Qt.Key.Key_V); key(shell.hands.viewer, Qt.Key.Key_U); yield 200
         check(f"{layout}: the view stays", len(shell.mdi.subWindowList()) == 1)
     # what a person asks for is shown, and stays when the workbench changes
