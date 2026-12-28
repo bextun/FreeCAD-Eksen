@@ -236,7 +236,7 @@ def shape(x, at=""):
 
 LAY = layouts()
 STAMP = hashlib.sha256(b"".join(open(os.path.join(HERE, f), "rb").read() for f in ("style.css", "page.js", "stage.js", "part.bin"))).hexdigest()[:8] if os.path.exists(os.path.join(HERE, "page.js")) else ""
-MARK = logo.mark().replace("<svg ", '<svg class="mark" aria-hidden="true" ', 1).strip().replace('id="c"', 'id="mc"').replace("url(#c)", "url(#mc)")
+MARK = logo.mark(id="mc").replace("<svg ", '<svg class="mark" aria-hidden="true" ', 1).strip()
 WANTED = ["eskiz", "uzat", "yuvarla", "ayna", "delik", "kesit", "olc", "tabla", "dondur", "supur", "gecis", "kaburga", "cep", "kes_supur", "kes_gecis", "pah", "kabuk", "egim", "olcekle_kati", "duzlem", "eksen", "degisken"]
 LINES = {"ara", "gunes", "ay", "tamam", "sag", "sol", "geri", "ev", "basa", "sona", "oynat", "dur", "uyari", "bilgi"}
 EXTRA = {"kopya": "M9 9h11v11H9zM5 15H4V4h11v1", "indir": "M12 4v11M7 11l5 5 5-5M5 20h14"}

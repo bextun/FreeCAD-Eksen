@@ -1,0 +1,332 @@
+{
+ "language": "简体中文",
+ "title": "FreeCAD Eksen：FreeCAD 免费 CAD 软件的现代界面",
+ "description": "FreeCAD Eksen 是免费 CAD 软件 FreeCAD 的现代界面，支持 Windows、macOS 和 Linux，并提供时间轴和环形菜单。",
+ "nav_features": "功能",
+ "nav_compare": "对比",
+ "nav_switch": "切换",
+ "nav_install": "安装",
+ "nav_faq": "常见问题",
+ "theme": "深色或浅色",
+ "skip": "跳转到正文",
+ "choose_language": "语言",
+ "hero_title": "FreeCAD 的现代操作界面",
+ "hero_text": "工具名称清晰，尺寸显示在零件旁，每一步都记录在时间轴中。建模仍由 FreeCAD 完成，设计文件使用 FreeCAD 格式。",
+ "get_windows": "下载 Windows 版",
+ "get_mac": "获取 macOS 版",
+ "get_linux": "获取 Linux 版",
+ "get": "免费下载",
+ "get_other": "所有系统",
+ "hero_small": "免费，无需账号。附带 FreeCAD 26.3。",
+ "hint_mouse": "拖动可旋转模型。按住右键打开环形菜单。按 S 搜索。",
+ "hint_touch": "横向滑动可旋转模型。按住可打开环形菜单。",
+ "play": "播放构建过程",
+ "first": "回到开头",
+ "last": "转到末尾",
+ "mm": "mm",
+ "height": "高度",
+ "done": "完成",
+ "bed_name": "Bambu Lab A1   256 × 256 × 256 mm",
+ "cube": [
+  "上",
+  "前",
+  "右",
+  "后",
+  "左",
+  "下"
+ ],
+ "steps": [
+  "底座草图",
+  "底座",
+  "顶点",
+  "凸耳草图",
+  "凸耳",
+  "肋草图",
+  "肋",
+  "镜像",
+  "孔草图",
+  "螺钉孔",
+  "底边",
+  "凸台草图",
+  "凸台"
+ ],
+ "ring": {
+  "extrude": "拉伸",
+  "fillet": "圆角",
+  "section": "截面",
+  "measure": "测量",
+  "home": "初始视图",
+  "mirror": "镜像",
+  "undo": "撤销",
+  "sketch": "草图"
+ },
+ "ring_help": {
+  "extrude": "拖动箭头或输入高度。",
+  "fillet": "给底座边缘加圆角。",
+  "section": "剖开零件。",
+  "measure": "查看尺寸。",
+  "home": "从前方角落查看。",
+  "mirror": "将肋复制到另一侧。",
+  "undo": "撤销一步。",
+  "sketch": "从这里开始。"
+ },
+ "search": "搜索命令或本页内容",
+ "search_none": "没有找到结果",
+ "scenes": [
+  {
+   "title": "从几条线开始",
+   "text": "在平面或任意面上绘制草图。仍可移动的线条显示为蓝色。绘制时输入尺寸，也可输入 2*12+3 这样的算式，线条会随之定位。"
+  },
+  {
+   "title": "尺寸显示在零件旁",
+   "text": "拉伸时，高度会显示在模型旁，而不是屏幕边缘的面板中。输入数值或拖动箭头，然后按 Enter。"
+  },
+  {
+   "title": "指针周围的八种工具",
+   "text": "按住右键，指针旁就会打开环形菜单。菜单会根据所选对象变化：选中边时优先显示圆角，选中平面时显示草图。可以在零件上试试。"
+  },
+  {
+   "title": "每一步都能随时回看",
+   "text": "下方的时间轴记录了零件的建模步骤。点击某一步可回到该处，双击可修改，拖动可调整位置。零件会随之更新。"
+  },
+  {
+   "title": "剖开查看",
+   "text": "点击一次即可显示内部，并像工程图一样添加剖面线。移动截面位置查看零件内部，模型本身不会改变。"
+  },
+  {
+   "title": "打印前先检查",
+   "text": "把零件放到自己的打印机平台上。Eksen 会检查薄壁和需要支撑的位置，显示重量并打开切片软件。"
+  }
+ ],
+ "check": [
+  [
+   "ok",
+   "形状闭合，实体有效",
+   ""
+  ],
+  [
+   "ok",
+   "适合打印机",
+   "116 × 72 × 70 mm"
+  ],
+  [
+   "warn",
+   "可能需要支撑",
+   "超过 45° 的部分：2.2 cm²"
+  ],
+  [
+   "ok",
+   "没有薄壁",
+   "最薄处为 7 mm"
+  ],
+  [
+   "info",
+   "约 55 g PLA",
+   "两层壁，15% 填充"
+  ]
+ ],
+ "compare_title": "同一个 FreeCAD，同一步骤",
+ "compare_text": "同一个零件、同一条命令：凸台增加 24 mm。左侧是原版 FreeCAD 26.3，右侧是使用 Eksen 的界面。",
+ "compare_before": "FreeCAD",
+ "compare_after": "使用 Eksen",
+ "compare_slide": "拖动进行对比",
+ "colour_title": "颜色表示工具的作用",
+ "colour_text": "两百多个图标遵循同一套颜色规则。读名称之前，就能看出工具会添加、移除还是修改内容。",
+ "colours": [
+  [
+   "add",
+   "蓝色：添加材料"
+  ],
+  [
+   "cut",
+   "红色：移除材料"
+  ],
+  [
+   "mod",
+   "黄色：修改形状"
+  ],
+  [
+   "ref",
+   "绿色：辅助建模"
+  ]
+ ],
+ "tools": {
+  "uzat": "拉伸",
+  "dondur": "旋转",
+  "supur": "扫掠",
+  "gecis": "放样",
+  "kaburga": "肋",
+  "delik": "孔",
+  "cep": "拉伸切除",
+  "kes_supur": "扫掠切除",
+  "kes_gecis": "放样切除",
+  "kesit": "截面",
+  "yuvarla": "圆角",
+  "pah": "倒角",
+  "kabuk": "薄壳",
+  "egim": "拔模",
+  "olcekle_kati": "缩放",
+  "eskiz": "草图",
+  "duzlem": "基准平面",
+  "eksen": "基准轴",
+  "olc": "测量",
+  "degisken": "变量",
+  "sarmal": "螺旋",
+  "kanal": "旋转切除",
+  "tasi": "移动",
+  "tabla": "打印平台"
+ },
+ "switch_title": "沿用熟悉的操作方式",
+ "switch_text": "选择你之前使用的 CAD 软件，鼠标、滚轮和快捷键会一起切换。可以在零件上试用。",
+ "try": "在这里试用鼠标操作",
+ "try_touch": "在这里试用",
+ "keys_of": "快捷键",
+ "layouts": {
+  "easy": "初次接触 3D",
+  "fusion": "Fusion",
+  "solidworks": "SolidWorks",
+  "inventor": "Inventor",
+  "onshape": "Onshape",
+  "blender": "Blender",
+  "sketchup": "SketchUp",
+  "tinkercad": "Tinkercad",
+  "slicer": "Bambu, PrusaSlicer",
+  "freecad": "FreeCAD"
+ },
+ "ways": {
+  "click": "点击",
+  "empty": "空白处拖动",
+  "drag": "拖动",
+  "hold": "按住",
+  "press": "点击或按住",
+  "scroll": "滚动"
+ },
+ "does": {
+  "select": "选择",
+  "orbit": "旋转",
+  "pan": "平移",
+  "zoom": "缩放",
+  "roll": "侧倾",
+  "ring": "环形菜单",
+  "box": "框选"
+ },
+ "buttons": {
+  "L": "左键",
+  "M": "中键",
+  "R": "右键",
+  "W": "滚轮",
+  "ML": "中键和左键",
+  "MR": "中键和右键"
+ },
+ "commands": {
+  "search": "搜索",
+  "y.sketch": "草图",
+  "y.extrude": "拉伸",
+  "PartDesign_Fillet": "圆角",
+  "PartDesign_Hole": "孔",
+  "y.move": "移动",
+  "Std_Measure": "测量",
+  "y.line": "连续线",
+  "Sketcher_CreateRectangle": "矩形",
+  "Sketcher_CreateCircle": "圆",
+  "Sketcher_Dimension": "尺寸",
+  "Sketcher_Trimming": "修剪",
+  "Std_ViewFitAll": "适合全部",
+  "y.home": "初始视图",
+  "y.visible": "可见性"
+ },
+ "more_title": "从第一条线到完成的零件",
+ "more": [
+  {
+   "id": "sketch",
+   "name": "草图",
+   "text": "绘制直线、圆弧和槽时可直接输入尺寸，还会用一句话说明哪些部分尚未约束。"
+  },
+  {
+   "id": "fillet",
+   "name": "卡片",
+   "text": "执行命令时会打开一张小卡片，只显示所需选项。FreeCAD 的其他选项仍保留，点击一次即可打开。"
+  },
+  {
+   "id": "search",
+   "name": "搜索",
+   "text": "按 S，输入两个字母，再按 Enter。输入 圆角 3，即可在所选边上添加 3 mm 圆角。"
+  },
+  {
+   "id": "drawing",
+   "name": "工程图",
+   "text": "一键创建正视图、顶视图和侧视图，使用常用比例并自动填写标题。可导出为 PDF、DXF 或 SVG。"
+  },
+  {
+   "id": "print",
+   "name": "3D 打印",
+   "text": "支持 Bambu Lab、Prusa、Creality、Anycubic、Elegoo 等打印平台。STL 或 3MF 文件可直接发送到 OrcaSlicer、Bambu Studio、PrusaSlicer 或 Cura。"
+  },
+  {
+   "id": "purposes",
+   "name": "你的工作",
+   "text": "选择你制作的内容：打印件、机械、车削零件或激光切割件。相关工具会移到前面，点击一个面即可生成激光加工用 DXF。"
+  }
+ ],
+ "install_title": "一键安装",
+ "install_text": "安装程序会从 FreeCAD 官方页面下载 FreeCAD 26.3（约 600 MB）并完成配置。你已安装的 FreeCAD 及其设置保持不变。",
+ "windows": "Windows",
+ "windows_for": "Windows 10 和 11，64 位",
+ "windows_button": "下载安装程序",
+ "windows_text": "打开后点击“安装”，无需管理员密码。安装程序尚未签名，Windows 可能会先提示你点击“更多信息”，然后选择“仍要运行”。",
+ "mac": "macOS",
+ "mac_for": "macOS 11 或更高版本，支持 Apple silicon 和 Intel",
+ "linux": "Linux",
+ "linux_for": "64 位，支持 x86 和 ARM，适用于所有发行版",
+ "terminal_text": "将这一行粘贴到终端中。无需输入密码，FreeCAD Eksen 会安装在其他程序旁边。",
+ "copy": "复制",
+ "copied": "已复制",
+ "remove": "卸载",
+ "remove_windows": "设置 > 应用 > FreeCAD Eksen > 卸载。",
+ "update_text": "Eksen 每天检查一次新版本，并在你确认后安装更新。",
+ "faq_title": "常见问题",
+ "faq": [
+  [
+   "FreeCAD Eksen 是什么？",
+   "FreeCAD Eksen 是免费参数化 3D CAD 软件 FreeCAD 的现代界面，提供带名称的工具栏、时间轴、小型任务卡片、指针旁的环形菜单，以及深色和浅色主题。建模仍由 FreeCAD 完成。"
+  ],
+  [
+   "它是 FreeCAD 的分支吗？",
+   "不是。安装程序会获取官方 FreeCAD 26.3，并以独立配置文件的插件形式添加 Eksen。你的设计仍是普通的 .FCStd 文件，也可以在 FreeCAD 中打开。"
+  ],
+  [
+   "需要付费吗？",
+   "完全免费，个人和工作场景都可以使用。你可以阅读、修改和分发代码。许可证为 MIT 加 Commons Clause，因此不允许出售 Eksen 本身。用它设计的内容归你所有，也可以出售。"
+  ],
+  [
+   "它能免费替代 Fusion 360 或 SolidWorks 吗？",
+   "如果你要在自己的电脑上设计零件、装配体、工程图和刀具路径，它可以作为替代方案。无需订阅、账号或云服务。Eksen 沿用你熟悉的鼠标操作和快捷键；其他软件的设计可通过 STEP 文件导入。"
+  ],
+  [
+   "我原来的 FreeCAD 会受影响吗？",
+   "不会。Eksen 有自己的图标和设置文件夹，也可以使用独立的 FreeCAD。卸载后，原来的环境保持不变。"
+  ],
+  [
+   "它会让 FreeCAD 变慢吗？",
+   "启动时间大约增加 0.1 秒。旋转模型和 FreeCAD 本身一样流畅，内存占用也不变。测试使用一台 Linux 电脑和一个零件。"
+  ],
+  [
+   "FreeCAD 发布新版本时怎么办？",
+   "Eksen 每次针对一个 FreeCAD 版本进行测试，目前是 26.3。适配新版本后，更新会同时安装新版本和 Eksen；在此之前，旧版本仍可继续使用。"
+  ],
+  [
+   "支持哪些语言？",
+   "LANGUAGES"
+  ],
+  [
+   "它会向互联网发送什么？",
+   "它每天向 GitHub 查询一次最新版本号。你可以关闭此检查。你的设计和设置不会离开电脑。"
+  ]
+ ],
+ "foot_text": "FreeCAD Eksen 是一个独立项目，并非由 FreeCAD 项目或 FreeCAD Project Association 制作、认可或支持。FreeCAD 是 FreeCAD Project Association 的商标。其他产品名称归其各自所有者所有。",
+ "foot_code": "GitHub 上的代码",
+ "foot_licence": "许可证",
+ "foot_freecad": "关于 FreeCAD",
+ "foot_issue": "报告问题",
+ "foot_version": "适用于 FreeCAD 26.3 的版本 {}"
+}

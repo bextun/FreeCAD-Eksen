@@ -30,5 +30,8 @@ news = json.loads(read("Eksen", "freecad", "eksen", "data", "news.json"))
 version = re.search(r'^__version__ = "(.*)"', read("Eksen", "freecad", "eksen", "__init__.py"), re.M)[1]
 if version not in news or len(news[version]["en"]) != len(news[version]["tr"]):
     bad.append(f"data/news.json does not tell in both languages what is new in {version}")
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import setup_words      # noqa: E402
+bad += ["words of the Windows setup, " + x for x in setup_words.faults()]
 print("\n".join(bad) or f"ok: the installers agree, Eksen {version} on FreeCAD {known['version']}")
 sys.exit(bool(bad))

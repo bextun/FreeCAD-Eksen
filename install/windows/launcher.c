@@ -11,15 +11,15 @@
 #include <stdio.h>
 #include <wchar.h>
 
+#include "language.h"
+
 #define LONG_PATH 4096
 static wchar_t here[LONG_PATH], freecad[LONG_PATH], profile[LONG_PATH], line[32768];
 
 static int there(const wchar_t *path) { return GetFileAttributesW(path) != INVALID_FILE_ATTRIBUTES; }
 
-static int turkish(void) { return PRIMARYLANGID(GetUserDefaultUILanguage()) == LANG_TURKISH; }
-
 static int stop(const wchar_t *en, const wchar_t *tr) {
-    MessageBoxW(NULL, turkish() ? tr : en, L"FreeCAD Eksen", MB_ICONERROR);
+    MessageBoxW(NULL, t(en, tr), L"FreeCAD Eksen", MB_ICONERROR);
     return 1;
 }
 
@@ -92,8 +92,8 @@ int WINAPI wWinMain(HINSTANCE me, HINSTANCE before, PWSTR args, int show) {
     }
     _snwprintf(path, LONG_PATH, L"%ls\\bin\\freecad.exe", freecad);
     if (!there(path))
-        return stop(L"FreeCAD 26.3 is not here any more. Please run the FreeCAD Eksen installer again.",
-                    L"FreeCAD 26.3 artık burada değil. FreeCAD Eksen kurucusunu yeniden çalıştırır mısın?");
+        return stop(L"FreeCAD is not here any more. Please run the FreeCAD Eksen installer again.",
+                    L"FreeCAD artık burada değil. FreeCAD Eksen kurucusunu yeniden çalıştırır mısın?");
 
     if (!GetEnvironmentVariableW(L"EKSEN_HOME", profile, LONG_PATH)) {
         PWSTR data = NULL;

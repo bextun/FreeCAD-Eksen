@@ -33,7 +33,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      - run: python3 tests/check_texts.py && python3 tests/check_install.py
+      - run: python3 tests/check_texts.py && python3 tests/check_names.py && python3 tests/check_languages.py && python3 tests/check_install.py
       - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends g++-mingw-w64-x86-64-posix 7zip
       - run: install/build.sh out
       - uses: actions/upload-artifact@v7
@@ -112,6 +112,8 @@ jobs:
         run: |
           mkdir out -Force | Out-Null
           ./tests/setup_window.ps1 installers/FreeCAD-Eksen-Setup.exe out/setup-window.png
+          foreach ($l in 'ja', 'zh-CN', 'pt-BR') { $env:EKSEN_LANG = $l; ./tests/setup_window.ps1 installers/FreeCAD-Eksen-Setup.exe "out/setup-window-$l.png" }
+          Remove-Item Env:EKSEN_LANG
           $t = Get-Date
           $p = Start-Process installers/FreeCAD-Eksen-Setup.exe -ArgumentList '/S', "/from=$PWD\fc" -PassThru -Wait
           Get-Content "$env:TEMP\FreeCAD-Eksen-setup.log"

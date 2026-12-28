@@ -23,6 +23,7 @@
 
 #include <utility>
 
+#include "language.h"
 #include "freecad.h"    // FREECAD_VERSION, FREECAD_FILE, FREECAD_PAGE, FREECAD_SUM, FREECAD_SIZE, EKSEN_VERSION: made by build.sh
 
 using namespace Gdiplus;
@@ -36,8 +37,6 @@ enum { WM_NEWS = WM_APP + 1 };
 enum State { READY, WORKING, DONE, FAILED, REMOVE, REMOVED };
 
 // ---------------------------------------------------------------- texts
-static bool turkish;
-static const wchar_t *t(const wchar_t *en, const wchar_t *tr) { return turkish ? tr : en; }
 
 // ---------------------------------------------------------------- what the window shows; written by the worker
 static CRITICAL_SECTION lock;
@@ -487,9 +486,15 @@ static int dpi_of(HWND w) {
 
 static void words(Graphics &g, const wchar_t *s, const wchar_t *family, float px, Color c, RectF r, StringAlignment a = StringAlignmentNear) {
     FontFamily own(family, fonts), other(L"Segoe UI");
-    Font f(own.IsAvailable() ? &own : other.IsAvailable() ? &other : FontFamily::GenericSansSerif(), (REAL)(px * k), FontStyleRegular, UnitPixel);
-    SolidBrush b(c);
+    FontFamily local(language() >= 0 && FAMILIES[language()] ? FAMILIES[language()] : L"");      // letters that Inter does not have
+    Font f(local.IsAvailable() ? &local : own.IsAvailable() ? &own : other.IsAvailable() ? &other : FontFamily::GenericSansSerif(), (REAL)(px * k), FontStyleRegular, UnitPixel);
     StringFormat o(StringFormat::GenericTypographic());
+    if (a == StringAlignmentCenter) {       // a button: a long word gets smaller
+        RectF size;
+        g.MeasureString(s, -1, &f, PointF(0, 0), &o, &size);
+        if (size.Width > r.Width - 24 * k && px > 9) return words(g, s, family, px - .5f, c, r, a);
+    }
+    SolidBrush b(c);
     o.SetAlignment(a);
     o.SetLineAlignment(StringAlignmentCenter);
     g.DrawString(s, -1, &f, r, &o, &b);
@@ -519,7 +524,7 @@ static const wchar_t *label() {
 // The cube is whole when nothing is going on. While the setup works it fills up from below.
 static void draw_cube(Graphics &g, double full) {
     const REAL s = (REAL)k, w = cube->GetWidth(), h = cube->GetHeight();
-    const RectF r(400 * s, 86 * s, 172 * s, 190 * s);
+    const RectF r(400 * s, 86 * s, 172 * s, 194 * s);
     if (full < 1) {
         ColorMatrix faint = {{{1, 0, 0, 0, 0}, {0, 1, 0, 0, 0}, {0, 0, 1, 0, 0}, {0, 0, 0, .14f, 0}, {0, 0, 0, 0, 1}}};
         ImageAttributes a;
@@ -705,7 +710,6 @@ int WINAPI wWinMain(HINSTANCE me, HINSTANCE, PWSTR line, int) {
     wchar_t p[PATHS], q[PATHS];
     InitializeCriticalSection(&lock);
     CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
-    turkish = PRIMARYLANGID(GetUserDefaultUILanguage()) == LANG_TURKISH;
     GetModuleFileNameW(NULL, self, PATHS);
     int n;
     wchar_t **words = CommandLineToArgvW(GetCommandLineW(), &n);

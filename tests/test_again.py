@@ -67,18 +67,18 @@ def job():
     for layout in ("fusion", "solidworks", "freecad"):
         layouts.choose(layout); yield 50
         key(shell.hands.viewer, Qt.Key.Key_F11); yield 400
-        yield from until(lambda: mw.isFullScreen())
+        yield from until(lambda: mw.isFullScreen(), 9000)      # macOS lets the window glide there and back
         check(f"{layout}: F11 makes the whole window large", mw.isFullScreen() and len(shell.mdi.subWindowList()) == 1 and shell.stage.isVisible())
         yield from ours(f"{layout}: large")
         key(shell.hands.viewer, Qt.Key.Key_F11); yield 400
-        yield from until(lambda: not mw.isFullScreen() and mw.size() == size)
+        yield from until(lambda: not mw.isFullScreen() and mw.size() == size, 9000)
         check(f"{layout}: F11 again: as before", not mw.isFullScreen() and mw.size() == size, mw.size(), size)
         key(shell.hands.viewer, Qt.Key.Key_V); key(shell.hands.viewer, Qt.Key.Key_U); yield 200
         check(f"{layout}: the view stays", len(shell.mdi.subWindowList()) == 1)
     # what a person asks for is shown, and stays when the workbench changes
     layouts.choose("fusion")
     mw.activateWindow()
-    for _ in range(40):     # a key of FreeCAD's own works only in the active window, and that takes a moment after the full screen
+    for _ in range(140):     # a key of FreeCAD's own works only in the active window, and that takes a moment after the full screen
         if mw.isActiveWindow():
             break
         yield 50

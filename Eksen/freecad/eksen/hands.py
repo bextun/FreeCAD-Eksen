@@ -2,6 +2,7 @@
 import math
 
 import FreeCADGui as Gui
+import shiboken6
 from pivy import coin
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QEvent, Qt
@@ -90,6 +91,15 @@ class Hands(QtCore.QObject):
             gl.setMouseTracking(True)
             state.view().setPopupMenuEnabled(False)
             state.view().setNavigationType("Gui::RevitNavigationStyle")     # what we leave to FreeCAD: clicks, dragging things, the selection box
+
+    def keyboard(self, *leaving):
+        """Takes the keyboard to the model before the box that has it goes away. Left alone, Qt hands it to whatever comes next;
+        on macOS that is the view of another open design, which then comes to the front. Answers who had it."""
+        w = QtWidgets.QApplication.focusWidget()
+        if w is None or self.viewer is None or not shiboken6.isValid(self.viewer) or not any(b is w or b.isAncestorOf(w) for b in leaving):
+            return None
+        self.viewer.setFocus()
+        return w
 
     def eventFilter(self, w, e):
         t = e.type()

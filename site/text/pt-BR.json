@@ -1,0 +1,332 @@
+{
+ "language": "Português (Brasil)",
+ "title": "FreeCAD Eksen: interface moderna para CAD 3D",
+ "description": "FreeCAD Eksen: interface moderna e gratuita para o FreeCAD, o programa CAD 3D. Menu circular, linha do tempo e atalhos no Windows, macOS e Linux.",
+ "nav_features": "Recursos",
+ "nav_compare": "Comparar",
+ "nav_switch": "Controles",
+ "nav_install": "Instalação",
+ "nav_faq": "Dúvidas",
+ "theme": "Claro ou escuro",
+ "skip": "Ir para o conteúdo",
+ "choose_language": "Idioma",
+ "hero_title": "FreeCAD com uma interface moderna",
+ "hero_text": "Ferramentas com nomes, a medida ao lado da peça e cada etapa na linha do tempo. O núcleo e os arquivos continuam sendo os do FreeCAD.",
+ "get_windows": "Baixar para Windows",
+ "get_mac": "Baixar para macOS",
+ "get_linux": "Baixar para Linux",
+ "get": "Baixe grátis",
+ "get_other": "Todos os sistemas",
+ "hero_small": "Grátis, sem conta. O FreeCAD 26.3 vem junto.",
+ "hint_mouse": "Arraste para girar. Segure o botão direito para abrir o menu circular. Pressione S para pesquisar.",
+ "hint_touch": "Deslize para os lados para girar. Segure para abrir o menu circular.",
+ "play": "Reproduzir etapas",
+ "first": "Ir para o início",
+ "last": "Ir para o fim",
+ "mm": "mm",
+ "height": "Altura",
+ "done": "Concluído",
+ "bed_name": "Bambu Lab A1   256 × 256 × 256 mm",
+ "cube": [
+  "CIMA",
+  "FRENTE",
+  "DIREITA",
+  "TRÁS",
+  "ESQ.",
+  "BAIXO"
+ ],
+ "steps": [
+  "Esboço da base",
+  "Base",
+  "Vértices",
+  "Esboço da orelha",
+  "Orelha",
+  "Esboço da nervura",
+  "Nervura",
+  "Espelhar",
+  "Esboço do furo",
+  "Furos para parafusos",
+  "Aresta da base",
+  "Esboço do ressalto",
+  "Ressalto"
+ ],
+ "ring": {
+  "extrude": "Extrudar",
+  "fillet": "Arredondar",
+  "section": "Seção",
+  "measure": "Medir",
+  "home": "Vista inicial",
+  "mirror": "Espelhar",
+  "undo": "Desfazer",
+  "sketch": "Esboço"
+ },
+ "ring_help": {
+  "extrude": "Arraste a seta ou digite uma altura.",
+  "fillet": "Arredonde as arestas da base.",
+  "section": "Exiba o interior da peça.",
+  "measure": "Mostre o tamanho.",
+  "home": "Olhe do canto frontal.",
+  "mirror": "Copie a nervura para o outro lado.",
+  "undo": "Volte uma etapa.",
+  "sketch": "Tudo começa aqui."
+ },
+ "search": "Pesquisar comandos ou nesta página",
+ "search_none": "Nada encontrado",
+ "scenes": [
+  {
+   "title": "Comece com algumas linhas",
+   "text": "Faça um esboço em um plano ou em qualquer face. As linhas que ainda podem se mover ficam azuis. Digite as medidas enquanto desenha, inclusive contas como 2*12+3, e elas se ajustam."
+  },
+  {
+   "title": "A medida fica junto à peça",
+   "text": "Ao extrudar, a altura aparece ao lado do modelo, sem um painel na borda da tela. Digite o valor, arraste a seta e pressione Enter."
+  },
+  {
+   "title": "Oito ferramentas ao redor do cursor",
+   "text": "Segure o botão direito e o menu circular aparece onde o cursor já está. Ele considera o que você selecionou: para uma aresta, sugere Arredondar; para uma face plana, um Esboço. Experimente na peça."
+  },
+  {
+   "title": "Cada etapa fica ao alcance",
+   "text": "A barra abaixo mostra o histórico da peça. Clique em uma etapa para voltar a ela, dê um clique duplo para editá-la ou arraste-a para outro lugar. A peça acompanha."
+  },
+  {
+   "title": "Veja o interior",
+   "text": "Um clique mostra o interior, com hachuras como em um desenho técnico. Deslize o corte pela peça; o modelo continua igual."
+  },
+  {
+   "title": "Confira antes de imprimir",
+   "text": "Coloque a peça na mesa da sua impressora. O Eksen procura paredes finas e áreas que podem precisar de suporte, informa o peso e abre o fatiador."
+  }
+ ],
+ "check": [
+  [
+   "ok",
+   "Sólido fechado e íntegro",
+   ""
+  ],
+  [
+   "ok",
+   "Cabe na impressora",
+   "116 × 72 × 70 mm"
+  ],
+  [
+   "warn",
+   "Pode precisar de suporte",
+   "2,2 cm² acima de 45°"
+  ],
+  [
+   "ok",
+   "Nenhuma parede fina",
+   "O ponto mais fino tem 7 mm"
+  ],
+  [
+   "info",
+   "Cerca de 55 g de PLA",
+   "Duas paredes, 15% de preenchimento"
+  ]
+ ],
+ "compare_title": "O mesmo FreeCAD, a mesma etapa",
+ "compare_text": "Uma peça, um comando: o ressalto aumenta 24 mm. À esquerda, FreeCAD 26.3 como vem de fábrica; à direita, com o Eksen.",
+ "compare_before": "FreeCAD",
+ "compare_after": "Com o Eksen",
+ "compare_slide": "Arraste para comparar",
+ "colour_title": "A cor mostra o que uma ferramenta faz",
+ "colour_text": "Duzentos ícones desenhados com o mesmo estilo. A cor mostra se uma ferramenta vai adicionar, remover ou modificar material antes mesmo de você ler o nome.",
+ "colours": [
+  [
+   "add",
+   "Azul adiciona material"
+  ],
+  [
+   "cut",
+   "Vermelho remove material"
+  ],
+  [
+   "mod",
+   "Amarelo modifica a forma"
+  ],
+  [
+   "ref",
+   "Verde ajuda a construir"
+  ]
+ ],
+ "tools": {
+  "uzat": "Extrudar",
+  "dondur": "Revolução",
+  "supur": "Varredura",
+  "gecis": "Loft",
+  "kaburga": "Nervura",
+  "delik": "Furo",
+  "cep": "Corte por extrusão",
+  "kes_supur": "Corte por varredura",
+  "kes_gecis": "Corte por loft",
+  "kesit": "Seção",
+  "yuvarla": "Arredondar",
+  "pah": "Chanfro",
+  "kabuk": "Casca",
+  "egim": "Inclinar",
+  "olcekle_kati": "Escala",
+  "eskiz": "Esboço",
+  "duzlem": "Plano de referência",
+  "eksen": "Eixo de referência",
+  "olc": "Medir",
+  "degisken": "Variáveis",
+  "sarmal": "Espiral",
+  "kanal": "Corte por revolução",
+  "tasi": "Mover",
+  "tabla": "Mesa"
+ },
+ "switch_title": "Use os controles que você já conhece",
+ "switch_text": "Escolha o programa que você usa. O mouse, a roda e os atalhos acompanham sua escolha. Experimente na peça.",
+ "try": "Experimente aqui com o mouse",
+ "try_touch": "Experimente aqui",
+ "keys_of": "Atalhos",
+ "layouts": {
+  "easy": "Novo no 3D",
+  "fusion": "Fusion",
+  "solidworks": "SolidWorks",
+  "inventor": "Inventor",
+  "onshape": "Onshape",
+  "blender": "Blender",
+  "sketchup": "SketchUp",
+  "tinkercad": "Tinkercad",
+  "slicer": "Bambu, PrusaSlicer",
+  "freecad": "FreeCAD"
+ },
+ "ways": {
+  "click": "Clique",
+  "empty": "Arrastar no espaço vazio",
+  "drag": "Arrastar",
+  "hold": "Segure",
+  "press": "Clique ou segure",
+  "scroll": "Rolar"
+ },
+ "does": {
+  "select": "Selecionar",
+  "orbit": "Girar",
+  "pan": "Deslocar",
+  "zoom": "Zoom",
+  "roll": "Girar a vista",
+  "ring": "Menu circular",
+  "box": "Seleção por caixa"
+ },
+ "buttons": {
+  "L": "botão esquerdo",
+  "M": "botão do meio",
+  "R": "botão direito",
+  "W": "roda do mouse",
+  "ML": "botões do meio e esquerdo",
+  "MR": "botões do meio e direito"
+ },
+ "commands": {
+  "search": "Buscar",
+  "y.sketch": "Esboço",
+  "y.extrude": "Extrudar",
+  "PartDesign_Fillet": "Arredondar",
+  "PartDesign_Hole": "Furo",
+  "y.move": "Mover",
+  "Std_Measure": "Medir",
+  "y.line": "Linha contínua",
+  "Sketcher_CreateRectangle": "Retângulo",
+  "Sketcher_CreateCircle": "Círculo",
+  "Sketcher_Dimension": "Cota",
+  "Sketcher_Trimming": "Aparar",
+  "Std_ViewFitAll": "Ajustar tudo",
+  "y.home": "Vista inicial",
+  "y.visible": "Visibilidade"
+ },
+ "more_title": "Da primeira linha à peça pronta",
+ "more": [
+  {
+   "id": "sketch",
+   "name": "Esboço",
+   "text": "Linhas, arcos e rasgos; cotas digitadas enquanto você desenha; uma frase mostra o que ainda está livre."
+  },
+  {
+   "id": "fillet",
+   "name": "Cartões",
+   "text": "Cada comando abre um cartão compacto com as opções necessárias. As demais opções do FreeCAD ficam a um clique de distância."
+  },
+  {
+   "id": "search",
+   "name": "Buscar",
+   "text": "Pressione S, digite duas letras e pressione Enter. Digite \"arr 3\" para arredondar a aresta selecionada em 3 mm."
+  },
+  {
+   "id": "drawing",
+   "name": "Desenhos técnicos",
+   "text": "Vista frontal, superior e lateral com um clique, em uma escala padrão e com o quadro de legenda preenchido. Exporte em PDF, DXF ou SVG."
+  },
+  {
+   "id": "print",
+   "name": "Impressão 3D",
+   "text": "Perfis de impressora para Bambu Lab, Prusa, Creality, Anycubic, Elegoo e outras. Exporte em STL ou 3MF direto para OrcaSlicer, Bambu Studio, PrusaSlicer ou Cura."
+  },
+  {
+   "id": "purposes",
+   "name": "Seu trabalho",
+   "text": "Diga o que você fabrica: peças impressas, máquinas, peças torneadas ou cortes a laser. As ferramentas correspondentes aparecem primeiro, e um clique exporta uma face para DXF para o laser."
+  }
+ ],
+ "install_title": "Instale tudo de uma vez",
+ "install_text": "O instalador baixa o FreeCAD 26.3 da página oficial (cerca de 600 MB) e configura tudo. A instalação do FreeCAD que você já usa continua igual, com suas próprias configurações.",
+ "windows": "Windows",
+ "windows_for": "Windows 10 e 11, 64 bits",
+ "windows_button": "Baixar o instalador",
+ "windows_text": "Abra e clique em Instalar. Não é necessária uma senha de administrador. Como o instalador ainda não tem assinatura, o Windows pode pedir que você clique em Mais informações e depois em Executar assim mesmo.",
+ "mac": "macOS",
+ "mac_for": "macOS 11 ou posterior, Apple silicon e Intel",
+ "linux": "Linux",
+ "linux_for": "64 bits, x86 e ARM, qualquer distribuição",
+ "terminal_text": "Cole esta linha no terminal. Ela não pede senha e instala o FreeCAD Eksen junto com os outros programas.",
+ "copy": "Copiar",
+ "copied": "Copiado",
+ "remove": "Remover",
+ "remove_windows": "Configurações > Aplicativos > FreeCAD Eksen > Desinstalar.",
+ "update_text": "O Eksen verifica se há uma nova versão uma vez por dia e só a instala quando você autoriza.",
+ "faq_title": "Dúvidas",
+ "faq": [
+  [
+   "O que é o FreeCAD Eksen?",
+   "Uma interface moderna para FreeCAD, o programa CAD 3D paramétrico gratuito. Ela traz uma barra de ferramentas com nomes, linha do tempo, cartões compactos de tarefas, menu circular ao redor do cursor e temas claro e escuro. A modelagem continua sendo feita pelo FreeCAD."
+  ],
+  [
+   "É um fork do FreeCAD?",
+   "Não. O instalador baixa o FreeCAD 26.3 oficial e adiciona o Eksen como complemento, com um perfil próprio. Seus projetos continuam sendo arquivos .FCStd comuns, que também abrem no FreeCAD."
+  ],
+  [
+   "Quanto custa?",
+   "Nada, para qualquer pessoa, inclusive no trabalho. Você pode ler, modificar e distribuir o código. A licença MIT com a Commons Clause só não permite vender o Eksen. Os projetos que você criar são seus e podem ser vendidos."
+  ],
+  [
+   "É uma alternativa gratuita ao Fusion 360 ou ao SolidWorks?",
+   "Para peças, montagens, desenhos e trajetórias de ferramenta no seu computador, pode ser uma alternativa. Não há assinatura, conta ou nuvem. O Eksen usa os controles e atalhos que você já conhece; projetos de outros programas podem ser importados como arquivos STEP."
+  ],
+  [
+   "Minha instalação normal do FreeCAD vai mudar?",
+   "Não. O Eksen tem ícone e pasta de configurações próprios e, se você quiser, uma cópia separada do FreeCAD. Ao removê-lo, tudo volta a ser como antes."
+  ],
+  [
+   "O FreeCAD fica mais lento?",
+   "A inicialização leva cerca de um décimo de segundo a mais. Girar um modelo é tão fluido quanto no FreeCAD, e o uso de memória continua igual. Medido com uma peça em um computador Linux."
+  ],
+  [
+   "O que acontece quando sai uma nova versão do FreeCAD?",
+   "O Eksen é testado com uma versão do FreeCAD por vez, agora a 26.3. Quando uma nova versão fica pronta para o Eksen, a atualização traz os dois. Até lá, a versão anterior continua funcionando."
+  ],
+  [
+   "Quais idiomas estão disponíveis?",
+   "LANGUAGES"
+  ],
+  [
+   "O que ele envia pela internet?",
+   "Uma vez por dia, ele consulta no GitHub o número da versão mais recente. Você pode desativar essa consulta. Seus projetos e configurações nunca saem do computador."
+  ]
+ ],
+ "foot_text": "FreeCAD Eksen é um projeto independente. Ele não é desenvolvido, endossado nem apoiado pelo projeto FreeCAD ou pela FreeCAD Project Association. FreeCAD é uma marca da FreeCAD Project Association. Os demais nomes de produtos pertencem a seus proprietários.",
+ "foot_code": "Código no GitHub",
+ "foot_licence": "Licença",
+ "foot_freecad": "Sobre o FreeCAD",
+ "foot_issue": "Relatar um problema",
+ "foot_version": "Versão {} para FreeCAD 26.3"
+}

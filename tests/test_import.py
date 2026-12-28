@@ -8,7 +8,6 @@ def job():
     import Import
     import sample_part
     d, b, r = sample_part.build(); yield 200
-    shell.mdi.subWindowActivated.connect(lambda s: log("in front:", s.windowTitle() if s else None, "| design:", App.ActiveDocument and App.ActiveDocument.Label, "| focus:", type(QtWidgets.QApplication.focusWidget()).__name__))
     vol, f = b.Shape.Volume, C + "/Flans.step"
     Import.export([b], f)
     asked = []
@@ -30,11 +29,18 @@ def job():
     vol = o.Shape.Volume
     Gui.Selection.addSelection(d.Name, o.Name, f"Edge{edge}"); flows.run("PartDesign_Fillet"); yield 700
     check("fillet opens", shell.card.dialog is not None and shell.card.title.text() == "Yuvarla", shell.card.title.text())
+    old = shell.hands.viewer
+    seen = []
+    QtWidgets.QApplication.instance().focusChanged.connect(lambda a, b: seen.append(None if b is old else f"{type(a).__name__} -> {type(b).__name__} {b.objectName() if b else str()}"))
     shell.card.reject(); yield 400
+    check("the keyboard goes straight to the model", seen and not any(seen) and QtWidgets.QApplication.focusWidget() is old, seen)
+    check("the design stays in front", App.ActiveDocument is d, App.ActiveDocument.Label)
     check("Cancel takes the body away again", len(d.Objects) == n and o.Visibility and not state.bodies(), [x.Label for x in d.Objects], n, o.Visibility, state.bodies(), App.ActiveDocument.Label, f"Edge{edge}", d.UndoNames)
     Gui.Selection.clearSelection(); Gui.Selection.addSelection(d.Name, o.Name, f"Edge{edge}"); flows.run("PartDesign_Fillet"); yield 700
     base = state.open_object().Base if state.open_object() is not None else None
+    seen.clear()
     shell.card.accept(); yield 400
+    check("after Done as well", seen and not any(seen) and QtWidgets.QApplication.focusWidget() is old and App.ActiveDocument is d, seen, App.ActiveDocument.Label)
     b = state.bodies()[0]
     check("card is closed", shell.card.dialog is None)
     check("fillet is made", b.Tip.TypeId == "PartDesign::Fillet" and b.Tip.isValid() and b.Shape.isValid() and abs(b.Shape.Volume - vol) > 1, b.Tip.TypeId, b.Tip.State, App.ActiveDocument.Label, b.Shape.Volume, vol, base, [(round(e.Length, 3), str(e.Curve)) for e in (o.Shape.Edges[edge - 1],)])

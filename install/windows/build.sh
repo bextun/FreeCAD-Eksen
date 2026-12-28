@@ -1,6 +1,6 @@
 #!/bin/bash
 # Builds FreeCAD-Eksen-Setup.exe on Linux.   build.sh FOLDER [VERSION]      (the numbers of the build are in the add-on's `build` file)
-# Needs mingw-w64 (g++, windres), 7z and curl. SEVENZIP can name a 7zr.exe that is here already.
+# Needs mingw-w64 (g++, windres), python3, 7z and curl. SEVENZIP can name a 7zr.exe that is here already, WORDS a finished words.h.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); ROOT=$(cd "$HERE/../.." && pwd); OUT=$(mkdir -p "$1" && cd "$1" && pwd)
 W=$OUT/setup.tmp; CC=x86_64-w64-mingw32
@@ -12,7 +12,7 @@ rm -rf "$W"; mkdir "$W"; "$ROOT/tools/pack.sh" "$W/pack" ${2:+"$2"}
 if [ -n "${SEVENZIP:-}" ]; then cp "$SEVENZIP" "$W/7zr.exe"; else curl -fsSL --retry 3 -o "$W/7zr.exe" "$SEVENZIP_PAGE"; fi
 echo "$SEVENZIP_SUM  $W/7zr.exe" | sha256sum -c --quiet
 (cd "$W/pack" && 7z a -bso0 -bsp0 -mx=9 "$W/eksen.7z" Eksen LICENSE NOTICE.md)
-cp "$HERE"/{launcher.c,setup.cpp,app.rc,app.manifest,setup.png,cube.png} "$ROOT/Eksen/freecad/eksen/brand/eksen.ico" "$ROOT"/Eksen/freecad/eksen/fonts/Inter-{Regular,SemiBold}.ttf "$W/"
+cp "$HERE"/{launcher.c,setup.cpp,language.h,app.rc,app.manifest,setup.png,cube.png} "$ROOT/Eksen/freecad/eksen/brand/eksen.ico" "$ROOT"/Eksen/freecad/eksen/fonts/Inter-{Regular,SemiBold}.ttf "$W/"
 J=$ROOT/install/freecad.json
 known() { sed -n "s/.*\"$1\": \"\([^\"]*\)\".*/\1/p" "$J"; }
 read -r FILE SUM SIZE <<< "$(sed -n 's/.*"windows-x86_64": \["\([^"]*\)", "\([^"]*\)", \([0-9]*\)\].*/\1 \2 \3/p' "$J")"
@@ -30,6 +30,7 @@ cat > "$W/freecad.h" <<END
 #define EKSEN_TEXT "$BUILD"
 #define EKSEN_NUMBERS $A,$B,${C:-0},0
 END
+if [ -n "${WORDS:-}" ]; then cp "$WORDS" "$W/words.h"; else python3 "$ROOT/tools/setup_words.py" > "$W/words.h"; fi
 cd "$W"
 part() { printf '#define APP_TITLE "%s"\n#define APP_FILE "%s"\n%s\n#include "app.rc"\n' "$2" "$3" "${4:-}" > "$1.rc"; $CC-windres "$1.rc" "$1.o"; }
 part launcher "FreeCAD Eksen" "FreeCAD Eksen.exe"

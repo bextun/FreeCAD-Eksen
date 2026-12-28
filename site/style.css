@@ -25,7 +25,7 @@ p.small{color:var(--mu);font-size:14.5px}
 /* the bar at the top, like the one of the program */
 .top{position:fixed;inset:0 0 auto;z-index:20;height:52px;display:flex;align-items:center;gap:26px;padding:0 18px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
 .name{display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}.name b{font-weight:500;letter-spacing:-.02em;color:var(--mu)}.name i{font-style:normal;font-weight:700;color:var(--tx)}
-.mark{width:22px;height:25px}[data-theme=light] .mark path[stroke]{stroke:var(--bg)}
+.mark{width:22px;height:25px}[data-theme=light] .mark path[fill="#fff"]{fill:var(--bg)}
 .top nav{display:flex;gap:4px}.top nav a{padding:6px 11px;border-radius:8px;text-decoration:none;color:var(--mu);font-size:14.5px;font-weight:500}.top nav a:hover{background:var(--hov);color:var(--tx)}
 .tools{margin-left:auto;display:flex;align-items:center;gap:8px}.tools>button{height:34px;min-width:34px;border-radius:9px;display:grid;place-items:center;color:var(--mu)}.tools>button:hover{background:var(--hov);color:var(--tx)}
 #find{display:flex;align-items:center;gap:9px;padding:0 9px;background:var(--fld);box-shadow:inset 0 0 0 1px var(--ln)}kbd{font:500 12px Inter;padding:2px 6px;border-radius:5px;background:var(--bar);box-shadow:inset 0 0 0 1px var(--ln)}
@@ -35,7 +35,7 @@ p.small{color:var(--mu);font-size:14.5px}
 .live{position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(75% 85% at 66% 46%,var(--vp0),var(--vp1))}
 #view{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;display:block}#view.held{cursor:grabbing}
-.still{display:none;position:absolute;inset:52px 0 0;align-items:center;justify-content:flex-end}.still img{width:62%;height:auto;border-radius:12px 0 0 12px}.flat .still{display:flex}.flat #view,.flat .cube,.flat .grip,.flat .value,.flat .knife,.flat .line,.flat .check{display:none!important}
+.still{display:none;position:absolute;inset:52px 0 0;align-items:center;justify-content:flex-end}.still img{width:54%;height:auto;border-radius:12px 0 0 12px}.flat .still{display:flex}.flat #view,.flat .cube,.flat .grip,.flat .value,.flat .knife,.flat .line,.flat .check{display:none!important}
 .over{position:relative;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
 .scene{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:90px 0 110px clamp(22px,6vw,104px)}
 .scene>div{width:min(37vw,520px);pointer-events:auto}.scene h2{margin-bottom:18px}.scene p{color:var(--mu);font-size:19px;text-wrap:pretty}.hero p{margin:20px 0 26px}.hero .small{font-size:15px;margin:16px 0 0}.hero .hint{font-size:14px;margin:26px 0 0;padding-top:16px;border-top:1px solid var(--ln)}
@@ -89,3 +89,4 @@ footer{max-width:1180px;margin:clamp(80px,10vw,140px) auto 0;padding:28px 22px 4
 }
 @media(max-height:640px) and (min-width:861px){.check{transform:scale(.82);transform-origin:100% 100%}.scene h2{font-size:32px}.hero .hint{display:none}h1{font-size:44px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+.hands:not(:has(.pad)){grid-template-columns:1fr 1fr}

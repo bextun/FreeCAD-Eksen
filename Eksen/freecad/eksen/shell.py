@@ -111,6 +111,7 @@ class Shell(QtCore.QObject):
         """The tabs of the open designs are in our header; FreeCAD's own row of tabs shrinks to nothing."""
         bar = self.mdi.findChild(QtWidgets.QTabBar, "mdiAreaTabBar") or self.mdi.findChild(QtWidgets.QTabBar)
         if bar is not None:
+            bar.setFocusPolicy(Qt.FocusPolicy.NoFocus)      # nobody sees it, so it must not get the keys
             bar.setStyleSheet("QTabBar{max-height:0;min-height:0;border:0} QTabBar::tab{max-height:0;min-height:0;height:0;padding:0;margin:0;border:0}")
             self.mdi.setTabPosition(QtWidgets.QTabWidget.TabPosition.North)     # makes the area lay itself out anew
             self.mdi.setTabPosition(QtWidgets.QTabWidget.TabPosition.South)

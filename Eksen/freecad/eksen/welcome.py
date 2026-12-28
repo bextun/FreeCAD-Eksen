@@ -165,6 +165,8 @@ class Mark(QtWidgets.QWidget):
         super().__init__()
         self.setFixedSize(size, size)
         self.drawing = {d: QtSvg.QSvgRenderer(path("brand", f), self) for d, f in ((True, "mark.svg"), (False, "mark-light.svg"))}
+        for r in self.drawing.values():
+            r.setAspectRatioMode(Qt.AspectRatioMode.KeepAspectRatio)
 
     @paints
     def paintEvent(self, _):

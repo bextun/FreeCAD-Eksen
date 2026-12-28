@@ -1,0 +1,332 @@
+{
+ "language": "Türkçe",
+ "title": "FreeCAD Eksen: FreeCAD için modern arayüz",
+ "description": "Ücretsiz CAD programı FreeCAD için modern arayüz. Windows, macOS ve Linux’ta adları yazan araçlar, zaman çizelgesi, halka menü ve tanıdık fare düzeni.",
+ "nav_features": "Özellikler",
+ "nav_compare": "Karşılaştır",
+ "nav_switch": "Geçiş",
+ "nav_install": "Kurulum",
+ "nav_faq": "Sorular",
+ "theme": "Koyu ya da açık",
+ "skip": "İçeriğe geç",
+ "choose_language": "Dil",
+ "hero_title": "FreeCAD için modern arayüz",
+ "hero_text": "Araçların adı var, ölçü parçanın hemen yanında, her adım zaman çizelgesinde. Motor ve dosyalar FreeCAD'in kendisi.",
+ "get_windows": "Windows için indir",
+ "get_mac": "macOS için indir",
+ "get_linux": "Linux için indir",
+ "get": "Ücretsiz indir",
+ "get_other": "Tüm sistemler",
+ "hero_small": "Ücretsiz, hesap gerekmez. FreeCAD 26.3 de gelir.",
+ "hint_mouse": "Döndürmek için sürükle. Halka menü için sağ tuşu basılı tut. S ile ara.",
+ "hint_touch": "Döndürmek için yana kaydır. Halka menü için basılı tut.",
+ "play": "Adımları oynat",
+ "first": "Başa git",
+ "last": "Sona git",
+ "mm": "mm",
+ "height": "Yükseklik",
+ "done": "Bitti",
+ "bed_name": "Bambu Lab A1   256 × 256 × 256 mm",
+ "cube": [
+  "ÜST",
+  "ÖN",
+  "SAĞ",
+  "ARKA",
+  "SOL",
+  "ALT"
+ ],
+ "steps": [
+  "Taban eskizi",
+  "Taban",
+  "Köşeler",
+  "Kulak eskizi",
+  "Kulak",
+  "Kaburga eskizi",
+  "Kaburga",
+  "Ayna",
+  "Delik eskizi",
+  "Vida delikleri",
+  "Taban kenarı",
+  "Yuva eskizi",
+  "Yuva"
+ ],
+ "ring": {
+  "extrude": "Uzat",
+  "fillet": "Yuvarla",
+  "section": "Kesit",
+  "measure": "Ölç",
+  "home": "Ana görünüm",
+  "mirror": "Ayna",
+  "undo": "Geri al",
+  "sketch": "Eskiz"
+ },
+ "ring_help": {
+  "extrude": "Oku çek ya da yükseklik yaz.",
+  "fillet": "Tabanın kenarlarını yuvarla.",
+  "section": "Parçayı kesitle aç.",
+  "measure": "Ölçüsünü göster.",
+  "home": "Ön köşeden bak.",
+  "mirror": "Kaburgayı öbür yana kopyala.",
+  "undo": "Bir adım geri al.",
+  "sketch": "Her şey burada başlar."
+ },
+ "search": "Komutlarda veya bu sayfada ara",
+ "search_none": "Sonuç yok",
+ "scenes": [
+  {
+   "title": "Birkaç çizgiyle başla",
+   "text": "Bir düzlemde ya da herhangi bir yüzde eskiz çiz. Hâlâ hareket edebilen çizgiler mavidir. Çizerken ölçüyü yaz; 2*12+3 gibi işlemler de kabul edilir, çizgi yerine oturur."
+  },
+  {
+   "title": "Ölçü parçanın yanında",
+   "text": "Uzat komutunda yükseklik, ekranın kenarındaki panelde değil modelin yanında belirir. Değeri yaz, oku çek ya da Enter'a bas."
+  },
+  {
+   "title": "İşaretçinin çevresinde sekiz araç",
+   "text": "Sağ tuşu basılı tutunca elinin olduğu yerde halka menü açılır. Seçimine göre araçlar değişir: bir kenar seçince önce Yuvarla, düz bir yüz seçince Eskiz gelir. Parçada dene."
+  },
+  {
+   "title": "Her adıma kolayca dön",
+   "text": "Parçanın işlem geçmişi alttaki zaman çizelgesinde durur. Bir adıma dönmek için tıkla, değiştirmek için çift tıkla, başka yere sürükleyip bırak. Parça da buna göre güncellenir."
+  },
+  {
+   "title": "Kesiti aç",
+   "text": "Tek tıkla içi görünür; teknik çizimdeki gibi taralıdır. Kesit düzlemini parça boyunca kaydır; parçanın kendisi değişmez."
+  },
+  {
+   "title": "Yazdırmadan önce kontrol et",
+   "text": "Parçayı kendi 3D yazıcının tablasına yerleştir. Eksen ince duvarları ve destek gerektiren yerleri bulur, ağırlığı gösterir ve dilimleyicini açar."
+  }
+ ],
+ "check": [
+  [
+   "ok",
+   "Kapalı, sağlam katı",
+   ""
+  ],
+  [
+   "ok",
+   "Yazıcıya sığar",
+   "116 × 72 × 70 mm"
+  ],
+  [
+   "warn",
+   "Destek gerekebilir",
+   "45°'yi aşan yüzey: 2,2 cm²"
+  ],
+  [
+   "ok",
+   "İnce duvar yok",
+   "En ince yer 7 mm"
+  ],
+  [
+   "info",
+   "Yaklaşık 55 g PLA",
+   "2 duvar, %15 dolgu"
+  ]
+ ],
+ "compare_title": "Aynı FreeCAD, aynı adım",
+ "compare_text": "Tek parça, tek komut: Yuva 24 mm büyür. Solda varsayılan FreeCAD 26.3, sağda Eksen.",
+ "compare_before": "FreeCAD",
+ "compare_after": "Eksen ile",
+ "compare_slide": "Karşılaştırmak için sürükle",
+ "colour_title": "Renk, aracın ne yaptığını anlatır",
+ "colour_text": "İki yüz simge aynı dille çizildi. Adı okumadan malzeme ekleme, çıkarma ya da biçim değiştirme olduğunu anlarsın.",
+ "colours": [
+  [
+   "add",
+   "Mavi malzeme ekler"
+  ],
+  [
+   "cut",
+   "Kırmızı malzemeyi çıkarır"
+  ],
+  [
+   "mod",
+   "Sarı biçimi değiştirir"
+  ],
+  [
+   "ref",
+   "Yeşil tasarıma yardımcı olur"
+  ]
+ ],
+ "tools": {
+  "uzat": "Uzat",
+  "dondur": "Döndür",
+  "supur": "Süpür",
+  "gecis": "Geçiş",
+  "kaburga": "Kaburga",
+  "delik": "Delik",
+  "cep": "Keserek uzat",
+  "kes_supur": "Süpürerek kes",
+  "kes_gecis": "Geçişle kes",
+  "kesit": "Kesit",
+  "yuvarla": "Yuvarla",
+  "pah": "Pah",
+  "kabuk": "Kabuk",
+  "egim": "Eğim",
+  "olcekle_kati": "Ölçekle",
+  "eskiz": "Eskiz",
+  "duzlem": "Düzlem",
+  "eksen": "Eksen",
+  "olc": "Ölç",
+  "degisken": "Değişken",
+  "sarmal": "Sarmal",
+  "kanal": "Döndürerek kes",
+  "tasi": "Taşı",
+  "tabla": "Tabla"
+ },
+ "switch_title": "Ellerin zaten alışık",
+ "switch_text": "Alışık olduğun programı seç. Fare, tekerlek ve kısayollar birlikte uyum sağlar. Parçada dene.",
+ "try": "Burada farenle dene",
+ "try_touch": "Burada dene",
+ "keys_of": "Kısayollar",
+ "layouts": {
+  "easy": "3B'ye yeni başlayanlar",
+  "fusion": "Fusion",
+  "solidworks": "SolidWorks",
+  "inventor": "Inventor",
+  "onshape": "Onshape",
+  "blender": "Blender",
+  "sketchup": "SketchUp",
+  "tinkercad": "Tinkercad",
+  "slicer": "Bambu, PrusaSlicer",
+  "freecad": "FreeCAD"
+ },
+ "ways": {
+  "click": "Tıkla",
+  "empty": "Boş alanda sürükle",
+  "drag": "Sürükle",
+  "hold": "Basılı tut",
+  "press": "Tıkla ya da basılı tut",
+  "scroll": "Kaydır"
+ },
+ "does": {
+  "select": "Seç",
+  "orbit": "Döndür",
+  "pan": "Kaydır",
+  "zoom": "Yakınlaştır",
+  "roll": "Ekseninde döndür",
+  "ring": "Halka menü",
+  "box": "Kutu seçimi"
+ },
+ "buttons": {
+  "L": "sol tuş",
+  "M": "orta tuş",
+  "R": "sağ tuş",
+  "W": "tekerlek",
+  "ML": "orta ve sol tuş",
+  "MR": "orta ve sağ tuş"
+ },
+ "commands": {
+  "search": "Ara",
+  "y.sketch": "Eskiz",
+  "y.extrude": "Uzat",
+  "PartDesign_Fillet": "Yuvarla",
+  "PartDesign_Hole": "Delik",
+  "y.move": "Taşı",
+  "Std_Measure": "Ölç",
+  "y.line": "Çizgi",
+  "Sketcher_CreateRectangle": "Dikdörtgen",
+  "Sketcher_CreateCircle": "Daire",
+  "Sketcher_Dimension": "Ölçü",
+  "Sketcher_Trimming": "Buda",
+  "Std_ViewFitAll": "Sığdır",
+  "y.home": "Ana görünüm",
+  "y.visible": "Göster ya da gizle"
+ },
+ "more_title": "İlk çizgiden bitmiş parçaya",
+ "more": [
+  {
+   "id": "sketch",
+   "name": "Eskiz",
+   "text": "Çizgiler, yaylar ve oluklar; çizerken girilen ölçüler ve hangi öğelerin hâlâ serbest kaldığını belirten bir açıklama."
+  },
+  {
+   "id": "fillet",
+   "name": "Kartlar",
+   "text": "Bir komut, gereken alanları içeren küçük bir kart açar. FreeCAD'in diğer seçeneklerine bir tıkla ulaşırsın; hiçbiri kaldırılmadı."
+  },
+  {
+   "id": "search",
+   "name": "Ara",
+   "text": "S, iki harf, Enter. \"yuv 3\" yaz, seçtiğin kenar 3 mm yuvarlansın."
+  },
+  {
+   "id": "drawing",
+   "name": "Teknik resimler",
+   "text": "Ön, üst ve yan görünüş tek tıkla, yaygın ölçekte ve anteti doldurulmuş olarak çıkar. PDF, DXF ya da SVG olarak dışa aktar."
+  },
+  {
+   "id": "print",
+   "name": "3B baskı",
+   "text": "Bambu Lab, Prusa, Creality, Anycubic, Elegoo ve diğerlerinin tablaları. STL veya 3MF'yi doğrudan OrcaSlicer, Bambu Studio, PrusaSlicer ya da Cura'ya gönder."
+  },
+  {
+   "id": "purposes",
+   "name": "İşin",
+   "text": "Ne ürettiğini seç: 3B baskı parçaları, makineler, tornalanmış parçalar ya da lazer kesimler. İlgili araçlar öne çıkar; bir yüzü tek tıkla lazer için DXF olarak dışa aktarabilirsin."
+  }
+ ],
+ "install_title": "Tek seferde kur",
+ "install_text": "Kurulum programı FreeCAD 26.3’ü kendi sayfasından indirir (yaklaşık 600 MB) ve gerekli ayarları yapar. Kullandığın FreeCAD, kendi ayarlarıyla olduğu gibi kalır.",
+ "windows": "Windows",
+ "windows_for": "Windows 10 ve 11, 64 bit",
+ "windows_button": "Kurulum dosyasını indir",
+ "windows_text": "Kurulum dosyasını açıp Kur’a bas. Yönetici parolası gerekmez. Dosyanın imzası henüz yok; Windows önce “Ek bilgi”, sonra “Yine de çalıştır” seçeneklerini gösterebilir.",
+ "mac": "macOS",
+ "mac_for": "macOS 11 veya üzeri, Apple silicon ve Intel",
+ "linux": "Linux",
+ "linux_for": "64 bit, x86 ve ARM, tüm dağıtımlar",
+ "terminal_text": "Bu satırı terminale yapıştır. Parola istemez; FreeCAD Eksen’i diğer programlarının yanına kurar.",
+ "copy": "Kopyala",
+ "copied": "Kopyalandı",
+ "remove": "Kaldır",
+ "remove_windows": "Ayarlar, Uygulamalar, FreeCAD Eksen, Kaldır.",
+ "update_text": "Eksen günde bir kez yeni sürüm arar ve onay verirsen yükler.",
+ "faq_title": "Sorular",
+ "faq": [
+  [
+   "FreeCAD Eksen nedir?",
+   "Ücretsiz parametrik 3B CAD programı FreeCAD için modern bir arayüz. Araçların adıyla durduğu şerit menü, zaman çizelgesi, küçük görev kartları, işaretçinin çevresinde açılan halka menü ve koyu/açık tema sunar. Modelleme yine FreeCAD ile yapılır."
+  ],
+  [
+   "FreeCAD’in bir çatalı mı?",
+   "Hayır. Kurulum programı resmi FreeCAD 26.3’ü indirip Eksen’i kendi profiliyle bir eklenti olarak ekler. Tasarımların normal .FCStd dosyalarıdır; FreeCAD’de de açılır."
+  ],
+  [
+   "Ücreti ne kadar?",
+   "Herkes için ücretsiz; işte kullanmak da ücretsiz. Kodu okuyabilir, değiştirebilir ve paylaşabilirsin. Eksen’i satmak yasaktır: lisansı Commons Clause ekli MIT. Eksen’le tasarladığın ürünler sana aittir, onları satabilirsin."
+  ],
+  [
+   "Fusion 360 veya SolidWorks’e ücretsiz bir alternatif mi?",
+   "Kendi bilgisayarında parça, montaj, teknik resim ve takım yolu hazırlıyorsan olabilir. Abonelik, hesap ya da bulut yok. Eksen alışık olduğun fare düzenini ve kısayolları kullanır; diğer programlardaki tasarımları STEP dosyası olarak içe alabilirsin."
+  ],
+  [
+   "Normal FreeCAD’im değişir mi?",
+   "Hayır. Eksen’in kendi simgesi ve ayar klasörü var; istersen kendi FreeCAD kopyasını da kullanır. Eksen’i kaldırınca her şey eski hâline döner."
+  ],
+  [
+   "FreeCAD’i yavaşlatır mı?",
+   "Başlangıç yaklaşık onda bir saniye daha uzun sürer. Modeli döndürme akıcılığı FreeCAD ile aynıdır, bellek kullanımı da değişmez. Ölçüm, Linux’ta tek bir bilgisayarda ve tek bir parçayla yapıldı."
+  ],
+  [
+   "Yeni FreeCAD sürümü çıkınca ne olur?",
+   "Eksen her seferinde tek bir FreeCAD sürümüyle test edilir; şu an 26.3 ile. Eksen için yeni sürüm hazır olduğunda güncelleme ikisini birlikte getirir. O zamana kadar eski sürüm çalışmaya devam eder."
+  ],
+  [
+   "Hangi dillerde kullanılabilir?",
+   "LANGUAGES"
+  ],
+  [
+   "İnternet üzerinden ne gönderir?",
+   "Eksen günde bir kez GitHub’dan en yeni sürüm numarasını sorar. Bunu kapatabilirsin. Tasarımların ve ayarların bilgisayarından çıkmaz."
+  ]
+ ],
+ "foot_text": "FreeCAD Eksen bağımsız bir projedir. FreeCAD projesi veya FreeCAD Project Association tarafından geliştirilmez, onaylanmaz ya da desteklenmez. FreeCAD, FreeCAD Project Association’ın ticari markasıdır. Diğer ürün adları sahiplerine aittir.",
+ "foot_code": "GitHub’daki kod",
+ "foot_licence": "Lisans",
+ "foot_freecad": "FreeCAD hakkında",
+ "foot_issue": "Sorun bildir",
+ "foot_version": "FreeCAD 26.3 için {} sürümü"
+}

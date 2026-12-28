@@ -289,6 +289,7 @@ class TaskCard(Card):
         self.judge()
 
     def _closed(self):
+        self._let_keys_go()
         self.dialog = None
         p, self.panel = self.panel, None
         if p is not None:
@@ -354,11 +355,20 @@ class TaskCard(Card):
                 return
         b = d.button(True) or d.button(False)
         if b is not None and b.isEnabled():
-            p = self.panel
+            p, w = self.panel, self._let_keys_go()
             b.click()
             if p is not None:
                 soon(p.accepted)
-            QtCore.QTimer.singleShot(60, self.judge)
+
+            def after():
+                if w is not None and self.dialog is d and d.there() and shiboken6.isValid(w) and w.isVisible():     # FreeCAD did not take it: go on typing
+                    w.setFocus()
+                self.judge()
+            QtCore.QTimer.singleShot(60, guard(after))
+
+    def _let_keys_go(self):
+        from .shell import shell
+        return shell.hands.keyboard(self, shell.value)
 
     def reject(self):
         d = self.dialog
@@ -369,6 +379,7 @@ class TaskCard(Card):
             return
         if d.button(True) is None and state.leave_assembly():       # its own card has only "Close"
             return
+        self._let_keys_go()
         if d.placed():
             self._give_up(d)
             return

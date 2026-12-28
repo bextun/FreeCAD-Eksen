@@ -1,0 +1,332 @@
+{
+ "language": "Polski",
+ "title": "FreeCAD Eksen: nowoczesny interfejs FreeCAD",
+ "description": "Darmowy, nowoczesny interfejs do FreeCAD na Windows, macOS i Linuksie. Nazwane narzędzia, oś czasu, menu kołowe, motywy i skróty z innych programów CAD.",
+ "nav_features": "Funkcje",
+ "nav_compare": "Porównanie",
+ "nav_switch": "Profile sterowania",
+ "nav_install": "Instalacja",
+ "nav_faq": "Pytania",
+ "theme": "Ciemny lub jasny",
+ "skip": "Przejdź do treści",
+ "choose_language": "Język",
+ "hero_title": "Nowoczesny interfejs do FreeCAD",
+ "hero_text": "Narzędzia z nazwami, wymiar obok części, każdy etap na osi czasu. Silnik modelowania i pliki pozostają częścią FreeCAD.",
+ "get_windows": "Pobierz dla Windows",
+ "get_mac": "Pobierz dla macOS",
+ "get_linux": "Pobierz dla Linuksa",
+ "get": "Pobierz za darmo",
+ "get_other": "Wszystkie systemy",
+ "hero_small": "Za darmo, bez konta. Zawiera FreeCAD 26.3.",
+ "hint_mouse": "Przeciągnij, aby obrócić model. Przytrzymaj prawy przycisk, by otworzyć menu kołowe. S wyszukuje.",
+ "hint_touch": "Przesuń palcem w bok, aby obrócić model. Przytrzymaj, by otworzyć menu kołowe.",
+ "play": "Odtwórz etapy",
+ "first": "Do początku",
+ "last": "Do końca",
+ "mm": "mm",
+ "height": "Wysokość",
+ "done": "Gotowe",
+ "bed_name": "Bambu Lab A1   256 × 256 × 256 mm",
+ "cube": [
+  "GÓRA",
+  "PRZÓD",
+  "PRAWO",
+  "TYŁ",
+  "LEWO",
+  "DÓŁ"
+ ],
+ "steps": [
+  "Szkic podstawy",
+  "Podstawa",
+  "Wierzchołki",
+  "Szkic ucha",
+  "Ucho",
+  "Szkic żebra",
+  "Żebro",
+  "Odbij",
+  "Szkic otworu",
+  "Otwory pod śruby",
+  "Krawędź podstawy",
+  "Szkic występu",
+  "Występ"
+ ],
+ "ring": {
+  "extrude": "Wyciągnij",
+  "fillet": "Zaokrąglenie",
+  "section": "Przekrój",
+  "measure": "Zmierz",
+  "home": "Początkowy",
+  "mirror": "Odbij",
+  "undo": "Cofnij",
+  "sketch": "Szkic"
+ },
+ "ring_help": {
+  "extrude": "Przeciągnij strzałkę lub wpisz wysokość.",
+  "fillet": "Zaokrąglij krawędzie podstawy.",
+  "section": "Pokaż przekrój części.",
+  "measure": "Sprawdź wymiary części.",
+  "home": "Ustaw widok od przedniego narożnika.",
+  "mirror": "Odbij żebro na drugą stronę.",
+  "undo": "Cofnij ostatni etap.",
+  "sketch": "Tu zaczyna się model."
+ },
+ "search": "Szukaj poleceń lub na tej stronie",
+ "search_none": "Nic nie znaleziono",
+ "scenes": [
+  {
+   "title": "Zacznij od kilku linii",
+   "text": "Szkicuj na płaszczyźnie lub dowolnej ścianie. Linie, które można jeszcze przesuwać, są niebieskie. Wpisuj wymiary podczas rysowania, także działania, np. 2*12+3. Wymiar od razu przypisuje się linii."
+  },
+  {
+   "title": "Wymiar przy modelu",
+   "text": "Wybierz Wyciągnij, a wysokość pojawi się obok modelu zamiast w panelu na skraju ekranu. Wpisz wartość, przeciągnij strzałkę lub naciśnij Enter."
+  },
+  {
+   "title": "Osiem narzędzi wokół kursora",
+   "text": "Przytrzymaj prawy przycisk, a menu kołowe otworzy się przy kursorze. Zależy od zaznaczenia: po wybraniu krawędzi najpierw pojawia się Zaokrąglenie, a po wybraniu płaskiej ściany — szkic. Wypróbuj to na modelu."
+  },
+  {
+   "title": "Każdy etap pod ręką",
+   "text": "Pasek poniżej pokazuje historię modelu. Kliknij etap, aby do niego wrócić, kliknij go dwukrotnie, aby go zmienić, albo przeciągnij w inne miejsce. Model się zaktualizuje."
+  },
+  {
+   "title": "Pokaż przekrój",
+   "text": "Jedno kliknięcie pokazuje wnętrze z kreskowaniem jak na rysunku. Przesuń płaszczyznę cięcia przez część; sam model pozostaje bez zmian."
+  },
+  {
+   "title": "Sprawdź przed drukiem",
+   "text": "Połóż model na stole własnej drukarki. Eksen wykrywa cienkie ścianki i miejsca wymagające podpór, podaje masę i otwiera slicer."
+  }
+ ],
+ "check": [
+  [
+   "ok",
+   "Zamknięta, poprawna bryła",
+   ""
+  ],
+  [
+   "ok",
+   "Mieści się w drukarce",
+   "116 × 72 × 70 mm"
+  ],
+  [
+   "warn",
+   "Może wymagać podpór",
+   "2,2 cm² przewieszeń powyżej 45°"
+  ],
+  [
+   "ok",
+   "Brak cienkich ścianek",
+   "Najcieńsze miejsce ma 7 mm"
+  ],
+  [
+   "info",
+   "Około 55 g PLA",
+   "Dwie ścianki, 15% wypełnienia"
+  ]
+ ],
+ "compare_title": "Ten sam FreeCAD, ten sam etap",
+ "compare_text": "Jedna część, jedno polecenie: występ rośnie o 24 mm. Po lewej zwykły FreeCAD 26.3, po prawej FreeCAD z Eksen.",
+ "compare_before": "FreeCAD",
+ "compare_after": "Z Eksen",
+ "compare_slide": "Przeciągnij, aby porównać",
+ "colour_title": "Kolor pokazuje działanie narzędzia",
+ "colour_text": "Dwieście spójnych ikon. Zanim przeczytasz nazwę, wiesz już, czy narzędzie dodaje materiał, usuwa go czy zmienia kształt.",
+ "colours": [
+  [
+   "add",
+   "Niebieski dodaje materiał"
+  ],
+  [
+   "cut",
+   "Czerwony go usuwa"
+  ],
+  [
+   "mod",
+   "Żółty zmienia kształt"
+  ],
+  [
+   "ref",
+   "Zielony pomaga budować"
+  ]
+ ],
+ "tools": {
+  "uzat": "Wyciągnij",
+  "dondur": "Obrót",
+  "supur": "Sweep",
+  "gecis": "Loft",
+  "kaburga": "Żebro",
+  "delik": "Otwór",
+  "cep": "Wyciągnięcie tnące",
+  "kes_supur": "Wycięcie sweepem",
+  "kes_gecis": "Wycięcie loftem",
+  "kesit": "Przekrój",
+  "yuvarla": "Zaokrąglenie",
+  "pah": "Fazowanie",
+  "kabuk": "Powłoka",
+  "egim": "Pochylenie",
+  "olcekle_kati": "Skaluj",
+  "eskiz": "Szkic",
+  "duzlem": "Płaszczyzna bazowa",
+  "eksen": "Oś bazowa",
+  "olc": "Zmierz",
+  "degisken": "Zmienne",
+  "sarmal": "Spirala",
+  "kanal": "Wycięcie przez obrót",
+  "tasi": "Przesuń",
+  "tabla": "Stół"
+ },
+ "switch_title": "Pracuj jak w znanym programie",
+ "switch_text": "Wybierz program, z którego przechodzisz. Mysz, kółko i skróty dostosują się razem. Wypróbuj je na modelu.",
+ "try": "Wypróbuj tutaj myszą",
+ "try_touch": "Wypróbuj tutaj",
+ "keys_of": "Skróty",
+ "layouts": {
+  "easy": "Początkujący w 3D",
+  "fusion": "Jak w Fusion",
+  "solidworks": "Jak w SolidWorks",
+  "inventor": "Inventor",
+  "onshape": "Onshape",
+  "blender": "Jak w Blenderze",
+  "sketchup": "SketchUp",
+  "tinkercad": "Tinkercad",
+  "slicer": "Bambu, PrusaSlicer",
+  "freecad": "FreeCAD"
+ },
+ "ways": {
+  "click": "Kliknij",
+  "empty": "Przeciągnij na pustym obszarze",
+  "drag": "Przeciągnij",
+  "hold": "Przytrzymaj",
+  "press": "Kliknij lub przytrzymaj",
+  "scroll": "Przewiń"
+ },
+ "does": {
+  "select": "Zaznacz",
+  "orbit": "Obróć",
+  "pan": "Przesuń",
+  "zoom": "Przybliż lub oddal",
+  "roll": "Obróć widok",
+  "ring": "Menu kołowe",
+  "box": "Zaznaczanie prostokątem"
+ },
+ "buttons": {
+  "L": "lewy przycisk myszy",
+  "M": "środkowy przycisk myszy",
+  "R": "prawy przycisk myszy",
+  "W": "kółko myszy",
+  "ML": "środkowy i lewy przycisk",
+  "MR": "środkowy i prawy przycisk"
+ },
+ "commands": {
+  "search": "Szukaj",
+  "y.sketch": "Szkic",
+  "y.extrude": "Wyciągnij",
+  "PartDesign_Fillet": "Zaokrąglenie",
+  "PartDesign_Hole": "Otwór",
+  "y.move": "Przesuń",
+  "Std_Measure": "Zmierz",
+  "y.line": "Polilinia",
+  "Sketcher_CreateRectangle": "Prostokąt",
+  "Sketcher_CreateCircle": "Okrąg",
+  "Sketcher_Dimension": "Wymiar",
+  "Sketcher_Trimming": "Przytnij",
+  "Std_ViewFitAll": "Dopasuj wszystko",
+  "y.home": "Widok początkowy",
+  "y.visible": "Widoczność"
+ },
+ "more_title": "Od pierwszej linii do gotowej części",
+ "more": [
+  {
+   "id": "sketch",
+   "name": "Szkic",
+   "text": "Linie, łuki i rowki, wymiary wpisywane podczas rysowania oraz opis tego, co jest jeszcze nieustalone."
+  },
+  {
+   "id": "fillet",
+   "name": "Karty",
+   "text": "Polecenie otwiera niewielką kartę z potrzebnymi ustawieniami. Pozostałe opcje FreeCAD są o jedno kliknięcie dalej — żadna nie znika."
+  },
+  {
+   "id": "search",
+   "name": "Szukaj",
+   "text": "S, dwie litery, Enter. Wpisz „zao 3”, a wybrana krawędź zostanie zaokrąglona o 3 mm."
+  },
+  {
+   "id": "drawing",
+   "name": "Rysunki techniczne",
+   "text": "Widok z przodu, z góry i z boku jednym kliknięciem, w typowej skali i z wypełnioną tabliczką. Eksport do PDF, DXF lub SVG."
+  },
+  {
+   "id": "print",
+   "name": "Druk 3D",
+   "text": "Stoły drukarek Bambu Lab, Prusa, Creality, Anycubic, Elegoo i innych. Zapis STL lub 3MF bezpośrednio do OrcaSlicer, Bambu Studio, PrusaSlicer lub Cura."
+  },
+  {
+   "id": "purposes",
+   "name": "Twoja praca",
+   "text": "Wybierz, co projektujesz: wydruki, maszyny, części toczone lub elementy cięte laserem. Odpowiednie narzędzia pojawią się z przodu, a ścianę wyeksportujesz do DXF dla lasera jednym kliknięciem."
+  }
+ ],
+ "install_title": "Zainstaluj za jednym razem",
+ "install_text": "Instalator pobiera FreeCAD 26.3 z oficjalnej strony (około 600 MB) i konfiguruje program. Używana już instalacja FreeCAD pozostaje bez zmian i zachowuje własne ustawienia.",
+ "windows": "Windows",
+ "windows_for": "Windows 10 i 11, 64-bitowy",
+ "windows_button": "Pobierz instalator",
+ "windows_text": "Otwórz instalator i kliknij „Zainstaluj”. Nie trzeba hasła administratora. Instalator nie ma jeszcze podpisu, więc Windows może najpierw wyświetlić ostrzeżenie: kliknij „Więcej informacji”, a potem „Uruchom mimo to”.",
+ "mac": "macOS",
+ "mac_for": "macOS 11 lub nowszy, Apple silicon i Intel",
+ "linux": "Linux",
+ "linux_for": "64-bitowy, x86 i ARM, dowolna dystrybucja",
+ "terminal_text": "Wklej tę linię w terminalu. Nie wymaga hasła i instaluje FreeCAD Eksen obok pozostałych programów.",
+ "copy": "Kopiuj",
+ "copied": "Skopiowano",
+ "remove": "Odinstaluj",
+ "remove_windows": "Ustawienia > Aplikacje > FreeCAD Eksen > Odinstaluj.",
+ "update_text": "Eksen raz dziennie sprawdza, czy jest nowa wersja, i instaluje ją po Twojej zgodzie.",
+ "faq_title": "Pytania",
+ "faq": [
+  [
+   "Czym jest FreeCAD Eksen?",
+   "To nowoczesny interfejs do FreeCAD, darmowego parametrycznego programu CAD 3D. Oferuje wstążkę z nazwanymi narzędziami, oś czasu, małe karty zadań, menu kołowe przy kursorze oraz jasny i ciemny motyw. Samo modelowanie nadal wykonuje FreeCAD."
+  ],
+  [
+   "Czy to fork FreeCAD?",
+   "Nie. Instalator pobiera oficjalny FreeCAD 26.3 i dodaje do niego Eksen z własnym profilem. Projekty są zwykłymi plikami .FCStd, które można otworzyć także w FreeCAD."
+  ],
+  [
+   "Ile to kosztuje?",
+   "Nic — program jest darmowy dla każdego, także do pracy. Kod można czytać, zmieniać i przekazywać dalej. Nie wolno sprzedawać samego Eksen: obowiązuje licencja MIT z Commons Clause. Zaprojektowane przez Ciebie części należą do Ciebie i możesz je sprzedawać."
+  ],
+  [
+   "Czy to darmowa alternatywa dla Fusion 360 lub SolidWorks?",
+   "Może nią być, jeśli projektujesz części, zespoły, rysunki i ścieżki narzędzia na własnym komputerze. Nie ma abonamentu, konta ani chmury. Eksen przejmuje znane Ci sterowanie myszą i skróty; projekty z innych programów otworzysz jako pliki STEP."
+  ],
+  [
+   "Czy zmieni moją zwykłą instalację FreeCAD?",
+   "Nie. Eksen ma własną ikonę i folder ustawień, a jeśli chcesz, także osobną instalację FreeCAD. Po odinstalowaniu wszystko wraca do poprzedniego stanu."
+  ],
+  [
+   "Czy FreeCAD działa wolniej?",
+   "Uruchamianie trwa około 0,1 sekundy dłużej. Obracanie modelu jest tak płynne jak w samym FreeCAD, a zużycie pamięci się nie zmienia. Pomiar wykonano na jednym modelu i jednym komputerze z Linuxem."
+  ],
+  [
+   "Co się stanie po wydaniu nowej wersji FreeCAD?",
+   "Eksen jest testowany z jedną wersją FreeCAD naraz — obecnie 26.3. Gdy nowa wersja będzie gotowa do użycia z Eksen, aktualizacja przyniesie obie. Do tego czasu stara wersja nadal działa."
+  ],
+  [
+   "Jakie języki obsługuje?",
+   "LANGUAGES"
+  ],
+  [
+   "Jakie dane wysyła przez internet?",
+   "Raz dziennie pyta GitHub o numer najnowszej wersji. Możesz to wyłączyć. Projekty i ustawienia nigdy nie opuszczają komputera."
+  ]
+ ],
+ "foot_text": "FreeCAD Eksen to niezależny projekt. Nie jest tworzony, zatwierdzony ani wspierany przez projekt FreeCAD ani FreeCAD Project Association. FreeCAD jest znakiem towarowym FreeCAD Project Association. Pozostałe nazwy produktów należą do ich właścicieli.",
+ "foot_code": "Kod na GitHub",
+ "foot_licence": "Licencja",
+ "foot_freecad": "O FreeCAD",
+ "foot_issue": "Zgłoś problem",
+ "foot_version": "Wersja {} dla FreeCAD 26.3"
+}

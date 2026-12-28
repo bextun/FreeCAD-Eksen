@@ -53,9 +53,9 @@
  "compare_slide": "Drag to compare",
 
  "colour_title": "Colour says what a tool does",
- "colour_text": "Two hundred icons from one hand. Before you have read the name you know whether something will be added, taken away or changed.",
+ "colour_text": "Two hundred icons, all drawn in one style. Before you have read the name you know whether something will be added, taken away or changed.",
  "colours": [["add", "Blue adds material"], ["cut", "Red takes it away"], ["mod", "Yellow changes its shape"], ["ref", "Green helps you build"]],
- "tools": {"uzat": "Extrude", "dondur": "Revolve", "supur": "Sweep", "gecis": "Loft", "kaburga": "Rib", "delik": "Hole", "cep": "Pocket", "kes_supur": "Sweep cut", "kes_gecis": "Loft cut", "kesit": "Section", "yuvarla": "Fillet", "pah": "Chamfer", "kabuk": "Shell", "egim": "Draft", "olcekle_kati": "Scale", "eskiz": "Sketch", "duzlem": "Datum plane", "eksen": "Axis", "olc": "Measure", "degisken": "Variables", "sarmal": "Helix", "kanal": "Groove", "tasi": "Move", "tabla": "Plate"},
+ "tools": {"uzat": "Extrude", "dondur": "Revolve", "supur": "Sweep", "gecis": "Loft", "kaburga": "Rib", "delik": "Hole", "cep": "Extrude cut", "kes_supur": "Sweep cut", "kes_gecis": "Loft cut", "kesit": "Section", "yuvarla": "Fillet", "pah": "Chamfer", "kabuk": "Shell", "egim": "Draft", "olcekle_kati": "Scale", "eskiz": "Sketch", "duzlem": "Datum plane", "eksen": "Datum axis", "olc": "Measure", "degisken": "Variables", "sarmal": "Coil", "kanal": "Revolve cut", "tasi": "Move", "tabla": "Plate"},
 
  "switch_title": "Your hands already know it",
  "switch_text": "Pick the program you come from. Mouse, wheel and shortcuts follow together. Try them on the part.",
