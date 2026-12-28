@@ -170,6 +170,7 @@ def job():
     rec = pad.parentWidget()
     T.keyPress(pad, KEY.Key_Shift, SHIFT)
     drag(pad, 40, 60, 110, 80, button=X1, mods=SHIFT)
+    check("what was shown stays to be read while Shift is still held", pad._parts() == ([("Shift", False), ("Fare 4", True)], "drag"), pad._parts())
     T.keyRelease(pad, KEY.Key_Shift); yield 40
     check("it writes down what the hand did", rec.way == "Shift+X1" and rec.head.text() == "Shift ile Fare 4: Sürükle", rec.way, rec.head.text())
     check("and asks what it shall do", [x[1] for x in rec.rows.items] == ["Döndür", "Kaydır", "Yakınlaş", "Yana yatır", "Düz bakışa geç"] and not rec.find.isVisible(), [x[1] for x in rec.rows.items])

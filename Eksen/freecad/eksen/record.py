@@ -31,7 +31,7 @@ class Pad(QtWidgets.QWidget):
 
     def clear(self, way=""):
         self.way, self.key, self.mods, self.buttons, self.all = way, "", M.NoModifier, B.NoButton, B.NoButton
-        self.start, self.done, self.worked = None, False, False
+        self.start, self.done, self.worked, self.settled = None, False, False, False
         self.update()
 
     def _say(self, buttons, mods, kind):
@@ -46,7 +46,7 @@ class Pad(QtWidgets.QWidget):
         self.setFocus()
         if self.start is None:
             self.start, self.done, self.all = e.position(), False, B.NoButton
-        self.buttons, self.mods = e.buttons(), e.modifiers()
+        self.buttons, self.mods, self.settled = e.buttons(), e.modifiers(), False
         self.all |= e.button()
         self.update()
 
@@ -61,7 +61,7 @@ class Pad(QtWidgets.QWidget):
         if not e.buttons():
             if self.start is not None and not self.done and self.all == e.button():     # two buttons at once are no click
                 self._say(e.button(), e.modifiers(), CLICK)
-            self.start = None
+            self.start, self.settled = None, self.done
         self.update()
 
     def wheelEvent(self, e):
@@ -69,6 +69,7 @@ class Pad(QtWidgets.QWidget):
         if not e.buttons() & (B.LeftButton | B.RightButton):
             self.mods = e.modifiers()
             self._say(e.buttons(), e.modifiers(), WHEEL)
+            self.settled = not e.buttons()
         e.accept()
 
     def contextMenuEvent(self, e):
@@ -93,12 +94,13 @@ class Pad(QtWidgets.QWidget):
             self.left.emit()
         elif e.key() in self.HELD:
             self.mods |= self.HELD[e.key()]
+            self.settled = False
         elif name in ("Del", "Backspace") or e.key() in NEEDED:
             self.refused.emit(tr("Bu tuş ölçü yazmak için gerekli. Başka bir tuş dene."))
         elif name[-1:].isdigit() and not name.startswith("F"):      # what many mice for games send from their side
             self.refused.emit(tr("Rakamlar ölçü yazmak için gerekli. Bunu farenin bir tuşu gönderiyorsa, farenin kendi programında o tuşa F13 gibi bir tuş ver."))
         elif name:
-            self.key, self.mods, self.worked = name, e.modifiers(), False
+            self.key, self.mods, self.worked, self.settled = name, e.modifiers(), False, False
         self.update()
 
     def keyReleaseEvent(self, e):
@@ -110,6 +112,7 @@ class Pad(QtWidgets.QWidget):
             alone, mods = not self.worked, e.modifiers()
             if alone:           # some mice send a key from their other buttons
                 self._say(B.NoButton, mods, MOVE)
+                self.settled = True
             self.key = ""
         self.update()
 
@@ -119,9 +122,13 @@ class Pad(QtWidgets.QWidget):
         super().focusOutEvent(e)
 
     # ---- what one sees
+    def _live(self):
+        """Something is held down now. What was shown stays to be read, also while a key of it is still down."""
+        return bool(self.buttons or self.key or self.mods) and not self.settled
+
     def _parts(self):
         """([(name, is it of the mouse), …], what the hand does with them)"""
-        if self.buttons or self.key or self.mods or not self.way:
+        if self._live() or not self.way:
             held, key, buttons, kind = [n for m, n in gestures.HELD if self.mods & m], self.key, [n for b, n in gestures.BUTTONS if self.buttons & b], ""
         else:
             held, key, buttons, kind = gestures.split(self.way)
@@ -133,7 +140,7 @@ class Pad(QtWidgets.QWidget):
         p = QtGui.QPainter(self)
         p.setRenderHint(QtGui.QPainter.RenderHint.Antialiasing)
         r = QRectF(self.rect()).adjusted(1, 1, -1, -1)
-        live = bool(self.buttons or self.key or self.mods)
+        live = self._live()
         p.setBrush(T.fld)
         p.setPen(QtGui.QPen(T.focus if live or self.hasFocus() else T.ln, 1.6, Qt.PenStyle.SolidLine if live else Qt.PenStyle.DashLine))
         p.drawRoundedRect(r, 12, 12)
@@ -168,7 +175,9 @@ class Pad(QtWidgets.QWidget):
                 x += 24
             draw_text(p, QRectF(x, y, w + 4, 23), text, T.tx if icon else T.mu, size, 600)
         text = tr("Hangi tuş olursa olsun") if not self.way else tr("Başka bir tuşa basarsan o sayılır")
-        draw_text(p, QRectF(10, self.height() - 34, self.width() - 20, 20), elide(text, self.width() - 20, 12, 500), T.mu, 12, 500, center)
+        p.setFont(font(12, 500))
+        p.setPen(T.mu)
+        p.drawText(QRectF(14, self.height() - 60, self.width() - 28, 46), center | Qt.AlignmentFlag.AlignBottom | Qt.TextFlag.TextWordWrap, text)
 
 
 class Recorder(QtWidgets.QWidget):
