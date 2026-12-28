@@ -3,11 +3,11 @@
 DARK = dict(
     bg="#0E1012", bar="#1A1D20", pan="#F21A1D20", fld="#25292D", ln="#2F3438", tx="#F2F4F5", mu="#A6AEB4", hov="#2A2F33",
     acc="#F2F4F5", acct="#0E1012", sel="#343A3F", vp0="#1C2023", vp1="#0E1012", focus="#4C97FF", bad="#FF6F61", good="#35C9A3",
-    warn="#FFC93D", shade="#000000", press="#3A4147")
+    warn="#FFC93D", shade="#000000", press="#3A4147", ax="#FF4157", ay="#5DBB1C", az="#3B8CFF")      # the three axes: red, green, blue
 LIGHT = dict(
     bg="#F3F3F1", bar="#FFFFFF", pan="#F7FFFFFF", fld="#F1F1EE", ln="#E1E1DC", tx="#17191A", mu="#5E6466", hov="#F0F0EC",
     acc="#17191A", acct="#FFFFFF", sel="#E4E4DF", vp0="#FBFBFA", vp1="#E8E8E4", focus="#2F7DF0", bad="#D8402F", good="#17A683",
-    warn="#B37F08", shade="#20241F", press="#DADAD4")
+    warn="#B37F08", shade="#20241F", press="#DADAD4", ax="#F0283F", ay="#3F9E0A", az="#1F74F5")
 # What a command does to the material: neutral, adds, cuts, changes, helps.
 SEMANTIC = {
     True: dict(n=("#D5DCE6", "#9EA9B8", "#717D8D"), add=("#9CCBFF", "#4C97FF", "#2B6CD4"), cut=("#FFB3A8", "#FF6F61", "#CF4437"),

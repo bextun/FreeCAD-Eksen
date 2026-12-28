@@ -106,13 +106,21 @@ def dress():
                         f.setValue(size)
             p.unref()
     for p in paths(v.getSceneGraph(), MOVING):
-        cross(p.getTail())
+        if not busy(p.getTail()):
+            cross(p.getTail())
         p.unref()
+
+
+def busy(node):
+    """The card that moves a part takes care of its handle itself."""
+    from .shell import shell
+    m = shell.hands.mover
+    return m is not None and m.there and m.node == node
 
 
 def cross(node):
     """The arrows and arcs that move a whole part: three axes in the colours the card has for them, thick enough to take hold of."""
-    for axis, plane, color in (("x", "yz", T.bad), ("y", "zx", T.good), ("z", "xy", T.focus)):
+    for axis, plane, color in (("x", "yz", T.ax), ("y", "zx", T.ay), ("z", "xy", T.az)):
         for kind, part, sizes in (("Translator", "arrow", {"coneBottomRadius": 1.2, "cylinderRadius": .3}), ("Rotator", "rotator", ARC)):
             box = node.getPart(f"{axis}{kind}Dragger", False)
             d = box and box.getPart("dragger", False)

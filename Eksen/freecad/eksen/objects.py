@@ -2,7 +2,7 @@
 import re
 
 from . import measures
-from .core import tr
+from .core import several, tr
 
 ICONS = {
     "Sketcher::SketchObject": "eskiz", "PartDesign::Body": "govde", "PartDesign::FeatureBase": "govde", "PartDesign::Pad": "uzat", "PartDesign::Pocket": "kes",
@@ -103,7 +103,7 @@ def summary(o):
             n = float(getattr(v, "Value", v))
             text += f" · {'ø' if prop == 'Diameter' else ''}{f'{measures.number(n)}°' if prop == 'Angle' else measures.length(n)}"
     if o.TypeId == "Sketcher::SketchObject":
-        text += f" · {o.GeometryCount} {tr('çizgi')}"
+        text += f" · {several(o.GeometryCount, 'çizgi')}"
     return label(o), text
 
 

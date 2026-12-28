@@ -389,7 +389,7 @@ class Programs(QtWidgets.QWidget):
             middle.addWidget(self.ways)
         middle.addSpacing(8)
         self.how = Paragraph("", 12)
-        self.add = Button(tr("Hareket ekle"), "arti", "plain", 32, 14, radius=9, name="gestureAdd", clicked=lambda: self.record())
+        self.add = Button(tr("Tuş ekle"), "arti", "plain", 32, 14, radius=9, name="gestureAdd", clicked=lambda: self.record())
         self.reset = Button(tr("Sıfırla"), "geriyukle", "ghost", 32, 14, radius=9, name="gestureReset", clicked=layouts.begin_again)
         if self.add.sizeHint().width() + self.reset.sizeHint().width() > 262:      # long words: the picture alone, its name comes with the pointer
             self.reset.setText("")

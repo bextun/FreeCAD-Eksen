@@ -60,6 +60,7 @@ class Hands(QtCore.QObject):
         super().__init__(shell)
         self.shell, self.viewer, self.gl, self.press, self.right, self.hold = shell, None, None, None, None, None
         self.passing, self.bare, self.rolling = False, None, None
+        self.mover = None       # the handle of the card that moves a part
         self.key, self.used, self.late, self.handing = "", False, None, False       # a key that one's own mouse uses: is it down, did the mouse use it, what it does alone
         NumberField.keeper = guard(self._number_key)
         self.sheet = SheetKeys(self)
@@ -162,13 +163,18 @@ class Hands(QtCore.QObject):
             return self._going(t, e)
         if sh.place.active and not self.key and self._placed(t, e):
             return True
+        mover = self.mover if self.mover is not None and self.mover.there and not self.mover.picking and not sh.planes.active else None
+        if mover is not None:
+            self._over_mover(mover, t, e)
         if t in DOWN:
             sh.ring.close()
             sh.palette.close()
             if self._begin(t, e):
                 return True
-        elif t == E.MouseMove and not e.buttons() and self._bare(e):
-            return True
+            if mover is not None and b == B.LeftButton and not mover.held:
+                return True     # beside the handle there is nothing to choose now
+        elif t == E.MouseMove and not e.buttons() and (self._bare(e) or mover is not None):
+            return True         # … and no face lights up
         if sh.planes.active:
             if t == E.MouseMove and not e.buttons():
                 return sh.planes.move(pos)
@@ -187,6 +193,26 @@ class Hands(QtCore.QObject):
         if t == E.MouseButtonRelease and b == B.LeftButton and sh.value.isVisible():
             QtCore.QTimer.singleShot(0, sh.value.take_focus)
         return False
+
+    def _over_mover(self, m, t, e):
+        """Only looks, the pulling itself is FreeCAD's."""
+        pos = e.position()
+        if m.held:
+            if t == E.MouseButtonRelease or t == E.MouseMove and not e.buttons():
+                soon(lambda: self._mover_free(m, pos))  # after FreeCAD
+            elif t == E.MouseMove:
+                soon(lambda: m.pulled(QtCore.QPointF(self.gl.mapTo(self.shell.stage, pos.toPoint()))))
+        elif t == E.MouseMove and not e.buttons() and not e.modifiers():
+            m.hover(m.under(pos))
+        elif t in DOWN and e.button() == B.LeftButton and not e.modifiers():
+            m.grab(m.under(pos))
+
+    @guard
+    def _mover_free(self, m, pos):
+        if m.there and m.held:
+            m.grab(None)
+            m.parent().align()
+            m.hover(m.under(pos))
 
     def _placed(self, t, e):
         """The hole that is open follows the hand; its own arrow goes before, and so do the buttons under the model."""

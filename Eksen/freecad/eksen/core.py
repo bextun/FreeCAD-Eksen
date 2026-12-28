@@ -168,6 +168,14 @@ def tr(text):
     return text.replace("Ctrl", "⌘") if MAC else text
 
 
+MANY = {"kenar": "kenar|çok", "yüz": "yüz|çok", "köşe": "köşe|çok", "nokta": "nokta|çok", "bölge": "bölge|çok", "çizgi": "çizgi|çok"}
+
+
+def several(n, word):
+    """ "3 kenar": the same word in Turkish, "1 edge" and "3 edges" in other languages."""
+    return f"{n} {tr(word if n == 1 else MANY[word])}"
+
+
 def command_text(id, name, help):
     """The same for commands; by id, because "Uzat" is Extrude in one place and Extend in another."""
     _load_table()

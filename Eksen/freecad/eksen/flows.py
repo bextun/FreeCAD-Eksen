@@ -6,7 +6,7 @@ import FreeCADGui as Gui
 import Part
 from PySide6 import QtCore, QtGui
 
-from . import commands, flat, jobs, objects, preferences, printing, state, updates, viewport, welcome
+from . import commands, flat, jobs, objects, panels, preferences, printing, state, updates, viewport, welcome
 from .camera import camera
 from .core import guard, soon, tr
 from .events import bus
@@ -39,6 +39,9 @@ def run(id, value=None):
     TipCard.gone()
     shell().toast.hide()
     shell().planes.stop()
+    if c.id in ("y.move", "y.turn") and isinstance(shell().card.panel, panels.Move):     # it is open already: arrows or rings
+        shell().card.panel.switch(None if c.id == "y.move" else "turn")
+        return
     if not c.id.startswith(FREE) and not settle(c):
         return
     shell().recent(c)
@@ -850,18 +853,20 @@ def combine():
     commands.run_native("PartDesign_Boolean")
 
 
-def move():
+def move(how="move"):
+    """`how`: the card begins with the arrows ("move") or with the rings ("turn")."""
+    panels.Move.start = how
     p = state.Picked() if state.doc() is not None else None
     if p is None:
         return
     made = {f.Name: f for f in p.objects + [maker(o, x) for o, x in p.faces + p.edges] if f is not None}
-    if len(made) == 1 and state.is_a(f := next(iter(made.values())), "PartDesign::Hole"):        # a hole goes over its face, not the part away under it
+    if how == "move" and len(made) == 1 and state.is_a(f := next(iter(made.values())), "PartDesign::Hole"):        # a hole goes over its face, not the part away under it
         edit(f)
         return
     o = next(iter(p.objects + [x for x, _ in p.faces + p.edges]), None)
     o = state.body_of(o) or o if o is not None else (state.bodies() or [None])[-1] if len(state.bodies()) == 1 else None
     if o is None:
-        shell().faces.start(move, tr("Taşımak istediğin parçaya tıkla"), any_=True)
+        shell().faces.start(lambda: move(how), tr("Taşımak istediğin parçaya tıkla"), any_=True)
         return
     Gui.Selection.clearSelection()
     Gui.Selection.addSelection(o)
@@ -962,7 +967,7 @@ OWN = {
     "y.sketch": sketch, "y.extrude": extrude, "y.cut": lambda: extrude(True), "y.revolve": revolve, "y.groove": lambda: revolve(True), "y.sweep": sweep,
     "y.sweepcut": lambda: sweep(True), "y.loft": loft, "y.loftcut": lambda: loft(True), "y.helix": helix, "y.helixcut": lambda: helix(True), "PartDesign_Hole": hole,
     "PartDesign_Fillet": dress("PartDesign_Fillet"), "PartDesign_Chamfer": dress("PartDesign_Chamfer"), "PartDesign_Thickness": dress("PartDesign_Thickness"),
-    "PartDesign_Draft": dress("PartDesign_Draft"), "y.combine": combine, "y.move": move, "y.visible": visible, "y.line": line, "y.finish": finish,
+    "PartDesign_Draft": dress("PartDesign_Draft"), "y.combine": combine, "y.move": move, "y.turn": lambda: move("turn"), "y.visible": visible, "y.line": line, "y.finish": finish,
     "y.views": views, "y.shapes": shapes, "y.projection": projection, "y.origin": lambda: viewport.toggle_origin(), "y.sketches": lambda: viewport.toggle_sketches(),
     "y.orbit": lambda: shell().nav.mode("orbit"), "y.pan": lambda: shell().nav.mode("pan"), "y.look": lambda: shell().nav.menu(), "y.grid": lambda: shell().nav.grid.click(), "y.edit": open_chosen, "y.repeat": repeat_last,
     "y.home": lambda: camera.home(), "Std_ViewFitAll": lambda: camera.fit(), "Std_ViewFitSelection": fit_selection, "y.theme": switch_theme, "Std_New": new_design,

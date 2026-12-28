@@ -8,7 +8,7 @@ from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QObject, SIGNAL, Signal
 
 from . import measures, objects, state, variables
-from .core import Later, complain, guard, params, soon, tr
+from .core import MANY, Later, complain, guard, params, soon, tr
 from .events import bus
 from .theme import T
 from .widgets import Button, Chip, Combo, Label, NumberField, Paragraph, Segment, Switch, shown
@@ -117,9 +117,10 @@ class Link(QObject):
 PARTS = {"Face": "yüz", "Edge": "kenar", "Vertex": "köşe"}
 
 
-def part(sub):
+def part(sub, many=False):
     """What kind of thing "Face8" is."""
-    return tr(PARTS[k]) if (k := sub.rpartition(".")[2].rstrip("0123456789")) in PARTS else ""
+    k = PARTS.get(sub.rpartition(".")[2].rstrip("0123456789"))
+    return "" if k is None else tr(MANY[k] if many else k)
 
 
 def readable(text):
@@ -218,12 +219,12 @@ class Panel(QtWidgets.QWidget):
         if moved:
             self.card.fit()
 
-    def number(self, name, label, prop=None, unit="mm", minimum=None, step=1.0, nth=0, key=None, whole=False):
+    def number(self, name, label, prop=None, unit="mm", minimum=None, step=1.0, nth=0, key=None, whole=False, link=None):
         n = self.d.find(name, nth)
         if n is None:
             return None
         key = key or name
-        k = self.links[key] = Link(n, self.o, prop, whole)
+        k = self.links[key] = link or Link(n, self.o, prop, whole)
         f = NumberField("" if whole else unit, minimum=minimum, step=step, digits=0 if whole else 2, name=key)
         f.accepted.connect(self.card.accept)
         f.rejected.connect(self.card.reject)
@@ -482,7 +483,7 @@ class Revolve(Panel):
 
 class Dress(Panel):
     """Fillet, chamfer, shell, draft: pick, then a number."""
-    kinds = ("1 kenar", "kenar", "Kenar seç", "Yuvarlanacak kenarlara tıkla")
+    kinds = ("1 kenar", "kenar|çok", "Kenar seç", "Yuvarlanacak kenarlara tıkla")
     word = "Kenarlar"
 
     def picker(self):
@@ -502,7 +503,7 @@ class Dress(Panel):
 
 
 class Fillet(Dress):
-    main, kinds = "filletRadius", ("1 kenar", "kenar", "Kenar seç", "Yuvarlanacak kenarlara tıkla")
+    main, kinds = "filletRadius", ("1 kenar", "kenar|çok", "Kenar seç", "Yuvarlanacak kenarlara tıkla")
 
     def build(self):
         self.picker()
@@ -514,7 +515,7 @@ class Fillet(Dress):
 
 
 class Chamfer(Dress):
-    main, kinds = "chamferSize", ("1 kenar", "kenar", "Kenar seç", "Pah kırılacak kenarlara tıkla")
+    main, kinds = "chamferSize", ("1 kenar", "kenar|çok", "Kenar seç", "Pah kırılacak kenarlara tıkla")
 
     def build(self):
         self.picker()
@@ -533,7 +534,7 @@ class Chamfer(Dress):
 
 
 class Shell(Dress):
-    main, word, kinds = "Value", "Açık yüzler", ("1 yüz", "yüz", "Yüz seç", "Açık kalacak yüze tıkla")
+    main, word, kinds = "Value", "Açık yüzler", ("1 yüz", "yüz|çok", "Yüz seç", "Açık kalacak yüze tıkla")
 
     def build(self):
         self.picker()
@@ -548,7 +549,7 @@ class Shell(Dress):
 
 
 class Draft(Dress):
-    main, word, kinds = "draftAngle", "Yüzler", ("1 yüz", "yüz", "Yüz seç", "Eğilecek yüzlere tıkla")
+    main, word, kinds = "draftAngle", "Yüzler", ("1 yüz", "yüz|çok", "Yüz seç", "Eğilecek yüzlere tıkla")
 
     def build(self):
         self.picker()
@@ -937,7 +938,7 @@ class Plane(Panel):
         elif len(refs) == 1:
             text = " · ".join(filter(None, (objects.label(refs[0][0]), part(refs[0][1]))))
         else:
-            kinds = {part(n) for _, n in refs}
+            kinds = {part(n, many=True) for _, n in refs}
             text = f"{len(refs)} {kinds.pop() if len(kinds) == 1 else tr('seçim')}"
         self.chip.setChecked(self.waiting)
         self.chip.set_state(text, not refs)
@@ -1003,14 +1004,35 @@ class Sketch(Panel):
         return ""
 
 
+class Turned(Link):
+    """An angle of the card below: how far the part is turned around one axis since the card was opened. FreeCAD's own number says how its handle is
+    turned, and the handle is straight again after every pull."""
+
+    def __init__(self, native, move, nth):
+        self.move, self.nth = move, nth
+        super().__init__(native)
+
+    def get(self):
+        return self.move.angles()[self.nth]
+
+    def put(self, v):
+        self.move.turn(self.nth, v)
+        self._from_native()
+
+
 class Move(Panel):
-    """A part on its way: the arrows and arcs in the model, or the numbers here."""
-    icon, more = "tasi", True
+    """A part on its way: the arrows and rings in the model, or the numbers here."""
+    icon, more, start = "tasi", True, "move"
+    mover = None
 
     def build(self):
         self.title = tr("Taşı")
+        self.mode, Move.start = Move.start, "move"
+        self.modes = self.wide("Mode", Segment([("move", tr("Taşı"), "tasi"), ("turn", tr("Döndür|parça"), "cevir")], self.mode, name="moveMode"))
+        self.modes.changed.connect(guard(self.switch))
         doc = self.o.Document
         self.before = len(doc.UndoNames) - bool(doc.HasPendingTransaction)
+        self.begun, self.stood, self.axes, self.told = self.o.Placement, self.o.Placement.Rotation, App.Rotation(), [0.0] * 3
         n = self.d.find("positionModeComboBox")
         if n.count() > 1:
             n.setCurrentIndex(1)        # X, Y, Z of the design, not U, V, W of the part
@@ -1019,17 +1041,35 @@ class Move(Panel):
                 n.click()       # and the arrows point the same way
         for axis in "xyz":
             self.number(f"{axis}PositionSpinBox", axis.upper())
-        self.box.addWidget(Label(tr("Döndür|parça"), "mu", 12, 600))
-        for axis in "xyz":
-            self.number(f"{axis}RotationSpinBox", axis.upper(), unit="°", step=5.0)
-        for key, r in self.rows.items():        # in the colours of the arrows
-            r.findChild(Label).color = {"x": "bad", "y": "good", "z": "focus"}[key[0]]
-        self.row("Reset", "", Button(tr("Hepsini sıfırla"), "geriyukle", "plain", 32, 15, radius=9, name="moveReset", clicked=self._back))
-        self.first = {name: k.get() for name, k in self.links.items()}
+        for i, axis in enumerate("xyz"):
+            n = f"{axis}RotationSpinBox"
+            self.number(n, axis.upper(), unit="°", step=5.0, link=Turned(self.d.find(n), self, i))
+        for key, r in self.rows.items():        # in the colours of the arrows and rings
+            if key != "Mode":
+                name = r.findChild(Label)
+                name.color, name.weight = f"a{key[0]}", 700
+        self.wide("Reset", Button(tr("Hepsini sıfırla"), "geriyukle", "plain", 32, 15, radius=9, name="moveReset", clicked=self._back))
         self.watch = QtCore.QTimer(self)        # FreeCAD does not tell while an arrow is pulled
         self.watch.setInterval(60)
         self.watch.timeout.connect(guard(self._read))
         self.watch.start()
+
+    def refresh(self):
+        self.show_rows(**{f"{a}{k}SpinBox": (k == "Position") == (self.mode == "move") for a in "xyz" for k in ("Position", "Rotation")})
+
+    def switch(self, mode=None):
+        """Arrows and lengths, or rings and angles. Without a mode: the other one."""
+        self.mode = mode or ("turn" if self.mode == "move" else "move")
+        self.modes.set_value(self.mode)
+        self.refresh()
+        if self.mover is not None:
+            self.mover.show(self.mode)
+        self._hint()
+
+    def _hint(self):
+        from .shell import shell
+        turn = self.mode == "turn"
+        shell.prompt.say(self, tr("Halkayı çek, parça o eksende döner.") if turn else tr("Oku çek, parça o yöne gider. Kareyi çek, iki yöne birden gider."), "cevir" if turn else "tasi", key="")
 
     def _read(self):
         for k in self.links.values():
@@ -1037,11 +1077,47 @@ class Move(Panel):
                 k._from_native()
 
     def _back(self):
-        """As it was when the card opened: X, Y and Z say where the part is, the angles how far it was turned since then."""
-        for name, k in self.links.items():
-            k.put(self.first[name])
+        """As it was when the card opened."""
+        self.o.Placement, self.told = self.begun, [0.0] * 3
+        self.align()
+        for k in self.links.values():
             for f in k.fields:
-                f.set_value(self.first[name], force=True)
+                f.set_value(k.get(), force=True)
+
+    def _now(self):
+        """How the part is turned at the moment. While a ring is pulled FreeCAD has that only in the picture."""
+        return self.mover.turn.multiply(self.stood) if self.mover is not None and self.mover.there else self.o.Placement.Rotation
+
+    def angles(self):
+        """Around X, Y and Z of the design, one after the other, since the card opened. The same place can be reached by several angles: those that
+        are nearest to the last ones count, so that nothing jumps at 90 or 180 degrees."""
+        r = self.axes.inverted().multiply(self._now()).multiply(self.begun.Rotation.inverted()).multiply(self.axes)
+        if not r.isSame(App.Rotation(*self.told[::-1]), 1e-6):
+            z, y, x = r.getYawPitchRoll()
+            near = [[a + 360 * round((t - a) / 360) for a, t in zip(way, self.told)] for way in ((x, y, z), (x + 180, 180 - y, z + 180))]
+            best = min(near, key=lambda way: sum(abs(a - t) for a, t in zip(way, self.told)))
+            self.told = [0.0 if abs(a) < 1e-4 else a for a in best]
+        return list(self.told)
+
+    def turn(self, nth, v):
+        a, p = self.angles(), self.o.Placement
+        a[nth] = v
+        self.told = a
+        r = self.axes.multiply(App.Rotation(*a[::-1])).multiply(self.axes.inverted()).multiply(self.begun.Rotation)
+        at = self.mover.where if self.mover is not None and self.mover.there else p.Base
+        self.o.Placement = App.Placement(at + r.multiply(p.Rotation.inverted()).multVec(p.Base - at), r)
+        self.align()
+
+    def align(self):
+        """FreeCAD's handle stands straight again, at the place where the part is now. It only does that when one clicks here."""
+        n = self.d.find("alignRotationCheckBox")
+        if n is None or self.mover is None or not self.mover.there:
+            return
+        self.settle.stop()
+        for _ in range(2):
+            n.click()
+        self.settle.stop()
+        self._other()
 
     def ended(self, kept):
         """The first arrow that is pulled after the start of the program makes FreeCAD finish a step of its own (TaskTransform::dragStartCallback).
@@ -1059,9 +1135,33 @@ class Move(Panel):
         doc.recompute()
 
     def ready(self):
+        from .mover import Mover
         from .shell import shell
         Gui.Selection.clearSelection()      # in the colour of a selection nobody sees the part itself
-        shell.prompt.say(self, tr("Oku çek: taşır. Yayı çek: döndürür."), "tasi", key="")
+        v = state.view()
+        if v is not None:
+            self.mover = shell.hands.mover = Mover(v, self, shell.stage)
+            self.mover.show(self.mode)
+            self.axes = self.mover.rest
+            self.settle = Later(self._other, 0, self)       # another point or other axes chosen among FreeCAD's options
+            for n, signal in (("positionModeComboBox", "currentIndexChanged"), ("placementComboBox", "currentIndexChanged"), ("alignRotationCheckBox", "clicked")):
+                n = self.d.find(n)
+                if n is not None:
+                    getattr(n, signal).connect(self.settle)
+        self._hint()
+
+    def _other(self):
+        if self.mover is not None and self.mover.there:
+            self.stood = self.o.Placement.Rotation
+            self.mover.settle()
+
+    def gone(self):
+        from .shell import shell
+        if self.mover is not None:
+            shell.hands.mover = None
+            self.mover.close()
+            self.mover = None
+        super().gone()
 
     def trouble(self, status):
         return ""

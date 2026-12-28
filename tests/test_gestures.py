@@ -42,12 +42,13 @@ def job():
         return was
 
     # ---- the words
-    for way in ("M", "Shift+M", "Ctrl+Alt+Shift+[X]+M+L", "X1!", "Shift+[Space]+X2!", "Shift+W", "X1+W", "[+]+M", "[]]+L", "Ctrl+Shift"):
+    for way in ("M", "Shift+M", "Ctrl+Alt+Shift+[X]+M+L", "X1!", "Shift+[Space]+X2!", "Shift+W", "X1+W", "X24!", "Ctrl+M+X7", "[+]+M", "[]]+L", "Ctrl+Shift"):
         check(f"{way} is a word", gestures.well_written(way), gestures.split(way))
-    for way in ("", "Q", "M+Shift", "L+M", "Shift", "[X]", "+", "M+M", "[]+M", "X1!+W"):
+    for way in ("", "Q", "M+Shift", "L+M", "Shift", "[X]", "+", "M+M", "[]+M", "X1!+W", "X25"):
         check(f"“{way}” is none" if way != "Shift" else "a key alone is one, FreeCAD has such a style", gestures.well_written(way) == (way in ("Shift", "[X]")), gestures.split(way))
     fits = lambda way, what: gestures.fits(way, what, commands.BY_ID)      # noqa: E731
     check("what nobody can take away", not any(fits(w, "Std_Undo") for w in ("L!", "Ctrl+L!", "Shift+L!", "R!")) and not fits("W", "roll"))
+    check("a key alone is a shortcut and no gesture", gestures.alone("Ctrl+[F13]") == "Ctrl+F13" and not gestures.alone("[X]+M") and not gestures.alone("Shift") and not fits("[F13]", "Std_Undo") and not fits("[F13]", "orbit"))
     check("only what we know", fits("X1!", "Std_Undo") and not fits("X1!", "rm -rf") and not fits("X1", "Std_Undo") and not fits("X1!", "orbit") and not fits("Shift+W", "orbit") and not fits("M", 3))
 
     # ---- in the view
@@ -120,7 +121,7 @@ def job():
     T.mouseClick(gl, RB, NO, pt(600, 300)); yield 60
     check("the right button alone opens the ring", shell.ring.isVisible())
     shell.ring.close()
-    check("the hint of the bar knows the way", "yan tuş" in shell.nav.orbit.tip[1] or "orta tuş" in shell.nav.orbit.tip[1], shell.nav.orbit.tip)
+    check("the hint of the bar knows the way", "Fare 4" in shell.nav.orbit.tip[1] or "orta tuş" in shell.nav.orbit.tip[1], shell.nav.orbit.tip)
     layouts.change("M!", "y.look"); done.clear()
     T.mouseClick(gl, MB, NO, pt(300, 300)); T.mouseDClick(gl, MB, NO, pt(300, 300)); T.mouseRelease(gl, MB, NO, pt(300, 300)); yield 60
     check("a middle click of one's own takes the place of the double click", done and set(done) == {"y.look"}, done)
@@ -164,12 +165,13 @@ def job():
     rows = lambda: {w: (how, what) for w, (_, _, how, what) in zip(ways.ways, ways.lines) if w}       # noqa: E731
     check("one can add a gesture, whatever is chosen", find("gestureAdd").isVisible() and not find("gestureReset").isVisible() and not pad.isVisible())
     click(find("gestureAdd")); yield 60
+    grab("empty")
     check("the pad comes in the place of the list", pad.isVisible() and pad.hasFocus() and not ways.isVisible() and not cube.isVisible())
     rec = pad.parentWidget()
     T.keyPress(pad, KEY.Key_Shift, SHIFT)
     drag(pad, 40, 60, 110, 80, button=X1, mods=SHIFT)
     T.keyRelease(pad, KEY.Key_Shift); yield 40
-    check("it writes down what the hand did", rec.way == "Shift+X1" and rec.head.text() == "Shift ile arka yan tuş: Sürükle", rec.way, rec.head.text())
+    check("it writes down what the hand did", rec.way == "Shift+X1" and rec.head.text() == "Shift ile Fare 4: Sürükle", rec.way, rec.head.text())
     check("and asks what it shall do", [x[1] for x in rec.rows.items] == ["Döndür", "Kaydır", "Yakınlaş", "Yana yatır", "Düz bakışa geç"] and not rec.find.isVisible(), [x[1] for x in rec.rows.items])
     grab("drag")
     T.keyPress(pad, KEY.Key_Space); T.mouseClick(pad, MB, NO, pt(60, 60)); T.keyRelease(pad, KEY.Key_Space); yield 40
@@ -177,10 +179,30 @@ def job():
     drag(pad, 40, 60, 110, 80, button=MB); yield 40
     check("one that has a job already says so", rec.way == "M" and "Kaydır" in rec.text.text(), rec.text.text())
     for what, act, words in (("a left click", lambda: T.mouseClick(pad, LB, NO, pt(60, 60)), "Sol tık"), ("a right click", lambda: T.mouseClick(pad, RB, NO, pt(60, 60)), "Sağ tık"),
-                             ("a key that numbers need", lambda: T.keyClick(pad, KEY.Key_5), "ölçü"), ("a key alone", lambda: T.keyClick(pad, KEY.Key_J), "basılı tut")):
+                             ("a key that numbers need", lambda: T.keyClick(pad, KEY.Key_5), "F13"), ("a key that ends them", lambda: T.keyClick(pad, KEY.Key_Return), "ölçü")):
         act(); yield 40
         check(f"{what} is refused with a reason", words in rec.note.text() and rec.note.isVisible(), rec.note.text())
     grab("refused")
+    # every button of every mouse, each with a number and none with a place
+    for n in (3, 9, 24):
+        T.mouseClick(pad, getattr(Qt.MouseButton, f"ExtraButton{n}"), NO, pt(60, 60)); yield 20
+        check(f"button {n + 3}", rec.way == f"X{n}!" and rec.head.text() == f"Fare {n + 3}: Tıkla" and pad._parts() == ([(f"Fare {n + 3}", True)], "click"), rec.way, rec.head.text(), pad._parts())
+    T.mousePress(pad, X1, CTRL, pt(60, 60)); yield 30
+    check("what is held is read at once", pad._parts() == ([("Ctrl", False), ("Fare 4", True)], ""), pad._parts())
+    grab("held")
+    T.mouseRelease(pad, X1, CTRL, pt(60, 60)); yield 30
+    # mice whose other buttons send a key
+    T.keyClick(pad, KEY.Key_F13); yield 40
+    check("a key alone is taken as well", rec.way == "[F13]" and rec.head.text() == "F13" and rec.find.isVisible() and not rec.note.isVisible(), rec.way, rec.head.text())
+    rec.find.setFocus(); T.keyClicks(rec.find, "delik"); yield 60
+    T.keyClick(rec.find, KEY.Key_Return); yield 150
+    check("and becomes a shortcut", layouts.table(False).get("F13") == "PartDesign_Hole" and "F13" not in str(layouts.mouse()) and pad.isVisible() and "F13" in rec.note.text() and "Delik" in rec.note.text(), rec.note.text())
+    grab("shortcut")
+    T.keyClick(pad, KEY.Key_F13); yield 40
+    check("next time it says so", "Delik" in rec.text.text(), rec.text.text())
+    layouts.set_key("PartDesign_Hole", None); yield 40
+    T.keyPress(pad, KEY.Key_Q); drag(pad, 40, 60, 110, 80, button=MB); T.keyRelease(pad, KEY.Key_Q); yield 40
+    check("held with a button it belongs to that", rec.way == "[Q]+M", rec.way)
     p = QtCore.QPointF(60, 60)
     QtWidgets.QApplication.sendEvent(pad, QtGui.QWheelEvent(p, QtCore.QPointF(pad.mapToGlobal(p.toPoint())), QtCore.QPoint(), QtCore.QPoint(120, 0), Qt.MouseButton.NoButton, ALT, Qt.ScrollPhase.NoScrollPhase, False)); yield 40
     check("the wheel with a key", rec.way == "Alt+W" and [x[4] for x in rec.rows.items] == ["updown", "sideways", "spin", "roll"], rec.way, [x[4] for x in rec.rows.items])
@@ -196,6 +218,8 @@ def job():
     click(rec.rows, 60, 20); yield 150
     check("a job is chosen with a click", layouts.mouse().get("X1") == "orbit", layouts.mouse())
     layouts.change("[X]+M", "roll"); layouts.change("X1!", "Std_Undo"); layouts.change("Shift+W", "sideways"); yield 100
+    names = {w: line[:2] for w, line in zip(ways.ways, ways.lines) if w}
+    check("in the list a numbered button is a name, not a picture", names["X1"] == ("", ["Fare 4"]) and names["[X]+M"] == ("M", ["X"]) and names["Shift+W"] == ("W", ["Shift"]), names)
     grab("list")
 
     # the cube does it, too

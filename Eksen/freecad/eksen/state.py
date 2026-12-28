@@ -3,7 +3,7 @@ import FreeCAD as App
 import FreeCADGui as Gui
 import shiboken6
 
-from .core import soon, tr
+from .core import several, soon, tr
 from .events import bus
 from .measures import area, length, volume
 
@@ -258,20 +258,20 @@ def describe():
         return f"{tr('Nokta')} · {length(q.X, unit=False)}, {length(q.Y, unit=False)}, {length(q.Z)}" if q is not None else ""
     parts = []
     if p.regions:
-        parts.append(f"{len(p.regions)} {tr('bölge')} · {area(sum(getattr(region(*x), 'Area', 0) for x in p.regions))}")
+        parts.append(f"{several(len(p.regions), 'bölge')} · {area(sum(getattr(region(*x), 'Area', 0) for x in p.regions))}")
     if e:
-        parts.append(f"{len(e)} {tr('kenar')} · {tr('toplam')} {length(sum(getattr(shape_of(*x), 'Length', 0) for x in e), 1)}")
+        parts.append(f"{several(len(e), 'kenar')} · {tr('toplam')} {length(sum(getattr(shape_of(*x), 'Length', 0) for x in e), 1)}")
     if f:
-        parts.append(f"{len(f)} {tr('yüz')} · {tr('toplam')} {area(sum(getattr(shape_of(*x), 'Area', 0) for x in f))}")
+        parts.append(f"{several(len(f), 'yüz')} · {tr('toplam')} {area(sum(getattr(shape_of(*x), 'Area', 0) for x in f))}")
     if v:
-        parts.append(f"{len(v)} {tr('nokta')}")
+        parts.append(several(len(v), "nokta"))
     if not parts and len(p.objects) == 1:
         from .objects import label
         o = p.objects[0]
         s, name = getattr(o, "Shape", None), label(o)
         if is_sketch(o):
             n = o.GeometryCount
-            return f"{name} · {n} {tr('çizgi')}"
+            return f"{name} · {several(n, 'çizgi')}"
         if s is not None and not s.isNull() and 1e-6 < s.Volume < 1e30:      # a plane has no end
             from .purpose import weight
             return " · ".join(x for x in (name, volume(s.Volume), weight(s.Volume)) if x)

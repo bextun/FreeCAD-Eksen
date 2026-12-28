@@ -26,7 +26,7 @@ TABS = [
         ("Oluştur", "y.sketch y.extrude y.revolve y.sweep y.loft PartDesign_Hole",
          f"y.cut y.groove y.sweepcut y.loftcut y.helix y.helixcut - {P}0 {P}1 {P}2 {P}3 {P}4 {P}5 {P}6 {P}7 - PartDesign_InvoluteGear PartDesign_Sprocket PartDesign_WizardShaft"),
         ("Değiştir", "PartDesign_Fillet PartDesign_Chamfer PartDesign_Thickness PartDesign_Draft y.combine y.move",
-         "PartDesign_Defeaturing PartDesign_Clone PartDesign_SubShapeBinder - Std_SetAppearance Std_SetMaterial"),
+         "y.turn - PartDesign_Defeaturing PartDesign_Clone PartDesign_SubShapeBinder - Std_SetAppearance Std_SetMaterial"),
         ("Çoğalt", "PartDesign_Mirrored PartDesign_LinearPattern PartDesign_PolarPattern",
          "PartDesign_CircularPattern PartDesign_PathPattern PartDesign_PointPattern PartDesign_MultiTransform"),
         ("Yardımcı", "PartDesign_Plane y.params", "PartDesign_Line PartDesign_Point PartDesign_CoordinateSystem - PartDesign_Body Std_Part Std_Group Spreadsheet_CreateSheet"),
@@ -56,7 +56,7 @@ TABS = [
     ("print", "3B baskı", "PartDesignWorkbench", [
         ("Tabla", "y.bed y.laydown y.seat", ""),
         ("Denetle", "y.printcheck Std_Measure y.section", "Std_MassProperties Part_CheckGeometry"),
-        ("Hazırla", "PartDesign_Chamfer PartDesign_Fillet PartDesign_Thickness", "PartDesign_Draft y.combine y.move"),
+        ("Hazırla", "PartDesign_Chamfer PartDesign_Fillet PartDesign_Thickness", "PartDesign_Draft y.combine y.move y.turn"),
         ("Gönder", "y.slicer y.3mf y.stl", "Std_Export")]),
 ]
 # Workbenches that share a tab with another one.

@@ -117,22 +117,110 @@ def job():
     fields = {k: m.findChild(QtWidgets.QLineEdit, f"{k}PositionSpinBox") for k in "xyz"}
     w = fields["x"]; w.setFocus(); w.selectAll(); T.keyClicks(w, "25"); yield 350
     near("X is typed", b.Placement.Base.x, 25, 1e-6)
-    w = m.findChild(QtWidgets.QLineEdit, "zRotationSpinBox"); w.setFocus(); w.selectAll(); T.keyClicks(w, "90"); yield 350
-    near("and turned", abs(b.Placement.Rotation.toEuler()[0]), 90, 1e-3)
+    turns = {k: m.findChild(QtWidgets.QLineEdit, f"{k}RotationSpinBox") for k in "xyz"}
+    check("the angles come with the rings", all(q.isVisible() for q in fields.values()) and not any(q.isVisible() for q in turns.values()))
+    flows.run("y.turn"); yield 150
+    check("and the lengths go", all(q.isVisible() for q in turns.values()) and not any(q.isVisible() for q in fields.values()) and m.mode == "turn")
+
+    def typed(k, text):
+        w = turns[k]; w.setFocus(); w.selectAll(); T.keyClicks(w, text); return 350
+    yield typed("z", "90")
+    near("and turned", b.Placement.Rotation.toEuler()[0], 90, 1e-3)
+    near("on the spot", b.Placement.Base.x, 25, 1e-4)
+    # the design's own axes, also for a part that is turned already
+    yield typed("x", "30")
+    q = b.Placement.Rotation.multVec(V(0, 0, 1))
+    check("X is the X of the design", (App.Rotation(V(1, 0, 0), 30).multVec(V(1, 0, 0)) - V(1, 0, 0)).Length < 1e-9 and [round(t.value()) for t in turns.values()] == [30, 0, 90], q, [t.value() for t in turns.values()])
+    h = shell.hands.mover
+    check("the handle stands straight", h.turn.Angle < 1e-5 and App.Rotation(*h.node.getField("rotation").getValue().getValue()).Angle < 1e-5)
+    yield typed("x", "0")
+    yield typed("y", "120")
+    check("more than 90 degrees stay what was typed", [round(t.value(), 3) for t in turns.values()] == [0, 120, 90], [t.value() for t in turns.values()])
+    yield typed("y", "90")
+    check("exactly 90 as well", [round(t.value(), 3) for t in turns.values()] == [0, 90, 90], [t.value() for t in turns.values()])
+    yield typed("y", "0")
+    near("and back", b.Placement.Rotation.toEuler()[0], 90, 1e-3)
+    w = turns["z"]
     click(shell.mw.findChild(QtWidgets.QWidget, "moveReset")); yield 300
     check("all back", b.Placement.Base.Length < 1e-6 and b.Placement.Rotation.Angle < 1e-6, b.Placement)
     check("the fields say so at once", w.text() == "0" and fields["x"].text() == "0", w.text(), fields["x"].text())
+
+    # ---- the handle: only rings or only arrows, one colour and one letter for each axis
+    def find(*names):
+        """A place on each of these pieces of the handle."""
+        got, (cx, cy) = {}, pixel(h.where)
+        for y in range(round(cy) - 150, round(cy) + 151, 7):
+            for x in range(round(cx) - 150, round(cx) + 151, 7):
+                n = h.under(QtCore.QPointF(x, y))
+                if n:
+                    got.setdefault(n, []).append((x, y))
+        return [got[n][len(got[n]) // 2] for n in names] if set(names) == set(got) else got
+
+    def moving(a, z):
+        """Like pull(), and says what is written beside the hand on the way."""
+        T.mouseMove(gl, pt(*a)); yield 40
+        over.append((h.over, gl.cursor().shape()))
+        T.mousePress(gl, LB, NO, pt(*a)); yield 40
+        for i in range(1, 9):
+            move(gl, a[0] + (z[0] - a[0]) * i / 8, a[1] + (z[1] - a[1]) * i / 8, LB); yield 30
+        yield 60
+        said.append((h.tag.isVisible(), h.tag.text, h.held, tuple(t.text() for t in turns.values())))
+        lit.append(Gui.Selection.getPreselection().ObjectName)
+        T.mouseRelease(gl, LB, NO, pt(*z)); yield 200
+        lit.append(Gui.Selection.getPreselection().ObjectName)
+    over, said, lit = [], [], []
     names = list(d.UndoNames)[1:]       # the first one is what is being done
+    seen = find("@x", "@y", "@z")
+    check("only rings", isinstance(seen, list), seen)
+    grab("rings")
+    x, y = seen[2]
+    yield from moving((x, y), (x - 60, y + 20))
+    turned = b.Placement.Rotation
+    check("the hand sees what it takes", over[0] == ("@z", Qt.CursorShape.PointingHandCursor), over)
+    check("a ring turns around its axis", turned.Angle > .05 and abs(abs(turned.Axis.z) - 1) < 1e-6, turned)
+    check("the angle is beside the hand and in the card", said[0][0] and said[0][1].startswith("Z") and said[0][2] == "@z" and said[0][3][2] == turns["z"].text() != "0", said, turns["z"].text())
+    check("then it is let go", h.held is None and not h.tag.isVisible() and h.turn.Angle < 1e-5)
+    seen = find("@x", "@y", "@z")
+    x, y = seen[0]; was = b.Placement.Rotation
+    yield from moving((x, y), (x + 30, y + 40))
+    q = b.Placement.Rotation.multiply(was.inverted())
+    check("the ring X turns around the X of the design, although the part is turned", q.Angle > .05 and abs(abs(q.Axis.x) - 1) < 1e-5, q.Axis, q.Angle)
+    flows.run("y.move"); yield 150
+    seen = find("x", "y", "z", "xy", "yz", "zx")
+    check("only arrows and plates", m.mode == "move" and isinstance(seen, list), seen)
+    grab("arrows")
+    x, y = seen[0]; was = b.Placement.Base
+    yield from moving((x, y), (x + 50, y + 28))
+    q = b.Placement.Base - was
+    check("the arrow X goes where X grows", q.x > 1 and abs(q.y) + abs(q.z) < 1e-4, q)
+    check("with the length beside the hand", said[-1][0] and said[-1][1].startswith("X") and "mm" in said[-1][1], said[-1])
+    x, y = find("x", "y", "z", "xy", "yz", "zx")[3]; was = b.Placement.Base
+    yield from moving((x, y), (x + 40, y + 40))
+    q = b.Placement.Base - was
+    check("the plate goes two ways", abs(q.x) > .5 and abs(q.y) > .5 and abs(q.z) < 1e-4, q)
+    check("no face was lit or chosen on the way", not any(lit) and h.light is None and not Gui.Selection.getSelection(), lit)
     shell.nav.mode("pan"); yield 30
-    x, y = next((x, y) for y in range(200, gl.height() - 100, 5) for x in range(300, gl.width() - 100, 5) if shell.hands.on_handle(QtCore.QPointF(x, y)))
-    yield from pull(gl, (x, y), (x + 50, y + 25))
+    x, y = find("x", "y", "z", "xy", "yz", "zx")[2]; was = b.Placement.Base
+    yield from pull(gl, (x, y), (x, y - 40))
     shell.nav.mode("pan")
     now = b.Placement
-    check("an arrow moves it, and the numbers follow", (now.Base.Length > .5 or now.Rotation.Angle > .01), now)
-    check("in the card", all(abs(fields[k].value() - getattr(now.Base, k)) < .02 for k in "xyz"), [q.value() for q in fields.values()], now.Base)
+    check("also while the hand of the bar is chosen", now.Base.z - was.z > 1, now.Base, was)
+    check("the numbers follow", all(abs(fields[k].value() - getattr(now.Base, k)) < .02 for k in "xyz"), [q.value() for q in fields.values()], now.Base)
+    Gui.runCommand("Std_ViewFront"); yield 600
+    seen = find("x", "z", "zx")
+    check("from the front there is no arrow that points at the eye", isinstance(seen, list), seen)
+    camera.home(0); yield 150
     card.reject(); yield 300
     check("Cancel leaves it where it was", b.Placement.Base.Length < 1e-6 and b.Placement.Rotation.Angle < 1e-6, b.Placement)
     check("and leaves nothing to undo or to redo", d.UndoNames == names and not d.RedoNames, d.UndoNames, names, d.RedoNames)
+    flows.select([(b, [])]); flows.run("y.turn"); yield 600
+    check("“Rotate part” begins with the rings", card.panel.mode == "turn" and card.panel.modes.value() == "turn")
+    card.reject(); yield 200
+    flows.select([(b, [])]); flows.run("y.move"); yield 600
+    check("and the next time Move with the arrows", card.panel.mode == "move")
+    flows.run("y.move"); yield 60
+    check("the key of Move changes between both", card.panel.mode == "turn")
+    card.reject(); yield 200
     # nothing is chosen: it asks for the part
     Gui.Selection.clearSelection()
     other2 = d.addObject("PartDesign::Body", "Bos"); d.recompute()

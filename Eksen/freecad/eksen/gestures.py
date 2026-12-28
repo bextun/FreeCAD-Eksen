@@ -1,10 +1,11 @@
 """What a hand does with the mouse, as one word that can be kept in a table and in a file.
 
-    M  L  R  X1  X2       a button that is held while the mouse moves; X1 and X2 are the buttons at the side
+    M  L  R  X1 … X24     a button that is held while the mouse moves; X is every other button, wherever a mouse has it
     M+L                   two of them together
     Shift+M  [X]+M        with a key held down; keys that are no Shift, Ctrl or Alt stand in brackets
     X1!  Shift+M!         a click
-    Shift+W  X1+W         the wheel, turned while something is held"""
+    Shift+W  X1+W         the wheel, turned while something is held
+    [F13]  Ctrl+[F13]     a key alone: only on the page where one shows it, it becomes the shortcut of a command"""
 import functools
 import re
 
@@ -13,7 +14,7 @@ from PySide6.QtCore import Qt
 B, M = Qt.MouseButton, Qt.KeyboardModifier
 HELD = ((M.ControlModifier, "Ctrl"), (M.AltModifier, "Alt"), (M.ShiftModifier, "Shift"))
 BUTTONS = ((B.MiddleButton, "M"), (B.LeftButton, "L"), (B.RightButton, "R"), (B.BackButton, "X1"), (B.ForwardButton, "X2"),
-           *((getattr(B, f"ExtraButton{i}"), f"X{i}") for i in range(3, 10)))
+           *((getattr(B, f"ExtraButton{i}"), f"X{i}") for i in range(3, 25)))
 MODS, NAMES = tuple(n for _, n in HELD), tuple(n for _, n in BUTTONS)
 DRAG, CLICK, WHEEL, MOVE = "drag", "click", "wheel", "move"
 
@@ -38,6 +39,12 @@ def split(way):
     elif not buttons:
         kind = MOVE
     return mods, next((k for k, _ in found if k), ""), buttons, kind
+
+
+def alone(way):
+    """The shortcut that a key without the mouse stands for ("Ctrl+F13"), or ""."""
+    mods, key, buttons, kind = split(way)
+    return "+".join((*mods, key)) if kind == MOVE and key else ""
 
 
 def well_written(way):

@@ -12,18 +12,24 @@ from .theme import T, elide, text_width
 from .widgets import Menu, draw_icon, draw_text, rounded
 
 B, M = Qt.MouseButton, Qt.KeyboardModifier
-BUTTONS = {"M": "orta tuş", "L": "sol tuş", "R": "sağ tuş", "X1": "arka yan tuş", "X2": "ön yan tuş"}
+BUTTONS = {"M": "orta tuş", "L": "sol tuş", "R": "sağ tuş"}
 WHAT = {"select": ("Seç", "imlec"), "orbit": ("Döndür|bakış", "orbit"), "pan": ("Kaydır", "pan"), "zoom": ("Yakınlaş", "ara"), "roll": ("Yana yatır", "yenile"),
         "step": ("Düz bakışa geç", "kup"),
         "ring": ("Halka menü", "cember"), "box": ("Kutuyla seç", "cerceve"), "none": ("Hiçbir şey", "carpi"),
-        "updown": ("Yukarı aşağı kaydır", "pan"), "sideways": ("Sağa sola kaydır", "pan"), "spin": ("Sağa sola döndür", "orbit")}
+        "updown": ("Yukarı aşağı kaydır", "pan"), "sideways": ("Sağa sola kaydır", "pan"), "spin": ("Sağa sola döndür", "orbit"), "search": ("Ara", "ara")}
 # What one may choose for the two that are always there; for all others see gestures.WAYS
 CHOICES = {"L": ("box", "orbit", "pan"), "R": ("ring", "orbit", "pan", "zoom")}
 ORDER = {DRAG: 0, gestures.MOVE: 1, CLICK: 2, WHEEL: 3}
 
 
 def button(b):
-    return tr(BUTTONS[b]) if b in BUTTONS else tr("ek tuş {}").format(b[1:])
+    """Every mouse has its other buttons somewhere else, so they only have a number, as in games."""
+    return tr(BUTTONS[b]) if b in BUTTONS else tr("Fare {}").format(int(b[1:]) + 3)
+
+
+def large(text):
+    """With a capital letter at the beginning."""
+    return (text[:1].replace("i", chr(0x130)) if turkish() else text[:1]).upper() + text[1:]
 
 
 def label(what):
@@ -50,14 +56,18 @@ def how(way):
 
 
 def sentence(way):
-    """ "X1!" → "Arka yan tuş: Tıkla" """
-    text = spoken(way)
-    first = text[:1].replace("i", chr(0x130)) if turkish() else text[:1]
-    return f"{first.upper()}{text[1:]}: {how(way)}"
+    """ "M!" → "Orta tuş: Tıkla" """
+    return f"{large(spoken(way))}: {how(way)}"
+
+
+def pieces(way):
+    """(what is dark in the small picture of the mouse, the names beside it). A numbered button is only a name."""
+    mods, key, buttons, kind = gestures.split(way)
+    return "".join(b for b in buttons if b in BUTTONS) + ("W" if kind == WHEEL else ""), [keys(k) for k in (*mods, *([key] if key else []))] + [button(b) for b in buttons if b not in BUTTONS]
 
 
 def lines(layout=None, freecad=None, ways=None):
-    """[(buttons, held keys, how, what), …] in the order of the hand; without a layout: what is chosen now, own changes included.
+    """[(buttons, names, how, what), …] in the order of the hand; without a layout: what is chosen now, own changes included.
     `ways` gets the name of each as in layouts.py, None where there is nothing to choose."""
     table = layouts.mouse(layout, freecad)
     ways = [] if ways is None else ways
@@ -65,10 +75,8 @@ def lines(layout=None, freecad=None, ways=None):
     ways += [None, "L"]
     more = [w for w, what in table.items() if w not in ("L", "R") and what != "none"]
     for way in sorted(more, key=lambda w: ORDER[gestures.split(w)[3]]) if layout is None and layouts.current().id == layouts.OWN else more:
-        mods, key, buttons, kind = gestures.split(way)
         ways.append(way)
-        side = {"X1": tr("arka"), "X2": tr("ön")}.get(buttons[0] if buttons else "")       # the picture is small
-        out.append(("".join(buttons) + ("W" if kind == WHEEL else ""), [*mods, *([key] if key else [])], f"{how(way)} · {side}" if side else how(way), table[way]))
+        out.append((*pieces(way), how(way), table[way]))
     if table["R"] != "ring" or layout is None and layouts.current().id == layouts.OWN:
         out.append(("R", [], tr("Sürükle"), table["R"]))
         ways.append("R")
@@ -78,9 +86,8 @@ def lines(layout=None, freecad=None, ways=None):
     return out
 
 
-def draw_mouse(p, x, y, h, active, line=None, fill=None, sides=False):
-    """A small mouse; the buttons in `active` ("M", "ML", "R", "X1", "W" for the wheel) are filled. The two at the side are only seen
-    where they are meant, or with `sides`."""
+def draw_mouse(p, x, y, h, active, line=None, fill=None):
+    """A small mouse; the buttons in `active` ("M", "ML", "R", "W" for the wheel) are filled."""
     w = h * .66
     body = QtGui.QPainterPath()
     body.addRoundedRect(QRectF(x, y, w, h), w / 2, w / 2)
@@ -88,15 +95,6 @@ def draw_mouse(p, x, y, h, active, line=None, fill=None, sides=False):
     p.setPen(Qt.PenStyle.NoPen)
     p.fillPath(body, T.fld)
     cut, fill = y + h * .44, fill or T.focus
-    small = h < 40
-    for b, at in (("X2", .24 if small else .47), ("X1", .58 if small else .65)):
-        if sides or "X1" in active or "X2" in active:
-            side = QRectF(x - 3.4, y + h * at, 6, h * .27) if small else QRectF(x - h * .035, y + h * at, h * .09, h * .15)
-            p.setBrush(fill if b in active else T.fld)
-            p.setPen(QtGui.QPen(fill if b in active else line or T.mu, 1 if small else 1.2))
-            p.drawRoundedRect(side, side.width() / 2, side.width() / 2)
-            p.setPen(Qt.PenStyle.NoPen)
-            p.fillPath(body, T.fld)
     for b, rect in (("L", QRectF(x, y, w / 2, cut - y)), ("R", QRectF(x + w / 2, y, w / 2, cut - y))):
         if b in active:
             q = QtGui.QPainterPath()
@@ -133,7 +131,7 @@ class Ways(QtWidgets.QWidget):
         self.lines = lines(layout, freecad, self.ways)
         self.setMinimumHeight(len(self.lines) * self.ROW)
         self.setMaximumHeight(len(self.lines) * self.ROW)
-        self.setAccessibleName("; ".join(f"{' + '.join(h + [button(b) if b in BUTTONS else b])} {way}: {label(w)[0]}" for b, h, way, w in self.lines))
+        self.setAccessibleName("; ".join(f"{' + '.join(h + ([button(b) if b in BUTTONS else b] if b else []))} {way}: {label(w)[0]}" for b, h, way, w in self.lines))
         self.updateGeometry()
         self.update()
 
@@ -181,7 +179,7 @@ class Ways(QtWidgets.QWidget):
         m.popup(self.mapToGlobal(QtCore.QPoint(self.width() - m.sizeHint().width(), (i + 1) * self.ROW)))
 
     def light(self, way):
-        """way = (buttons, held, what)"""
+        """way = (buttons, names, what)"""
         i = None
         if way is not None:
             b, held, what = way
@@ -199,12 +197,14 @@ class Ways(QtWidgets.QWidget):
             y = i * self.ROW
             if i == self.on or i == self.over:
                 rounded(p, QRectF(0, y + 1, self.width(), self.ROW - 2), 8, T.sel if i == self.on else T.hov)
-            draw_mouse(p, 9, y + 5, 20, b)
-            x = 33.0
+            x = 9.0
+            if b:
+                draw_mouse(p, x, y + 5, 20, b)
+                x += 24
             for k in held:
-                w = max(20, text_width(keys(k), 11, 500) + 12)
+                w = max(20, text_width(k, 11, 500) + 12)
                 rounded(p, QRectF(x, y + 6, w, 18), 5, T.fld, T.ln)
-                draw_text(p, QRectF(x, y + 6, w, 18), keys(k), T.mu, 11, 500, Qt.AlignmentFlag.AlignHCenter)
+                draw_text(p, QRectF(x, y + 6, w, 18), k, T.mu, 11, 500, Qt.AlignmentFlag.AlignHCenter)
                 x += w + 5
             name, icon = label(what)
             right = self.width() - 18
@@ -336,8 +336,7 @@ class TryIt(QtWidgets.QWidget):
             self.update()
 
     def _tell(self):
-        mods, key, buttons, kind = gestures.split(self.held)
-        self.used.emit(("".join(buttons) + ("W" if kind == WHEEL else ""), [*mods, *([key] if key else [])], self.what))
+        self.used.emit((*pieces(self.held), self.what))
 
     def mouseMoveEvent(self, e):
         d, self.last = e.position() - self.last, e.position()

@@ -245,7 +245,8 @@ Std_Paste | yapistir | Ctrl+V | Yapıştır | Panodakini ekler. | paste
 Std_Delete | cop | Del | Sil | Seçileni siler. | delete remove
 Std_SelectAll | cerceve | Ctrl+A | Hepsini seç | Her şeyi seçer. | select all
 Std_Refresh | yenile | F5 | Yeniden hesapla | Değişen adımları yeniden hesaplar. | compute recompute refresh
-y.move | tasi | | Taşı | Gövdeyi ok ve halkalarla taşır, döndürür. | move transform rotate
+y.move | tasi | | Taşı | Parçayı oklarla taşır. Aynı kartta döndürebilirsin de. | move transform rotate
+y.turn | cevir | | Parçayı döndür | Parçayı X, Y ya da Z ekseninde halkalarla döndürür. | rotate turn part transform
 y.visible | goz | | Göster ya da gizle | Seçilenin görünürlüğünü değiştirir. | show hide visibility
 y.views | kup | | Görünüşler | Önden, üstten, yandan: bakışı seçtiren küçük liste. | standard views orientation görünüş
 y.orbit | orbit | | Döndürme kipi | Sol tuşla sürükleyerek döndürür; bir daha basınca biter. | orbit rotate view

@@ -78,13 +78,13 @@ LAYOUTS = {x.id: x for x in (
     Layout("blender", "Blender", "Orta tuş döndürür, Shift ile kaydırır.", {"M": "orbit", "Shift+M": "pan", "Ctrl+M": "zoom", "Alt+M": "step"},
            both="Home=Std_ViewFitAll Num+.=Std_ViewFitSelection Num+1=Std_ViewFront Num+3=Std_ViewRight Num+7=Std_ViewTop Ctrl+Num+1=Std_ViewRear Ctrl+Num+3=Std_ViewLeft "
                 "Ctrl+Num+7=Std_ViewBottom Num+0=y.home Num+5=y.projection Z=y.look F3=search H=y.visible X=Std_Delete Tab=y.edit A=Std_SelectAll",
-           solid="E=y.extrude G=y.move R=y.move Ctrl+B=PartDesign_Fillet Ctrl+M=PartDesign_Mirrored Shift+A=y.shapes K=y.sketch I=Std_Measure",
+           solid="E=y.extrude G=y.move R=y.turn Ctrl+B=PartDesign_Fillet Ctrl+M=PartDesign_Mirrored Shift+A=y.shapes K=y.sketch I=Std_Measure",
            sketch="E=y.extrude L=y.line R=Sketcher_CreateRectangle C=Sketcher_CreateCircle D=Sketcher_Dimension T=Sketcher_Trimming O=Sketcher_Offset G=Sketcher_Translate P=Sketcher_Projection "
                   "I=Std_Measure", native="Gui::BlenderNavigationStyle"),
     Layout("sketchup", "SketchUp", "Orta tuş döndürür, Shift ile kaydırır.", {"M": "orbit", "Shift+M": "pan"},
            both="Shift+Z=Std_ViewFitAll O=y.orbit H=y.pan T=Std_Measure E=Std_Delete B=Std_SetAppearance P=y.extrude L=y.line R=Sketcher_CreateRectangle C=Sketcher_CreateCircle "
                 "A=Sketcher_Create3PointArc",
-           solid="M=y.move Q=y.move K=y.sketch V=y.visible F=PartDesign_Fillet", sketch="S=Sketcher_Scale M=Sketcher_Translate Q=Sketcher_Rotate F=Sketcher_Offset D=Sketcher_Dimension X=Sketcher_ToggleConstruction",
+           solid="M=y.move Q=y.turn K=y.sketch V=y.visible F=PartDesign_Fillet", sketch="S=Sketcher_Scale M=Sketcher_Translate Q=Sketcher_Rotate F=Sketcher_Offset D=Sketcher_Dimension X=Sketcher_ToggleConstruction",
            native="Gui::BlenderNavigationStyle"),
     Layout("tinkercad", "Tinkercad", "Sağ tuş döndürür, orta tuş kaydırır.", {"R": "orbit", "M": "pan", "Shift+R": "pan", "Ctrl+L": "orbit"},
            both="F=Std_ViewFitAll R=Std_Measure",
