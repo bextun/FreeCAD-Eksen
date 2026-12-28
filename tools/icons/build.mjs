@@ -22,7 +22,7 @@ for (const [n, f] of Object.entries(tools)) {
   if (/undefined|NaN/.test(svg)) throw Error('broken icon: ' + n);
   out.tools[n] = n in WIDE ? fit(svg, WIDE[n]) : svg;
 }
-writeFileSync(fileURLToPath(new URL('../../Eksen/freecad/eksen/data/icons.json', import.meta.url)), JSON.stringify(out));
+writeFileSync(fileURLToPath(new URL('../../freecad/eksen/data/icons.json', import.meta.url)), JSON.stringify(out));
 console.log(Object.keys(out.tools).length, 'tool icons,', Object.keys(out.lines).length, 'line icons');
 if (process.argv[2]) {
   const col = (svg, m) => svg.replace(/\{(\w+?)(\d?)\}/g, (_, k, i) => i === '' ? SEM[m][k] : SEM[m][k][+i]);

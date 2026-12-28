@@ -4,7 +4,7 @@ The best help is telling us what is in your way. Nobody has to write code for th
 
 **An idea or a fault?** Open an [issue](https://github.com/bextun/FreeCAD-Eksen/issues). For a question or a picture of what you made there are the [discussions](https://github.com/bextun/FreeCAD-Eksen/discussions). Say what you wanted to do, what happened instead, and add a picture if you can. The report of the program (menu, *Report*) helps as well.
 
-**A better word in your language?** The texts are in `Eksen/freecad/eksen/data/`: `en.json`, and one file for every other language in `languages/`. The key is the Turkish original.
+**A better word in your language?** The texts are in `freecad/eksen/data/`: `en.json`, and one file for every other language in `languages/`. The key is the Turkish original.
 
 ## Running it from the source
 
@@ -16,7 +16,7 @@ EKSEN_FREECAD=/path/to/freecad install/linux.sh      # or install/mac.sh
 
 For Windows, `install/windows/build.sh` makes the setup on Linux.
 
-`Eksen/` is an ordinary FreeCAD add-on. It changes nothing in FreeCAD itself; everything is done through its Python interface.
+`freecad/eksen/` is an ordinary FreeCAD add-on. It changes nothing in FreeCAD itself; everything is done through its Python interface.
 
 ## Before you send a change
 

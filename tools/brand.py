@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 import logo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BRAND, FONTS = os.path.join(ROOT, "Eksen", "freecad", "eksen", "brand"), os.path.join(ROOT, "Eksen", "freecad", "eksen", "fonts")
+BRAND, FONTS = os.path.join(ROOT, "freecad", "eksen", "brand"), os.path.join(ROOT, "freecad", "eksen", "fonts")
 CHROME = next(filter(None, map(shutil.which, ("google-chrome", "chromium", "chromium-browser", "chrome"))))
 FACES = "".join(f"@font-face{{font-family:Inter;font-weight:{w};src:url(file://{FONTS}/Inter-{n}.ttf)}}" for n, w in (("Regular", 400), ("Medium", 500), ("SemiBold", 600), ("Bold", 700)))
 

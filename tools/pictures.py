@@ -15,7 +15,7 @@ V = App.Vector
 def before():
     """FreeCAD as it comes, with its own look, about to give the last sketch its height."""
     import sample_part
-    with open(os.path.join(ROOT, "Eksen", "freecad", "eksen", "data", "en.json"), encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "freecad", "eksen", "data", "en.json"), encoding="utf-8") as f:
         texts = json.load(f)["texts"]
     mw = Gui.getMainWindow()
     mw.showMaximized()

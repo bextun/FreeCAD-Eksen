@@ -2,7 +2,7 @@
 
 language.py missing TS_FOLDER      lists every text without Turkish in FreeCAD's own .ts files -> tools/language/missing.json
 language_risky.py                  texts FreeCAD also compares in its code -> tools/language/keep.json; these stay English
-language.py build                  tools/language/tr.json -> Eksen/freecad/eksen/translations/Eksen_tr.qm
+language.py build                  tools/language/tr.json -> freecad/eksen/translations/Eksen_tr.qm
 
 FreeCAD loads the .qm like the language file of any add-on; its own files stay as they are."""
 import glob
@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HERE = os.path.join(ROOT, "tools", "language")
-OUT = os.path.join(ROOT, "Eksen", "freecad", "eksen", "translations", "Eksen_tr.qm")
+OUT = os.path.join(ROOT, "freecad", "eksen", "translations", "Eksen_tr.qm")
 
 
 def missing(folder):

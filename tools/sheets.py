@@ -1,7 +1,7 @@
 """Makes our drawing sheets (A4 and A3, landscape) with a plain title block, Turkish and English:  python3 tools/sheets.py"""
 import os
 
-OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Eksen", "freecad", "eksen", "data", "sheets")
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "freecad", "eksen", "data", "sheets")
 FONT = "osifont"
 
 

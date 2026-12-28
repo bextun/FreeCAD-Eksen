@@ -33,7 +33,7 @@ def run(name, freecad, python, out, light, seconds, screen=None):
         env["DISPLAY"] = screen
     env.pop("LD_LIBRARY_PATH", None)        # on GitHub's machines it points to another Python, whose parts do not fit FreeCAD's
     with open(os.path.join(folder, "out.txt"), "w", encoding="utf-8") as f:
-        subprocess.run([*python, "-I", os.path.join(ROOT, "Eksen", "freecad", "eksen", "profile.py"), home, "--light" if light else "--dark", "--known"], stdout=f, stderr=f, env=env, check=True)
+        subprocess.run([*python, "-I", os.path.join(ROOT, "freecad", "eksen", "profile.py"), home, "--light" if light else "--dark", "--known"], stdout=f, stderr=f, env=env, check=True)
         cfg = os.path.join(home, "user.cfg")        # the tests read Turkish texts
         tree = ET.parse(cfg)
         ET.SubElement(tree.find("./FCParamGroup/*[@Name='BaseApp']/*[@Name='Preferences']/*[@Name='General']"), "FCText", Name="Language").text = "Turkish"
@@ -52,7 +52,7 @@ def run(name, freecad, python, out, light, seconds, screen=None):
             log = f.read()
     except OSError:
         log = ""
-    good = "\nRESULT PASSED" in log
+    good = "\nRESULT PASSED" in log and "\nFAIL" not in log and "\nERROR" not in log        # there may have been two starts
     lines = [f"{'PASSED' if good else 'FAILED'}  {name}  ({log.count(chr(10) + 'ok ') + log.startswith('ok ')} checks, {time.time() - float(env['STARTED']):.0f} s)" + ("" if good else f"  [{code}]")]
     if not good:
         with open(os.path.join(folder, "out.txt"), encoding="utf-8", errors="replace") as f:

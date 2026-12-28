@@ -1,0 +1,2035 @@
+{
+"texts": {
+"1 bölge seçili": "領域を1つ選択",
+"1 gövde": "ボディ1個",
+"1 kenar": "エッジ1本",
+"1 yüz": "面1つ",
+"3 köşeden": "頂点3つ",
+"3B baskı": "3Dプリント",
+"3MF kaydet": "3MFで保存",
+"ABS": "ABS",
+"ALT": "下",
+"ANSI boru": "ANSIパイプ",
+"ARKA": "後",
+"ASA": "ASA",
+"Ad": "名前",
+"Ad harfle başlamalı; boşluk, işaret ve birim adı olmaz.": "名前は文字で始めてください。空白、記号、単位名は使えません。",
+"Adet": "個数",
+"Adsız": "無題",
+"Adım": "ピッチ",
+"Adım seç": "ピッチを選択",
+"Adım ve boy": "ピッチと高さ",
+"Adım ve tur": "ピッチと回転数",
+"Adın": "名前",
+"Aklında üç şey kalsın; gerisini ekranda görürsün.": "3つだけ覚えておけば大丈夫です。あとは画面に表示されます。",
+"Alt yarıçap": "下側の半径",
+"Alüminyum": "アルミニウム",
+"Alışık olduğun program": "使い慣れたソフト",
+"Ana görünüm": "ホームビュー",
+"Analiz": "解析",
+"Antet": "表題欄",
+"Ara": "検索",
+"Ara ve başlat": "検索して実行",
+"Aradığını yaz": "探したい内容を入力",
+"Aralık": "範囲",
+"Araç gövde": "工具ボディ",
+"Artık {} sürümündesin.": "バージョン{}をお使いです。",
+"Ayak": "ブラケット",
+"Ayar klasörü": "設定フォルダー",
+"Ayarlar": "設定",
+"Ayarlar alındı.": "設定をインポートしました。",
+"Ayarlar ilk hâline döndü.": "設定を初期状態に戻しました。",
+"Ayarlarda ara": "設定を検索",
+"Ayarları dışa aktar": "設定をエクスポート",
+"Ayarları içe aktar": "設定をインポート",
+"Ayarların": "設定",
+"Ayarların kaydedildi: {}": "設定を保存しました: {}",
+"Ayna": "ミラー",
+"Ayna düzlemi": "ミラー平面",
+"Aynı düzlemdeki yüzleri birleştir": "同一平面上の面を結合",
+"Ayrı duran parçalar tek gövdede olabilsin": "1つのボディに離れた部品を許可",
+"Ayrıca": "また",
+"Ayrıntı": "詳細",
+"Aç": "開く",
+"Açtığın ve kaydettiğin dosyalar burada resimleriyle sıralanır.": "開いて保存したファイルが、画像と一緒にここに表示されます。",
+"Açı": "角度",
+"Açık": "ライト",
+"Açık kalacak yüze tıkla": "開いたままにする面をクリック",
+"Açık tasarımda ve yenilerinde geçerli olur. Kutulara her zaman başka birimle de yazabilirsin: 1 in, 2 cm gibi.": "現在のデザインと新しいデザインに適用されます。入力欄には1 inや2 cmなど別の単位も入力できます。",
+"Açık ya da koyu tema": "ライトまたはダークテーマ",
+"Açık yüzler": "開いた面",
+"Ağ": "メッシュ",
+"Ağaçta ara": "ツリーを検索",
+"Ağırlık": "重量",
+"Aşağıdaki adımlardan birine çift tıkla ve ölçüsünü değiştir.": "下のステップをダブルクリックしてサイズを変更します。",
+"BSF Whitworth": "BSF Whitworth",
+"BSW Whitworth": "BSW Whitworth",
+"Bakılıyor …": "確認中…",
+"Bakır": "銅",
+"Bakış": "投影",
+"Bakış açısı değişmez; bütün model ekrana sığar.": "角度はそのままで、モデル全体が画面に収まります。",
+"Balonu koymak istediğin yere tıkla.": "バルーンを置く位置をクリックします。",
+"Bambu, PrusaSlicer": "Bambu、PrusaSlicer",
+"Baskı denetimi": "印刷チェック",
+"Basılı tut": "押したまま",
+"Bağlamak için montajda en az iki parça gerekir.": "ジョイントを追加するには、アセンブリに部品が2つ以上必要です。",
+"Bağlantı": "ジョイント",
+"Bağlantı ayağı": "ベアリングブラケット",
+"Bağlantılar": "ジョイント",
+"Baş derinliği": "頭部の深さ",
+"Baş çapı": "頭部の直径",
+"Başa dön": "先頭へ",
+"Başa dönsün": "ループを閉じる",
+"Başka bilgisayara taşı ya da birine ver. Adın, dosyaların ve klasörlerin içinde olmaz.": "別のパソコンに持っていったり、誰かに渡したりできます。名前、ファイル、フォルダーは含まれません。",
+"Başka bir tuşa basarsan o sayılır": "別のキーまたはボタンを押すと置き換わります",
+"Başka yüze taşı": "スケッチを再アタッチ",
+"Başkası": "もう1つ",
+"Başlangıç düzlemleri": "原点平面",
+"Başlangıç düzlemlerini göster": "原点平面を表示",
+"Başlangıç noktası": "原点",
+"Başvuru": "参照",
+"Başı": "頭部",
+"Bilgisayarım gibi": "パソコンと同じ",
+"Bir daire çizince sıradakini çizmeye devam edersin.": "円を1つ描いたら、次の円を続けて描きます。",
+"Bir daireye tıkla, sonra yeniden bas.": "円をクリックし、もう一度押します。",
+"Bir düzlem seç ve çizmeye başla.": "平面を選び、スケッチを始めます。",
+"Bir gövde seçince altta ağırlığı da yazar.": "ボディを選ぶと、重量が下に表示されます。",
+"Bir kılavuz çizgisine tıkla, sonra yeniden bas.": "引出線をクリックし、もう一度押します。",
+"Bir satıra tıkla: tuşunu ya da işini değiştir. Çöp kutusu kaldırır.": "行をクリックすると、ボタンや動作を変更できます。ゴミ箱で削除できます。",
+"Bir sonraki açılışta böyle olacak. Şimdi istersen programı kapatıp yeniden aç.": "次回の起動から反映されます。今すぐ反映するには、プログラムを閉じてもう一度開いてください。",
+"Bir tek düz yüz seç.": "平面を1つだけ選択します。",
+"Bir ya da birkaç daireye tıkla, sonra yeniden bas.": "円を1つ以上クリックし、もう一度押します。",
+"Bir yaya tıkla, sonra yeniden bas.": "円弧をクリックし、もう一度押します。",
+"Bir yüzden": "面から",
+"Bir yüze ya da iki çizgiye tıkla, sonra yeniden bas.": "面または線を2本クリックし、もう一度押します。",
+"Bir yüze, kenara ya da köşeye tıkla: oradan bakar. Sürükle: model döner.": "面、エッジ、頂点をクリックするとそこから見ます。ドラッグするとモデルが回転します。",
+"Bir yüzü DXF ya da SVG olarak al.": "面をDXFまたはSVGに書き出します。",
+"Bir çap ölçüsüne tıkla, sonra yeniden bas.": "直径寸法をクリックし、もう一度押します。",
+"Biraz ondan, biraz bundan.": "あれこれ少しずつ。",
+"Birbirini tutmayan ölçü ya da kısıt var. Son ekleneni sil.": "寸法または拘束が競合しています。最後の項目を削除してください。",
+"Birden çoksa sor": "複数ある場合は確認",
+"Birim": "単位",
+"Birleşik dizi": "マルチ変換",
+"Birleştir": "結合",
+"Birleştirilecek gövdeye tıkla": "結合するボディをクリック",
+"Birleştirmek için en az iki gövde gerekir. “Uzat” kartında “Yeni gövde” ile ikinciyi yapabilirsin.": "結合にはボディが2つ以上必要です。「押し出し」カードで「新しいボディ」を選ぶと2つ目を作れます。",
+"Birlikte kalacak parçaları Ctrl ile seç, sonra yeniden bas.": "Ctrlを押しながら一緒にする部品を選び、もう一度押します。",
+"Bitir": "完了",
+"Biçim": "スタイル",
+"Blender": "Blender",
+"Blender gibi": "Blender風",
+"Boy": "高さ",
+"Boy ve tur": "高さと回転数",
+"Boy, tur, büyüme": "高さ、回転数、増加量",
+"Boş başla": "空のデザインから始める",
+"Boş bir tasarım açar.": "空のデザインを開きます。",
+"Boş bir çizim yüzeyi: parçada düz yüz olmayan bir yere eskiz çizmek için.": "部品に平面がない場所へスケッチを描くための空の面です。",
+"Boş eskiz. Bir çizim aracı seçip düzleme tıkla.": "空のスケッチです。描画ツールを選び、平面をクリックしてください。",
+"Boşluk": "空白部分",
+"Boşlukta sol tuş döndürür, sağ tuş kaydırır.": "何もない場所では左ボタンで回転、右ボタンでパンします。",
+"Boşlukta sol tuşla sürükleyince": "空白で左ドラッグ",
+"Boşlukta sürükle": "空白でドラッグ",
+"Boşluğu sol tuşla tutup sürükle, model döner.": "空白部分を左ボタンでドラッグするとモデルが回転します。",
+"Bu FreeCAD, Eksen'in denendiği sürümden yeni.": "このFreeCADは、Eksenのテストに使われたバージョンより新しいです。",
+"Bu adım bir yüzden yapıldı; bölge seçilemez.": "このフィーチャーは面から作られているため、領域を選択できません。",
+"Bu adım hesaplanamadı. Çift tıkla, düzelt.": "フィーチャーを計算できませんでした。ダブルクリックして修正してください。",
+"Bu adıma dön": "ここまでロールバック",
+"Bu araç için önce uygun bir şey seç.": "先にこのツールで使うものを選択してください。",
+"Bu araç seçtiğin şeyle çalışmıyor.": "このツールは選択したものには使えません。",
+"Bu bilgisayarda bulunanlar.": "このパソコンで見つかったもの。",
+"Bu bilgisayarda dilimleyici bulamadım.": "このパソコンにスライサーが見つかりません。",
+"Bu dosya açılamadı.": "ファイルを開けませんでした。",
+"Bu dosyada Eksen ayarı yok.": "このファイルにはEksenの設定がありません。",
+"Bu duvar kalınlığı parçaya sığmıyor. İncelt ya da başka yüz seç.": "この肉厚は部品に合いません。薄くするか、別の面を選んでください。",
+"Bu eksenle döndürülemedi. Eksen, eskizin içinden geçmemeli.": "この軸では回転できません。軸がスケッチを通らないようにしてください。",
+"Bu gövdeler birleştirilemedi. Birbirine değiyorlar mı, bak.": "ボディを結合できませんでした。接触しているか確認してください。",
+"Bu komut bulunamadı.": "コマンドが見つかりません。",
+"Bu komut şu an yüklenemedi.": "コマンドを読み込めませんでした。",
+"Bu programın fare ayarını değiştirdin.": "このプログラムのマウス設定を変更しました。",
+"Bu seçimle düzlem kurulamadı. Başka bir yüz seç.": "この選択から平面を作れません。別の面を選んでください。",
+"Bu sürümde": "このバージョンでは",
+"Bu tezgâh açılamadı.": "このワークベンチを開けませんでした。",
+"Bu tuş ölçü yazmak için gerekli. Başka bir tuş dene.": "このキーは寸法入力に使います。別のキーを試してください。",
+"Bu yarıçap seçilen kenarlara sığmıyor. Küçült ya da bir kenarı çıkar.": "この半径は選択したエッジに合いません。小さくするか、エッジを外してください。",
+"Bu yol boyunca süpürülemedi. Yol, kesitin düzleminden başlamalı; keskin dönüşler sorun çıkarabilir.": "このパスに沿ってスイープできません。パスは断面平面から始めてください。急な曲がりも問題になります。",
+"Bu yüz düz değil. Düz bir yüze ya da bir kenara tıkla.": "この面は平面ではありません。平面かエッジをクリックしてください。",
+"Bu yüzden şimdi normal FreeCAD açıldı. Eksen yeniden denensin mi?": "これが通常のFreeCADです。Eksenをもう一度試しますか？",
+"Bu yüzün çizgileri okunamadı.": "この面の輪郭を読み取れませんでした。",
+"Bu ölçüyle hesaplanamadı. Değeri küçültmeyi ya da seçimi değiştirmeyi dene.": "この寸法では計算できません。値を小さくするか、選択を変えてください。",
+"Bu ölçüyle uzatılamadı.": "この寸法では押し出せませんでした。",
+"Bu üç noktadan düzlem geçmiyor. Aynı çizgide olmayan üç köşeye tıkla.": "この3点を通る平面は作れません。同一直線上にない頂点を3つクリックしてください。",
+"Bundan sonra normal çizgi çizilir.": "これから描く線は通常の線です。",
+"Bundan sonra yardımcı çizgi çizilir.": "これから描く線は構築線です。",
+"Bundan sonra ölçüler yalnız gösterir, çizimi değiştirmez.": "これからの寸法は値だけを表示し、スケッチを駆動しません。",
+"Bundan sonra ölçüler çizimi belirler.": "これからの寸法はスケッチを駆動します。",
+"Bunları atla": "スキップ",
+"Bunu anlayamadım: {}": "理解できませんでした：{}",
+"Bunun için önce bir gövde gerekir.": "先にボディを作成してください。",
+"Burada farenle dene": "ここでマウスを使って試せます",
+"Burada olmayan her şey orada durur.": "ここにないものは、あちらにあります。",
+"Buradan sonrası beklemede": "ここから後のフィーチャーは保留中",
+"Bölgelere tıkla: seçilir ya da bırakılır": "領域をクリックして選択または解除",
+"Bölümler": "断面",
+"Bütün adımları gösterir.": "すべてのフィーチャーを表示します。",
+"Bütün ayarların tek dosyada": "すべての設定を1つのファイルに",
+"Bütün eskizleri gizle": "すべてのスケッチを非表示",
+"Bütün gövde": "ボディ全体",
+"Bütün gövdeleri göster": "すべてのボディを表示",
+"Bütün kenarlar": "すべてのエッジ",
+"Bütün tuşlar ilk hâline döndü.": "すべてのキーを初期状態に戻しました。",
+"Büyüme": "増加量",
+"Büyütülecek görünümü seç, sonra yeniden bas.": "拡大するビューを選び、もう一度押します。",
+"Ctrl ile iki gövdeye tıkla, sonra yeniden bas.": "Ctrlを押しながら2つのボディをクリックし、もう一度押します。",
+"Ctrl ile iki kenara tıkla, sonra yeniden bas.": "Ctrlを押しながら2つのエッジをクリックし、もう一度押します。",
+"Ctrl ile iki çizgi seç, sonra yeniden bas.": "Ctrlを押しながら2本の線を選び、もう一度押します。",
+"Daire": "円",
+"Dairesel dizi": "円形パターン",
+"Dar": "狭い",
+"Delik": "穴",
+"Delik açmak için önce bir gövde gerekir.": "穴を作るには先にボディを作成してください。",
+"Delik açılamadı. Eskizde daire ya da nokta var mı, parçanın üstüne geliyor mu, bak.": "穴を作成できませんでした。スケッチに円または点があり、部品上にあるか確認してください。",
+"Delik eskizi": "穴のスケッチ",
+"Delik yeri": "穴の位置",
+"Deliği sürükle ya da yeni yerine tıkla": "穴をドラッグするか、新しい位置をクリックしてください。",
+"Deliğin yerine tıkla: düz bir yüzün üstünde": "平面上で穴の位置をクリック",
+"Denemek için bir küp": "試すための立方体",
+"Denetle": "チェック",
+"Denetlenecek gövdeye tıkla, sonra yeniden bas.": "確認するボディをクリックし、もう一度押します。",
+"Dengeli": "バランス",
+"Derinlik": "深さ",
+"Destek gerekmiyor": "サポート不要",
+"Destek isteyebilir": "サポートが必要な場合があります",
+"Devam": "続行",
+"Devre dışı bırak": "無効にする",
+"Değer": "値",
+"Değişen yeri saydam göster": "変更箇所を半透明でプレビュー",
+"Değişken": "変数",
+"Değişkeni sil": "変数を削除",
+"Değişkenler": "変数",
+"Değiştir": "変更",
+"Dil": "言語",
+"Dil, programı kapatıp açınca değişir.": "言語は次回の起動時に変わります。",
+"Dilimleyici": "スライサー",
+"Dilimleyici yanlış anlayabilir.": "スライサーが正しく読み取れない場合があります。",
+"Dilimleyicide aç": "スライサーで開く",
+"Dizi": "パターン",
+"Diğer": "その他",
+"Diğer seçenekler": "その他のオプション",
+"Dişli olsun": "ねじ山あり",
+"Dokunmatik yüzey": "タッチパッド",
+"Dokunmatik yüzeyde iki parmakla kaydır": "タッチパッドを2本指でパン",
+"Doldurulacak yüze tıkla, sonra yeniden bas.": "塗りつぶす面をクリックし、もう一度押します。",
+"Dosya": "ファイル",
+"Dosya aç": "ファイルを開く",
+"Dosya işleri ve FreeCAD'in bütün menüleri.": "ファイル操作とFreeCADのすべてのメニュー。",
+"Dosya ve görünüm": "ファイルとビュー",
+"Dosya yazılamadı. Başka bir klasör dene.": "ファイルに書き込めませんでした。別のフォルダーを試してください。",
+"Dosya yazılamadı: {}": "ファイルに書き込めませんでした: {}",
+"Dosyanın içindeki bilgiler": "ファイル内の情報",
+"Durulacak yüze tıkla": "終端の面をクリック",
+"Duvar": "壁",
+"Döküm demir": "鋳鉄",
+"Dön": "切り替える",
+"Döndür": "回転",
+"Döndürerek kes": "回転カット",
+"Döndürme merkezi": "回転中心",
+"Döndürme önde, takım yolu yanında.": "回転が先で、ツールパスが横に並びます。",
+"Döndür|bakış": "回転",
+"Döndür|parça": "回転",
+"Düz": "平面",
+"Düz bakışa geç": "次の正投影ビュー",
+"Düz bir yüz seç.": "平面を選択してください。",
+"Düz yüzeylerle": "平面を使用",
+"Düzenle": "編集",
+"Düzlem": "平面",
+"Düzlem hazır. Şimdi üstüne çizebilirsin.": "平面ができました。ここにスケッチを描けます。",
+"Düzleme dik bak": "平面に垂直に見る",
+"Düzlemin başlayacağı yüze tıkla. Kenara tıklarsan ona dik durur.": "平面の始点となる面をクリックしてください。エッジをクリックすると、そこに垂直になります。",
+"Dışa aktar": "エクスポート",
+"Dışa doğru": "外向き",
+"Ekle": "追加",
+"Eklenti yöneticisini aç": "Addon Managerを開く",
+"Eklentiler": "アドオン",
+"Ekranın ortası": "画面の中央",
+"Eksen": "軸",
+"Eksen ayarları": "Eksen設定",
+"Eksen geçen sefer açılırken FreeCAD kapandı.": "前回Eksenの起動中に、FreeCADが予期せず終了しました。",
+"Eksen {tested} ile denendi, bu {now}. Yine de açılsın mı?": "Eksenは{tested}でテスト済みです。現在のバージョンは{now}です。それでも開きますか？",
+"Eksen'in ayarları": "Eksenの設定",
+"Eksen'in ayarları ilk hâline dönsün mü?": "Eksenの設定をすべて初期状態に戻しますか？",
+"Elipsoid": "楕円体",
+"En": "幅",
+"En ince yer {}": "最も薄い部分は{}です",
+"En yeni sürüm sende.": "最新バージョンを使用しています。",
+"En çok gerekenler imlecin çevresinde açılır; istediğine doğru kaydırıp bırak.": "必要なツールがポインターの周りに開きます。使いたいツールまで移動して離してください。",
+"Eski ayarların geri geldi.": "以前の設定に戻しました。",
+"Eski sürümler": "旧バージョン",
+"Eskiz": "スケッチ",
+"Eskiz hazır.": "スケッチができました。",
+"Eskiz içinde": "スケッチ内",
+"Eskiz seç": "スケッチを選択",
+"Eskiz yalnız düz bir yüze çizilir. Başka bir yüz seç.": "スケッチは平面にしか描けません。別の面を選んでください。",
+"Eskiz çiz": "スケッチを描く",
+"Eskizde": "スケッチ内",
+"Eskizde kapalı bir alan bulunamadı. Çizgilerin uçları birleşiyor mu, bak.": "スケッチに閉じた領域がありません。線の端点がつながっているか確認してください。",
+"Eskizdeki ve teknik resimdeki ölçüler için.": "スケッチと図面の寸法用。",
+"Eskize dik": "スケッチに垂直",
+"Eskizi aç": "スケッチを開く",
+"Eskizi bitir": "スケッチを完了",
+"Eskizin dik ekseni": "スケッチの垂直軸",
+"Eskizin düzlemini seç: renkli bir düzleme ya da modelin düz bir yüzüne tıkla": "スケッチ平面を選択：色付きの平面かモデルの平面をクリック",
+"Eskizin yatay ekseni": "スケッチの水平軸",
+"Eskizler": "スケッチ",
+"Eskizleri göster ya da gizle": "スケッチを表示または非表示",
+"Etkin gövde yap": "アクティブボディにする",
+"Eğilecek yüzlere tıkla": "ドラフトする面をクリック",
+"Eğim": "ドラフト",
+"Eğim açısı": "ドラフト角度",
+"Eğimin başlayacağı düzleme tıkla": "ドラフトの始点となる平面をクリック",
+"Eşit": "等しい",
+"Fare": "マウス",
+"Fare ayarı sıfırlandı.": "マウスの設定が元の状態に戻りました。",
+"Fare düzeni": "マウス操作",
+"Fare ve dokunmatik yüzey": "マウスとタッチパッド",
+"Fare ve tuşlar FreeCAD'deki gibi.": "マウス操作とキーはFreeCADと同じです。",
+"Fare {}": "マウス{}",
+"Fare, tekerlek ve kısayollar birlikte değişir. Sağdaki küpte hemen deneyebilirsin.": "マウス、ホイール、ショートカットが一緒に切り替わります。すぐに立方体で試せます。",
+"Fare, tekerlek ve kısayollar birlikte değişir. Seçince hemen geçerli olur.": "選ぶとマウス、ホイール、ショートカットが一緒に切り替わります。",
+"Farenin ayarı yine {} gibi olur.": "マウスの動作が再び{}と同じになります。",
+"Fareyi oynat": "マウスを動かす",
+"Fazla kısıtı kendiliğinden sil": "冗長な拘束を自動で削除",
+"Firma": "会社",
+"FreeCAD": "FreeCAD",
+"FreeCAD Eksen açılsın mı?": "FreeCAD Eksenを開きますか？",
+"FreeCAD Eksen'e hoş geldin": "FreeCAD Eksenへようこそ",
+"FreeCAD kendi görünümüyle açılır, kendi ayarlarıyla. Görünüm menüsünden Eksen'e dönersin.": "FreeCADは本来の見た目と設定で開きます。表示メニューからEksenに戻れます。",
+"FreeCAD menüleri": "FreeCADメニュー",
+"FreeCAD menüsü": "FreeCADメニュー",
+"FreeCAD tasarımı aç.": "FreeCADのデザインを開きます。",
+"FreeCAD {} ile çalışıyor.": "FreeCAD {}に対応しています。",
+"FreeCAD {} çıktı. Eksen ile denenip hazır olunca buradan birlikte gelecek.": "FreeCAD {}が公開されました。Eksenとの動作確認後、ここから一緒に入手できます。",
+"FreeCAD {} çıktı. Eksen'in ona uyan sürümü çıkana kadar bu FreeCAD'de kalman iyi olur.": "FreeCAD {}が公開されました。対応するEksenが出るまで、このFreeCADを使い続けるのがおすすめです。",
+"FreeCAD'de hangisini kullanıyorsan onu seç.": "FreeCADで使っているものを選んでください。",
+"FreeCAD'in ayarlarında ara": "FreeCADの設定を検索",
+"FreeCAD'in bütün ayarları": "FreeCADの全設定",
+"FreeCAD'in fare biçimi": "FreeCADのマウス操作",
+"Fusion": "Fusion",
+"Fusion gibi": "Fusion風",
+"Gelişmiş": "詳細設定",
+"Genel": "一般",
+"Geniş": "広い",
+"Geniş olunca kenara yaklaşman yeter, çok küçük yüzleri seçmek zorlaşır.": "広い: エッジに近づくだけで選択できますが、とても小さな面は選びにくくなります。",
+"Genişlik, derinlik, yükseklik.": "幅、奥行き、高さ。",
+"Geri": "戻る",
+"Geri al": "元に戻す",
+"Geri alınabilen adım": "取り消し回数",
+"Geçiş": "ロフト",
+"Geçiş için farklı düzlemlerde en az iki kapalı eskiz gerekir.": "ロフトには、異なる平面上にある閉じたスケッチが2つ以上必要です。",
+"Geçiş kurulamadı. Eskizler birbirine paralel ve sıralı mı, bak.": "ロフトを作成できませんでした。スケッチが平行で、順番どおりか確認してください。",
+"Geçişin gideceği eskizlere sırayla tıkla": "ロフトの順番にスケッチをクリック",
+"Geçişle kes": "ロフトカット",
+"GitHub'a soruluyor …": "GitHubに問い合わせ中…",
+"GitHub'a ulaşılamadı. İnternet bağlantısı var mı?": "GitHubに接続できません。インターネットに接続していますか？",
+"GitHub'da oku": "GitHubで読む",
+"GitHub'dan beklenmedik bir yanıt geldi.": "GitHubから予期しない応答がありました。",
+"Gizle": "非表示",
+"Gizli kenarlar silinmiş": "隠線を除去",
+"Grup": "グループ",
+"Gönder": "送信",
+"Görünüm": "ビュー",
+"Görünüm biçimi": "表示スタイル",
+"Görünüm küpü": "ビューキューブ",
+"Görünüm, alışkanlık ve amaç: üç kısa seçim.": "見た目、操作の好み、用途を3つ選びます。",
+"Görünüşler": "ビュー",
+"Görünüşler hazır, ölçek {}. Ölçü için bir çizgiye tıkla, D'ye bas.": "ビューを縮尺{}で作成しました。寸法を付ける線をクリックし、Dを押します。",
+"Göster": "表示",
+"Gösterme": "表示しない",
+"Gövde": "ボディ",
+"Gövde seç": "ボディを選択",
+"Gövde ve kenarlar": "ボディとエッジ",
+"Gövdeler": "ボディ",
+"Gövdeye çevir": "ボディに変換",
+"Güncelle": "更新",
+"Güncelleme": "更新",
+"Güncelleme olmadı, önceki sürümle devam ediyorsun.": "更新できませんでした。現在のバージョンで続けます。",
+"Günde bir kez GitHub'a sorar. Senden ya da tasarımlarından hiçbir şey göndermez.": "1日に1回GitHubを確認します。あなたやデザインの情報は送信されません。",
+"Güvende kalsın": "安全に保存",
+"Halka": "トーラス",
+"Halka menü": "リングメニュー",
+"Halka yarıçapı": "リングの半径",
+"Halkanın altındaki uzun liste ne zaman açılsın.": "リングの下にある長いリストを開くタイミング。",
+"Halkayı çek, parça o eksende döner.": "リングをドラッグして、パーツをその軸の周りに回転します。",
+"Ham parça": "素材",
+"Hangi programa alışıksın?": "使い慣れたソフトはどれですか？",
+"Hangi tuş olsun?": "どのボタン？",
+"Hangi tuş olursa olsun": "任意のマウスボタンまたはキー",
+"Hangisiyle açılsın?": "どのソフトで開きますか？",
+"Hareket için montajda önce en az bir bağlantı kurulur.": "動作させるには、アセンブリにジョイントが1つ以上必要です。",
+"Havşa açısı": "皿もみ角度",
+"Havşa başlı": "皿もみ",
+"Hazır değerler": "設定シート",
+"Hazırla": "準備",
+"Hazırlanıyor …": "準備中…",
+"Hazırlanıyor … %{}. Bu sırada çalışmaya devam edebilirsin.": "準備中…{}%。この間も作業を続けられます。",
+"Hazırlık": "設定",
+"Hazırsın": "準備完了",
+"Henüz yayımlanmış bir sürüm yok.": "まだバージョンは公開されていません。",
+"Hep açık dursun": "常に開く",
+"Hepsini gizle": "すべて非表示",
+"Hepsini göster": "すべて表示",
+"Hepsini ilk hâline getir": "すべてリセット",
+"Hepsini sıfırla": "すべてリセット",
+"Her kayıtta bir önceki dosya .FCBak olarak yanında kalır.": "保存するたびに、前のファイルを .FCBak として隣に残します。",
+"Her şey": "すべて",
+"Hiçbir şey": "何もしない",
+"Hızlı": "高速",
+"ISO lastik supabı": "ISOタイヤバルブ",
+"ISO/BSP boru": "ISO/BSPパイプ",
+"Inventor": "Inventor",
+"Izgaraya yapış": "グリッドにスナップ",
+"Izgarayı göster": "グリッドを表示",
+"KDE şu tuşu başka bir işe ayırmış, program onu göremez: {}. Geri almak için KDE'nin Sistem Ayarları, Fare sayfasına bak.": "KDE ではこのボタンが別の用途に使われるため、プログラムから認識できません：{}。使えるようにするには、KDE システム設定の「マウス」を確認してください。",
+"Kabuk": "シェル",
+"Kaburga": "リブ",
+"Kaburga eskizi": "リブのスケッチ",
+"Kademeli": "段付き",
+"Kaldır": "削除",
+"Kalıbın açılacağı yöndeki kenara tıkla": "型が開く方向のエッジをクリック",
+"Kalınlık yarıçapı": "チューブ半径",
+"Kama": "くさび",
+"Kapalı": "オフ",
+"Kapalı bir eskize tıkla, sonra yeniden bas.": "閉じたスケッチをクリックし、もう一度押します。",
+"Kapalı bir yüzeye tıkla, sonra yeniden bas.": "閉じたサーフェスをクリックし、もう一度押します。",
+"Kapalı, sağlam katı": "閉じている正常なソリッド",
+"Kapat": "閉じる",
+"Kapatınca üst bar incelir. Üzerine gelince adı yine görünür.": "名前がないと、ツールバーが細くなります。アイコンにカーソルを合わせると、名前は引き続き表示されます。",
+"Karşılama ekranı": "ウェルカム画面",
+"Karşılıklı iki yüze tıkla, düzlem tam ortasına gelir": "向かい合う2つの面をクリックすると、中央に平面ができます",
+"Katı": "ソリッド",
+"Katıda açık ya da bozuk yer var": "ソリッドのどこかが開いているか、壊れています",
+"Kaydet": "保存",
+"Kaydır": "パン",
+"Kenar": "エッジ",
+"Kenar sayısı": "辺の数",
+"Kenar seç": "エッジを選択",
+"Kenar yumuşatma": "エッジのスムージング",
+"Kenara uzaklık": "辺まで",
+"Kenarlar": "エッジ",
+"Kenarlar, tel kafes, perspektif, göster ve gizle.": "エッジ、ワイヤーフレーム、透視、表示、非表示。",
+"Kenarı yakalama mesafesi": "エッジの選択範囲",
+"Kendi FreeCAD'in yerinde duruyor: sol üstteki ≡ menüsünden tek tıkla dönersin, ayarların da aynen geri gelir.": "自分のFreeCADはそのまま残っています。左上の≡メニューから1回のクリックで、設定もそのままの状態で戻れます。",
+"Kendi ayarım": "自分の設定",
+"Kendi sekmesi olanlar": "すでにタブにあります",
+"Kendi ölçüm": "任意のサイズ",
+"Kendi ölçüm …": "任意のサイズ…",
+"Kendiliğinden": "自動",
+"Kes": "カット",
+"Kesilecek görünümü seç, sonra yeniden bas.": "カットするビューを選び、もう一度押します。",
+"Kesit": "断面",
+"Kesiti kaldır": "断面を解除",
+"Kesitin yeri": "断面の位置",
+"Keskin": "鋭角",
+"Kesmek için önce bir gövde gerekir.": "カットするには先にボディを作成してください。",
+"Klasik ağaç ve özellikler": "従来のツリー",
+"Klasik pencereler": "従来のパネル",
+"Klasörü aç": "フォルダーを開く",
+"Klavye tuşu": "キーボードキー",
+"Komut ara": "コマンドを検索",
+"Komut ya da parça ara": "コマンドまたは部品を検索",
+"Komut ya da tuş ara": "コマンドまたはキーを検索",
+"Komut, parça ya da değişken yaz": "コマンド、部品、変数を入力",
+"Koni": "円すい",
+"Koni açısı": "円すい角度",
+"Kontrplak": "合板",
+"Koordinat takımı": "座標系",
+"Kopyalanacak gövdeye tıkla, sonra yeniden bas.": "コピーするボディをクリックし、もう一度押します。",
+"Koyu": "ダーク",
+"Kulak": "ラグ",
+"Kulak eskizi": "ラグのスケッチ",
+"Kurtarma kopyası": "復旧コピー",
+"Kurucu başlatılamadı.": "インストーラーを起動できませんでした。",
+"Kutu": "直方体",
+"Kutulara her zaman başka birimle de yazabilirsin.": "入力欄にはいつでも別の単位を入力できます。",
+"Kutuyla seç": "範囲選択",
+"Köşe seç": "頂点を選択",
+"Köşeler": "頂点",
+"Küre": "球",
+"Kütle": "質量",
+"Kılavuz çekilecek": "タップ穴",
+"Kırmızı yerler {} altında": "赤色は{}未満です。",
+"Kırılacak görünüme tıkla, sonra yeniden bas.": "切断するビューをクリックし、もう一度押します。",
+"Kısa": "狭い",
+"Kısa görünüm": "簡易表示",
+"Kısa yol: {}.": "より速く：{}。",
+"Kısayollar": "ショートカット",
+"Kısıt aracı açık kalsın": "拘束ツールを開いたままにする",
+"Kısıtla": "拘束",
+"Lazer": "レーザー",
+"Lazer ve sac": "レーザーと板金",
+"Listede duran son dosya sayısı": "最近使ったファイルの表示数",
+"Listeyi düzenle…": "このリストを編集…",
+"MDF": "MDF",
+"Makine ve ürün": "機械と製品",
+"Makrolar": "マクロ",
+"Malzeme": "材料",
+"Malzemesi seçilecek gövdeye tıkla, sonra yeniden bas.": "材料を割り当てるボディをクリックし、もう一度押します。",
+"Mavi çizgiler hâlâ serbest: sürükleyebilir ya da ölçü (D) verebilirsin.": "青い線はまだ動かせます。ドラッグするか、寸法 (D) を追加してください。",
+"Menü": "メニュー",
+"Mesafe": "距離",
+"Mesh": "メッシュ",
+"Metre": "メートル",
+"Metrik (M)": "メートル法 (M)",
+"Metrik ince": "精密メートル法",
+"Mevcut parçayla": "既存の部品と",
+"Milimetre": "ミリメートル",
+"Milimetre, CNC için mm/dk": "ミリメートル、CNCはmm/min",
+"Mimari": "建築",
+"Model": "モデル",
+"Model görünümü": "モデルビュー",
+"Modelden seç…": "モデルから選択…",
+"Modeli köşeden bakışa çevirir ve ekrana sığdırır.": "モデルをアイソメトリックビューにして、画面に収めます。",
+"Modelin altında ölçüye göre sıklaşan çizgiler.": "モデル下に縮尺に合わせた線を表示します。",
+"Modelin ortası": "モデルの中央",
+"Modelin yanında ölçü kutusu": "モデル横の寸法入力欄",
+"Modelin üstünde sol tuş her zaman seçer.": "モデル上では左ボタンで常に選択します。",
+"Modelin üstündeki oklar": "モデル上の矢印",
+"Modelleme": "モデリング",
+"Montaj": "アセンブリ",
+"Montaj hazır. Şimdi parçaları getir.": "アセンブリができました。部品を追加してください。",
+"Montajda henüz parça yok.": "アセンブリに部品はまだありません。",
+"Ne": "何を",
+"Ne geldiğini gör, tek tıkla geç.": "追加された内容を確認し、クリック1回で切り替えられます。",
+"Ne için": "用途",
+"Ne tasarlıyoruz?": "何を設計しますか？",
+"Ne yapsın?": "どんな動作にしますか？",
+"Ne yapıyorsun?": "何を作りますか？",
+"Nereden": "始点",
+"Nereye kadar": "終点",
+"Nokta": "点",
+"Normal": "法線",
+"Normal FreeCAD": "通常のFreeCAD",
+"Normal FreeCAD'e dönülsün mü?": "通常のFreeCADに切り替えますか？",
+"Not": "注記",
+"Numara verilecek görünümü seç, sonra yeniden bas.": "番号を付けるビューをクリックし、もう一度押します。",
+"Offset": "オフセット",
+"Ofset verilecek gövdeye ya da yüzeye tıkla, sonra yeniden bas.": "オフセットするボディまたはサーフェスをクリックし、もう一度押します。",
+"Oku çek ya da sayıyı yaz": "矢印をドラッグするか、数値を入力",
+"Oku çek, parça o yöne gider. Kareyi çek, iki yöne birden gider.": "矢印をドラッグして、パーツをその方向に移動します。四角をドラッグすると、同時に2方向へ移動します。",
+"Oldu. {} artık şunu yapar: {}. Kısayollar sayfasında da görürsün.": "完了。{} は次の操作になります：{}。ショートカットのページでも確認できます。",
+"Olduğu gibi": "そのまま",
+"Olmadı: {}": "失敗しました：{}",
+"Oluştur": "作成",
+"Onshape": "Onshape",
+"Orta": "中",
+"Orta tuş": "マウスの中ボタン",
+"Orta tuş döndürür, Ctrl ile kaydırır.": "中ボタンで回転、Ctrl+中ボタンでパンします。",
+"Orta tuş döndürür, Shift ile kaydırır.": "中ボタンで回転、Shift+中ボタンでパンします。",
+"Orta tuş kaydırır, Shift ile döndürür.": "中ボタンでパン、Shift+中ボタンで回転します。",
+"Orta tuş kaydırır; orta ve sol tuş birlikte döndürür.": "中ボタンでパン、中ボタンと左ボタンを同時に押すと回転します。",
+"Ortadan": "中央",
+"Ortadan yana": "中心から横へ",
+"Ortadan yukarı": "中心から上へ",
+"Ortak": "共通部分",
+"Ortası bulunamadı. İki düz yüze tıkla.": "中央が見つかりません。平面を2つクリックしてください。",
+"Oturt": "配置",
+"PA (naylon)": "PA（ナイロン）",
+"PETG": "PETG",
+"PLA": "PLA",
+"POM": "POM",
+"Pah": "面取り",
+"Pah kırılacak kenarlara tıkla": "面取りするエッジをクリック",
+"Paralel": "平行",
+"Parmak hareketleri": "ジェスチャー",
+"Parça": "部品",
+"Parça ağacı": "モデルツリー",
+"Parça bu yüzün üstüne yattı.": "部品をこの面に置きました。",
+"Parça ekle": "部品を挿入",
+"Parçalar": "部品",
+"Parçalar bağlantılara göre yerine oturtuldu.": "部品をジョイントに合わせて配置しました。",
+"Parçanın adım adım oluşmasını oynatır.": "部品の作成手順を再生します。",
+"Paslanmaz çelik": "ステンレス鋼",
+"Perspektif": "透視投影",
+"Perspektifte uzaktaki kenarlar kısalır; paralelde ölçüler gerçek oranında durur.": "透視投影では遠くのエッジが短く見えます。平行投影では実際の比率が保たれます。",
+"Pirinç": "真ちゅう",
+"Pleksi": "アクリル",
+"Polikarbonat": "ポリカーボネート",
+"Prizma": "角柱",
+"Program kapanıp Eksen'le açılır. Açık tasarımların yine açık olur.": "プログラムが終了し、Eksenで再び起動します。開いているデザインももう一度開きます。",
+"Program kapanıp FreeCAD'in kendi görünümü ve ayarlarıyla açılır. Açık tasarımların yine açık olur.\n\nEksen'e dönmek için: Görünüm menüsü > FreeCAD Eksen.": "プログラムが終了し、FreeCAD本来の見た目と設定で再び起動します。開いているデザインももう一度開きます。\n\nEksenに戻るには、表示メニュー > FreeCAD Eksen。",
+"Program ya da elektrik giderse kaldığın yerden sürdürürsün.": "クラッシュや停電の後も、前回の続きから作業できます。",
+"Programı kapatıp açınca değişir.": "次回の起動時に変更されます。",
+"Python konsolu": "Pythonコンソール",
+"Rakamlar ölçü yazmak için gerekli. Bunu farenin bir tuşu gönderiyorsa, farenin kendi programında o tuşa F13 gibi bir tuş ver.": "数字キーは寸法の入力に必要です。マウスボタンがこのキーを送信する場合は、マウスの設定ソフトでそのボタンにF13などのキーを割り当ててください。",
+"Rapor": "レポート",
+"Rengi değişecek gövdeye tıkla, sonra yeniden bas.": "色を変えるボディをクリックし、もう一度押します。",
+"Renk": "色",
+"Renk ve dil": "色と言語",
+"Resim kaydet": "画像を保存",
+"Reçine": "樹脂",
+"SAĞ": "右",
+"SOL": "左",
+"STEP, STL, DXF, SVG …": "STEP、STL、DXF、SVG …",
+"Sabit düzlem": "固定平面",
+"Santimetre": "センチメートル",
+"Sarmal": "コイル",
+"Sarmal kurulamadı: kesit kendine değiyor olabilir. Adımı büyüt.": "コイルを作成できませんでした。断面が自分自身に触れている可能性があります。ピッチを大きくしてください。",
+"Sarı yerler 45°'den yatık: {}": "黄色：{}か所が45°を超えています",
+"Saydam yap": "半透明",
+"Saydamlığı kapat": "不透明に戻す",
+"Sayfa": "ページ",
+"Sayfada henüz görünüm yok.": "ページにビューはまだありません。",
+"Sayfaya koyacak bir parça yok. Önce bir gövde yap ya da göster.": "ページに配置する部品がありません。先にボディを作成するか表示してください。",
+"Sayıların yazımı": "数値形式",
+"Sağ düzlem": "右平面",
+"Sağ düzlem (YZ)": "右平面 (YZ)",
+"Sağ tuş": "マウスの右ボタン",
+"Sağ tuş döndürür, orta tuş kaydırır.": "右ボタンで回転、中ボタンでパンします。",
+"Sağ tuşu basılı tut": "右ボタンを押したまま",
+"Sağ tık hep halka menüyü açar. Sürükle'yi seç, yanında bir tuş basılı tut, ya da başka bir fare tuşu dene.": "右クリックすると常にリングメニューが開きます。「ドラッグ」を選ぶか、キーを一緒に押すか、別のマウスボタンを試してください。",
+"Sağ tık menüsü": "右クリックメニュー",
+"Sağ tık menüsündeki liste": "右クリックメニューの一覧",
+"Sağ üstteki küp; yüzüne tıklayınca oradan bakar.": "右上のビューキューブ。面をクリックするとその方向から見ます。",
+"Sağa sola döndür": "左右に回転",
+"Sağa sola kaydır": "左右にパン",
+"Sağdaki kartı açar ya da kapatır.": "右側のカードを開閉します。",
+"Seç": "選択",
+"Seçilen dildeki gibi": "選択した言語と同じ",
+"Seçilen gövdeye kadar": "ボディまで",
+"Seçilen yüze kadar": "面まで",
+"Seçilmedi": "未選択",
+"Seçim listesi": "選択リスト",
+"Seçime dik bak": "選択対象に正対して見る",
+"Seçime yaklaş": "選択対象にズーム",
+"Shift ile kaydırır, Alt ile döndürür.": "Shiftでパン、Altで回転します。",
+"Sil": "削除",
+"Silindir": "円柱",
+"Silindir başlı": "座ぐり",
+"Silindir yüz": "円筒面",
+"Simetrik": "対称",
+"Simetrik uzat": "対称押し出し",
+"Sistem": "システム",
+"Sistem seçiliyken gündüz ve gece ayarını bilgisayarından alır.": "「システム」ではパソコンの設定に合わせてライトとダークが切り替わります。",
+"Sistemdeki gibi": "システムと同じ",
+"Sistemin dili": "システム言語",
+"SketchUp": "SketchUp",
+"Sol": "左",
+"Sol tuşla sürükleyerek döndür.": "左ボタンでドラッグしてビューを回転します。",
+"Sol tuşla sürükleyerek döndür. Kısa yol: Shift ile orta tuş.": "左ボタンでドラッグして回転します。ショートカット：Shiftと中ボタン。",
+"Sol tuşla sürükleyerek kaydır.": "左ボタンでドラッグしてビューをパンします。",
+"Sol tuşla sürükleyerek kaydır. Kısa yol: orta tuş.": "左ボタンでドラッグしてパンします。ショートカット：中ボタン。",
+"Sol tık hep seçer. Sürükle'yi seç, yanında Alt ya da bir klavye tuşu basılı tut, ya da başka bir fare tuşu dene.": "左クリックすると常に選択されます。「ドラッグ」を選ぶか、Altなどのキーを一緒に押すか、別のマウスボタンを試してください。",
+"Sola saran": "左ねじ",
+"Soldaki kutuda farenin istediğin tuşuna bas. Sonra altından tıklama mı, sürükleme mi olacağını seç. Kutuda doğrudan sürükleyebilir, tekerleği çevirebilir, yanında Ctrl, Shift, Alt ya da bir klavye tuşu da basılı tutabilirsin.": "左のボックス内でマウスの任意のボタンを押してください。次に、その下で「クリック」か「ドラッグ」かを選びます。ボックス内でドラッグしたりホイールを回したりしながら、Ctrl、Shift、Altなどのキーを一緒に押すこともできます。",
+"SolidWorks": "SolidWorks",
+"SolidWorks gibi": "SolidWorks風",
+"Son dosyalar": "最近のファイル",
+"Son kullanılan dosyalar": "最近使ったファイル",
+"Son yüze kadar": "最後の面まで",
+"Sona git": "最後へ移動",
+"Sonra denemek için: Görünüm menüsü > FreeCAD Eksen.": "後で試すには、表示メニュー > FreeCAD Eksen。",
+"Sonuna kadar": "全貫通",
+"Süpür": "スイープ",
+"Süpürerek kes": "スイープカット",
+"Sürükle": "ドラッグ",
+"Sürüm": "バージョン",
+"Sıfırla": "リセット",
+"Sıkıştırınca yakınlaşır.": "指をつまむとズームします。",
+"Sığdır": "画面に合わせる",
+"TPU": "TPU",
+"Taban": "ベース",
+"Taban eskizi": "ベースのスケッチ",
+"Taban kenarı": "ベースエッジ",
+"Tabla": "プレート",
+"Tabla, destek denetimi, tek tıkla dilimleyici.": "プレート、サポートチェック、スライサーをワンクリックで開きます。",
+"Tablanın ortasında, yerde duruyor.": "部品はプレート中央で床面に置かれています。",
+"Tablanın ölçüsü": "プレートのサイズ",
+"Tablanın üstünde durmuyor": "プレート上にありません",
+"Tablası yerde görünür; tasarım büyük gelirse kırmızı olur.": "プレートは下に表示され、デザインが大きすぎると赤くなります。",
+"Tablaya az basıyor": "プレートにほとんど接していません",
+"Tablaya basacak düz yüze tıkla": "プレートに置く平面をクリック",
+"Tablaya iyi basıyor": "プレート上にしっかり置かれています",
+"Tablaya oturt": "プレートに配置",
+"Tablaya sığmıyor": "プリンターに入りません",
+"Tablaya sığıyor": "プリンターに収まります",
+"Tablayı göster": "プレートを表示",
+"Tablo": "スプレッドシート",
+"Takımlar": "ツール",
+"Tam belirli: hiçbir çizgi kendiliğinden kaymaz.": "完全拘束：線は動きません。",
+"Tam ekran. F11 ile geri dönersin.": "全画面表示。F11キーで元に戻ります。",
+"Tamam": "完了",
+"Taslak": "ドラフト",
+"Taşı": "移動",
+"Taşımak istediğin parçaya tıkla": "移動するパーツをクリックしてください。",
+"Tek": "1つ",
+"Tekerlek": "ホイール",
+"Tekerlek tek başına hep yakınlaştırır. Yanında bir tuş basılı tut.": "ホイール単独では、常にビューがズームします。回すときにキーまたはサイドボタンを押してください。",
+"Tekerlek yönünü çevir": "ホイールの向きを反転",
+"Tekerleği ileri çevirince": "ホイールを前に回すと",
+"Teknik resim": "図面",
+"Teknik resimler": "図面",
+"Tel kafes": "ワイヤーフレーム",
+"Tema": "テーマ",
+"Tema, fare, kısayollar ve bu sayfadakiler. Tasarımlarına dokunmaz.": "テーマ、マウス、ショートカット、このページの設定です。デザインには影響しません。",
+"Tema, fare, ızgara ve kısayollar.": "テーマ、マウス、グリッド、ショートカット。",
+"Ters yöne": "反対方向",
+"Tezgâhlar": "ワークベンチ",
+"Tinkercad": "Tinkercad",
+"Titanyum": "チタン",
+"Topla": "結合",
+"Toplam açı": "合計角度",
+"Toplam boy": "全長",
+"Torna ve freze": "旋盤とミル",
+"Tur": "回転数",
+"Tutma": "スナップ",
+"Tuş ekle": "ボタンを追加",
+"Tuş ver": "キーを設定",
+"Tuşa bas": "ここで押す",
+"Tuşa bas …": "キーを押してください…",
+"Tüm seçenekler": "すべてのオプション",
+"Tıkla": "クリック",
+"Tıkla ya da basılı tut": "クリックまたは長押し",
+"Tıklayınca açılsın": "クリックで開く",
+"UTS ince": "UTS細目",
+"UTS kaba": "UTS並目",
+"UTS çok ince": "UTS極細目",
+"Uzaklaş": "縮小",
+"Uzaklık": "距離",
+"Uzat": "押し出し",
+"Uzatılacak bölgeye tıkla": "押し出す領域をクリック",
+"Uzatılacak yüze tıkla, sonra yeniden bas.": "延長する面をクリックし、もう一度押します。",
+"Uzatırken ya da yuvarlarken ölçüyü okla çekersin.": "押し出しやフィレットの寸法は、矢印をドラッグして設定します。",
+"Uzatırken ölçüyü modelin yanında yazarsın.": "押し出し中にモデル横へ寸法を入力します。",
+"Uzaydan": "3Dビュー",
+"Vazgeç": "キャンセル",
+"Vida delikleri": "ねじ穴",
+"Vida geçsin": "すきま",
+"Vida ölçüsü": "ねじサイズ",
+"Vida, sac metal ve daha yüzlercesi; çalışma alanı olarak sekmelere gelir.": "ねじ、板金など多数の機能がタブとして追加されます。",
+"Virgülden sonraki basamak": "小数点以下の桁数",
+"X ekseni": "X軸",
+"X yarıçapı": "X半径",
+"Y ekseni": "Y軸",
+"Y yarıçapı": "Y半径",
+"Yaklaş": "ズームイン",
+"Yaklaşık {} g {}": "約{} gの{}",
+"Yakınlaş": "ズームイン",
+"Yalnız bunu göster": "これだけ表示",
+"Yalnız gövde": "ボディのみ",
+"Yalnızca ekrandaki görüntü; modelin kendisi hep tam yuvarlaktır.": "画面表示だけを変えます。モデル自体は常に正確な円形です。",
+"Yana eğim": "横に傾ける",
+"Yana yatır": "ロール",
+"Yandan": "側面ビュー",
+"Yanında basılı tut (istersen)": "同時に押す（任意）",
+"Yapılışını izle": "作成過程を再生",
+"Yapım sırasında gez": "タイムラインを移動",
+"Yardımcı": "参照ジオメトリ",
+"Yardımcılar": "参照ジオメトリ",
+"Yarıçap": "半径",
+"Yay": "円弧",
+"Yazıcı": "プリンター",
+"Yazıcını seç, sığıyor mu bakayım.": "プリンターを選ぶと、部品が収まるか確認できます。",
+"Yeni FreeCAD": "新しいFreeCAD",
+"Yeni açılan pencerelerde geçerli olur. Yavaş ekran kartında kapat.": "新しく開くウィンドウに適用します。グラフィックカードが遅い場合はオフにしてください。",
+"Yeni gövde": "新しいボディ",
+"Yeni iş": "新しいジョブ",
+"Yeni parça": "新しい部品",
+"Yeni sayfa": "新しいページ",
+"Yeni sürüm var": "新しいバージョンがあります",
+"Yeni sürüm çıkınca haber ver": "新しいバージョンを通知",
+"Yeni tasarım": "新しいデザイン",
+"Yeni tasarımların bilgilerine yazılır. Boş bırakabilirsin.": "新しいデザインの詳細に記録します。空欄でもかまいません。",
+"Yeniden adlandır": "名前を変更",
+"Yeniden başlat": "再起動",
+"Yeniden dene": "再試行",
+"Yeniden kat": "有効にする",
+"Yenilerini ekle…": "さらに追加…",
+"Yenilikler": "新機能",
+"Yer": "位置",
+"Yer ızgarası": "地面グリッド",
+"Yeri": "位置",
+"Yerinde kalacak parçaya tıkla, sonra yeniden bas.": "固定する部品をクリックし、もう一度押します。",
+"Yinele": "やり直す",
+"Yok, çapı ben yazarım": "カスタム",
+"Yol": "パス",
+"Yol seç": "パスを選択",
+"Yolu düzelt": "パスを調整",
+"Yolu gösteren eskize tıkla": "パスを定義するスケッチをクリック",
+"Yukarı aşağı kaydır": "上下にパン",
+"Yumuşak bakış geçişleri": "ビューを滑らかに切り替える",
+"Yuva": "ボス",
+"Yuva eskizi": "ボスのスケッチ",
+"Yuvarla": "フィレット",
+"Yuvarlak": "丸め",
+"Yuvarlak yüzeylerin inceliği": "フィレット面の滑らかさ",
+"Yuvarlanacak kenarlara tıkla": "フィレットするエッジをクリック",
+"Yön": "方向",
+"Yönü çevir": "方向を反転",
+"Yükseklik": "高さ",
+"Yüz": "面",
+"Yüz seç": "面を選択",
+"Yüze dik": "面に垂直",
+"Yüzey": "サーフェス",
+"Yüzler": "面",
+"Yüzü yere yatır": "面を下にして置く",
+"Yüzün ortasına al": "面の中央に配置",
+"Z ekseni": "Z軸",
+"Z yarıçapı": "Z半径",
+"adet": "個のインスタンス",
+"adım": "ステップ",
+"aldır": "削除 remove",
+"autosave recovery otomatik kayıt": "自動保存 復元 バックアップ クラッシュ autosave recovery backup crash",
+"bölge": "領域",
+"bölge seçili": "個の領域を選択済み",
+"bölge|çok": "個の領域",
+"company şirket": "会社 company organisation",
+"dark light koyu açık renk": "ダーク ライト 色 モード 夜 dark light colour color mode night",
+"değişken": "変数",
+"freecad.org sayfasını aç": "freecad.org を開く",
+"gövde": "個のボディ",
+"kenar": "エッジ",
+"kenar|çok": "本のエッジ",
+"köşe": "頂点",
+"köşe|çok": "つの頂点",
+"language türkçe english ingilizce": "言語 トルコ語 英語 翻訳 language Turkish English translation",
+"nokta": "点",
+"nokta|çok": "点",
+"orta tuş": "マウス中ボタン",
+"preview önizleme": "プレビュー 透明 preview transparent",
+"purpose 3d print metal lathe laser baskı torna freze lazer amaç": "用途 3Dプリント 金属 旋盤 レーザー ミル 工業 purpose 3d print metal lathe laser mill industrial",
+"reset sıfırla": "初期設定に戻す reset default factory",
+"sayı": "数値",
+"sağ tuş": "マウス右ボタン",
+"seçim": "個選択済み",
+"sol tuş": "マウス左ボタン",
+"sonuna kadar": "貫通",
+"tekerlek": "ホイール",
+"tezgâh": "ワークベンチ",
+"toplam": "合計",
+"unit mm inch metre inç": "単位 mm インチ メートル フィート unit mm inch metre meter feet",
+"uzunluk": "長さ",
+"vazgeç": "キャンセル",
+"version update release güncelleme yenilik": "バージョン 更新 リリース 新着 version update release new",
+"weight material density kütle yoğunluk": "重量 材料 密度 質量 weight material density mass",
+"wheel zoom invert tekerlek yön": "ホイール ズーム 反転 方向 スクロール wheel zoom invert direction scroll",
+"yarıçap": "半径",
+"yuv": "フィレ fil",
+"yüz": "面",
+"yüz|çok": "つの面",
+"{name} açılıyor…": "{name}を開いています…",
+"{} (kaynak)": "{}（ソース）",
+"{} ayrı parça": "{}個の別部品",
+"{} açılamadı.": "{}を開けませんでした。",
+"{} açılıyor …": "{}を開いています…",
+"{} dakikada bir": "{}分ごと",
+"{} değiyor": "{}か所で接触",
+"{} hazır.": "{}ができました。",
+"{} hazır. Açık tasarımların yeniden açılacak.": "{}ができました。開いているデザインをもう一度開きます。",
+"{} ile gelenler": "{}の新機能",
+"{} ile {}": "{}と{}",
+"{} için önce kapalı bir eskiz gerekir.": "{}には先に閉じたスケッチが必要です。",
+"{} kaldırıldı.": "削除しました: {}。",
+"{} olarak kaydet": "{}として保存",
+"{} tuşuna bas, adını yazmaya başla: her komut bir satır uzakta.": "{}を押して名前を入力してください。どのコマンドも1行で見つかります。",
+"{} ve {}": "{}と{}",
+"{} × {}, kesim yolu {}": "{} × {}、切削パス {}",
+"{} çıktı.": "{}が公開されました。",
+"{} çıktı. Eklenti yöneticisinden güncellersin.": "Eksen {}が公開されました。Addon Managerで更新できます。",
+"{}: önce düzlemi seç, renkli bir düzleme ya da düz bir yüze tıkla": "{}：色付きの平面か平面をクリックして、先に平面を選択してください",
+"°": "°",
+"Çalıştır": "実行",
+"Çap": "直径",
+"Çekme yönü": "引き出し方向",
+"Çelik": "鋼",
+"Çevir": "スクロール",
+"Çiz": "描画",
+"Çiz, uzat, köşeleri yuvarla. Aradığını bulamazsan {} tuşuna bas.": "描いて、押し出して、角をフィレットします。ツールが見つからないときは{}を押してください。",
+"Çizginin bağlanacağı görünüme tıkla, sonra yeniden bas.": "線を配置するビューをクリックし、もう一度押します。",
+"Çizim aracı açık kalsın": "描画ツールを開いたままにする",
+"Çizim sayfası": "図面ページ",
+"Çok parçalı işler, montaj, teknik resim.": "多くの部品、アセンブリ、図面。",
+"Çoğalt": "パターン",
+"Çoğaltmak için önce bir gövde gerekir.": "パターンを作るには先にボディを作成してください。",
+"Çoğaltılacak adıma tıkla: ağaçta, yapım sırasında ya da modelde": "パターン化するフィーチャーをクリック：ツリー、タイムライン、モデルのいずれか",
+"Çoğaltılan parçalar gövdeye değmiyor ya da hesaplanamadı. Aralığı ya da yönü değiştir.": "パターン部品がボディに接していないか、計算できませんでした。間隔か方向を変えてください。",
+"Çubuğu sürükle: yeni adım, çubuğun olduğu yere girer.": "バーをドラッグすると、新しいフィーチャーがバーの位置に入ります。",
+"Çık": "終了",
+"Çıkar": "カット",
+"Çıktı": "出力",
+"ÖN": "前",
+"Öbür açı": "別の角度",
+"Öbür eskizler": "他のスケッチ",
+"Öbür yarıyı göster": "反対側も表示",
+"Öbür yön": "別の方向",
+"Ölçü": "寸法",
+"Ölçü birimi": "単位",
+"Ölçü modelin yanında durur. 3/4 in ya da 2*12+3 de yazabilirsin.": "寸法はモデルの横に表示されます。3/4 inや2*12+3も入力できます。",
+"Ölçü ve açı": "寸法と角度",
+"Ölçü ve birim": "単位",
+"Ölçü verince değerini hemen sor": "寸法を配置したらすぐに値を尋ねる",
+"Ölçülecek kenara tıkla, sonra yeniden bas.": "寸法を付けるエッジをクリックし、もう一度押します。",
+"Ölçüler": "寸法",
+"Ölçülere ad ver, sonra herhangi bir kutuya adını yaz: genişlik / 2 gibi. Burada değiştirince bütün parça uyar.": "寸法に名前を付け、任意の欄に「幅 / 2」のように入力します。ここで変えると部品全体が更新されます。",
+"Ölçülerin yanında birim yazmasın": "寸法の横に単位を表示しない",
+"Ölçüyü eskizin iki yanına eşit böler.": "長さをスケッチの両側に均等に分けます。",
+"Ön": "正面",
+"Ön düzlem": "前平面",
+"Ön düzlem (XZ)": "前平面 (XZ)",
+"Önce açılacak adımı ya da eskizi seç.": "先に開くフィーチャーまたはスケッチを選んでください。",
+"Önce bir ağ (mesh) modeline tıkla, sonra yeniden bas.": "先にメッシュモデルをクリックし、もう一度押します。",
+"Önce bir gövde yap ya da göster.": "先にボディを作成するか表示してください。",
+"Önce bir iş kurulur: parça, ham malzeme ve takım.": "先にジョブを設定し、部品、素材、工具を選びます。",
+"Önce bir çizim sayfası gerekir.": "先に図面ページを作成してください。",
+"Önce düzlemin nereden başlayacağını seç.": "先に平面の始点を選択してください。",
+"Önce gizlenecek ya da gösterilecek öğeyi seç.": "先に非表示または表示する項目を選択してください。",
+"Önce modelin olduğu sekmeye geç.": "先にモデルタブに切り替えてください。",
+"Önce soldaki kutuda bir fare tuşuna bas.": "まず、左のボックス内でマウスボタンを押してください。",
+"Önden": "正面から",
+"Öne eğim": "前に傾ける",
+"Örnek parçayı aç": "サンプル部品を開く",
+"Örnek: {}": "例：{}",
+"Öteki kenara": "もう一方の辺まで",
+"Özel yön": "任意の向き",
+"ÜST": "上",
+"Üretim": "製造",
+"Üst": "上から",
+"Üst bar": "ツールバー",
+"Üst düzlem": "上平面",
+"Üst düzlem (XY)": "上平面 (XY)",
+"Üst yarıçap": "上側の半径",
+"Üstten": "上から",
+"Üstüne gelince açılsın": "ポイント時に開く",
+"Üç görünüş": "三面図",
+"Üç görünüş yap": "三面図を作成",
+"Üç köşeye tıkla, düzlem üçünden de geçer": "頂点を3つクリックすると、それらを通る平面ができます",
+"Üç kısa seçimle sana göre kuralım. Hepsi sonradan Ayarlar'da da duruyor.": "3つ選ぶだけで自分向けに設定できます。後から設定でいつでも変更できます。",
+"çap": "直径",
+"çizgi": "線",
+"çizgi|çok": "本の線",
+"öğe seçili": "個の項目を選択済み",
+"İki duvar ve %15 dolguyla; tam dolusu {} g": "壁2枚、インフィル15%の場合、ソリッドでは{} gです",
+"İki parmakla kaydır, sıkıştırarak yakınlaş": "2本指でパンし、つまんでズームします。",
+"İki yön": "2つの方向",
+"İki ölçü": "2つの寸法",
+"İkinci yön": "2番目の方向",
+"İkinci ölçü": "2番目の寸法",
+"İkonların altında adları göster": "アイコンの下に名前を表示",
+"İlgili sekmeler ve araçlar öne gelir; hiçbiri kaybolmaz.": "関連するタブとツールが前面に移動します。どれも消えません。",
+"İlk adımdan sonraki hâli gösterir.": "最初のフィーチャー後の状態を表示します。",
+"İlk hâline getir": "リセット",
+"İlk kez 3B": "3Dを初めて使う方",
+"İlk yüze kadar": "最初の面まで",
+"İmlecin altındaki nokta": "ポインターの下の点",
+"İmlecin olduğu yere yakınlaş": "ポインターにズーム",
+"İmlecin yanında koordinat": "ポインター横に座標を表示",
+"İnce": "細かく",
+"İnce yer aranıyor …": "薄い壁を検索中…",
+"İnce yer var: {}": "薄い壁：{}",
+"İnce yer yok": "薄い壁はありません",
+"İncele": "検査",
+"İndir": "ダウンロード",
+"İnen dosya bozuk. Yeniden dener misin?": "ダウンロードしたファイルが壊れています。もう一度試してください。",
+"İnç": "インチ",
+"İnç, kesirli": "インチ、分数",
+"İçe aktar": "インポート",
+"İçe al": "インポート",
+"İçe alınan katı": "インポートしたソリッド",
+"İçe doğru": "内向き",
+"İçi boşaltılacak gövdeye tıkla, sonra yeniden bas.": "中をくり抜くボディをクリックし、もう一度押します。",
+"İş": "ジョブ",
+"İşle": "加工",
+"İşlem": "操作",
+"İşlem açıkken": "操作が有効な間",
+"İşlemden sonra gereksiz çizgi kalmaz.": "操作後に不要な線は残りません。",
+"İşlemler": "操作",
+"İşlenecek bir parça yok. Önce bir gövde yap ya da göster.": "加工する部品がありません。先にボディを作成するか表示してください。",
+"Şimdi bak": "今すぐ確認",
+"Şimdi hiçbir tuş görünümü döndürmüyor. Modelin altındaki çubuktan yine döndürebilirsin.": "現在、ビューを回転するボタンはありません。モデル下のツールバーでは引き続き回転できます。",
+"Şimdi sürükle ya da bırak": "ドラッグするか離す",
+"Şimdi {} tuşları geçerli. Bir komuta tıkla, sonra vermek istediğin tuşa bas.": "{}のキーは使用中です。コマンドをクリックし、割り当てるキーを押してください。",
+"Şimdi: {}. Ne yapsın?": "現在：{}。どんな動作にしますか？",
+"“{}” artık tuşsuz.": "「{}」にキーは割り当てられていません。",
+"“{}” artık {} ile başlar.": "「{}」は{}キーで起動します。",
+"“{}” artık {} ile başlar. “{}” tuşsuz kaldı.": "「{}」は{}キーで起動します。「{}」のキー割り当ては解除されました。",
+"“{}” için yeni tuşa bas. Esc vazgeçer, Sil tuşu boş bırakır.": "「{}」に割り当てる新しいキーを押してください。Escでキャンセル、Deleteでキーなしにします。",
+"“{}” kapalı bir alan içermiyor. Çizgilerin uçları birleşmeli.": "「{}」に閉じた領域がありません。線の端点をつなげてください。",
+"“{}” kaydedildi.": "「{}」を保存しました。",
+"“{}” kullanılıyor: {}. Önce orada değiştir.": "「{}」は{}で使用中です。先にそちらで変更してください。",
+"“{}” yine ilk tuşunda.": "「{}」に最初のキーを再割り当てしました。",
+"“{}” zaten var.": "「{}」はすでにあります。",
+"“{}”: FreeCAD'in ayarlarında ara": "「{}」：FreeCADの設定を検索"
+},
+"commands": {
+"Assembly_CreateAssembly": [
+"新しいアセンブリ",
+"部品をつなぐアセンブリを作成します。"
+],
+"Assembly_CreateBom": [
+"部品表",
+"数量付きの部品表を作成します。"
+],
+"Assembly_CreateJointAngle": [
+"角度ジョイント",
+"2つの面の角度を指定値に保ちます。"
+],
+"Assembly_CreateJointBall": [
+"ボールジョイント",
+"部品をあらゆる方向に回転できるようにします。"
+],
+"Assembly_CreateJointBelt": [
+"ベルトジョイント",
+"2つのプーリーを連動して回転させます。"
+],
+"Assembly_CreateJointCylindrical": [
+"円筒ジョイント",
+"部品を回転、スライドできるようにします。"
+],
+"Assembly_CreateJointDistance": [
+"距離ジョイント",
+"2つの面の間隔を指定値に保ちます。"
+],
+"Assembly_CreateJointFixed": [
+"固定ジョイント",
+"2つの部品を動かないようにつなぎます。"
+],
+"Assembly_CreateJointGears": [
+"ギアジョイント",
+"指定した比率で2つの部品を連動させます。"
+],
+"Assembly_CreateJointParallel": [
+"平行ジョイント",
+"2つの面を平行に保ちます。"
+],
+"Assembly_CreateJointPerpendicular": [
+"垂直ジョイント",
+"2つの面を垂直に保ちます。"
+],
+"Assembly_CreateJointRackPinion": [
+"ラック＆ピニオン",
+"回転を直線運動に変換します。"
+],
+"Assembly_CreateJointRevolute": [
+"回転ジョイント",
+"ヒンジのように、部品を1つの軸の周りで回転させます。"
+],
+"Assembly_CreateJointRigidGroup": [
+"剛体グループ",
+"選択した部品を一体として固定します。"
+],
+"Assembly_CreateJointScrew": [
+"ねじジョイント",
+"回転に合わせて1ピッチ進めます。"
+],
+"Assembly_CreateJointSlider": [
+"スライダージョイント",
+"引き出しのように、部品を一方向にスライドさせます。"
+],
+"Assembly_CreateSimulation": [
+"動作シミュレーション",
+"ジョイントで作った動きを再生します。"
+],
+"Assembly_CreateSnapshot": [
+"位置を保存",
+"部品の現在位置を保存します。"
+],
+"Assembly_CreateView": [
+"分解図",
+"部品をばらして表示します。"
+],
+"Assembly_Insert": [
+"部品を挿入",
+"開いているドキュメントまたはファイルから部品を追加します。"
+],
+"Assembly_InsertNewPart": [
+"新しい部品",
+"アセンブリ内に空の部品を作成します。"
+],
+"Assembly_SolveAssembly": [
+"アセンブリを解く",
+"すべてのアセンブリジョイントを再計算します。"
+],
+"Assembly_ToggleGrounded": [
+"固定",
+"部品を固定または解除します。"
+],
+"CAM_Adaptive": [
+"アダプティブ",
+"工具に負荷をかけずに材料をすばやく除去します。"
+],
+"CAM_Deburr": [
+"バリ取り",
+"小さな面取りを加えてバリを除去します。"
+],
+"CAM_DressupDogbone": [
+"ドッグボーン",
+"工具が届かない内側の角から材料を除去します。"
+],
+"CAM_DressupLeadInOut": [
+"リードイン/アウト",
+"円弧に沿ってエッジに近づきます。"
+],
+"CAM_DressupRampEntry": [
+"ランプ進入",
+"角度を付けて材料に進入します。"
+],
+"CAM_DressupTag": [
+"タブ",
+"部品が外れないようにつなぎ部分を残します。"
+],
+"CAM_Drilling": [
+"ドリル",
+"穴をあけます。"
+],
+"CAM_Engrave": [
+"彫刻",
+"線や文字を彫刻します。"
+],
+"CAM_Helix": [
+"ヘリカルボア",
+"らせん状のパスで大きな穴を加工します。"
+],
+"CAM_Inspect": [
+"パスを確認",
+"ツールパスを1行ずつ表示します。"
+],
+"CAM_Job": [
+"新しいジョブ",
+"モデル、素材、工具を選んでジョブを始めます。"
+],
+"CAM_MillFacing": [
+"正面削り",
+"上面を平らに削ります。"
+],
+"CAM_OperationCopy": [
+"操作をコピー",
+"選択した操作を複製します。"
+],
+"CAM_Pocket3D": [
+"3Dポケット",
+"底が曲面のポケットを加工します。"
+],
+"CAM_Pocket_Shape": [
+"ポケット",
+"閉じた領域の材料を除去します。"
+],
+"CAM_Post": [
+"ポスト処理",
+"機械用のGコードを生成します。"
+],
+"CAM_Profile": [
+"輪郭",
+"部品の外周を切削します。"
+],
+"CAM_SimulatorGL": [
+"シミュレーション",
+"画面上で切削過程を再生します。"
+],
+"CAM_Slot": [
+"溝",
+"まっすぐな溝を切ります。"
+],
+"CAM_Tapping": [
+"タップ",
+"穴にねじ山を切ります。"
+],
+"CAM_ThreadMilling": [
+"ねじ切りミル",
+"ミル工具でねじ山を切ります。"
+],
+"CAM_ToolBitDock": [
+"工具ライブラリ",
+"フライス工具とドリルを表示します。"
+],
+"PartDesign_Body": [
+"新しいボディ",
+"別のボディを作成します。"
+],
+"PartDesign_Chamfer": [
+"面取り",
+"選択したエッジに平らな斜面を付けます。"
+],
+"PartDesign_CircularPattern": [
+"同心円パターン",
+"選択したフィーチャーを同心円状に繰り返します。"
+],
+"PartDesign_Clone": [
+"クローン",
+"元のボディに合わせて更新されるコピーを作成します。"
+],
+"PartDesign_CompPrimitiveAdditive:0": [
+"直方体",
+"寸法を入力して直方体を追加します。"
+],
+"PartDesign_CompPrimitiveAdditive:1": [
+"円柱",
+"半径と高さを入力して円柱を追加します。"
+],
+"PartDesign_CompPrimitiveAdditive:2": [
+"球",
+"半径を入力して球を追加します。"
+],
+"PartDesign_CompPrimitiveAdditive:3": [
+"円すい",
+"2つの半径と高さを入力して円すいを追加します。"
+],
+"PartDesign_CompPrimitiveAdditive:4": [
+"楕円体",
+"3つの半径を入力して楕円体を追加します。"
+],
+"PartDesign_CompPrimitiveAdditive:5": [
+"トーラス",
+"トーラスを追加します。"
+],
+"PartDesign_CompPrimitiveAdditive:6": [
+"角柱",
+"六角柱などの多角形柱を追加します。"
+],
+"PartDesign_CompPrimitiveAdditive:7": [
+"くさび",
+"斜面のあるブロックを追加します。"
+],
+"PartDesign_CoordinateSystem": [
+"座標系",
+"ローカル座標系を追加します。"
+],
+"PartDesign_Defeaturing": [
+"ディテール除去",
+"選択した穴やフィレットを除去して面を閉じます。"
+],
+"PartDesign_Draft": [
+"ドラフト",
+"面を傾けて部品を型から取り出せるようにします。"
+],
+"PartDesign_Fillet": [
+"フィレット",
+"選択したエッジを丸めます。"
+],
+"PartDesign_Hole": [
+"穴",
+"スケッチ上の点に、通常穴、座ぐり、皿穴、ねじ穴を作ります。"
+],
+"PartDesign_InvoluteGear": [
+"歯車",
+"歯数とモジュールから歯車形状を作成します。"
+],
+"PartDesign_Line": [
+"基準軸",
+"回転やパターン用の参照軸を追加します。"
+],
+"PartDesign_LinearPattern": [
+"直線パターン",
+"選択したフィーチャーを直線上に繰り返します。"
+],
+"PartDesign_Mirrored": [
+"ミラー",
+"選択したフィーチャーを平面の反対側にコピーします。"
+],
+"PartDesign_MultiTransform": [
+"マルチ変換",
+"ミラーとパターンを順番に適用します。"
+],
+"PartDesign_PathPattern": [
+"パスパターン",
+"選択したフィーチャーをパスに沿って繰り返します。"
+],
+"PartDesign_Plane": [
+"基準平面",
+"新しいスケッチ用の参照平面を追加します。"
+],
+"PartDesign_Point": [
+"基準点",
+"参照点を追加します。"
+],
+"PartDesign_PointPattern": [
+"点パターン",
+"スケッチ上の点にフィーチャーを繰り返します。"
+],
+"PartDesign_PolarPattern": [
+"円形パターン",
+"軸の周りにフィーチャーを繰り返します。"
+],
+"PartDesign_Sprocket": [
+"スプロケット",
+"チェーンに合うスプロケット形状を作成します。"
+],
+"PartDesign_SubShapeBinder": [
+"形状バインダー",
+"別のボディのエッジや面をこのボディにリンクします。"
+],
+"PartDesign_Thickness": [
+"シェル",
+"ボディを中空にして壁を残し、選んだ面を開いたままにします。"
+],
+"PartDesign_WizardShaft": [
+"軸ウィザード",
+"表に入力して段付き軸を作成します。"
+],
+"Part_CheckGeometry": [
+"形状を検査",
+"ボディに無効な形状がないか確認します。"
+],
+"Part_Common": [
+"共通部分",
+"オブジェクトの共通部分だけを残します。"
+],
+"Part_Cut": [
+"カット",
+"2つ目の選択を1つ目から差し引きます。"
+],
+"Part_Extrude": [
+"サーフェス押し出し",
+"線やスケッチをサーフェスとして押し出します。"
+],
+"Part_Fuse": [
+"結合",
+"選択したオブジェクトを1つにします。"
+],
+"Part_Loft": [
+"サーフェスロフト",
+"線の間にサーフェスを張ります。"
+],
+"Part_MakeFace": [
+"面を作成",
+"閉じたワイヤーを平面上の面に変換します。"
+],
+"Part_MakeSolid": [
+"ソリッドを作成",
+"閉じたサーフェスからソリッドを作成します。"
+],
+"Part_Offset": [
+"サーフェスをオフセット",
+"指定した距離にサーフェスをコピーします。"
+],
+"Part_ProjectionOnSurface": [
+"サーフェス投影",
+"文字や線を曲面に投影します。"
+],
+"Part_Revolve": [
+"サーフェス回転",
+"線を軸の周りに回転させてサーフェスを作成します。"
+],
+"Part_RuledSurface": [
+"ルールドサーフェス",
+"2つのエッジを直線でつなぎます。"
+],
+"Part_Scale": [
+"スケール",
+"ボディを拡大または縮小します。"
+],
+"Part_Section": [
+"断面曲線",
+"2つのオブジェクトの交差位置に曲線を作成します。"
+],
+"Part_SliceApart": [
+"スライス分割",
+"別のオブジェクトで分割します。"
+],
+"Part_Sweep": [
+"サーフェススイープ",
+"線をパスに沿ってスイープし、サーフェスを作成します。"
+],
+"Part_Thickness": [
+"厚み付け",
+"ソリッドを開いたシェルにします。"
+],
+"Sketcher_CarbonCopy": [
+"カーボンコピー",
+"別のスケッチの線をリンク形状として取り込みます。"
+],
+"Sketcher_ConstrainAngle": [
+"角度",
+"2本の線の間の角度を設定します。"
+],
+"Sketcher_ConstrainBlock": [
+"固定",
+"選択したものをその場に固定します。"
+],
+"Sketcher_ConstrainCoincidentUnified": [
+"一致",
+"点をつなぐか、点を線上に置きます。"
+],
+"Sketcher_ConstrainDiameter": [
+"直径",
+"円の直径を設定します。"
+],
+"Sketcher_ConstrainDistanceX": [
+"水平距離",
+"2点間の水平距離を設定します。"
+],
+"Sketcher_ConstrainDistanceY": [
+"垂直距離",
+"2点間の垂直距離を設定します。"
+],
+"Sketcher_ConstrainEqual": [
+"等しい",
+"選択した要素を同じサイズにします。"
+],
+"Sketcher_ConstrainHorVer": [
+"水平/垂直",
+"近い方に合わせて線を水平または垂直にします。"
+],
+"Sketcher_ConstrainHorizontal": [
+"水平",
+"線を水平に保ちます。"
+],
+"Sketcher_ConstrainParallel": [
+"平行",
+"2本の線を平行に保ちます。"
+],
+"Sketcher_ConstrainPerpendicular": [
+"直交",
+"2本の線を直交させます。"
+],
+"Sketcher_ConstrainRadius": [
+"半径",
+"円弧または円の半径を設定します。"
+],
+"Sketcher_ConstrainSymmetric": [
+"対称",
+"2点を線から等距離に保ちます。"
+],
+"Sketcher_ConstrainTangent": [
+"接線",
+"円弧と線を滑らかにつなぎます。"
+],
+"Sketcher_ConstrainVertical": [
+"垂直",
+"線を垂直に保ちます。"
+],
+"Sketcher_Create3PointArc": [
+"3点円弧",
+"両端とその間の点から円弧を描きます。"
+],
+"Sketcher_Create3PointCircle": [
+"3点円",
+"3点を通る円を描きます。"
+],
+"Sketcher_CreateArc": [
+"中心円弧",
+"中心と両端から円弧を描きます。"
+],
+"Sketcher_CreateArcSlot": [
+"円弧スロット",
+"円弧に沿った長いスロットを描きます。"
+],
+"Sketcher_CreateBSpline": [
+"スプライン",
+"制御点で自由曲線を描きます。"
+],
+"Sketcher_CreateBSplineByInterpolation": [
+"スプライン補間",
+"配置した点を通る曲線を描きます。"
+],
+"Sketcher_CreateChamfer": [
+"スケッチ面取り",
+"スケッチの角を平らに面取りします。"
+],
+"Sketcher_CreateCircle": [
+"円",
+"中心から円を描きます。"
+],
+"Sketcher_CreateEllipseByCenter": [
+"楕円",
+"中心から楕円を描きます。"
+],
+"Sketcher_CreateFillet": [
+"スケッチフィレット",
+"スケッチの2本の線の角を丸めます。"
+],
+"Sketcher_CreateHexagon": [
+"六角形",
+"中心から六角形を描きます。"
+],
+"Sketcher_CreateLine": [
+"線",
+"2点の間に線を1本描きます。"
+],
+"Sketcher_CreateOblong": [
+"角丸長方形",
+"角が丸い長方形を描きます。"
+],
+"Sketcher_CreatePoint": [
+"点",
+"穴の位置などに使う点を追加します。"
+],
+"Sketcher_CreateRectangle": [
+"長方形",
+"2つの角から長方形を描きます。"
+],
+"Sketcher_CreateRectangle_Center": [
+"中心長方形",
+"中心から長方形を描きます。"
+],
+"Sketcher_CreateRegularPolygon": [
+"多角形",
+"辺の数を選びます。"
+],
+"Sketcher_CreateSlot": [
+"スロット",
+"両端が丸い長いスロットを描きます。"
+],
+"Sketcher_CreateSquare": [
+"正方形",
+"中心から正方形を描きます。"
+],
+"Sketcher_CreateText": [
+"テキスト",
+"スケッチに文字を追加します。"
+],
+"Sketcher_CreateTriangle": [
+"三角形",
+"正三角形を描きます。"
+],
+"Sketcher_Dimension": [
+"寸法",
+"選択内容に応じて長さ、直径、角度の寸法を追加します。"
+],
+"Sketcher_EditSketch": [
+"スケッチを編集",
+"選択したスケッチを開いて編集します。"
+],
+"Sketcher_Extend": [
+"延長",
+"線を次の線まで延長します。"
+],
+"Sketcher_Intersection": [
+"交差",
+"モデルとスケッチ平面の交線を追加します。"
+],
+"Sketcher_MapSketch": [
+"スケッチを再アタッチ",
+"スケッチを別の面または平面に取り付けます。"
+],
+"Sketcher_MergeSketches": [
+"スケッチを結合",
+"選択したスケッチを1つにまとめます。"
+],
+"Sketcher_MirrorSketch": [
+"スケッチをミラー",
+"スケッチの反転コピーを作成します。"
+],
+"Sketcher_Offset": [
+"オフセット",
+"指定した距離に線をコピーします。"
+],
+"Sketcher_Projection": [
+"形状を投影",
+"モデルのエッジを参照としてスケッチに追加します。"
+],
+"Sketcher_Rotate": [
+"回転",
+"選択したものを回転するか、円形に繰り返します。"
+],
+"Sketcher_Scale": [
+"スケール",
+"選択したものを拡大または縮小します。"
+],
+"Sketcher_Split": [
+"分割",
+"クリックした位置で線を分割します。"
+],
+"Sketcher_Symmetry": [
+"ミラー",
+"選択したものを線の反対側にコピーします。"
+],
+"Sketcher_ToggleConstruction": [
+"構築ジオメトリ",
+"選択した線を構築ジオメトリにして、ソリッドに含めないようにします。"
+],
+"Sketcher_ToggleDrivingConstraint": [
+"参照寸法",
+"寸法を参照用にし、スケッチを駆動しないようにします。"
+],
+"Sketcher_Translate": [
+"移動/コピー",
+"選択したものを移動するか、直線上に繰り返します。"
+],
+"Sketcher_Trimming": [
+"トリム",
+"クリックした線の一部を削除します。"
+],
+"Sketcher_ValidateSketch": [
+"スケッチを検証",
+"開いた端点や不足している拘束を探します。"
+],
+"Sketcher_ViewSection": [
+"スライス",
+"スケッチ平面より手前の材料を非表示にします。"
+],
+"Spreadsheet_CreateSheet": [
+"スプレッドシート",
+"寸法と数式用のシートを開きます。"
+],
+"Std_AddonMgr": [
+"アドオン",
+"アドオンをインストールまたは削除します。"
+],
+"Std_AlignToSelection": [
+"面に合わせる",
+"選択した面を正面から見ます。"
+],
+"Std_Copy": [
+"コピー",
+"選択したものをコピーします。"
+],
+"Std_Cut": [
+"切り取り",
+"選択したものをクリップボードに切り取ります。"
+],
+"Std_Delete": [
+"削除",
+"選択したものを削除します。"
+],
+"Std_DlgCustomize": [
+"ショートカットを設定",
+"キーとツールバーを変更します。"
+],
+"Std_DlgMacroExecute": [
+"マクロ",
+"保存したマクロを開きます。"
+],
+"Std_DlgPreferences": [
+"FreeCADの設定",
+"FreeCADのすべての設定を開きます。"
+],
+"Std_Export": [
+"エクスポート",
+"選択したボディをSTEP、STL、3MFで保存します。"
+],
+"Std_Group": [
+"グループ",
+"ツリー内の項目をまとめるフォルダーを作成します。"
+],
+"Std_Import": [
+"インポート",
+"別のファイルをデザインに取り込みます。"
+],
+"Std_MassProperties": [
+"質量特性",
+"体積、重量、重心を表示します。"
+],
+"Std_Measure": [
+"計測",
+"距離、直径、角度、面積を測ります。"
+],
+"Std_New": [
+"新しいデザイン",
+"空のデザインを開きます。"
+],
+"Std_Open": [
+"開く",
+"デザインやSTEP、STLなどのファイルを開きます。"
+],
+"Std_OrthographicCamera": [
+"正投影",
+"透視による歪みなしで寸法を表示します。"
+],
+"Std_Part": [
+"新しい部品",
+"ボディをまとめる部品を作成します。"
+],
+"Std_Paste": [
+"貼り付け",
+"クリップボードの内容を追加します。"
+],
+"Std_PerspectiveCamera": [
+"透視投影",
+"遠くのオブジェクトを小さく表示します。"
+],
+"Std_Print": [
+"印刷",
+"ビューを印刷します。"
+],
+"Std_ProjectInfo": [
+"デザイン情報",
+"名前、メモ、作成者を表示します。"
+],
+"Std_Redo": [
+"やり直す",
+"最後に取り消した操作をやり直します。"
+],
+"Std_Refresh": [
+"再計算",
+"変更したフィーチャーを再計算します。"
+],
+"Std_Save": [
+"保存",
+"デザインを保存します。"
+],
+"Std_SaveAs": [
+"名前を付けて保存",
+"新しい名前でデザインを保存します。"
+],
+"Std_SelectAll": [
+"すべて選択",
+"すべてを選択します。"
+],
+"Std_SetAppearance": [
+"外観",
+"ボディの色と光沢を変更します。"
+],
+"Std_SetMaterial": [
+"材料",
+"重量計算用の材料をボディに割り当てます。"
+],
+"Std_Undo": [
+"元に戻す",
+"最後の操作を取り消します。"
+],
+"Std_ViewBottom": [
+"下",
+"モデルを下から見ます。"
+],
+"Std_ViewFitAll": [
+"全体を表示",
+"角度はそのままで、モデル全体を画面に収めます。"
+],
+"Std_ViewFitSelection": [
+"選択に合わせる",
+"選択したものを画面に収めます。"
+],
+"Std_ViewFront": [
+"正面",
+"モデルを正面から見ます。"
+],
+"Std_ViewLeft": [
+"左",
+"モデルを左から見ます。"
+],
+"Std_ViewRear": [
+"後面",
+"モデルを後ろから見ます。"
+],
+"Std_ViewRight": [
+"右",
+"モデルを右から見ます。"
+],
+"Std_ViewScreenShot": [
+"画像を保存",
+"ビューを画像として保存します。"
+],
+"Std_ViewTop": [
+"上",
+"モデルを上から見ます。"
+],
+"Surface_BlendCurve": [
+"ブレンド曲線",
+"2つのエッジ間に滑らかな曲線を作成します。"
+],
+"Surface_CurveOnMesh": [
+"メッシュ曲線",
+"メッシュ上に曲線を描きます。"
+],
+"Surface_ExtendFace": [
+"面を延長",
+"エッジからサーフェスを外側に伸ばします。"
+],
+"Surface_Filling": [
+"フィル",
+"閉じたエッジの内側を滑らかなサーフェスで埋めます。"
+],
+"Surface_GeomFillSurface": [
+"境界サーフェス",
+"2～4本のエッジ間にサーフェスを作成します。"
+],
+"Surface_Sections": [
+"断面",
+"一連の曲線を通るサーフェスを作成します。"
+],
+"TechDraw_ActiveView": [
+"アクティブビュー",
+"現在の3Dビューをページに配置します。"
+],
+"TechDraw_AngleDimension": [
+"角度",
+"2本の線の間の角度を追加します。"
+],
+"TechDraw_Annotation": [
+"注記",
+"ページにメモを追加します。"
+],
+"TechDraw_Balloon": [
+"バルーン",
+"部品に番号を付けます。"
+],
+"TechDraw_BrokenView": [
+"破断ビュー",
+"図面上で長い部品を短く表示します。"
+],
+"TechDraw_CenterLineGroup": [
+"中心線",
+"中心線を追加します。"
+],
+"TechDraw_DetailView": [
+"詳細図",
+"小さな範囲を拡大します。"
+],
+"TechDraw_DiameterDimension": [
+"直径",
+"円の直径を追加します。"
+],
+"TechDraw_Dimension": [
+"寸法",
+"選択した形状に合う寸法を追加します。"
+],
+"TechDraw_ExportPageDXF": [
+"DXFを書き出し",
+"ページをDXFとして保存します。"
+],
+"TechDraw_ExportPagePDF": [
+"PDFを書き出し",
+"ページをPDFとして保存します。"
+],
+"TechDraw_ExportPageSVG": [
+"SVGを書き出し",
+"ページをSVGとして保存します。"
+],
+"TechDraw_ExtensionCircleCenterLines": [
+"中心マーク",
+"円に十字形の中心マークを追加します。"
+],
+"TechDraw_Hatch": [
+"ハッチング",
+"面にハッチングを入れます。"
+],
+"TechDraw_HoleShaftFit": [
+"はめあい公差",
+"軸と穴のはめあい公差を追加します。"
+],
+"TechDraw_LeaderLine": [
+"引出線",
+"位置を指す矢印を描きます。"
+],
+"TechDraw_LengthDimension": [
+"長さ",
+"2点間またはエッジに沿った距離に寸法を付けます。"
+],
+"TechDraw_PageDefault": [
+"新しいページ",
+"図面ページを開きます。"
+],
+"TechDraw_PageTemplate": [
+"ページテンプレート",
+"用紙と表題欄を選んでページを開きます。"
+],
+"TechDraw_PrintAll": [
+"すべて印刷",
+"すべてのページを印刷します。"
+],
+"TechDraw_ProjectionGroup": [
+"三面図",
+"正面、上面、側面をそろえて配置します。"
+],
+"TechDraw_RadiusDimension": [
+"半径",
+"円弧の半径を追加します。"
+],
+"TechDraw_SectionView": [
+"断面図",
+"ビューから断面を作成します。"
+],
+"TechDraw_SurfaceFinishSymbols": [
+"表面粗さ",
+"表面粗さ記号を追加します。"
+],
+"TechDraw_View": [
+"ビュー",
+"選択したボディのビューをページに配置します。"
+],
+"TechDraw_WeldSymbol": [
+"溶接記号",
+"溶接記号を追加します。"
+],
+"y.3mf": [
+"3MF",
+"印刷用の3MFファイルを書き出します。部品は分けたまま名前も保持します。"
+],
+"y.bed": [
+"プレート",
+"プリンターのプレートを床に表示します。ここでプリンターを選びます。"
+],
+"y.classictree": [
+"従来のツリー",
+"FreeCAD標準のツリーとプロパティ一覧を開きます。"
+],
+"y.combine": [
+"結合",
+"ボディを結合、差し引き、または共通部分だけ残します。"
+],
+"y.cut": [
+"押し出しカット",
+"スケッチの形に材料を切り取ります。"
+],
+"y.edit": [
+"編集",
+"選択したフィーチャーまたはスケッチを開き、開いている場合は編集を終了します。"
+],
+"y.extrude": [
+"押し出し",
+"スケッチから材料を追加、削除、または新しいボディを作成します。"
+],
+"y.facedxf": [
+"面をDXFに",
+"平面の輪郭をレーザー加工機やCNC用のDXFで書き出します。"
+],
+"y.facesvg": [
+"面をSVGに",
+"平面の輪郭をレーザー加工用のSVGで書き出します。"
+],
+"y.finish": [
+"スケッチを完了",
+"スケッチを閉じてモデルに戻ります。"
+],
+"y.fullscreen": [
+"全画面表示",
+"ウィンドウが画面全体に広がります。同じキーを押すと元に戻ります。"
+],
+"y.grid": [
+"地面グリッド",
+"モデルの下にある線を表示または非表示にします。"
+],
+"y.groove": [
+"回転カット",
+"スケッチを軸の周りに回転させて材料を削除します。"
+],
+"y.helix": [
+"コイル",
+"スケッチを巻いてばね状の形を作ります。"
+],
+"y.helixcut": [
+"コイルカット",
+"ねじ山などのらせん溝を切ります。"
+],
+"y.home": [
+"ホームビュー",
+"モデルをアイソメトリックビューにして、画面に収めます。"
+],
+"y.keys": [
+"ショートカット",
+"1キーのショートカットをすべて表示します。"
+],
+"y.laydown": [
+"面を下に置く",
+"選んだ平面がプレートに接するよう部品を回転します。"
+],
+"y.line": [
+"ポリライン",
+"つながった線を描きます。ダブルクリックまたはEscで終了します。"
+],
+"y.loft": [
+"ロフト",
+"2つ以上のスケッチを滑らかにつなぎます。"
+],
+"y.loftcut": [
+"ロフトカット",
+"スケッチ間の体積を削除します。"
+],
+"y.look": [
+"表示スタイル",
+"エッジ表示、ワイヤーフレーム、透視投影からモデルの表示方法を選びます。"
+],
+"y.move": [
+"移動",
+"矢印でパーツを移動します。同じカードで回転することもできます。"
+],
+"y.normal": [
+"通常のFreeCADに戻る",
+"FreeCADは本来の見た目と設定で開きます。表示メニューからEksenに戻れます。"
+],
+"y.orbit": [
+"ビューを回転",
+"左ボタンでビューを回転します。もう一度押すと終了します。"
+],
+"y.origin": [
+"原点平面",
+"原点平面を表示または非表示にします。"
+],
+"y.pan": [
+"ビューをパン",
+"左ボタンでビューをパンします。もう一度押すと終了します。"
+],
+"y.params": [
+"変数",
+"名前で寸法を管理し、値を変えるとモデルを更新します。"
+],
+"y.printcheck": [
+"印刷チェック",
+"収まるか、サポートが要るか、薄い壁や重量をまとめて確認します。"
+],
+"y.projection": [
+"平行投影または透視投影",
+"投影の種類を切り替えます。"
+],
+"y.repeat": [
+"最後のコマンドを繰り返す",
+"最後に使ったコマンドをもう一度実行します。"
+],
+"y.revolve": [
+"回転",
+"スケッチを軸の周りに回転してソリッドを作成します。"
+],
+"y.seat": [
+"プレートに配置",
+"部品を回転させずにプレートの中央へ移動し、床に下ろします。"
+],
+"y.section": [
+"断面",
+"モデルを変更せず、画面上で切って内部を確認します。"
+],
+"y.settings": [
+"設定",
+"テーマ、マウス、グリッド、ショートカットを設定します。"
+],
+"y.shapes": [
+"プリセット形状",
+"直方体、円柱、球、円すいを選び、サイズを設定します。"
+],
+"y.sketch": [
+"スケッチ",
+"平面またはモデルの平坦な面でスケッチを開始します。"
+],
+"y.sketches": [
+"スケッチを表示/非表示",
+"すべてのスケッチを一度に表示または非表示にします。"
+],
+"y.slicer": [
+"スライサーで開く",
+"Bambu Studio、OrcaSlicer、PrusaSlicer、Curaで部品を開きます。"
+],
+"y.stl": [
+"STL",
+"印刷用のSTLファイルを書き出します。"
+],
+"y.sweep": [
+"スイープ",
+"スケッチをパスに沿ってスイープします。"
+],
+"y.sweepcut": [
+"スイープカット",
+"スケッチをパスに沿ってスイープして材料を削除します。"
+],
+"y.theme": [
+"テーマ",
+"テーマを変更します。"
+],
+"y.turn": [
+"パーツを回転",
+"リングを使ってパーツをX、Y、Z軸の周りに回転します。"
+],
+"y.update": [
+"更新",
+"新しいバージョンを確認します。あればクリック1回で切り替えられます。"
+],
+"y.views": [
+"ビュー",
+"正面、上面、側面などの簡単なビュー一覧です。"
+],
+"y.visible": [
+"表示状態",
+"選択したものの表示状態を変更します。"
+],
+"y.welcome": [
+"ウェルカム画面",
+"見た目、使い慣れたソフト、作業内容をもう一度選びます。"
+]
+}
+}

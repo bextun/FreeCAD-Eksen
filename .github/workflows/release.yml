@@ -1,5 +1,6 @@
 name: Release
 # A tag like v0.1.0 is tested on every system; only then its installers are published.
+# After that the branch main is moved to the tag by hand (CONTRIBUTING.md): the Addon Manager and the site take what is there.
 on:
   push:
     tags: ["v*"]
@@ -28,4 +29,4 @@ jobs:
           version=$(python3 -c 'import json; print(json.load(open("out/latest.json"))["version"])')
           [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "the tag is $GITHUB_REF_NAME, the files are $version"; exit 1; }
           (cd out && sha256sum -c SHA256SUMS)
-          gh release create "$GITHUB_REF_NAME" out/FreeCAD-Eksen-Setup.exe out/eksen.tar.gz out/SHA256SUMS out/latest.json --title "FreeCAD Eksen $version" --notes-file out/notes.md
+          gh release create "$GITHUB_REF_NAME" out/FreeCAD-Eksen-Setup.exe out/eksen.tar.gz out/FreeCAD-Eksen-addon.zip out/SHA256SUMS out/latest.json --title "FreeCAD Eksen $version" --notes-file out/notes.md

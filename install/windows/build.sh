@@ -12,7 +12,7 @@ rm -rf "$W"; mkdir "$W"; "$ROOT/tools/pack.sh" "$W/pack" ${2:+"$2"}
 if [ -n "${SEVENZIP:-}" ]; then cp "$SEVENZIP" "$W/7zr.exe"; else curl -fsSL --retry 3 -o "$W/7zr.exe" "$SEVENZIP_PAGE"; fi
 echo "$SEVENZIP_SUM  $W/7zr.exe" | sha256sum -c --quiet
 (cd "$W/pack" && 7z a -bso0 -bsp0 -mx=9 "$W/eksen.7z" Eksen LICENSE NOTICE.md)
-cp "$HERE"/{launcher.c,setup.cpp,language.h,app.rc,app.manifest,setup.png,cube.png} "$ROOT/Eksen/freecad/eksen/brand/eksen.ico" "$ROOT"/Eksen/freecad/eksen/fonts/Inter-{Regular,SemiBold}.ttf "$W/"
+cp "$HERE"/{launcher.c,setup.cpp,language.h,app.rc,app.manifest,setup.png,cube.png} "$ROOT/freecad/eksen/brand/eksen.ico" "$ROOT"/freecad/eksen/fonts/Inter-{Regular,SemiBold}.ttf "$W/"
 J=$ROOT/install/freecad.json
 known() { sed -n "s/.*\"$1\": \"\([^\"]*\)\".*/\1/p" "$J"; }
 read -r FILE SUM SIZE <<< "$(sed -n 's/.*"windows-x86_64": \["\([^"]*\)", "\([^"]*\)", \([0-9]*\)\].*/\1 \2 \3/p' "$J")"

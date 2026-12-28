@@ -9,7 +9,7 @@ try:
     faulthandler.enable(_crash)
 except OSError:     # macOS does not let every program do this; the test itself needs nothing of it
     pass
-_f = open(C + "/log.txt", "a" if os.environ.get("EKSEN_START") == "2" else "w", buffering=1, encoding="utf-8")
+_f = open(C + "/log.txt", "a" if os.environ.get("EKSEN_START") == "2" or os.environ.get("EKSEN_STEPS") else "w", buffering=1, encoding="utf-8")
 def log(*a): _f.write(" ".join(str(x) for x in a) + "\n")
 def elapsed(): return time.time() - T0
 def wait(ms=50):

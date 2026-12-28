@@ -41,7 +41,7 @@ def job():
     p.apply.timeout.connect(lambda: seen.append(at()))
     x, y = on(p.at)
     old = at()
-    yield from pull(gl, (x, y), (x + 90, y + 24))
+    yield from pull(gl, (x, y), (x + 90, y + 24), n=36)     # long enough for two calculations, also on a slow computer
     check("the hole follows the hand", (at() - old).Length > 10 and (at() - p.at).Length < 1e-6, old, at())
     check("already while it is pulled", len({(q.x, q.y) for q in seen}) > 1 or p.cost > .15, seen, p.cost)     # on a slow computer when the hand rests
     check("on whole numbers", all(abs(n - round(n)) < 1e-6 for n in p.distances()), p.distances())

@@ -2,7 +2,7 @@ name: Site
 on:
   push:
     branches: [main]
-    paths: ["site/**", "install/*.sh", "install/*.ps1", "Eksen/freecad/eksen/__init__.py", "Eksen/freecad/eksen/layouts.py", "Eksen/freecad/eksen/presets.py", "Eksen/freecad/eksen/data/icons.json", "tools/logo.py"]
+    paths: ["site/**", "install/*.sh", "install/*.ps1", "freecad/eksen/__init__.py", "freecad/eksen/layouts.py", "freecad/eksen/presets.py", "freecad/eksen/data/icons.json", "tools/logo.py"]
   workflow_dispatch:
 permissions:
   contents: read

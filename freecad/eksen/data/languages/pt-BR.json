@@ -1,0 +1,2035 @@
+{
+"texts": {
+"1 bölge seçili": "1 região selecionada",
+"1 gövde": "1 corpo",
+"1 kenar": "1 aresta",
+"1 yüz": "1 face",
+"3 köşeden": "3 vértices",
+"3B baskı": "Impressão 3D",
+"3MF kaydet": "Salvar 3MF",
+"ABS": "ABS",
+"ALT": "INFERIOR",
+"ANSI boru": "Tubo ANSI",
+"ARKA": "TRÁS",
+"ASA": "ASA",
+"Ad": "Nome",
+"Ad harfle başlamalı; boşluk, işaret ve birim adı olmaz.": "O nome deve começar com uma letra e não pode conter espaços, símbolos ou nomes de unidades.",
+"Adet": "Quantidade",
+"Adsız": "Sem título",
+"Adım": "Passo",
+"Adım seç": "Escolher passo",
+"Adım ve boy": "Passo e altura",
+"Adım ve tur": "Passo e voltas",
+"Adın": "Seu nome",
+"Aklında üç şey kalsın; gerisini ekranda görürsün.": "Lembre-se de três coisas. O resto aparece na tela.",
+"Alt yarıçap": "Raio inferior",
+"Alüminyum": "Alumínio",
+"Alışık olduğun program": "O programa que você já conhece",
+"Ana görünüm": "Vista inicial",
+"Analiz": "Análise",
+"Antet": "Carimbo",
+"Ara": "Buscar",
+"Ara ve başlat": "Buscar e executar",
+"Aradığını yaz": "Digite o que procura",
+"Aralık": "Intervalo",
+"Araç gövde": "Corpo ferramenta",
+"Artık {} sürümündesin.": "Agora você está na versão {}.",
+"Ayak": "Suporte",
+"Ayar klasörü": "Pasta de configurações",
+"Ayarlar": "Configurações",
+"Ayarlar alındı.": "Configurações importadas.",
+"Ayarlar ilk hâline döndü.": "As configurações voltaram ao estado inicial.",
+"Ayarlarda ara": "Buscar nas configurações",
+"Ayarları dışa aktar": "Exportar configurações",
+"Ayarları içe aktar": "Importar configurações",
+"Ayarların": "Suas configurações",
+"Ayarların kaydedildi: {}": "Suas configurações foram salvas: {}",
+"Ayna": "Espelhar",
+"Ayna düzlemi": "Plano de espelhamento",
+"Aynı düzlemdeki yüzleri birleştir": "Unir faces no mesmo plano",
+"Ayrı duran parçalar tek gövdede olabilsin": "Permitir peças separadas no mesmo corpo",
+"Ayrıca": "Também",
+"Ayrıntı": "Detalhes",
+"Aç": "Abrir",
+"Açtığın ve kaydettiğin dosyalar burada resimleriyle sıralanır.": "Os arquivos que você abrir e salvar aparecem aqui com suas imagens.",
+"Açı": "Ângulo",
+"Açık": "Claro",
+"Açık kalacak yüze tıkla": "Clique na face que ficará aberta",
+"Açık tasarımda ve yenilerinde geçerli olur. Kutulara her zaman başka birimle de yazabilirsin: 1 in, 2 cm gibi.": "Vale para o projeto aberto e para os próximos. Você sempre pode digitar outra unidade em um campo, como 1 in ou 2 cm.",
+"Açık ya da koyu tema": "Tema claro ou escuro",
+"Açık yüzler": "Faces abertas",
+"Ağ": "Malha",
+"Ağaçta ara": "Buscar na árvore",
+"Ağırlık": "Peso",
+"Aşağıdaki adımlardan birine çift tıkla ve ölçüsünü değiştir.": "Dê um clique duplo em uma das etapas abaixo e altere a medida.",
+"BSF Whitworth": "BSF Whitworth",
+"BSW Whitworth": "BSW Whitworth",
+"Bakılıyor …": "Verificando…",
+"Bakır": "Cobre",
+"Bakış": "Projeção",
+"Bakış açısı değişmez; bütün model ekrana sığar.": "O ângulo de visão fica igual; o modelo inteiro cabe na tela.",
+"Balonu koymak istediğin yere tıkla.": "Clique onde a chamada deve ficar.",
+"Bambu, PrusaSlicer": "Bambu, PrusaSlicer",
+"Baskı denetimi": "Verificação de impressão",
+"Basılı tut": "Segure",
+"Bağlamak için montajda en az iki parça gerekir.": "A montagem precisa ter pelo menos duas peças para adicionar uma junta.",
+"Bağlantı": "Junta",
+"Bağlantı ayağı": "Suporte de rolamento",
+"Bağlantılar": "Juntas",
+"Baş derinliği": "Profundidade da cabeça",
+"Baş çapı": "Diâmetro da cabeça",
+"Başa dön": "Ir ao início",
+"Başa dönsün": "Fechar o contorno",
+"Başka bilgisayara taşı ya da birine ver. Adın, dosyaların ve klasörlerin içinde olmaz.": "Leve-as para outro computador ou dê a alguém. Seu nome, arquivos e pastas não estão nele.",
+"Başka bir tuşa basarsan o sayılır": "Pressione outro para substituí-lo",
+"Başka yüze taşı": "Reposicionar esboço",
+"Başkası": "Outro",
+"Başlangıç düzlemleri": "Planos de origem",
+"Başlangıç düzlemlerini göster": "Mostrar planos de origem",
+"Başlangıç noktası": "Origem",
+"Başvuru": "Referência",
+"Başı": "Cabeça",
+"Bilgisayarım gibi": "Como no meu computador",
+"Bir daire çizince sıradakini çizmeye devam edersin.": "Depois de desenhar um círculo, continue com o próximo.",
+"Bir daireye tıkla, sonra yeniden bas.": "Clique em um círculo e pressione de novo.",
+"Bir düzlem seç ve çizmeye başla.": "Escolha um plano e comece a desenhar.",
+"Bir gövde seçince altta ağırlığı da yazar.": "Selecione um corpo para ver o peso abaixo.",
+"Bir kılavuz çizgisine tıkla, sonra yeniden bas.": "Clique em uma linha de chamada e pressione de novo.",
+"Bir satıra tıkla: tuşunu ya da işini değiştir. Çöp kutusu kaldırır.": "Clique em uma linha para mudar o botão ou sua função. A lixeira a remove.",
+"Bir sonraki açılışta böyle olacak. Şimdi istersen programı kapatıp yeniden aç.": "Isso passa a valer na próxima inicialização. Para aplicar agora, feche o programa e abra-o novamente.",
+"Bir tek düz yüz seç.": "Selecione apenas uma face plana.",
+"Bir ya da birkaç daireye tıkla, sonra yeniden bas.": "Clique em um ou mais círculos e pressione de novo.",
+"Bir yaya tıkla, sonra yeniden bas.": "Clique em um arco e pressione de novo.",
+"Bir yüzden": "A partir de uma face",
+"Bir yüze ya da iki çizgiye tıkla, sonra yeniden bas.": "Clique em uma face ou em duas linhas e pressione de novo.",
+"Bir yüze, kenara ya da köşeye tıkla: oradan bakar. Sürükle: model döner.": "Clique em uma face, aresta ou vértice para olhar nessa direção. Arraste para girar o modelo.",
+"Bir yüzü DXF ya da SVG olarak al.": "Extraia uma face como DXF ou SVG.",
+"Bir çap ölçüsüne tıkla, sonra yeniden bas.": "Clique em uma cota de diâmetro e pressione de novo.",
+"Biraz ondan, biraz bundan.": "Um pouco de cada coisa.",
+"Birbirini tutmayan ölçü ya da kısıt var. Son ekleneni sil.": "As cotas ou restrições entram em conflito. Exclua a última.",
+"Birden çoksa sor": "Perguntar se houver várias",
+"Birim": "Unidade",
+"Birleşik dizi": "Transformação múltipla",
+"Birleştir": "Combinar",
+"Birleştirilecek gövdeye tıkla": "Clique em um corpo para combinar",
+"Birleştirmek için en az iki gövde gerekir. “Uzat” kartında “Yeni gövde” ile ikinciyi yapabilirsin.": "Você precisa de pelo menos dois corpos para combinar. No painel “Extrudar”, escolha “Novo corpo” para criar outro.",
+"Birlikte kalacak parçaları Ctrl ile seç, sonra yeniden bas.": "Segure Ctrl e selecione as peças que devem ficar juntas; depois pressione de novo.",
+"Bitir": "Concluir",
+"Biçim": "Estilo",
+"Blender": "Blender",
+"Blender gibi": "Como no Blender",
+"Boy": "Altura",
+"Boy ve tur": "Altura e voltas",
+"Boy, tur, büyüme": "Altura, voltas e crescimento",
+"Boş başla": "Começar vazio",
+"Boş bir tasarım açar.": "Abre um projeto vazio.",
+"Boş bir çizim yüzeyi: parçada düz yüz olmayan bir yere eskiz çizmek için.": "Uma superfície vazia para desenhar onde a peça não tem uma face plana.",
+"Boş eskiz. Bir çizim aracı seçip düzleme tıkla.": "Esboço vazio. Escolha uma ferramenta de desenho e clique em um plano.",
+"Boşluk": "Espaço",
+"Boşlukta sol tuş döndürür, sağ tuş kaydırır.": "O botão esquerdo gira o modelo no espaço vazio; o direito desloca a vista.",
+"Boşlukta sol tuşla sürükleyince": "Arrastar com o botão esquerdo no espaço vazio",
+"Boşlukta sürükle": "Arrastar no espaço vazio",
+"Boşluğu sol tuşla tutup sürükle, model döner.": "Arraste o espaço vazio com o botão esquerdo para girar o modelo.",
+"Bu FreeCAD, Eksen'in denendiği sürümden yeni.": "Este FreeCAD é mais recente do que o testado com o Eksen.",
+"Bu adım bir yüzden yapıldı; bölge seçilemez.": "Este recurso foi criado a partir de uma face, então não dá para selecionar uma região.",
+"Bu adım hesaplanamadı. Çift tıkla, düzelt.": "Não foi possível calcular este recurso. Dê um clique duplo para corrigir.",
+"Bu adıma dön": "Voltar até aqui",
+"Bu araç için önce uygun bir şey seç.": "Primeiro selecione algo para esta ferramenta.",
+"Bu araç seçtiğin şeyle çalışmıyor.": "Esta ferramenta não funciona com o que você selecionou.",
+"Bu bilgisayarda bulunanlar.": "Encontrados neste computador.",
+"Bu bilgisayarda dilimleyici bulamadım.": "Nenhum fatiador foi encontrado neste computador.",
+"Bu dosya açılamadı.": "Não foi possível abrir este arquivo.",
+"Bu dosyada Eksen ayarı yok.": "Este arquivo não contém configurações do Eksen.",
+"Bu duvar kalınlığı parçaya sığmıyor. İncelt ya da başka yüz seç.": "Esta espessura de parede não cabe na peça. Reduza-a ou escolha outra face.",
+"Bu eksenle döndürülemedi. Eksen, eskizin içinden geçmemeli.": "Não é possível revolucionar em torno deste eixo. O eixo não pode atravessar o esboço.",
+"Bu gövdeler birleştirilemedi. Birbirine değiyorlar mı, bak.": "Não foi possível combinar estes corpos. Verifique se eles se tocam.",
+"Bu komut bulunamadı.": "Comando não encontrado.",
+"Bu komut şu an yüklenemedi.": "Não foi possível carregar este comando.",
+"Bu programın fare ayarını değiştirdin.": "Você alterou os controles do mouse deste programa.",
+"Bu seçimle düzlem kurulamadı. Başka bir yüz seç.": "Não foi possível criar um plano a partir disso. Escolha outra face.",
+"Bu sürümde": "Nesta versão",
+"Bu tezgâh açılamadı.": "Não foi possível abrir esta bancada.",
+"Bu tuş ölçü yazmak için gerekli. Başka bir tuş dene.": "Esta tecla é necessária para digitar medidas. Tente outra.",
+"Bu yarıçap seçilen kenarlara sığmıyor. Küçült ya da bir kenarı çıkar.": "Este raio não cabe nas arestas selecionadas. Reduza-o ou remova uma aresta.",
+"Bu yol boyunca süpürülemedi. Yol, kesitin düzleminden başlamalı; keskin dönüşler sorun çıkarabilir.": "Não foi possível varrer ao longo deste caminho. O caminho deve começar no plano da seção; curvas fechadas podem causar problemas.",
+"Bu yüz düz değil. Düz bir yüze ya da bir kenara tıkla.": "Esta face não é plana. Clique em uma face plana ou em uma aresta.",
+"Bu yüzden şimdi normal FreeCAD açıldı. Eksen yeniden denensin mi?": "Este é o FreeCAD normal. Quer tentar o Eksen de novo?",
+"Bu yüzün çizgileri okunamadı.": "Não foi possível ler o contorno desta face.",
+"Bu ölçüyle hesaplanamadı. Değeri küçültmeyi ya da seçimi değiştirmeyi dene.": "Não foi possível calcular com estas medidas. Tente valores menores ou altere a seleção.",
+"Bu ölçüyle uzatılamadı.": "Não foi possível extrudar com estas medidas.",
+"Bu üç noktadan düzlem geçmiyor. Aynı çizgide olmayan üç köşeye tıkla.": "Nenhum plano passa pelos três pontos. Clique em três vértices que não estejam alinhados.",
+"Bundan sonra normal çizgi çizilir.": "As novas linhas serão linhas normais.",
+"Bundan sonra yardımcı çizgi çizilir.": "As novas linhas serão linhas de construção.",
+"Bundan sonra ölçüler yalnız gösterir, çizimi değiştirmez.": "As novas cotas só mostrarão um valor e não controlarão o esboço.",
+"Bundan sonra ölçüler çizimi belirler.": "As novas cotas controlarão o esboço.",
+"Bunları atla": "Pular",
+"Bunu anlayamadım: {}": "Não entendi: {}",
+"Bunun için önce bir gövde gerekir.": "Crie um corpo primeiro.",
+"Burada farenle dene": "Experimente aqui com o mouse",
+"Burada olmayan her şey orada durur.": "Tudo o que não está aqui fica lá.",
+"Buradan sonrası beklemede": "Os recursos depois deste estão pendentes",
+"Bölgelere tıkla: seçilir ya da bırakılır": "Clique nas regiões para selecioná-las ou desmarcá-las",
+"Bölümler": "Seções",
+"Bütün adımları gösterir.": "Mostra todos os recursos.",
+"Bütün ayarların tek dosyada": "Todas as suas configurações em um arquivo",
+"Bütün eskizleri gizle": "Ocultar todos os esboços",
+"Bütün gövde": "Corpo inteiro",
+"Bütün gövdeleri göster": "Mostrar todos os corpos",
+"Bütün kenarlar": "Todas as arestas",
+"Bütün tuşlar ilk hâline döndü.": "Todas as teclas voltaram ao estado inicial.",
+"Büyüme": "Crescimento",
+"Büyütülecek görünümü seç, sonra yeniden bas.": "Selecione a vista para ampliar e pressione de novo.",
+"Ctrl ile iki gövdeye tıkla, sonra yeniden bas.": "Segure Ctrl e clique em dois corpos; depois pressione de novo.",
+"Ctrl ile iki kenara tıkla, sonra yeniden bas.": "Segure Ctrl e clique em duas arestas; depois pressione de novo.",
+"Ctrl ile iki çizgi seç, sonra yeniden bas.": "Segure Ctrl e selecione duas linhas; depois pressione de novo.",
+"Daire": "Círculo",
+"Dairesel dizi": "Padrão circular",
+"Dar": "Estreito",
+"Delik": "Furo",
+"Delik açmak için önce bir gövde gerekir.": "Crie um corpo primeiro para fazer um furo.",
+"Delik açılamadı. Eskizde daire ya da nokta var mı, parçanın üstüne geliyor mu, bak.": "Não foi possível criar o furo. Verifique se o esboço contém um círculo ou ponto e se está sobre a peça.",
+"Delik eskizi": "Esboço do furo",
+"Delik yeri": "Posição do furo",
+"Deliği sürükle ya da yeni yerine tıkla": "Arraste o furo ou clique no novo local.",
+"Deliğin yerine tıkla: düz bir yüzün üstünde": "Clique no local do furo, em uma face plana",
+"Denemek için bir küp": "Um cubo para experimentar",
+"Denetle": "Verificar",
+"Denetlenecek gövdeye tıkla, sonra yeniden bas.": "Clique no corpo a verificar e pressione de novo.",
+"Dengeli": "Equilibrado",
+"Derinlik": "Profundidade",
+"Destek gerekmiyor": "Sem suporte necessário",
+"Destek isteyebilir": "Pode precisar de suporte",
+"Devam": "Continuar",
+"Devre dışı bırak": "Desativar",
+"Değer": "Valor",
+"Değişen yeri saydam göster": "Mostrar a alteração em uma prévia transparente",
+"Değişken": "Variável",
+"Değişkeni sil": "Excluir variável",
+"Değişkenler": "Variáveis",
+"Değiştir": "Modificar",
+"Dil": "Idioma",
+"Dil, programı kapatıp açınca değişir.": "O idioma muda na próxima vez que o programa iniciar.",
+"Dilimleyici": "Fatiador",
+"Dilimleyici yanlış anlayabilir.": "Um fatiador pode interpretar isso errado.",
+"Dilimleyicide aç": "Abrir no fatiador",
+"Dizi": "Padrão",
+"Diğer": "Outro",
+"Diğer seçenekler": "Mais opções",
+"Dişli olsun": "Com rosca",
+"Dokunmatik yüzey": "Touchpad",
+"Dokunmatik yüzeyde iki parmakla kaydır": "Desloque a vista com dois dedos no touchpad",
+"Doldurulacak yüze tıkla, sonra yeniden bas.": "Clique na face a preencher e pressione de novo.",
+"Dosya": "Arquivo",
+"Dosya aç": "Abrir arquivo",
+"Dosya işleri ve FreeCAD'in bütün menüleri.": "Ferramentas de arquivo e todos os menus do FreeCAD.",
+"Dosya ve görünüm": "Arquivo e vista",
+"Dosya yazılamadı. Başka bir klasör dene.": "Não foi possível gravar o arquivo. Tente outra pasta.",
+"Dosya yazılamadı: {}": "Não foi possível gravar o arquivo: {}",
+"Dosyanın içindeki bilgiler": "Gravado no arquivo",
+"Durulacak yüze tıkla": "Clique na face onde deve parar",
+"Duvar": "Parede",
+"Döküm demir": "Ferro fundido",
+"Dön": "Mudar",
+"Döndür": "Revolução",
+"Döndürerek kes": "Corte por revolução",
+"Döndürme merkezi": "Centro de rotação",
+"Döndürme önde, takım yolu yanında.": "A revolução vem primeiro, com os caminhos da ferramenta ao lado.",
+"Döndür|bakış": "Girar",
+"Döndür|parça": "Rotação",
+"Düz": "Plano",
+"Düz bakışa geç": "Próxima vista ortogonal",
+"Düz bir yüz seç.": "Selecione uma face plana.",
+"Düz yüzeylerle": "Com faces planas",
+"Düzenle": "Editar",
+"Düzlem": "Plano",
+"Düzlem hazır. Şimdi üstüne çizebilirsin.": "O plano está pronto. Agora você pode desenhar nele.",
+"Düzleme dik bak": "Olhar perpendicular ao plano",
+"Düzlemin başlayacağı yüze tıkla. Kenara tıklarsan ona dik durur.": "Clique na face onde o plano começa. Clique em uma aresta para deixá-lo perpendicular a ela.",
+"Dışa aktar": "Exportar",
+"Dışa doğru": "Para fora",
+"Ekle": "Adicionar",
+"Eklenti yöneticisini aç": "Abrir o Addon Manager",
+"Eklentiler": "Complementos",
+"Ekranın ortası": "Centro da tela",
+"Eksen": "Eixo",
+"Eksen ayarları": "Configurações do Eksen",
+"Eksen geçen sefer açılırken FreeCAD kapandı.": "O FreeCAD fechou inesperadamente na última vez que o Eksen estava iniciando.",
+"Eksen {tested} ile denendi, bu {now}. Yine de açılsın mı?": "O Eksen foi testado com {tested}; esta versão é {now}. Abrir mesmo assim?",
+"Eksen'in ayarları": "Configurações do Eksen",
+"Eksen'in ayarları ilk hâline dönsün mü?": "Restaurar todas as configurações do Eksen?",
+"Elipsoid": "Elipsoide",
+"En": "Largura",
+"En ince yer {}": "O ponto mais fino é {}",
+"En yeni sürüm sende.": "Você está com a versão mais recente.",
+"En çok gerekenler imlecin çevresinde açılır; istediğine doğru kaydırıp bırak.": "As ferramentas mais usadas aparecem ao redor do ponteiro. Mova até uma delas e solte.",
+"Eski ayarların geri geldi.": "Suas configurações anteriores foram restauradas.",
+"Eski sürümler": "Versões anteriores",
+"Eskiz": "Esboço",
+"Eskiz hazır.": "Esboço pronto.",
+"Eskiz içinde": "No esboço",
+"Eskiz seç": "Selecionar esboço",
+"Eskiz yalnız düz bir yüze çizilir. Başka bir yüz seç.": "Só é possível desenhar esboços em uma face plana. Escolha outra face.",
+"Eskiz çiz": "Desenhar esboço",
+"Eskizde": "Nos esboços",
+"Eskizde kapalı bir alan bulunamadı. Çizgilerin uçları birleşiyor mu, bak.": "Nenhuma região fechada no esboço. Verifique se as extremidades das linhas se encontram.",
+"Eskizdeki ve teknik resimdeki ölçüler için.": "Para cotas em esboços e desenhos.",
+"Eskize dik": "Perpendicular ao esboço",
+"Eskizi aç": "Abrir esboço",
+"Eskizi bitir": "Concluir esboço",
+"Eskizin dik ekseni": "Eixo vertical do esboço",
+"Eskizin düzlemini seç: renkli bir düzleme ya da modelin düz bir yüzüne tıkla": "Escolha o plano do esboço: clique em um plano colorido ou em uma face plana do modelo",
+"Eskizin yatay ekseni": "Eixo horizontal do esboço",
+"Eskizler": "Esboços",
+"Eskizleri göster ya da gizle": "Mostrar ou ocultar esboços",
+"Etkin gövde yap": "Ativar corpo",
+"Eğilecek yüzlere tıkla": "Clique nas faces para inclinar",
+"Eğim": "Inclinar",
+"Eğim açısı": "Ângulo de inclinação",
+"Eğimin başlayacağı düzleme tıkla": "Clique no plano onde a inclinação começa",
+"Eşit": "Igual",
+"Fare": "Mouse",
+"Fare ayarı sıfırlandı.": "O mouse voltou ao estado original.",
+"Fare düzeni": "Controles do mouse",
+"Fare ve dokunmatik yüzey": "Mouse e touchpad",
+"Fare ve tuşlar FreeCAD'deki gibi.": "Mouse e teclas como no FreeCAD.",
+"Fare {}": "Mouse {}",
+"Fare, tekerlek ve kısayollar birlikte değişir. Sağdaki küpte hemen deneyebilirsin.": "O mouse, a roda e os atalhos mudam juntos. Experimente agora no cubo.",
+"Fare, tekerlek ve kısayollar birlikte değişir. Seçince hemen geçerli olur.": "O mouse, a roda e os atalhos mudam juntos assim que você escolhe uma opção.",
+"Farenin ayarı yine {} gibi olur.": "O mouse volta a funcionar como no {}.",
+"Fareyi oynat": "Mover o mouse",
+"Fazla kısıtı kendiliğinden sil": "Remover restrições redundantes automaticamente",
+"Firma": "Empresa",
+"FreeCAD": "FreeCAD",
+"FreeCAD Eksen açılsın mı?": "Abrir o FreeCAD Eksen?",
+"FreeCAD Eksen'e hoş geldin": "Boas-vindas ao FreeCAD Eksen",
+"FreeCAD kendi görünümüyle açılır, kendi ayarlarıyla. Görünüm menüsünden Eksen'e dönersin.": "O FreeCAD abre com a própria aparência e as próprias configurações. O menu Vista leva você de volta ao Eksen.",
+"FreeCAD menüleri": "Menus do FreeCAD",
+"FreeCAD menüsü": "Menu do FreeCAD",
+"FreeCAD tasarımı aç.": "Abrir um projeto do FreeCAD.",
+"FreeCAD {} ile çalışıyor.": "Compatível com o FreeCAD {}.",
+"FreeCAD {} çıktı. Eksen ile denenip hazır olunca buradan birlikte gelecek.": "O FreeCAD {} foi lançado. Quando for testado com o Eksen, os dois serão disponibilizados juntos por esta página.",
+"FreeCAD {} çıktı. Eksen'in ona uyan sürümü çıkana kadar bu FreeCAD'de kalman iyi olur.": "O FreeCAD {} foi lançado. O melhor é continuar com este FreeCAD até haver um Eksen compatível.",
+"FreeCAD'de hangisini kullanıyorsan onu seç.": "Escolha a opção que você usa no FreeCAD.",
+"FreeCAD'in ayarlarında ara": "Buscar nas configurações do FreeCAD",
+"FreeCAD'in bütün ayarları": "Todas as configurações do FreeCAD",
+"FreeCAD'in fare biçimi": "Estilo do mouse do FreeCAD",
+"Fusion": "Fusion",
+"Fusion gibi": "Como no Fusion",
+"Gelişmiş": "Avançado",
+"Genel": "Geral",
+"Geniş": "Largo",
+"Geniş olunca kenara yaklaşman yeter, çok küçük yüzleri seçmek zorlaşır.": "Amplo: basta aproximar o ponteiro de uma aresta, mas fica mais difícil selecionar faces muito pequenas.",
+"Genişlik, derinlik, yükseklik.": "Largura, profundidade e altura.",
+"Geri": "Voltar",
+"Geri al": "Desfazer",
+"Geri alınabilen adım": "Etapas para desfazer",
+"Geçiş": "Loft",
+"Geçiş için farklı düzlemlerde en az iki kapalı eskiz gerekir.": "Um loft precisa de pelo menos dois esboços fechados em planos diferentes.",
+"Geçiş kurulamadı. Eskizler birbirine paralel ve sıralı mı, bak.": "Não foi possível criar o loft. Verifique se os esboços estão paralelos e na ordem correta.",
+"Geçişin gideceği eskizlere sırayla tıkla": "Clique nos esboços na ordem do loft",
+"Geçişle kes": "Corte por loft",
+"GitHub'a soruluyor …": "Consultando o GitHub…",
+"GitHub'a ulaşılamadı. İnternet bağlantısı var mı?": "Não foi possível acessar o GitHub. Há conexão com a internet?",
+"GitHub'da oku": "Ler no GitHub",
+"GitHub'dan beklenmedik bir yanıt geldi.": "O GitHub respondeu algo inesperado.",
+"Gizle": "Ocultar",
+"Gizli kenarlar silinmiş": "Arestas ocultas removidas",
+"Grup": "Grupo",
+"Gönder": "Enviar",
+"Görünüm": "Vista",
+"Görünüm biçimi": "Estilo de exibição",
+"Görünüm küpü": "Cubo de vista",
+"Görünüm, alışkanlık ve amaç: üç kısa seçim.": "Visual, hábitos e finalidade: três escolhas rápidas.",
+"Görünüşler": "Vistas",
+"Görünüşler hazır, ölçek {}. Ölçü için bir çizgiye tıkla, D'ye bas.": "Vistas prontas na escala {}. Clique em uma linha para cotá-la e pressione D.",
+"Göster": "Mostrar",
+"Gösterme": "Não mostrar",
+"Gövde": "Corpo",
+"Gövde seç": "Selecionar corpo",
+"Gövde ve kenarlar": "Corpo e arestas",
+"Gövdeler": "Corpos",
+"Gövdeye çevir": "Transformar em corpo",
+"Güncelle": "Atualizar",
+"Güncelleme": "Atualização",
+"Güncelleme olmadı, önceki sürümle devam ediyorsun.": "A atualização não deu certo. Você continuará com a versão atual.",
+"Günde bir kez GitHub'a sorar. Senden ya da tasarımlarından hiçbir şey göndermez.": "Consulta o GitHub uma vez por dia. Nenhum dado seu ou dos seus projetos é enviado.",
+"Güvende kalsın": "Manter em segurança",
+"Halka": "Toro",
+"Halka menü": "Menu circular",
+"Halka yarıçapı": "Raio do menu circular",
+"Halkanın altındaki uzun liste ne zaman açılsın.": "Quando abrir a lista longa abaixo do menu circular.",
+"Halkayı çek, parça o eksende döner.": "Arraste um anel para girar o corpo em torno desse eixo.",
+"Ham parça": "Material bruto",
+"Hangi programa alışıksın?": "Com qual programa você já está acostumado?",
+"Hangi tuş olsun?": "Qual botão?",
+"Hangi tuş olursa olsun": "Qualquer botão ou tecla",
+"Hangisiyle açılsın?": "Com qual abrir?",
+"Hareket için montajda önce en az bir bağlantı kurulur.": "A simulação precisa de pelo menos uma junta na montagem.",
+"Havşa açısı": "Ângulo do escareado",
+"Havşa başlı": "Escareado",
+"Hazır değerler": "Folha de preparação",
+"Hazırla": "Preparar",
+"Hazırlanıyor …": "Preparando…",
+"Hazırlanıyor … %{}. Bu sırada çalışmaya devam edebilirsin.": "Preparando… {}%. Você pode continuar trabalhando.",
+"Hazırlık": "Configuração",
+"Hazırsın": "Tudo pronto",
+"Henüz yayımlanmış bir sürüm yok.": "Nenhuma versão foi lançada ainda.",
+"Hep açık dursun": "Manter sempre aberto",
+"Hepsini gizle": "Ocultar tudo",
+"Hepsini göster": "Mostrar tudo",
+"Hepsini ilk hâline getir": "Restaurar tudo",
+"Hepsini sıfırla": "Redefinir tudo",
+"Her kayıtta bir önceki dosya .FCBak olarak yanında kalır.": "Cada gravação mantém o arquivo anterior ao lado, com a extensão .FCBak.",
+"Her şey": "Tudo",
+"Hiçbir şey": "Nada",
+"Hızlı": "Rápido",
+"ISO lastik supabı": "Válvula de pneu ISO",
+"ISO/BSP boru": "Tubo ISO/BSP",
+"Inventor": "Inventor",
+"Izgaraya yapış": "Ajustar à grade",
+"Izgarayı göster": "Mostrar grade",
+"KDE şu tuşu başka bir işe ayırmış, program onu göremez: {}. Geri almak için KDE'nin Sistem Ayarları, Fare sayfasına bak.": "O KDE usa este botão para outra coisa, então o programa não consegue detectá-lo: {}. Para reativá-lo, procure Mouse em Configurações do Sistema do KDE.",
+"Kabuk": "Casca",
+"Kaburga": "Nervura",
+"Kaburga eskizi": "Esboço da nervura",
+"Kademeli": "Em degraus",
+"Kaldır": "Remover",
+"Kalıbın açılacağı yöndeki kenara tıkla": "Clique na aresta na direção de abertura do molde",
+"Kalınlık yarıçapı": "Raio do tubo",
+"Kama": "Cunha",
+"Kapalı": "Desativado",
+"Kapalı bir eskize tıkla, sonra yeniden bas.": "Clique em um esboço fechado e pressione de novo.",
+"Kapalı bir yüzeye tıkla, sonra yeniden bas.": "Clique em uma superfície fechada e pressione de novo.",
+"Kapalı, sağlam katı": "Sólido fechado e íntegro",
+"Kapat": "Fechar",
+"Kapatınca üst bar incelir. Üzerine gelince adı yine görünür.": "Sem eles, a barra de ferramentas fica mais estreita. O nome continua aparecendo quando você passa o cursor sobre um ícone.",
+"Karşılama ekranı": "Tela de boas-vindas",
+"Karşılıklı iki yüze tıkla, düzlem tam ortasına gelir": "Clique em duas faces opostas; o plano ficará bem no meio delas",
+"Katı": "Sólido",
+"Katıda açık ya da bozuk yer var": "O sólido está aberto ou danificado em algum ponto",
+"Kaydet": "Salvar",
+"Kaydır": "Deslocar",
+"Kenar": "Aresta",
+"Kenar sayısı": "Número de lados",
+"Kenar seç": "Selecionar aresta",
+"Kenar yumuşatma": "Suavização das arestas",
+"Kenara uzaklık": "Até a borda",
+"Kenarlar": "Arestas",
+"Kenarlar, tel kafes, perspektif, göster ve gizle.": "Arestas, estrutura de arame, perspectiva, mostrar e ocultar.",
+"Kenarı yakalama mesafesi": "Alcance de seleção de arestas",
+"Kendi FreeCAD'in yerinde duruyor: sol üstteki ≡ menüsünden tek tıkla dönersin, ayarların da aynen geri gelir.": "Seu FreeCAD continua lá: um clique no menu ≡ no canto superior esquerdo o traz de volta, com as suas configurações como estavam.",
+"Kendi ayarım": "Minha configuração",
+"Kendi sekmesi olanlar": "Já nas abas",
+"Kendi ölçüm": "Medida personalizada",
+"Kendi ölçüm …": "Medida personalizada…",
+"Kendiliğinden": "Automático",
+"Kes": "Cortar",
+"Kesilecek görünümü seç, sonra yeniden bas.": "Selecione a vista a cortar e pressione de novo.",
+"Kesit": "Seção",
+"Kesiti kaldır": "Remover seção",
+"Kesitin yeri": "Posição da seção",
+"Keskin": "Afiado",
+"Kesmek için önce bir gövde gerekir.": "Crie um corpo primeiro para cortar.",
+"Klasik ağaç ve özellikler": "Árvore clássica",
+"Klasik pencereler": "Painéis clássicos",
+"Klasörü aç": "Abrir pasta",
+"Klavye tuşu": "Tecla",
+"Komut ara": "Buscar um comando",
+"Komut ya da parça ara": "Buscar comandos ou peças",
+"Komut ya da tuş ara": "Buscar comando ou tecla",
+"Komut, parça ya da değişken yaz": "Digite um comando, peça ou variável",
+"Koni": "Cone",
+"Koni açısı": "Ângulo do cone",
+"Kontrplak": "Compensado",
+"Koordinat takımı": "Sistema de coordenadas",
+"Kopyalanacak gövdeye tıkla, sonra yeniden bas.": "Clique no corpo a copiar e pressione de novo.",
+"Koyu": "Escuro",
+"Kulak": "Orelha",
+"Kulak eskizi": "Esboço da orelha",
+"Kurtarma kopyası": "Cópia de recuperação",
+"Kurucu başlatılamadı.": "Não foi possível iniciar o instalador.",
+"Kutu": "Caixa",
+"Kutulara her zaman başka birimle de yazabilirsin.": "Você sempre pode digitar outra unidade em um campo.",
+"Kutuyla seç": "Seleção por caixa",
+"Köşe seç": "Selecionar vértice",
+"Köşeler": "Vértices",
+"Küre": "Esfera",
+"Kütle": "Massa",
+"Kılavuz çekilecek": "Rosqueado",
+"Kırmızı yerler {} altında": "Vermelho abaixo de {}",
+"Kırılacak görünüme tıkla, sonra yeniden bas.": "Clique na vista a interromper e pressione de novo.",
+"Kısa": "Curto",
+"Kısa görünüm": "Menos opções",
+"Kısa yol: {}.": "Mais rápido: {}.",
+"Kısayollar": "Atalhos",
+"Kısıt aracı açık kalsın": "Manter ferramenta de restrição ativa",
+"Kısıtla": "Restringir",
+"Lazer": "Laser",
+"Lazer ve sac": "Laser e chapas",
+"Listede duran son dosya sayısı": "Arquivos recentes",
+"Listeyi düzenle…": "Editar esta lista…",
+"MDF": "MDF",
+"Makine ve ürün": "Máquinas e produtos",
+"Makrolar": "Macros",
+"Malzeme": "Material",
+"Malzemesi seçilecek gövdeye tıkla, sonra yeniden bas.": "Clique no corpo que receberá o material e pressione de novo.",
+"Mavi çizgiler hâlâ serbest: sürükleyebilir ya da ölçü (D) verebilirsin.": "As linhas azuis ainda estão livres: arraste-as ou adicione uma cota (D).",
+"Menü": "Menu",
+"Mesafe": "Distância",
+"Mesh": "Malha",
+"Metre": "Metro",
+"Metrik (M)": "Métrico (M)",
+"Metrik ince": "Métrico fino",
+"Mevcut parçayla": "Com peça existente",
+"Milimetre": "Milímetro",
+"Milimetre, CNC için mm/dk": "Milímetro, mm/min para CNC",
+"Mimari": "Arquitetura",
+"Model": "Modelo",
+"Model görünümü": "Vista do modelo",
+"Modelden seç…": "Selecionar no modelo…",
+"Modeli köşeden bakışa çevirir ve ekrana sığdırır.": "Gira o modelo para a vista de canto e ajusta-o à tela.",
+"Modelin altında ölçüye göre sıklaşan çizgiler.": "Linhas sob o modelo que acompanham a escala.",
+"Modelin ortası": "Centro do modelo",
+"Modelin yanında ölçü kutusu": "Campo de cota ao lado do modelo",
+"Modelin üstünde sol tuş her zaman seçer.": "No modelo, o botão esquerdo sempre seleciona.",
+"Modelin üstündeki oklar": "Setas no modelo",
+"Modelleme": "Modelagem",
+"Montaj": "Montagem",
+"Montaj hazır. Şimdi parçaları getir.": "Montagem pronta. Adicione peças.",
+"Montajda henüz parça yok.": "A montagem ainda não tem peças.",
+"Ne": "O quê",
+"Ne geldiğini gör, tek tıkla geç.": "Veja o que vem e troque com um clique.",
+"Ne için": "Finalidade",
+"Ne tasarlıyoruz?": "O que estamos projetando?",
+"Ne yapsın?": "O que deve acontecer?",
+"Ne yapıyorsun?": "O que você fabrica?",
+"Nereden": "De",
+"Nereye kadar": "Até",
+"Nokta": "Ponto",
+"Normal": "Normal",
+"Normal FreeCAD": "FreeCAD normal",
+"Normal FreeCAD'e dönülsün mü?": "Mudar para o FreeCAD normal?",
+"Not": "Nota",
+"Numara verilecek görünümü seç, sonra yeniden bas.": "Selecione a vista a identificar e pressione de novo.",
+"Offset": "Deslocamento",
+"Ofset verilecek gövdeye ya da yüzeye tıkla, sonra yeniden bas.": "Clique no corpo ou na superfície a deslocar e pressione de novo.",
+"Oku çek ya da sayıyı yaz": "Arraste a seta ou digite um número",
+"Oku çek, parça o yöne gider. Kareyi çek, iki yöne birden gider.": "Arraste uma seta para mover o corpo nessa direção. Arraste um quadrado para movê-lo em duas direções ao mesmo tempo.",
+"Oldu. {} artık şunu yapar: {}. Kısayollar sayfasında da görürsün.": "Pronto. {} agora faz isto: {}. Você também pode ver na página Atalhos.",
+"Olduğu gibi": "Como está",
+"Olmadı: {}": "Não deu certo: {}",
+"Oluştur": "Criar",
+"Onshape": "Onshape",
+"Orta": "Médio",
+"Orta tuş": "Botão do meio do mouse",
+"Orta tuş döndürür, Ctrl ile kaydırır.": "Clique com o botão do meio para girar ou com Ctrl + botão do meio para deslocar a vista.",
+"Orta tuş döndürür, Shift ile kaydırır.": "Clique com o botão do meio para girar ou com Shift + botão do meio para deslocar a vista.",
+"Orta tuş kaydırır, Shift ile döndürür.": "Clique com o botão do meio para deslocar a vista ou com Shift + botão do meio para girar.",
+"Orta tuş kaydırır; orta ve sol tuş birlikte döndürür.": "Desloque a vista com o botão do meio ou gire com os botões do meio e esquerdo juntos.",
+"Ortadan": "No meio",
+"Ortadan yana": "Lateral ao centro",
+"Ortadan yukarı": "Acima do centro",
+"Ortak": "Comum",
+"Ortası bulunamadı. İki düz yüze tıkla.": "Não foi possível encontrar o meio. Clique em duas faces planas.",
+"Oturt": "Posicionar",
+"PA (naylon)": "PA (nylon)",
+"PETG": "PETG",
+"PLA": "PLA",
+"POM": "POM",
+"Pah": "Chanfro",
+"Pah kırılacak kenarlara tıkla": "Clique nas arestas a chanfrar",
+"Paralel": "Paralelo",
+"Parmak hareketleri": "Gestos",
+"Parça": "Peça",
+"Parça ağacı": "Árvore do modelo",
+"Parça bu yüzün üstüne yattı.": "A peça agora está apoiada nessa face.",
+"Parça ekle": "Inserir peça",
+"Parçalar": "Peças",
+"Parçalar bağlantılara göre yerine oturtuldu.": "As peças foram movidas para se ajustar às juntas.",
+"Parçanın adım adım oluşmasını oynatır.": "Reproduz a construção da peça etapa por etapa.",
+"Paslanmaz çelik": "Aço inoxidável",
+"Perspektif": "Perspectiva",
+"Perspektifte uzaktaki kenarlar kısalır; paralelde ölçüler gerçek oranında durur.": "Na perspectiva, as arestas distantes parecem menores. Na projeção paralela, as medidas mantêm as proporções reais.",
+"Pirinç": "Latão",
+"Pleksi": "Acrílico",
+"Polikarbonat": "Policarbonato",
+"Prizma": "Prisma",
+"Program kapanıp Eksen'le açılır. Açık tasarımların yine açık olur.": "O programa fecha e abre novamente com o Eksen. Seus projetos abertos também serão reabertos.",
+"Program kapanıp FreeCAD'in kendi görünümü ve ayarlarıyla açılır. Açık tasarımların yine açık olur.\n\nEksen'e dönmek için: Görünüm menüsü > FreeCAD Eksen.": "O programa fecha e abre novamente com a aparência e as configurações próprias do FreeCAD. Seus projetos abertos também serão reabertos.\n\nPara voltar ao Eksen: menu Vista > FreeCAD Eksen.",
+"Program ya da elektrik giderse kaldığın yerden sürdürürsün.": "Continue de onde parou depois de uma falha ou queda de energia.",
+"Programı kapatıp açınca değişir.": "Muda na próxima vez que o programa iniciar.",
+"Python konsolu": "Console Python",
+"Rakamlar ölçü yazmak için gerekli. Bunu farenin bir tuşu gönderiyorsa, farenin kendi programında o tuşa F13 gibi bir tuş ver.": "As teclas numéricas são necessárias para digitar medidas. Se um botão do mouse enviar esta tecla, atribua a ele uma tecla como F13 no software do mouse.",
+"Rapor": "Relatório",
+"Rengi değişecek gövdeye tıkla, sonra yeniden bas.": "Clique no corpo cuja cor deseja mudar e pressione de novo.",
+"Renk": "Cor",
+"Renk ve dil": "Cor e idioma",
+"Resim kaydet": "Salvar imagem",
+"Reçine": "Resina",
+"SAĞ": "DIREITA",
+"SOL": "ESQUERDA",
+"STEP, STL, DXF, SVG …": "STEP, STL, DXF, SVG …",
+"Sabit düzlem": "Plano fixo",
+"Santimetre": "Centímetro",
+"Sarmal": "Espiral",
+"Sarmal kurulamadı: kesit kendine değiyor olabilir. Adımı büyüt.": "Não foi possível criar a espiral: o perfil pode estar se cruzando. Aumente o passo.",
+"Sarı yerler 45°'den yatık: {}": "Amarelo: {} acima de 45°",
+"Saydam yap": "Translúcido",
+"Saydamlığı kapat": "Voltar a sólido",
+"Sayfa": "Página",
+"Sayfada henüz görünüm yok.": "Ainda não há vistas na página.",
+"Sayfaya koyacak bir parça yok. Önce bir gövde yap ya da göster.": "Não há peça para colocar na página. Crie ou mostre um corpo primeiro.",
+"Sayıların yazımı": "Formato dos números",
+"Sağ düzlem": "Plano direito",
+"Sağ düzlem (YZ)": "Plano direito (YZ)",
+"Sağ tuş": "Botão direito do mouse",
+"Sağ tuş döndürür, orta tuş kaydırır.": "O botão direito gira; o botão do meio desloca a vista.",
+"Sağ tuşu basılı tut": "Segure o botão direito",
+"Sağ tık hep halka menüyü açar. Sürükle'yi seç, yanında bir tuş basılı tut, ya da başka bir fare tuşu dene.": "Um clique direito sempre abre o menu circular. Escolha “Arrastar”, mantenha uma tecla pressionada junto ou experimente outro botão do mouse.",
+"Sağ tık menüsü": "Menu do botão direito",
+"Sağ tık menüsündeki liste": "Lista no menu do botão direito",
+"Sağ üstteki küp; yüzüne tıklayınca oradan bakar.": "O cubo no alto à direita. Clique em uma face para olhar daquele lado.",
+"Sağa sola döndür": "Girar horizontalmente",
+"Sağa sola kaydır": "Deslocar na horizontal",
+"Sağdaki kartı açar ya da kapatır.": "Abre ou fecha o painel à direita.",
+"Seç": "Selecionar",
+"Seçilen dildeki gibi": "Como no idioma escolhido",
+"Seçilen gövdeye kadar": "Até o corpo",
+"Seçilen yüze kadar": "Até a face",
+"Seçilmedi": "Não escolhido",
+"Seçim listesi": "Lista de seleção",
+"Seçime dik bak": "Olhar de frente para a seleção",
+"Seçime yaklaş": "Aproximar da seleção",
+"Shift ile kaydırır, Alt ile döndürür.": "Shift desloca a vista; Alt gira.",
+"Sil": "Excluir",
+"Silindir": "Cilindro",
+"Silindir başlı": "Rebaixo cilíndrico",
+"Silindir yüz": "Face cilíndrica",
+"Simetrik": "Simétrico",
+"Simetrik uzat": "Extrusão simétrica",
+"Sistem": "Sistema",
+"Sistem seçiliyken gündüz ve gece ayarını bilgisayarından alır.": "Com a opção Sistema, o tema claro ou escuro acompanha o do computador.",
+"Sistemdeki gibi": "Como no sistema",
+"Sistemin dili": "Idioma do sistema",
+"SketchUp": "SketchUp",
+"Sol": "Esquerda",
+"Sol tuşla sürükleyerek döndür.": "Arraste com o botão esquerdo para girar a vista.",
+"Sol tuşla sürükleyerek döndür. Kısa yol: Shift ile orta tuş.": "Arraste com o botão esquerdo para girar. Atalho: Shift e botão do meio.",
+"Sol tuşla sürükleyerek kaydır.": "Arraste com o botão esquerdo para deslocar a vista.",
+"Sol tuşla sürükleyerek kaydır. Kısa yol: orta tuş.": "Arraste com o botão esquerdo para deslocar a vista. Atalho: botão do meio.",
+"Sol tık hep seçer. Sürükle'yi seç, yanında Alt ya da bir klavye tuşu basılı tut, ya da başka bir fare tuşu dene.": "Um clique esquerdo sempre seleciona. Escolha “Arrastar”, mantenha Alt ou outra tecla pressionada junto ou experimente outro botão do mouse.",
+"Sola saran": "Hélice à esquerda",
+"Soldaki kutuda farenin istediğin tuşuna bas. Sonra altından tıklama mı, sürükleme mi olacağını seç. Kutuda doğrudan sürükleyebilir, tekerleği çevirebilir, yanında Ctrl, Shift, Alt ya da bir klavye tuşu da basılı tutabilirsin.": "Pressione qualquer botão do mouse na caixa à esquerda. Depois, escolha abaixo “Clique” ou “Arrastar”. Você também pode arrastar ou girar a roda na caixa e manter Ctrl, Shift, Alt ou outra tecla pressionada junto.",
+"SolidWorks": "SolidWorks",
+"SolidWorks gibi": "Como no SolidWorks",
+"Son dosyalar": "Arquivos recentes",
+"Son kullanılan dosyalar": "Arquivos recentes",
+"Son yüze kadar": "Até a última face",
+"Sona git": "Ir ao fim",
+"Sonra denemek için: Görünüm menüsü > FreeCAD Eksen.": "Para experimentar mais tarde: menu Vista > FreeCAD Eksen.",
+"Sonuna kadar": "Através de tudo",
+"Süpür": "Varredura",
+"Süpürerek kes": "Corte por varredura",
+"Sürükle": "Arrastar",
+"Sürüm": "Versão",
+"Sıfırla": "Redefinir",
+"Sıkıştırınca yakınlaşır.": "Aperte para aproximar.",
+"Sığdır": "Ajustar",
+"TPU": "TPU",
+"Taban": "Base",
+"Taban eskizi": "Esboço da base",
+"Taban kenarı": "Aresta da base",
+"Tabla": "Mesa",
+"Tabla, destek denetimi, tek tıkla dilimleyici.": "Mesa, verificação de suportes e envio ao fatiador com um clique.",
+"Tablanın ortasında, yerde duruyor.": "Fica no centro da mesa, apoiado nela.",
+"Tablanın ölçüsü": "Tamanho da mesa",
+"Tablanın üstünde durmuyor": "Não fica apoiado na mesa",
+"Tablası yerde görünür; tasarım büyük gelirse kırmızı olur.": "A mesa aparece no chão e fica vermelha quando o projeto é grande demais.",
+"Tablaya az basıyor": "Toca pouco na mesa",
+"Tablaya basacak düz yüze tıkla": "Clique na face plana que deve ficar apoiada na mesa",
+"Tablaya iyi basıyor": "Fica bem apoiado na mesa",
+"Tablaya oturt": "Colocar na mesa",
+"Tablaya sığmıyor": "Grande demais para a impressora",
+"Tablaya sığıyor": "Cabe na impressora",
+"Tablayı göster": "Mostrar mesa",
+"Tablo": "Planilha",
+"Takımlar": "Ferramentas",
+"Tam belirli: hiçbir çizgi kendiliğinden kaymaz.": "Totalmente restringido: nenhuma linha pode se mover sozinha.",
+"Tam ekran. F11 ile geri dönersin.": "Tela cheia. Pressione F11 para voltar.",
+"Tamam": "Concluído",
+"Taslak": "Draft",
+"Taşı": "Mover",
+"Taşımak istediğin parçaya tıkla": "Clique na peça que você quer mover.",
+"Tek": "Um",
+"Tekerlek": "Roda",
+"Tekerlek tek başına hep yakınlaştırır. Yanında bir tuş basılı tut.": "A roda sozinha sempre controla o zoom. Mantenha uma tecla ou um botão lateral pressionado enquanto a gira.",
+"Tekerlek yönünü çevir": "Inverter direção da roda",
+"Tekerleği ileri çevirince": "Ao girar a roda para a frente",
+"Teknik resim": "Desenho técnico",
+"Teknik resimler": "Desenhos técnicos",
+"Tel kafes": "Estrutura de arame",
+"Tema": "Tema",
+"Tema, fare, kısayollar ve bu sayfadakiler. Tasarımlarına dokunmaz.": "Tema, mouse, atalhos e conteúdo destas páginas. Seus projetos não são alterados.",
+"Tema, fare, ızgara ve kısayollar.": "Tema, mouse, grade e atalhos.",
+"Ters yöne": "Inverter direção",
+"Tezgâhlar": "Bancadas",
+"Tinkercad": "Tinkercad",
+"Titanyum": "Titânio",
+"Topla": "Unir",
+"Toplam açı": "Ângulo total",
+"Toplam boy": "Comprimento total",
+"Torna ve freze": "Torno e fresadora",
+"Tur": "Voltas",
+"Tutma": "Ajuste",
+"Tuş ekle": "Adicionar botão",
+"Tuş ver": "Definir tecla",
+"Tuşa bas": "Pressione aqui",
+"Tuşa bas …": "Pressione uma tecla…",
+"Tüm seçenekler": "Todas as opções",
+"Tıkla": "Clique",
+"Tıkla ya da basılı tut": "Clique ou segure",
+"Tıklayınca açılsın": "Abre com um clique",
+"UTS ince": "UTS fino",
+"UTS kaba": "UTS grosso",
+"UTS çok ince": "UTS muito fino",
+"Uzaklaş": "Afastar",
+"Uzaklık": "Distância",
+"Uzat": "Extrudar",
+"Uzatılacak bölgeye tıkla": "Clique em uma região para extrudar",
+"Uzatılacak yüze tıkla, sonra yeniden bas.": "Clique na face a estender e pressione de novo.",
+"Uzatırken ya da yuvarlarken ölçüyü okla çekersin.": "Arraste uma seta para definir a medida ao extrudar ou arredondar.",
+"Uzatırken ölçüyü modelin yanında yazarsın.": "Digite a medida ao lado do modelo enquanto extruda.",
+"Uzaydan": "Vista 3D",
+"Vazgeç": "Cancelar",
+"Vida delikleri": "Furos para parafusos",
+"Vida geçsin": "Folga",
+"Vida ölçüsü": "Tamanho da rosca",
+"Vida, sac metal ve daha yüzlercesi; çalışma alanı olarak sekmelere gelir.": "Parafusos, chapas metálicas e centenas de outras ferramentas. Elas aparecem como abas.",
+"Virgülden sonraki basamak": "Casas decimais",
+"X ekseni": "Eixo X",
+"X yarıçapı": "Raio X",
+"Y ekseni": "Eixo Y",
+"Y yarıçapı": "Raio Y",
+"Yaklaş": "Aproximar",
+"Yaklaşık {} g {}": "Cerca de {} g de {}",
+"Yakınlaş": "Aproximar",
+"Yalnız bunu göster": "Mostrar somente isto",
+"Yalnız gövde": "Somente o corpo",
+"Yalnızca ekrandaki görüntü; modelin kendisi hep tam yuvarlaktır.": "Só o que aparece na tela. O modelo em si é sempre perfeitamente redondo.",
+"Yana eğim": "Inclinar para o lado",
+"Yana yatır": "Girar a vista",
+"Yandan": "Vista lateral",
+"Yanında basılı tut (istersen)": "Manter junto (opcional)",
+"Yapılışını izle": "Reproduzir a construção",
+"Yapım sırasında gez": "Percorrer a linha do tempo",
+"Yardımcı": "Referência",
+"Yardımcılar": "Geometria de referência",
+"Yarıçap": "Raio",
+"Yay": "Arco",
+"Yazıcı": "Impressora",
+"Yazıcını seç, sığıyor mu bakayım.": "Escolha sua impressora para verificar se a peça cabe.",
+"Yeni FreeCAD": "FreeCAD novo",
+"Yeni açılan pencerelerde geçerli olur. Yavaş ekran kartında kapat.": "Vale para as janelas abertas daqui em diante. Desative em uma placa de vídeo lenta.",
+"Yeni gövde": "Novo corpo",
+"Yeni iş": "Novo trabalho",
+"Yeni parça": "Nova peça",
+"Yeni sayfa": "Nova página",
+"Yeni sürüm var": "Há uma nova versão",
+"Yeni sürüm çıkınca haber ver": "Avise quando houver novas versões",
+"Yeni tasarım": "Novo projeto",
+"Yeni tasarımların bilgilerine yazılır. Boş bırakabilirsin.": "Gravado nos detalhes dos novos projetos. Você pode deixar em branco.",
+"Yeniden adlandır": "Renomear",
+"Yeniden başlat": "Reiniciar",
+"Yeniden dene": "Tentar de novo",
+"Yeniden kat": "Ativar",
+"Yenilerini ekle…": "Obter mais…",
+"Yenilikler": "Novidades",
+"Yer": "Posição",
+"Yer ızgarası": "Grade no chão",
+"Yeri": "Posição",
+"Yerinde kalacak parçaya tıkla, sonra yeniden bas.": "Clique na peça que deve ficar fixa e pressione de novo.",
+"Yinele": "Refazer",
+"Yok, çapı ben yazarım": "Personalizado",
+"Yol": "Caminho",
+"Yol seç": "Selecionar caminho",
+"Yolu düzelt": "Ajustar caminho",
+"Yolu gösteren eskize tıkla": "Clique no esboço que define o caminho",
+"Yukarı aşağı kaydır": "Deslocar na vertical",
+"Yumuşak bakış geçişleri": "Transições suaves de vista",
+"Yuva": "Ressalto",
+"Yuva eskizi": "Esboço do ressalto",
+"Yuvarla": "Arredondamento",
+"Yuvarlak": "Arredondado",
+"Yuvarlak yüzeylerin inceliği": "Suavidade das faces arredondadas",
+"Yuvarlanacak kenarlara tıkla": "Clique nas arestas a arredondar",
+"Yön": "Direção",
+"Yönü çevir": "Inverter direção",
+"Yükseklik": "Altura",
+"Yüz": "Face",
+"Yüz seç": "Selecionar face",
+"Yüze dik": "Perpendicular à face",
+"Yüzey": "Superfície",
+"Yüzler": "Faces",
+"Yüzü yere yatır": "Apoiar na face",
+"Yüzün ortasına al": "Centro da face",
+"Z ekseni": "Eixo Z",
+"Z yarıçapı": "Raio Z",
+"adet": "instâncias",
+"adım": "etapas",
+"aldır": "remover excluir remove",
+"autosave recovery otomatik kayıt": "autosave recovery backup crash salvamento automático recuperação cópia de segurança falha",
+"bölge": "região",
+"bölge seçili": "regiões selecionadas",
+"bölge|çok": "regiões",
+"company şirket": "company organisation empresa firma organização organization",
+"dark light koyu açık renk": "dark light colour color mode night escuro claro cor modo noite",
+"değişken": "variável",
+"freecad.org sayfasını aç": "Abrir freecad.org",
+"gövde": "corpos",
+"kenar": "aresta",
+"kenar|çok": "arestas",
+"köşe": "vértice",
+"köşe|çok": "vértices",
+"language türkçe english ingilizce": "language turkish english translation idioma turco inglês tradução",
+"nokta": "ponto",
+"nokta|çok": "pontos",
+"orta tuş": "botão do meio",
+"preview önizleme": "preview transparent prévia transparente",
+"purpose 3d print metal lathe laser baskı torna freze lazer amaç": "purpose 3d print metal lathe laser mill industrial finalidade impressão 3d metal torno laser fresadora indústria",
+"reset sıfırla": "reset default factory restaurar padrão fábrica",
+"sayı": "número",
+"sağ tuş": "botão direito",
+"seçim": "selecionados",
+"sol tuş": "botão esquerdo",
+"sonuna kadar": "através de tudo",
+"tekerlek": "roda",
+"tezgâh": "bancada",
+"toplam": "total",
+"unit mm inch metre inç": "unit mm inch metre meter feet unidade milímetro polegada metro pé",
+"uzunluk": "comprimento",
+"vazgeç": "cancelar",
+"version update release güncelleme yenilik": "version update release new versão atualizar lançamento nova",
+"weight material density kütle yoğunluk": "weight material density mass peso material densidade massa",
+"wheel zoom invert tekerlek yön": "wheel zoom invert direction scroll roda zoom inverter direção rolar",
+"yarıçap": "raio",
+"yuv": "arr fil",
+"yüz": "face",
+"yüz|çok": "faces",
+"{name} açılıyor…": "Abrindo {name}…",
+"{} (kaynak)": "{} (origem)",
+"{} ayrı parça": "{} peças separadas",
+"{} açılamadı.": "Não foi possível abrir {}.",
+"{} açılıyor …": "Abrindo {}…",
+"{} dakikada bir": "A cada {} minutos",
+"{} değiyor": "{} toca",
+"{} hazır.": "{} está pronto.",
+"{} hazır. Açık tasarımların yeniden açılacak.": "{} está pronto. Seus projetos abertos serão reabertos.",
+"{} ile gelenler": "Novidades de {}",
+"{} ile {}": "{} e {}",
+"{} için önce kapalı bir eskiz gerekir.": "{} precisa primeiro de um esboço fechado.",
+"{} kaldırıldı.": "Removido: {}.",
+"{} olarak kaydet": "Salvar como {}",
+"{} tuşuna bas, adını yazmaya başla: her komut bir satır uzakta.": "Pressione {} e comece a digitar o nome: cada comando aparece em uma linha.",
+"{} ve {}": "{} e {}",
+"{} × {}, kesim yolu {}": "{} × {}, caminho de corte {}",
+"{} çıktı.": "{} foi lançado.",
+"{} çıktı. Eklenti yöneticisinden güncellersin.": "O Eksen {} foi lançado. Você pode atualizá-lo no Addon Manager.",
+"{}: önce düzlemi seç, renkli bir düzleme ya da düz bir yüze tıkla": "{}: primeiro escolha um plano clicando em um plano colorido ou em uma face plana",
+"°": "°",
+"Çalıştır": "Executar",
+"Çap": "Diâmetro",
+"Çekme yönü": "Direção de tração",
+"Çelik": "Aço",
+"Çevir": "Rolar",
+"Çiz": "Desenhar",
+"Çiz, uzat, köşeleri yuvarla. Aradığını bulamazsan {} tuşuna bas.": "Desenhe, extrude e arredonde os cantos. Pressione {} se não encontrar uma ferramenta.",
+"Çizginin bağlanacağı görünüme tıkla, sonra yeniden bas.": "Clique na vista à qual a linha pertence e pressione de novo.",
+"Çizim aracı açık kalsın": "Manter ferramenta de desenho ativa",
+"Çizim sayfası": "Página de desenho técnico",
+"Çok parçalı işler, montaj, teknik resim.": "Muitas peças, montagem e desenhos técnicos.",
+"Çoğalt": "Padrão",
+"Çoğaltmak için önce bir gövde gerekir.": "Crie um corpo primeiro para criar um padrão.",
+"Çoğaltılacak adıma tıkla: ağaçta, yapım sırasında ya da modelde": "Clique no recurso a repetir: na árvore, na linha do tempo ou no modelo",
+"Çoğaltılan parçalar gövdeye değmiyor ya da hesaplanamadı. Aralığı ya da yönü değiştir.": "As peças do padrão não tocam o corpo ou não puderam ser calculadas. Altere o espaçamento ou a direção.",
+"Çubuğu sürükle: yeni adım, çubuğun olduğu yere girer.": "Arraste a barra: o novo recurso vai para onde ela estiver.",
+"Çık": "Sair",
+"Çıkar": "Cortar",
+"Çıktı": "Saída",
+"ÖN": "FRENTE",
+"Öbür açı": "Outro ângulo",
+"Öbür eskizler": "Outros esboços",
+"Öbür yarıyı göster": "Mostrar outra metade",
+"Öbür yön": "Outra direção",
+"Ölçü": "Cota",
+"Ölçü birimi": "Unidade",
+"Ölçü modelin yanında durur. 3/4 in ya da 2*12+3 de yazabilirsin.": "A medida fica ao lado do modelo. Você também pode digitar 3/4 in ou 2*12+3.",
+"Ölçü ve açı": "Cota e ângulo",
+"Ölçü ve birim": "Unidades",
+"Ölçü verince değerini hemen sor": "Perguntar o valor assim que uma cota for inserida",
+"Ölçülecek kenara tıkla, sonra yeniden bas.": "Clique em uma aresta para cotá-la e pressione de novo.",
+"Ölçüler": "Cotas",
+"Ölçülere ad ver, sonra herhangi bir kutuya adını yaz: genişlik / 2 gibi. Burada değiştirince bütün parça uyar.": "Dê nomes às cotas e digite um nome em qualquer campo, como largura / 2. Uma alteração aqui atualiza a peça toda.",
+"Ölçülerin yanında birim yazmasın": "Ocultar a unidade ao lado das cotas",
+"Ölçüyü eskizin iki yanına eşit böler.": "Divide a distância igualmente nos dois lados do esboço.",
+"Ön": "Frente",
+"Ön düzlem": "Plano frontal",
+"Ön düzlem (XZ)": "Plano frontal (XZ)",
+"Önce açılacak adımı ya da eskizi seç.": "Escolha a etapa ou o esboço a abrir primeiro.",
+"Önce bir ağ (mesh) modeline tıkla, sonra yeniden bas.": "Clique primeiro em uma malha e pressione de novo.",
+"Önce bir gövde yap ya da göster.": "Crie ou mostre um corpo primeiro.",
+"Önce bir iş kurulur: parça, ham malzeme ve takım.": "Primeiro configure um trabalho: escolha uma peça, o material bruto e a ferramenta.",
+"Önce bir çizim sayfası gerekir.": "Crie primeiro uma página de desenho técnico.",
+"Önce düzlemin nereden başlayacağını seç.": "Primeiro escolha onde o plano começa.",
+"Önce gizlenecek ya da gösterilecek öğeyi seç.": "Primeiro selecione um item para ocultar ou mostrar.",
+"Önce modelin olduğu sekmeye geç.": "Primeiro mude para a aba do modelo.",
+"Önce soldaki kutuda bir fare tuşuna bas.": "Primeiro, pressione um botão do mouse na caixa à esquerda.",
+"Önden": "De frente",
+"Öne eğim": "Inclinar para a frente",
+"Örnek parçayı aç": "Abrir peça de exemplo",
+"Örnek: {}": "Exemplo: {}",
+"Öteki kenara": "Até a outra borda",
+"Özel yön": "Orientação personalizada",
+"ÜST": "SUPERIOR",
+"Üretim": "Fabricação",
+"Üst": "Superior",
+"Üst bar": "Barra de ferramentas",
+"Üst düzlem": "Plano superior",
+"Üst düzlem (XY)": "Plano superior (XY)",
+"Üst yarıçap": "Raio superior",
+"Üstten": "De cima",
+"Üstüne gelince açılsın": "Abrir ao passar o ponteiro",
+"Üç görünüş": "Três vistas",
+"Üç görünüş yap": "Criar três vistas",
+"Üç köşeye tıkla, düzlem üçünden de geçer": "Clique em três vértices; o plano passa por todos",
+"Üç kısa seçimle sana göre kuralım. Hepsi sonradan Ayarlar'da da duruyor.": "Três escolhas rápidas deixam tudo do seu jeito. Você pode alterá-las depois em Configurações.",
+"çap": "diâmetro",
+"çizgi": "linha",
+"çizgi|çok": "linhas",
+"öğe seçili": "itens selecionados",
+"İki duvar ve %15 dolguyla; tam dolusu {} g": "Com duas paredes e 15% de preenchimento; maciço, pesa {} g",
+"İki parmakla kaydır, sıkıştırarak yakınlaş": "Desloque a vista com dois dedos e aproxime afastando-os.",
+"İki yön": "Dois",
+"İki ölçü": "Duas cotas",
+"İkinci yön": "Segunda direção",
+"İkinci ölçü": "Segunda cota",
+"İkonların altında adları göster": "Mostrar nomes abaixo dos ícones",
+"İlgili sekmeler ve araçlar öne gelir; hiçbiri kaybolmaz.": "As abas e ferramentas relacionadas vêm para a frente. Nenhuma desaparece.",
+"İlk adımdan sonraki hâli gösterir.": "Mostra o resultado após o primeiro recurso.",
+"İlk hâline getir": "Restaurar",
+"İlk kez 3B": "Novo no 3D",
+"İlk yüze kadar": "Até a primeira face",
+"İmlecin altındaki nokta": "Ponto sob o ponteiro",
+"İmlecin olduğu yere yakınlaş": "Aproximar do ponteiro",
+"İmlecin yanında koordinat": "Coordenadas ao lado do ponteiro",
+"İnce": "Fino",
+"İnce yer aranıyor …": "Procurando paredes finas…",
+"İnce yer var: {}": "Parede fina: {}",
+"İnce yer yok": "Nenhuma parede fina",
+"İncele": "Inspecionar",
+"İndir": "Baixar",
+"İnen dosya bozuk. Yeniden dener misin?": "O download está danificado. Tente de novo.",
+"İnç": "Polegada",
+"İnç, kesirli": "Polegada fracionária",
+"İçe aktar": "Importar",
+"İçe al": "Importar",
+"İçe alınan katı": "Sólido importado",
+"İçe doğru": "Para dentro",
+"İçi boşaltılacak gövdeye tıkla, sonra yeniden bas.": "Clique no corpo a escavar e pressione de novo.",
+"İş": "Trabalho",
+"İşle": "Usinar",
+"İşlem": "Operação",
+"İşlem açıkken": "Enquanto a operação estiver ativa",
+"İşlemden sonra gereksiz çizgi kalmaz.": "Nenhuma linha desnecessária sobra após uma etapa.",
+"İşlemler": "Operações",
+"İşlenecek bir parça yok. Önce bir gövde yap ya da göster.": "Não há peça para usinar. Crie ou mostre um corpo primeiro.",
+"Şimdi bak": "Verificar agora",
+"Şimdi hiçbir tuş görünümü döndürmüyor. Modelin altındaki çubuktan yine döndürebilirsin.": "Nenhum botão gira a vista agora. A barra abaixo do modelo ainda pode fazer isso.",
+"Şimdi sürükle ya da bırak": "Agora arraste ou solte",
+"Şimdi {} tuşları geçerli. Bir komuta tıkla, sonra vermek istediğin tuşa bas.": "As teclas de {} estão em uso. Clique em um comando e pressione a tecla que deseja atribuir.",
+"Şimdi: {}. Ne yapsın?": "Agora: {}. O que deve acontecer?",
+"“{}” artık tuşsuz.": "“{}” não tem tecla atribuída.",
+"“{}” artık {} ile başlar.": "“{}” agora começa com {}.",
+"“{}” artık {} ile başlar. “{}” tuşsuz kaldı.": "“{}” agora começa com {}. “{}” não tem mais tecla atribuída.",
+"“{}” için yeni tuşa bas. Esc vazgeçer, Sil tuşu boş bırakır.": "Pressione a nova tecla para “{}”. Esc cancela; Delete remove a tecla atribuída.",
+"“{}” kapalı bir alan içermiyor. Çizgilerin uçları birleşmeli.": "“{}” não contém uma região fechada. As extremidades das linhas precisam se encontrar.",
+"“{}” kaydedildi.": "“{}” foi salvo.",
+"“{}” kullanılıyor: {}. Önce orada değiştir.": "“{}” está em uso: {}. Altere isso primeiro nesse local.",
+"“{}” yine ilk tuşunda.": "“{}” voltou à tecla inicial.",
+"“{}” zaten var.": "“{}” já existe.",
+"“{}”: FreeCAD'in ayarlarında ara": "“{}”: buscar nas configurações do FreeCAD"
+},
+"commands": {
+"Assembly_CreateAssembly": [
+"Nova montagem",
+"Crie uma montagem para unir peças."
+],
+"Assembly_CreateBom": [
+"Lista de peças",
+"Crie uma lista de peças com quantidades."
+],
+"Assembly_CreateJointAngle": [
+"Junta angular",
+"Mantenha um ângulo fixo entre duas faces."
+],
+"Assembly_CreateJointBall": [
+"Junta esférica",
+"Permita que uma peça gire em qualquer direção."
+],
+"Assembly_CreateJointBelt": [
+"Junta por correia",
+"Faça duas polias girarem juntas."
+],
+"Assembly_CreateJointCylindrical": [
+"Junta cilíndrica",
+"Permita que uma peça gire e deslize."
+],
+"Assembly_CreateJointDistance": [
+"Junta de distância",
+"Mantenha uma distância fixa entre duas faces."
+],
+"Assembly_CreateJointFixed": [
+"Junta fixa",
+"Una duas peças sem permitir que se movam."
+],
+"Assembly_CreateJointGears": [
+"Junta de engrenagens",
+"Faça duas peças girarem juntas em uma proporção fixa."
+],
+"Assembly_CreateJointParallel": [
+"Junta paralela",
+"Mantenha duas faces paralelas."
+],
+"Assembly_CreateJointPerpendicular": [
+"Junta perpendicular",
+"Mantenha duas faces perpendiculares."
+],
+"Assembly_CreateJointRackPinion": [
+"Cremalheira e pinhão",
+"Converta rotação em movimento linear."
+],
+"Assembly_CreateJointRevolute": [
+"Junta rotativa",
+"Permita que uma peça gire em um único eixo, como uma dobradiça."
+],
+"Assembly_CreateJointRigidGroup": [
+"Grupo rígido",
+"Mantenha as peças selecionadas juntas como uma só."
+],
+"Assembly_CreateJointScrew": [
+"Junta helicoidal",
+"Avance um passo a cada volta."
+],
+"Assembly_CreateJointSlider": [
+"Junta deslizante",
+"Permita que uma peça deslize em uma direção, como uma gaveta."
+],
+"Assembly_CreateSimulation": [
+"Simular movimento",
+"Reproduza o movimento criado pelas juntas."
+],
+"Assembly_CreateSnapshot": [
+"Salvar posição",
+"Salve as posições atuais das peças."
+],
+"Assembly_CreateView": [
+"Vista explodida",
+"Mostre as peças separadas."
+],
+"Assembly_Insert": [
+"Inserir peça",
+"Traga uma peça de um documento aberto ou de um arquivo."
+],
+"Assembly_InsertNewPart": [
+"Nova peça",
+"Comece uma peça vazia dentro da montagem."
+],
+"Assembly_SolveAssembly": [
+"Resolver montagem",
+"Recalcule todas as juntas da montagem."
+],
+"Assembly_ToggleGrounded": [
+"Fixar",
+"Fixe a peça no lugar ou libere-a."
+],
+"CAM_Adaptive": [
+"Desbaste adaptativo",
+"Remova material rapidamente sem sobrecarregar a ferramenta."
+],
+"CAM_Deburr": [
+"Remover rebarbas",
+"Adicione um pequeno chanfro para remover rebarbas."
+],
+"CAM_DressupDogbone": [
+"Alívio de canto",
+"Remova material de um canto interno que a ferramenta não alcança."
+],
+"CAM_DressupLeadInOut": [
+"Entrada e saída",
+"Aproxime-se da aresta ao longo de um arco."
+],
+"CAM_DressupRampEntry": [
+"Entrada em rampa",
+"Entre no material em ângulo."
+],
+"CAM_DressupTag": [
+"Pontes",
+"Deixe pontes para manter a peça presa."
+],
+"CAM_Drilling": [
+"Furar",
+"Faça os furos."
+],
+"CAM_Engrave": [
+"Gravar",
+"Grave uma linha ou um texto."
+],
+"CAM_Helix": [
+"Furo helicoidal",
+"Fraise um furo grande com um caminho helicoidal."
+],
+"CAM_Inspect": [
+"Inspecionar caminho",
+"Mostre o caminho da ferramenta linha por linha."
+],
+"CAM_Job": [
+"Novo trabalho",
+"Comece um trabalho escolhendo o modelo, o material bruto e as ferramentas."
+],
+"CAM_MillFacing": [
+"Facear",
+"Deixe plana a face superior."
+],
+"CAM_OperationCopy": [
+"Copiar operação",
+"Duplique a operação selecionada."
+],
+"CAM_Pocket3D": [
+"Cavidade 3D",
+"Usine uma cavidade com fundo curvo."
+],
+"CAM_Pocket_Shape": [
+"Cavidade",
+"Remova material de uma região fechada."
+],
+"CAM_Post": [
+"Pós-processar",
+"Gere o G-code para a máquina."
+],
+"CAM_Profile": [
+"Contorno",
+"Corte ao redor do perímetro da peça."
+],
+"CAM_SimulatorGL": [
+"Simular",
+"Reproduza o processo de corte na tela."
+],
+"CAM_Slot": [
+"Rasgo",
+"Corte um rasgo reto."
+],
+"CAM_Tapping": [
+"Rosquear",
+"Faça uma rosca no furo."
+],
+"CAM_ThreadMilling": [
+"Fresar rosca",
+"Faça roscas com uma ferramenta de fresagem."
+],
+"CAM_ToolBitDock": [
+"Biblioteca",
+"Mostre ferramentas de fresagem e furação."
+],
+"PartDesign_Body": [
+"Novo corpo",
+"Comece um corpo separado."
+],
+"PartDesign_Chamfer": [
+"Chanfro",
+"Corte um chanfro plano nas arestas selecionadas."
+],
+"PartDesign_CircularPattern": [
+"Padrão concêntrico",
+"Repita o recurso selecionado em anéis concêntricos."
+],
+"PartDesign_Clone": [
+"Clonar",
+"Crie uma cópia do corpo que acompanha as alterações do original."
+],
+"PartDesign_CompPrimitiveAdditive:0": [
+"Caixa",
+"Adicione uma caixa informando suas medidas."
+],
+"PartDesign_CompPrimitiveAdditive:1": [
+"Cilindro",
+"Adicione um cilindro informando o raio e a altura."
+],
+"PartDesign_CompPrimitiveAdditive:2": [
+"Esfera",
+"Adicione uma esfera informando o raio."
+],
+"PartDesign_CompPrimitiveAdditive:3": [
+"Cone",
+"Adicione um cone informando os dois raios e a altura."
+],
+"PartDesign_CompPrimitiveAdditive:4": [
+"Elipsoide",
+"Adicione um elipsoide informando os três raios."
+],
+"PartDesign_CompPrimitiveAdditive:5": [
+"Toro",
+"Adicione um toro."
+],
+"PartDesign_CompPrimitiveAdditive:6": [
+"Prisma",
+"Adicione um prisma poligonal, como um prisma hexagonal."
+],
+"PartDesign_CompPrimitiveAdditive:7": [
+"Cunha",
+"Adicione um bloco com uma face inclinada."
+],
+"PartDesign_CoordinateSystem": [
+"Sistema de eixos",
+"Adicione um sistema de coordenadas local."
+],
+"PartDesign_Defeaturing": [
+"Remover detalhes",
+"Remova furos ou arredondamentos selecionados e feche as faces."
+],
+"PartDesign_Draft": [
+"Inclinar",
+"Incline as faces para que a peça saia do molde."
+],
+"PartDesign_Fillet": [
+"Arredondar",
+"Arredonde as arestas selecionadas."
+],
+"PartDesign_Hole": [
+"Furo",
+"Crie furos simples, rebaixados, escareados ou roscados nos pontos do esboço."
+],
+"PartDesign_InvoluteGear": [
+"Engrenagem",
+"Crie o perfil de uma engrenagem com base no número de dentes e no módulo."
+],
+"PartDesign_Line": [
+"Eixo de referência",
+"Adicione um eixo de referência para revoluções e padrões."
+],
+"PartDesign_LinearPattern": [
+"Padrão linear",
+"Repita o recurso selecionado em uma linha reta."
+],
+"PartDesign_Mirrored": [
+"Espelhar",
+"Copie o recurso selecionado para o outro lado de um plano."
+],
+"PartDesign_MultiTransform": [
+"Multitransformar",
+"Aplique um espelhamento e padrões em sequência."
+],
+"PartDesign_PathPattern": [
+"Padrão de caminho",
+"Repita o recurso selecionado ao longo de um caminho."
+],
+"PartDesign_Plane": [
+"Plano de referência",
+"Adicione um plano de referência para novos esboços."
+],
+"PartDesign_Point": [
+"Ponto de referência",
+"Adicione um ponto de referência."
+],
+"PartDesign_PointPattern": [
+"Padrão em pontos",
+"Repita o recurso selecionado nos pontos do esboço."
+],
+"PartDesign_PolarPattern": [
+"Padrão circular",
+"Repita o recurso selecionado ao redor de um eixo."
+],
+"PartDesign_Sprocket": [
+"Roda dentada",
+"Crie um perfil de roda dentada para uma corrente."
+],
+"PartDesign_SubShapeBinder": [
+"Vínculo de forma",
+"Vincule uma aresta ou face de outro corpo a este."
+],
+"PartDesign_Thickness": [
+"Casca",
+"Esvazie o corpo e deixe uma parede, mantendo a face selecionada aberta."
+],
+"PartDesign_WizardShaft": [
+"Eixo escalonado",
+"Crie um eixo escalonado preenchendo uma tabela."
+],
+"Part_CheckGeometry": [
+"Verificar geometria",
+"Verifique se há geometria inválida no corpo."
+],
+"Part_Common": [
+"Interseção",
+"Mantenha apenas o volume compartilhado pelos objetos."
+],
+"Part_Cut": [
+"Corte",
+"Subtraia a segunda seleção da primeira."
+],
+"Part_Extrude": [
+"Extrudar superfície",
+"Extrude uma linha ou um esboço como superfície."
+],
+"Part_Fuse": [
+"Unir",
+"Una os objetos selecionados em um só."
+],
+"Part_Loft": [
+"Loft de superfície",
+"Estenda uma superfície entre linhas."
+],
+"Part_MakeFace": [
+"Criar face",
+"Transforme um contorno fechado em uma face plana."
+],
+"Part_MakeSolid": [
+"Criar sólido",
+"Crie um sólido a partir de superfícies fechadas."
+],
+"Part_Offset": [
+"Deslocar superfície",
+"Copie uma superfície a uma distância definida."
+],
+"Part_ProjectionOnSurface": [
+"Projeção superficial",
+"Projete texto ou uma linha em uma face curva."
+],
+"Part_Revolve": [
+"Revolução",
+"Gire uma linha em torno de um eixo para criar uma superfície."
+],
+"Part_RuledSurface": [
+"Superfície regrada",
+"Conecte duas arestas com linhas retas."
+],
+"Part_Scale": [
+"Escala",
+"Aumente ou reduza o corpo."
+],
+"Part_Section": [
+"Curva de seção",
+"Crie uma curva onde dois objetos se cruzam."
+],
+"Part_SliceApart": [
+"Separar em partes",
+"Divida um objeto em partes usando outro objeto."
+],
+"Part_Sweep": [
+"Varredura",
+"Varra uma linha ao longo de um caminho."
+],
+"Part_Thickness": [
+"Espessar",
+"Transforme um sólido em uma casca aberta."
+],
+"Sketcher_CarbonCopy": [
+"Cópia vinculada",
+"Traga linhas de outro esboço como geometria vinculada."
+],
+"Sketcher_ConstrainAngle": [
+"Ângulo",
+"Defina o ângulo entre duas linhas."
+],
+"Sketcher_ConstrainBlock": [
+"Fixar",
+"Trave a seleção no lugar."
+],
+"Sketcher_ConstrainCoincidentUnified": [
+"Coincidente",
+"Una pontos ou coloque um ponto sobre uma linha."
+],
+"Sketcher_ConstrainDiameter": [
+"Diâmetro",
+"Defina o diâmetro de um círculo."
+],
+"Sketcher_ConstrainDistanceX": [
+"Distância horizontal",
+"Defina a distância horizontal entre dois pontos."
+],
+"Sketcher_ConstrainDistanceY": [
+"Distância vertical",
+"Defina a distância vertical entre dois pontos."
+],
+"Sketcher_ConstrainEqual": [
+"Igual",
+"Mantenha os itens selecionados com o mesmo tamanho."
+],
+"Sketcher_ConstrainHorVer": [
+"Horizontal/vert.",
+"Deixe a linha horizontal ou vertical, conforme a direção mais próxima."
+],
+"Sketcher_ConstrainHorizontal": [
+"Horizontal",
+"Mantenha uma linha horizontal."
+],
+"Sketcher_ConstrainParallel": [
+"Paralelo",
+"Mantenha duas linhas paralelas."
+],
+"Sketcher_ConstrainPerpendicular": [
+"Perpendicular",
+"Mantenha duas linhas perpendiculares."
+],
+"Sketcher_ConstrainRadius": [
+"Raio",
+"Defina o raio de um arco ou círculo."
+],
+"Sketcher_ConstrainSymmetric": [
+"Simétrico",
+"Mantenha dois pontos à mesma distância de uma linha."
+],
+"Sketcher_ConstrainTangent": [
+"Tangente",
+"Una um arco e uma linha suavemente."
+],
+"Sketcher_ConstrainVertical": [
+"Vertical",
+"Mantenha uma linha vertical."
+],
+"Sketcher_Create3PointArc": [
+"Arco por 3 pontos",
+"Desenhe um arco com dois extremos e um ponto entre eles."
+],
+"Sketcher_Create3PointCircle": [
+"Círculo por 3 pontos",
+"Desenhe um círculo que passe por três pontos."
+],
+"Sketcher_CreateArc": [
+"Arco pelo centro",
+"Desenhe um arco usando o centro e os dois extremos."
+],
+"Sketcher_CreateArcSlot": [
+"Ranhura em arco",
+"Desenhe uma ranhura longa ao longo de um arco."
+],
+"Sketcher_CreateBSpline": [
+"Spline",
+"Desenhe uma curva livre com pontos de controle."
+],
+"Sketcher_CreateBSplineByInterpolation": [
+"Ajustar spline",
+"Desenhe uma curva que passe pelos pontos escolhidos."
+],
+"Sketcher_CreateChamfer": [
+"Chanfro no esboço",
+"Faça um chanfro plano em um canto do esboço."
+],
+"Sketcher_CreateCircle": [
+"Círculo",
+"Desenhe um círculo a partir do centro."
+],
+"Sketcher_CreateEllipseByCenter": [
+"Elipse",
+"Desenhe uma elipse a partir do centro."
+],
+"Sketcher_CreateFillet": [
+"Arredondar esboço",
+"Arredonde o canto entre duas linhas do esboço."
+],
+"Sketcher_CreateHexagon": [
+"Hexágono",
+"Desenhe um hexágono a partir do centro."
+],
+"Sketcher_CreateLine": [
+"Linha",
+"Desenhe uma linha entre dois pontos."
+],
+"Sketcher_CreateOblong": [
+"Retângulo redondo",
+"Desenhe um retângulo com cantos arredondados."
+],
+"Sketcher_CreatePoint": [
+"Ponto",
+"Adicione um ponto, por exemplo, para posicionar um furo."
+],
+"Sketcher_CreateRectangle": [
+"Retângulo",
+"Desenhe um retângulo a partir de dois cantos."
+],
+"Sketcher_CreateRectangle_Center": [
+"Retângulo centrado",
+"Desenhe um retângulo a partir do centro."
+],
+"Sketcher_CreateRegularPolygon": [
+"Polígono",
+"Escolha o número de lados."
+],
+"Sketcher_CreateSlot": [
+"Ranhura",
+"Desenhe uma ranhura longa com extremidades arredondadas."
+],
+"Sketcher_CreateSquare": [
+"Quadrado",
+"Desenhe um quadrado a partir do centro."
+],
+"Sketcher_CreateText": [
+"Texto",
+"Adicione texto ao esboço."
+],
+"Sketcher_CreateTriangle": [
+"Triângulo",
+"Desenhe um triângulo equilátero."
+],
+"Sketcher_Dimension": [
+"Cota",
+"Adicione uma cota de comprimento, diâmetro ou ângulo conforme a seleção."
+],
+"Sketcher_EditSketch": [
+"Editar esboço",
+"Abra o esboço selecionado para editar."
+],
+"Sketcher_Extend": [
+"Estender",
+"Estenda uma linha até a próxima linha."
+],
+"Sketcher_Intersection": [
+"Interseção",
+"Adicione a interseção do modelo com o plano do esboço."
+],
+"Sketcher_MapSketch": [
+"Reposicionar esboço",
+"Anexe o esboço a outra face ou plano."
+],
+"Sketcher_MergeSketches": [
+"Unir esboços",
+"Una os esboços selecionados em um só."
+],
+"Sketcher_MirrorSketch": [
+"Espelhar esboço",
+"Crie uma cópia espelhada do esboço."
+],
+"Sketcher_Offset": [
+"Deslocamento",
+"Copie linhas a uma distância definida."
+],
+"Sketcher_Projection": [
+"Projetar geometria",
+"Adicione uma aresta do modelo ao esboço como referência."
+],
+"Sketcher_Rotate": [
+"Girar",
+"Gire a seleção ou repita-a ao redor de um círculo."
+],
+"Sketcher_Scale": [
+"Escala",
+"Aumente ou reduza a seleção."
+],
+"Sketcher_Split": [
+"Dividir",
+"Divida uma linha no ponto clicado."
+],
+"Sketcher_Symmetry": [
+"Espelhar",
+"Copie a seleção para o outro lado de uma linha."
+],
+"Sketcher_ToggleConstruction": [
+"Construção",
+"Transforme a linha selecionada em geometria de construção para que não forme um sólido."
+],
+"Sketcher_ToggleDrivingConstraint": [
+"Cota de referência",
+"Transforme a cota em referência para que ela não controle o esboço."
+],
+"Sketcher_Translate": [
+"Mover / copiar",
+"Mova a seleção ou repita-a em uma linha."
+],
+"Sketcher_Trimming": [
+"Aparar",
+"Apague o trecho da linha em que você clicar."
+],
+"Sketcher_ValidateSketch": [
+"Validar esboço",
+"Encontre extremidades abertas e restrições ausentes."
+],
+"Sketcher_ViewSection": [
+"Fatiar",
+"Oculte o material à frente do plano do esboço."
+],
+"Spreadsheet_CreateSheet": [
+"Planilha",
+"Abra uma planilha para cotas e fórmulas."
+],
+"Std_AddonMgr": [
+"Complementos",
+"Instale ou remova complementos."
+],
+"Std_AlignToSelection": [
+"Alinhar à face",
+"Olhe de frente para a face selecionada."
+],
+"Std_Copy": [
+"Copiar",
+"Copie a seleção."
+],
+"Std_Cut": [
+"Recortar",
+"Recorte a seleção para a área de transferência."
+],
+"Std_Delete": [
+"Excluir",
+"Exclua a seleção."
+],
+"Std_DlgCustomize": [
+"Personalizar atalhos",
+"Altere teclas e barras de ferramentas."
+],
+"Std_DlgMacroExecute": [
+"Macros",
+"Abra macros salvas."
+],
+"Std_DlgPreferences": [
+"Configurações",
+"Abra todas as configurações do FreeCAD."
+],
+"Std_Export": [
+"Exportar",
+"Salve o corpo selecionado como STEP, STL ou 3MF."
+],
+"Std_Group": [
+"Grupo",
+"Crie uma pasta para agrupar itens na árvore."
+],
+"Std_Import": [
+"Importar",
+"Traga outro arquivo para este projeto."
+],
+"Std_MassProperties": [
+"Massa",
+"Mostre o volume, o peso e o centro de massa."
+],
+"Std_Measure": [
+"Medir",
+"Meça a distância, o diâmetro, o ângulo ou a área."
+],
+"Std_New": [
+"Novo projeto",
+"Abra um projeto vazio."
+],
+"Std_Open": [
+"Abrir",
+"Abra um projeto ou arquivo, como STEP ou STL."
+],
+"Std_OrthographicCamera": [
+"Ortográfica",
+"Mostre as medidas sem distorção de perspectiva."
+],
+"Std_Part": [
+"Nova peça",
+"Crie uma peça para agrupar corpos."
+],
+"Std_Paste": [
+"Colar",
+"Adicione o conteúdo da área de transferência."
+],
+"Std_PerspectiveCamera": [
+"Perspectiva",
+"Faça os objetos distantes parecerem menores."
+],
+"Std_Print": [
+"Imprimir",
+"Imprima a vista."
+],
+"Std_ProjectInfo": [
+"Info do projeto",
+"Mostre o nome, as notas e o autor."
+],
+"Std_Redo": [
+"Refazer",
+"Refaça a última ação desfeita."
+],
+"Std_Refresh": [
+"Recalcular",
+"Recalcule os recursos alterados."
+],
+"Std_Save": [
+"Salvar",
+"Salve o projeto."
+],
+"Std_SaveAs": [
+"Salvar como",
+"Salve o projeto com outro nome."
+],
+"Std_SelectAll": [
+"Selecionar tudo",
+"Selecione tudo."
+],
+"Std_SetAppearance": [
+"Aparência",
+"Altere a cor e o brilho do corpo."
+],
+"Std_SetMaterial": [
+"Material",
+"Atribua um material ao corpo para calcular o peso."
+],
+"Std_Undo": [
+"Desfazer",
+"Desfaça a última ação."
+],
+"Std_ViewBottom": [
+"Inferior",
+"Veja o modelo por baixo."
+],
+"Std_ViewFitAll": [
+"Ajustar tudo",
+"O ângulo fica igual; o modelo inteiro cabe na tela."
+],
+"Std_ViewFitSelection": [
+"Ajustar seleção",
+"Ajuste a seleção à tela."
+],
+"Std_ViewFront": [
+"Frontal",
+"Veja o modelo de frente."
+],
+"Std_ViewLeft": [
+"Esquerda",
+"Veja o modelo pela esquerda."
+],
+"Std_ViewRear": [
+"Traseira",
+"Veja o modelo por trás."
+],
+"Std_ViewRight": [
+"Direita",
+"Veja o modelo pela direita."
+],
+"Std_ViewScreenShot": [
+"Salvar imagem",
+"Salve a vista como imagem."
+],
+"Std_ViewTop": [
+"Superior",
+"Veja o modelo de cima."
+],
+"Surface_BlendCurve": [
+"Curva de transição",
+"Crie uma curva suave entre duas arestas."
+],
+"Surface_CurveOnMesh": [
+"Curva na malha",
+"Desenhe uma curva sobre uma malha."
+],
+"Surface_ExtendFace": [
+"Estender face",
+"Estenda uma superfície para fora a partir da aresta."
+],
+"Surface_Filling": [
+"Preencher",
+"Preencha o espaço dentro de arestas fechadas com uma superfície suave."
+],
+"Surface_GeomFillSurface": [
+"Superfície de borda",
+"Crie uma superfície entre duas, três ou quatro arestas."
+],
+"Surface_Sections": [
+"Seções",
+"Crie uma superfície ao longo de uma sequência de curvas."
+],
+"TechDraw_ActiveView": [
+"Vista ativa",
+"Coloque a vista 3D atual na página."
+],
+"TechDraw_AngleDimension": [
+"Ângulo",
+"Adicione o ângulo entre duas linhas."
+],
+"TechDraw_Annotation": [
+"Anotação",
+"Adicione uma nota à página."
+],
+"TechDraw_Balloon": [
+"Balão",
+"Adicione um número a uma peça."
+],
+"TechDraw_BrokenView": [
+"Vista interrompida",
+"Encurte uma peça longa no desenho."
+],
+"TechDraw_CenterLineGroup": [
+"Linha de centro",
+"Adicione uma linha de centro."
+],
+"TechDraw_DetailView": [
+"Vista de detalhe",
+"Amplie uma área pequena."
+],
+"TechDraw_DiameterDimension": [
+"Diâmetro",
+"Adicione a cota do diâmetro de um círculo."
+],
+"TechDraw_Dimension": [
+"Cota",
+"Adicione uma cota que corresponda à geometria selecionada."
+],
+"TechDraw_ExportPageDXF": [
+"Exportar DXF",
+"Salve a página como DXF."
+],
+"TechDraw_ExportPagePDF": [
+"Exportar PDF",
+"Salve a página como PDF."
+],
+"TechDraw_ExportPageSVG": [
+"Exportar SVG",
+"Salve a página como SVG."
+],
+"TechDraw_ExtensionCircleCenterLines": [
+"Marca de centro",
+"Adicione marcas de centro em cruz aos círculos."
+],
+"TechDraw_Hatch": [
+"Hachura",
+"Preencha uma face com um padrão de hachura."
+],
+"TechDraw_HoleShaftFit": [
+"Ajuste e tolerância",
+"Adicione a tolerância de ajuste entre eixo e furo."
+],
+"TechDraw_LeaderLine": [
+"Linha de chamada",
+"Desenhe uma seta apontando para um local."
+],
+"TechDraw_LengthDimension": [
+"Comprimento",
+"Cote a distância entre dois pontos ou ao longo de uma aresta."
+],
+"TechDraw_PageDefault": [
+"Nova página",
+"Abra uma página de desenho técnico."
+],
+"TechDraw_PageTemplate": [
+"Modelo de página",
+"Abra uma página com a folha e o carimbo selecionados."
+],
+"TechDraw_PrintAll": [
+"Imprimir tudo",
+"Imprima todas as páginas."
+],
+"TechDraw_ProjectionGroup": [
+"Três vistas",
+"Coloque vistas frontal, superior e lateral alinhadas."
+],
+"TechDraw_RadiusDimension": [
+"Raio",
+"Adicione a cota do raio de um arco."
+],
+"TechDraw_SectionView": [
+"Vista de seção",
+"Crie uma seção a partir de uma vista."
+],
+"TechDraw_SurfaceFinishSymbols": [
+"Acabamento",
+"Adicione um símbolo de acabamento superficial."
+],
+"TechDraw_View": [
+"Vista",
+"Coloque na página uma vista do corpo selecionado."
+],
+"TechDraw_WeldSymbol": [
+"Símbolo de solda",
+"Adicione um símbolo de solda."
+],
+"y.3mf": [
+"3MF",
+"Grave um arquivo 3MF para impressão. As peças ficam separadas e mantêm seus nomes."
+],
+"y.bed": [
+"Mesa",
+"Mostre a mesa da impressora no chão. Escolha sua impressora aqui."
+],
+"y.classictree": [
+"Árvore clássica",
+"Abra a árvore e a lista de propriedades do FreeCAD."
+],
+"y.combine": [
+"Combinar",
+"Una corpos, subtraia um do outro ou mantenha o volume em comum."
+],
+"y.cut": [
+"Corte por extrusão",
+"Remova material no formato do esboço."
+],
+"y.edit": [
+"Editar",
+"Abra a etapa ou o esboço escolhido; se já estiver aberto, conclua-o."
+],
+"y.extrude": [
+"Extrudar",
+"Adicione material, remova-o ou crie um corpo a partir de um esboço."
+],
+"y.facedxf": [
+"Face para DXF",
+"Grave o contorno de uma face plana como DXF para corte a laser ou CNC."
+],
+"y.facesvg": [
+"Face para SVG",
+"Grave o contorno de uma face plana como SVG para corte a laser."
+],
+"y.finish": [
+"Concluir esboço",
+"Feche o esboço e volte ao modelo."
+],
+"y.fullscreen": [
+"Tela cheia",
+"A janela ocupa a tela toda; pressione a mesma tecla para voltar."
+],
+"y.grid": [
+"Grade no chão",
+"Mostra ou oculta as linhas abaixo do modelo."
+],
+"y.groove": [
+"Corte por revolução",
+"Gire um esboço em torno de um eixo para remover material."
+],
+"y.helix": [
+"Espiral",
+"Enrole um esboço para criar uma forma parecida com uma mola."
+],
+"y.helixcut": [
+"Corte helicoidal",
+"Corte uma ranhura helicoidal, como uma rosca."
+],
+"y.home": [
+"Vista inicial",
+"Gire o modelo para a vista de canto e ajuste-o à tela."
+],
+"y.keys": [
+"Atalhos",
+"Mostre todos os atalhos de uma tecla."
+],
+"y.laydown": [
+"Apoiar na face",
+"Gire a peça para apoiar na mesa a face plana escolhida."
+],
+"y.line": [
+"Linha contínua",
+"Desenhe linhas conectadas. Dê um clique duplo ou pressione Esc para concluir."
+],
+"y.loft": [
+"Loft",
+"Una dois ou mais esboços suavemente."
+],
+"y.loftcut": [
+"Corte por loft",
+"Remova o volume entre esboços."
+],
+"y.look": [
+"Estilo de exibição",
+"Arestas, estrutura de arame e perspectiva: escolha como o modelo é exibido."
+],
+"y.move": [
+"Mover",
+"Mova o corpo com as setas. Você também pode girá-lo no mesmo cartão."
+],
+"y.normal": [
+"Voltar ao FreeCAD normal",
+"O FreeCAD abre com a própria aparência e as próprias configurações. O menu Vista leva você de volta ao Eksen."
+],
+"y.orbit": [
+"Modo de rotação",
+"Gire a vista com o botão esquerdo; pressione de novo para sair."
+],
+"y.origin": [
+"Planos de origem",
+"Mostre ou oculte os planos de origem."
+],
+"y.pan": [
+"Modo de deslocamento",
+"Desloque a vista com o botão esquerdo; pressione de novo para sair."
+],
+"y.params": [
+"Variáveis",
+"Gerencie cotas por nome para que o modelo se atualize quando os valores mudarem."
+],
+"y.printcheck": [
+"Checar impressão",
+"Confira se cabe, se precisa de suporte, se há paredes finas e quantos gramas pesa."
+],
+"y.projection": [
+"Projeção",
+"Altere o tipo de projeção."
+],
+"y.repeat": [
+"Repetir último",
+"Execute de novo o último comando usado."
+],
+"y.revolve": [
+"Revolução",
+"Gire um esboço em torno de um eixo para criar um sólido."
+],
+"y.seat": [
+"Colocar na mesa",
+"Mova a peça para o centro da mesa e para baixo até o chão, sem girá-la."
+],
+"y.section": [
+"Seção",
+"Faça um corte na vista do modelo para ver o interior sem alterá-lo."
+],
+"y.settings": [
+"Configurações",
+"Tema, mouse, grade e atalhos."
+],
+"y.shapes": [
+"Formas prontas",
+"Caixa, cilindro, esfera, cone: escolha uma forma e informe suas medidas."
+],
+"y.sketch": [
+"Esboço",
+"Comece um esboço em um plano ou face plana."
+],
+"y.sketches": [
+"Esboços",
+"Mostre ou oculte todos os esboços de uma vez."
+],
+"y.slicer": [
+"Abrir no fatiador",
+"Abra a peça no Bambu Studio, OrcaSlicer, PrusaSlicer ou Cura."
+],
+"y.stl": [
+"STL",
+"Grave um arquivo STL para impressão."
+],
+"y.sweep": [
+"Varredura",
+"Varra um esboço ao longo de um caminho."
+],
+"y.sweepcut": [
+"Corte por varredura",
+"Varra um esboço ao longo de um caminho para remover material."
+],
+"y.theme": [
+"Tema",
+"Altere o tema."
+],
+"y.turn": [
+"Girar o corpo",
+"Gire o corpo em torno dos eixos X, Y ou Z usando os anéis."
+],
+"y.update": [
+"Atualizar",
+"Procure uma versão nova. Se houver, atualize com um clique."
+],
+"y.views": [
+"Vistas",
+"Uma lista rápida de vistas: frontal, superior, lateral e outras."
+],
+"y.visible": [
+"Visibilidade",
+"Altere a visibilidade da seleção."
+],
+"y.welcome": [
+"Tela de boas-vindas",
+"Escolha de novo o visual, o programa que você conhece e o que fabrica."
+]
+}
+}

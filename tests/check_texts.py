@@ -6,7 +6,7 @@ import os
 import re
 import sys
 
-ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Eksen", "freecad", "eksen")
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "freecad", "eksen")
 TURKISH = "ıİşŞğĞüÜöÖçÇ"
 NOT_SHOWN = {"FreeCAD Eksen, ", "FreeCAD Eksen could not start:\n", "ıİşŞğĞüÜöÖçÇâÂîÎûÛ"}
 

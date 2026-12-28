@@ -1,0 +1,32 @@
+{
+ "0.2.0": {
+  "date": "2026-12-29",
+  "en": [
+   "Now also as an add-on for the FreeCAD you already have. When you close it, your own settings are back as they were.",
+   "One click opens the normal FreeCAD, another one opens Eksen again.",
+   "All workbenches of FreeCAD: BIM, FEM, Draft and the ones you add yourself open in a tab next to the others.",
+   "The search finds the workbenches too, and the tools in every one of them."
+  ],
+  "tr": [
+   "Artık kendi FreeCAD'ine eklenti olarak da kurulur. Kapatınca ayarların eskisi gibi yerindedir.",
+   "Tek tıkla normal FreeCAD açılır, tek tıkla yine Eksen.",
+   "FreeCAD'in bütün tezgâhları: BIM, FEM, Draft ve kendi eklediklerin öbürlerinin yanında bir sekmede açılır.",
+   "Arama tezgâhları ve hepsinin araçlarını da bulur."
+  ]
+ },
+ "0.1.0": {
+  "date": "2026-12-28",
+  "en": [
+   "The first release: ribbon, time line, ring menu, search and cards on top of FreeCAD 26.3.",
+   "Mouse and shortcuts the way your last program had them, and every button and key can be changed.",
+   "A plate, a check and one click to the slicer for 3D printing.",
+   "Dark and light, in eleven languages."
+  ],
+  "tr": [
+   "İlk sürüm: FreeCAD 26.3 üzerinde şerit, zaman çizgisi, halka menü, arama ve kartlar.",
+   "Fare ve kısayollar alıştığın programdaki gibi; her düğme ve tuş değiştirilebilir.",
+   "3B baskı için tabla, denetim ve tek tıkla dilimleyici.",
+   "Koyu ve açık tema, on bir dil."
+  ]
+ }
+}

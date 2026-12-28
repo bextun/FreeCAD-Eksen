@@ -6,3 +6,4 @@ __pycache__/
 /.cache/
 /site/_out/
 .DS_Store
+/freecad/eksen/off

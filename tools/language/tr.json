@@ -17512,5 +17512,4905 @@
 "source": "Create fillet",
 "comment": "",
 "tr": "Köşe yuvarla"
+},
+{
+"module": "Arch",
+"context": "Arch_Add",
+"source": "Add Component",
+"comment": "",
+"tr": "Bileşen ekle"
+},
+{
+"module": "Arch",
+"context": "Arch_Add",
+"source": "Adds the selected components to the active object",
+"comment": "",
+"tr": "Seçili bileşenleri etkin nesneye ekler."
+},
+{
+"module": "Arch",
+"context": "Arch_Axis",
+"source": "Axis",
+"comment": "",
+"tr": "Aks"
+},
+{
+"module": "Arch",
+"context": "Arch_Axis",
+"source": "Creates a set of axes",
+"comment": "",
+"tr": "Bir aks kümesi oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_AxisSystem",
+"source": "Axis System",
+"comment": "",
+"tr": "Aks sistemi"
+},
+{
+"module": "Arch",
+"context": "Arch_AxisSystem",
+"source": "Creates an axis system from a set of axes",
+"comment": "",
+"tr": "Aks kümesinden bir aks sistemi oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_AxisTools",
+"source": "Axis Tools",
+"comment": "",
+"tr": "Aks araçları"
+},
+{
+"module": "Arch",
+"context": "Arch_AxisTools",
+"source": "Axis tools",
+"comment": "",
+"tr": "Aks oluşturma ve düzenleme araçlarını içerir."
+},
+{
+"module": "Arch",
+"context": "Arch_Building",
+"source": "Building",
+"comment": "",
+"tr": "Bina"
+},
+{
+"module": "Arch",
+"context": "Arch_Building",
+"source": "Creates a building object",
+"comment": "",
+"tr": "Bir bina nesnesi oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_Check",
+"source": "Check",
+"comment": "",
+"tr": "Denetle"
+},
+{
+"module": "Arch",
+"context": "Arch_Check",
+"source": "Checks the selected objects for problems",
+"comment": "",
+"tr": "Seçili nesnelerdeki sorunları denetler."
+},
+{
+"module": "Arch",
+"context": "Arch_CloneComponent",
+"source": "Clone Component",
+"comment": "",
+"tr": "Bileşeni klonla"
+},
+{
+"module": "Arch",
+"context": "Arch_CloneComponent",
+"source": "Clones an object as an undefined architectural component",
+"comment": "",
+"tr": "Nesneyi tanımsız bir mimari bileşen olarak klonlar."
+},
+{
+"module": "Arch",
+"context": "Arch_CloseHoles",
+"source": "Close Holes",
+"comment": "",
+"tr": "Delikleri kapat"
+},
+{
+"module": "Arch",
+"context": "Arch_CloseHoles",
+"source": "Closes holes in open shapes, turning them into solids",
+"comment": "",
+"tr": "Açık şekillerdeki delikleri kapatarak katı gövde oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_Component",
+"source": "Component",
+"comment": "",
+"tr": "Bileşen"
+},
+{
+"module": "Arch",
+"context": "Arch_Component",
+"source": "Creates an undefined architectural component",
+"comment": "",
+"tr": "Tanımsız bir mimari bileşen oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_CurtainWall",
+"source": "Curtain Wall",
+"comment": "",
+"tr": "Giydirme cephe"
+},
+{
+"module": "Arch",
+"context": "Arch_CurtainWall",
+"source": "Creates a curtain wall object from selected line or from scratch",
+"comment": "",
+"tr": "Seçili çizgiden veya sıfırdan giydirme cephe oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_CutPlane",
+"source": "Cut With Plane",
+"comment": "",
+"tr": "Düzlemle kes"
+},
+{
+"module": "Arch",
+"context": "Arch_CutPlane",
+"source": "Cuts an object with a plane",
+"comment": "",
+"tr": "Bir nesneyi düzlemle keser."
+},
+{
+"module": "Arch",
+"context": "Arch_Equipment",
+"source": "Equipment",
+"comment": "",
+"tr": "Donanım"
+},
+{
+"module": "Arch",
+"context": "Arch_Equipment",
+"source": "Creates an equipment from a selected object (Part or Mesh)",
+"comment": "",
+"tr": "Seçili Part veya ağ nesnesinden donanım oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_Fence",
+"source": "Fence",
+"comment": "",
+"tr": "Çit"
+},
+{
+"module": "Arch",
+"context": "Arch_Fence",
+"source": "Creates a fence object from a selected section, post and path",
+"comment": "",
+"tr": "Seçili kesit, direk ve güzergâhtan çit oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_Frame",
+"source": "Frame",
+"comment": "",
+"tr": "Çerçeve"
+},
+{
+"module": "Arch",
+"context": "Arch_Frame",
+"source": "Creates a frame object from a planar 2D object (the extrusion path(s)) and a profile. Make sure objects are selected in that order.",
+"comment": "",
+"tr": "Sıralı seçilen 2B yol ve profilden çerçeve oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_Grid",
+"source": "Grid",
+"comment": "",
+"tr": "Izgara"
+},
+{
+"module": "Arch",
+"context": "Arch_Grid",
+"source": "Creates a customizable grid object",
+"comment": "",
+"tr": "Özelleştirilebilir bir ızgara nesnesi oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_IfcSpreadsheet",
+"source": "New IFC Spreadsheet",
+"comment": "",
+"tr": "IFC hesap tablosu"
+},
+{
+"module": "Arch",
+"context": "Arch_IfcSpreadsheet",
+"source": "Creates a spreadsheet to store IFC properties of an object",
+"comment": "",
+"tr": "Nesnenin IFC özelliklerini saklayan hesap tablosu oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_Level",
+"source": "Level",
+"comment": "",
+"tr": "Kat"
+},
+{
+"module": "Arch",
+"context": "Arch_Level",
+"source": "Creates a building part object that represents a level",
+"comment": "",
+"tr": "Bir katı temsil eden bina parçası oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_Material",
+"source": "Material",
+"comment": "",
+"tr": "Malzeme"
+},
+{
+"module": "Arch",
+"context": "Arch_Material",
+"source": "Creates or edits the material definition of a selected object.",
+"comment": "",
+"tr": "Seçili nesnenin malzeme tanımını oluşturur veya düzenler."
+},
+{
+"module": "Arch",
+"context": "Arch_MaterialTools",
+"source": "Material Tools",
+"comment": "",
+"tr": "Malzeme araçları"
+},
+{
+"module": "Arch",
+"context": "Arch_MaterialTools",
+"source": "Material tools",
+"comment": "",
+"tr": "Malzeme oluşturma ve düzenleme araçlarını içerir."
+},
+{
+"module": "Arch",
+"context": "Arch_MergeWalls",
+"source": "Merge Walls",
+"comment": "",
+"tr": "Duvarları birleştir"
+},
+{
+"module": "Arch",
+"context": "Arch_MergeWalls",
+"source": "Merges the selected walls, if possible",
+"comment": "",
+"tr": "Mümkünse seçili duvarları birleştirir."
+},
+{
+"module": "Arch",
+"context": "Arch_MeshToShape",
+"source": "Mesh to Shape",
+"comment": "",
+"tr": "Ağı şekle dönüştür"
+},
+{
+"module": "Arch",
+"context": "Arch_MeshToShape",
+"source": "Turns selected meshes into Part shape objects",
+"comment": "",
+"tr": "Seçili ağları Part şekil nesnelerine dönüştürür."
+},
+{
+"module": "Arch",
+"context": "Arch_MultiMaterial",
+"source": "Multi-Material",
+"comment": "",
+"tr": "Katmanlı malzeme"
+},
+{
+"module": "Arch",
+"context": "Arch_MultiMaterial",
+"source": "Creates or edits multi-materials",
+"comment": "",
+"tr": "Katmanlı malzeme oluşturur veya düzenler."
+},
+{
+"module": "Arch",
+"context": "Arch_Nest",
+"source": "Nest",
+"comment": "",
+"tr": "Levha yerleşimi"
+},
+{
+"module": "Arch",
+"context": "Arch_Nest",
+"source": "Nests a series of selected shapes in a container",
+"comment": "",
+"tr": "Seçili şekilleri bir levha üzerinde yerleştirir."
+},
+{
+"module": "Arch",
+"context": "Arch_Panel",
+"source": "Panel",
+"comment": "",
+"tr": "Panel"
+},
+{
+"module": "Arch",
+"context": "Arch_Panel",
+"source": "Creates a panel object from scratch or from a selected object (sketch, wire, face or solid)",
+"comment": "",
+"tr": "Sıfırdan veya seçili nesneden panel oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_PanelTools",
+"source": "Panel Tools",
+"comment": "",
+"tr": "Panel araçları"
+},
+{
+"module": "Arch",
+"context": "Arch_PanelTools",
+"source": "Panel tools",
+"comment": "",
+"tr": "Panel oluşturma ve düzenleme araçlarını içerir."
+},
+{
+"module": "Arch",
+"context": "Arch_Panel_Cut",
+"source": "Panel Cut",
+"comment": "",
+"tr": "Panel kesimi"
+},
+{
+"module": "Arch",
+"context": "Arch_Panel_Cut",
+"source": "Creates 2D views of selected panels",
+"comment": "",
+"tr": "Seçili panellerin 2B görünümlerini oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_Panel_Sheet",
+"source": "Panel Sheet",
+"comment": "",
+"tr": "Panel levhası"
+},
+{
+"module": "Arch",
+"context": "Arch_Panel_Sheet",
+"source": "Creates a 2D sheet which can contain panel cuts",
+"comment": "",
+"tr": "Panel kesitlerini içerebilen 2B levha oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_Pipe",
+"source": "Pipe",
+"comment": "",
+"tr": "Boru"
+},
+{
+"module": "Arch",
+"context": "Arch_Pipe",
+"source": "Creates a pipe object from a given wire or line",
+"comment": "",
+"tr": "Tel veya çizgiden boru nesnesi oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_PipeConnector",
+"source": "Connector",
+"comment": "",
+"tr": "Boru bağlantısı"
+},
+{
+"module": "Arch",
+"context": "Arch_PipeConnector",
+"source": "Creates a connector between 2 or 3 selected pipes",
+"comment": "",
+"tr": "Seçili iki veya üç boru arasına bağlantı ekler."
+},
+{
+"module": "Arch",
+"context": "Arch_PipeTools",
+"source": "Pipe Tools",
+"comment": "",
+"tr": "Boru araçları"
+},
+{
+"module": "Arch",
+"context": "Arch_PipeTools",
+"source": "Pipe tools",
+"comment": "",
+"tr": "Boru oluşturma ve düzenleme araçlarını içerir."
+},
+{
+"module": "Arch",
+"context": "Arch_Profile",
+"source": "Profile",
+"comment": "",
+"tr": "Profil"
+},
+{
+"module": "Arch",
+"context": "Arch_Profile",
+"source": "Creates a profile",
+"comment": "",
+"tr": "Bir profil oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_Rebar",
+"source": "Custom Rebar",
+"comment": "",
+"tr": "Donatı"
+},
+{
+"module": "Arch",
+"context": "Arch_Rebar",
+"source": "Creates a reinforcement bar from the selected face of solid object and/or a sketch",
+"comment": "",
+"tr": "Katı nesnenin seçili yüzünden veya eskizden donatı oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_Reference",
+"source": "External Reference",
+"comment": "",
+"tr": "Dış referans"
+},
+{
+"module": "Arch",
+"context": "Arch_Reference",
+"source": "Creates an external reference object",
+"comment": "",
+"tr": "Dış referans nesnesi oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_Remove",
+"source": "Remove Component",
+"comment": "",
+"tr": "Bileşeni kaldır"
+},
+{
+"module": "Arch",
+"context": "Arch_Remove",
+"source": "Removes the selected components from their parents, or creates a hole in a component",
+"comment": "",
+"tr": "Bileşenleri üst öğelerinden kaldırır veya bileşende delik açar."
+},
+{
+"module": "Arch",
+"context": "Arch_RemoveShape",
+"source": "Remove Shape From BIM",
+"comment": "",
+"tr": "BIM şeklini kaldır"
+},
+{
+"module": "Arch",
+"context": "Arch_RemoveShape",
+"source": "Removes cubic shapes from BIM components",
+"comment": "",
+"tr": "BIM bileşenlerindeki kübik şekilleri kaldırır."
+},
+{
+"module": "Arch",
+"context": "Arch_Roof",
+"source": "Roof",
+"comment": "",
+"tr": "Çatı"
+},
+{
+"module": "Arch",
+"context": "Arch_Roof",
+"source": "Creates a roof object from the selected wire.",
+"comment": "",
+"tr": "Seçili telden çatı nesnesi oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_Schedule",
+"source": "Schedule",
+"comment": "",
+"tr": "Metraj tablosu"
+},
+{
+"module": "Arch",
+"context": "Arch_Schedule",
+"source": "Creates a schedule to collect data from the model",
+"comment": "",
+"tr": "Model verilerini toplamak için metraj tablosu oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_SectionPlane",
+"source": "Section Plane",
+"comment": "",
+"tr": "Kesit düzlemi"
+},
+{
+"module": "Arch",
+"context": "Arch_SectionPlane",
+"source": "Creates a section plane object, including the selected objects",
+"comment": "",
+"tr": "Seçili nesneleri içeren kesit düzlemi oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_SelectNonSolidMeshes",
+"source": "Select Non-Manifold Meshes",
+"comment": "",
+"tr": "Manifold olmayan ağları seç"
+},
+{
+"module": "Arch",
+"context": "Arch_SelectNonSolidMeshes",
+"source": "Selects all non-manifold meshes from the document or from the selected groups",
+"comment": "",
+"tr": "Belge veya seçili gruplardaki kapalı olmayan ağları seçer."
+},
+{
+"module": "Arch",
+"context": "Arch_Site",
+"source": "Site",
+"comment": "",
+"tr": "Arsa"
+},
+{
+"module": "Arch",
+"context": "Arch_Site",
+"source": "Creates a site including selected objects",
+"comment": "",
+"tr": "Seçili nesneleri içeren arsa oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_Space",
+"source": "Space",
+"comment": "",
+"tr": "Mahal"
+},
+{
+"module": "Arch",
+"context": "Arch_Space",
+"source": "Creates a space object from selected boundary objects",
+"comment": "",
+"tr": "Seçili sınır nesnelerinden mahal oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_SplitMesh",
+"source": "Split Mesh",
+"comment": "",
+"tr": "Ağı bileşenlere ayır"
+},
+{
+"module": "Arch",
+"context": "Arch_SplitMesh",
+"source": "Splits selected meshes into independent components",
+"comment": "",
+"tr": "Seçili ağları bağımsız bileşenlere böler."
+},
+{
+"module": "Arch",
+"context": "Arch_Stairs",
+"source": "Stairs",
+"comment": "",
+"tr": "Merdiven"
+},
+{
+"module": "Arch",
+"context": "Arch_Stairs",
+"source": "Creates a flight of stairs",
+"comment": "",
+"tr": "Bir merdiven kolu oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_StructuralSystem",
+"source": "Structural System",
+"comment": "",
+"tr": "Taşıyıcı sistem"
+},
+{
+"module": "Arch",
+"context": "Arch_StructuralSystem",
+"source": "Create a structural system from a selected structure and axis",
+"comment": "",
+"tr": "Seçili yapı elemanı ve akstan taşıyıcı sistem oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_StructureTools",
+"source": "Structure Tools",
+"comment": "",
+"tr": "Yapı araçları"
+},
+{
+"module": "Arch",
+"context": "Arch_StructureTools",
+"source": "Structure tools",
+"comment": "",
+"tr": "Yapı elemanı oluşturma araçlarını içerir."
+},
+{
+"module": "Arch",
+"context": "Arch_StructuresFromSelection",
+"source": "Multiple Structures",
+"comment": "",
+"tr": "Çoklu taşıyıcı eleman"
+},
+{
+"module": "Arch",
+"context": "Arch_StructuresFromSelection",
+"source": "Creates multiple BIM Structures from a selected base, using each selected edge as an extrusion path",
+"comment": "",
+"tr": "Seçili taban ve kenarlardan birden çok BIM yapısı oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_Survey",
+"source": "Survey",
+"comment": "",
+"tr": "Ölçüm"
+},
+{
+"module": "Arch",
+"context": "Arch_Survey",
+"source": "Starts survey",
+"comment": "",
+"tr": "Ölçüm aracını başlatır."
+},
+{
+"module": "Arch",
+"context": "Arch_ToggleIfcBrepFlag",
+"source": "Toggle IFC B-Rep Flag",
+"comment": "",
+"tr": "IFC B-Rep dışa aktarımını değiştir"
+},
+{
+"module": "Arch",
+"context": "Arch_ToggleIfcBrepFlag",
+"source": "Forces an object to be exported as B-rep or not",
+"comment": "",
+"tr": "Nesnenin IFC dışa aktarımını B-Rep olarak zorlar veya kapatır."
+},
+{
+"module": "Arch",
+"context": "Arch_ToggleSubs",
+"source": "Toggle Subcomponents",
+"comment": "",
+"tr": "Alt bileşenleri göster/gizle"
+},
+{
+"module": "Arch",
+"context": "Arch_ToggleSubs",
+"source": "Shows or hides the subcomponents of this object",
+"comment": "",
+"tr": "Bu nesnenin alt bileşenlerini gösterir veya gizler."
+},
+{
+"module": "Arch",
+"context": "Arch_Truss",
+"source": "Truss",
+"comment": "",
+"tr": "Kafes kiriş"
+},
+{
+"module": "Arch",
+"context": "Arch_Truss",
+"source": "Creates a truss object from the selected line or from scratch",
+"comment": "",
+"tr": "Seçili çizgiden veya sıfırdan kafes kiriş oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_Wall",
+"source": "Wall",
+"comment": "",
+"tr": "Duvar"
+},
+{
+"module": "Arch",
+"context": "Arch_Wall",
+"source": "Creates a wall object from scratch or from a selected object (wire, face or solid)",
+"comment": "",
+"tr": "Sıfırdan veya seçili tel, yüz ya da katıdan duvar oluşturur."
+},
+{
+"module": "Arch",
+"context": "Arch_Window",
+"source": "Window",
+"comment": "",
+"tr": "Pencere"
+},
+{
+"module": "Arch",
+"context": "Arch_Window",
+"source": "Creates a window object from a selected object (wire, rectangle or sketch)",
+"comment": "",
+"tr": "Seçili tel, dikdörtgen veya eskizden pencere oluşturur."
+},
+{
+"module": "Assembly",
+"context": "Assembly_InsertLink",
+"source": "Insert Component",
+"comment": "",
+"tr": "Bileşeni montaja ekle"
+},
+{
+"module": "Assembly",
+"context": "Assembly_InsertLink",
+"source": "<p>Inserts a component into the active assembly. This will create dynamic links to parts, bodies, primitives, and assemblies. To insert external components, make sure that the file is <b>open in the current session</b></p><ul><li>Insert by left clicking items in the list.</li><li>Remove by right clicking items in the list.</li><li>Press shift to add several instances of the component while clicking on the view.</li></ul>",
+"comment": "",
+"tr": "Etkin montaja bileşen bağlantıları ekler; Shift ile birden çok örnek yerleştirebilirsiniz."
+},
+{
+"module": "Arch",
+"context": "BIM_ArcTools",
+"source": "Arc Tools",
+"comment": "",
+"tr": "Yay çizme araçlarını içerir."
+},
+{
+"module": "Arch",
+"context": "BIM_ArrayTools",
+"source": "Array Tools",
+"comment": "",
+"tr": "Dizi oluşturma araçlarını içerir."
+},
+{
+"module": "Arch",
+"context": "BIM_AxisTools",
+"source": "Axis Tools",
+"comment": "",
+"tr": "Aks oluşturma araçlarını içerir."
+},
+{
+"module": "Arch",
+"context": "BIM_Background",
+"source": "Toggle Background",
+"comment": "",
+"tr": "Arka planı değiştir"
+},
+{
+"module": "Arch",
+"context": "BIM_Background",
+"source": "Toggles the 3D View background between simple and gradient",
+"comment": "",
+"tr": "3B görünüm arka planını düz ve gradyan kipleri arasında değiştirir."
+},
+{
+"module": "Arch",
+"context": "BIM_Beam",
+"source": "Beam",
+"comment": "",
+"tr": "Kiriş"
+},
+{
+"module": "Arch",
+"context": "BIM_Beam",
+"source": "Creates a beam between two points",
+"comment": "",
+"tr": "İki nokta arasında kiriş oluşturur."
+},
+{
+"module": "Arch",
+"context": "BIM_BooleanTools",
+"source": "Boolean Tools",
+"comment": "",
+"tr": "Boole işlemi araçlarını içerir."
+},
+{
+"module": "Arch",
+"context": "BIM_Box",
+"source": "Box",
+"comment": "",
+"tr": "Kutu"
+},
+{
+"module": "Arch",
+"context": "BIM_Box",
+"source": "Graphically creates a generic box in the current document",
+"comment": "",
+"tr": "Geçerli belgede genel bir kutuyu çizerek oluşturur."
+},
+{
+"module": "Arch",
+"context": "BIM_Builder",
+"source": "Shape Builder",
+"comment": "",
+"tr": "Şekil oluşturucu"
+},
+{
+"module": "Arch",
+"context": "BIM_Builder",
+"source": "Advanced utility to create shapes",
+"comment": "",
+"tr": "Şekil oluşturmak için gelişmiş araçlar sunar."
+},
+{
+"module": "Arch",
+"context": "BIM_Classification",
+"source": "Manage Classification",
+"comment": "",
+"tr": "Sınıflandırmayı yönet"
+},
+{
+"module": "Arch",
+"context": "BIM_Classification",
+"source": "Manages classification systems and apply classification to objects",
+"comment": "",
+"tr": "Sınıflandırma sistemlerini yönetir ve nesnelere sınıflandırma uygular."
+},
+{
+"module": "Arch",
+"context": "BIM_Clone",
+"source": "Clone",
+"comment": "",
+"tr": "Klonla"
+},
+{
+"module": "Arch",
+"context": "BIM_Clone",
+"source": "Clones selected objects to another location",
+"comment": "",
+"tr": "Seçili nesneleri başka konuma klonlar."
+},
+{
+"module": "Arch",
+"context": "BIM_CloneTools",
+"source": "Cloning Tools",
+"comment": "",
+"tr": "Klonlama araçlarını içerir."
+},
+{
+"module": "Arch",
+"context": "BIM_Column",
+"source": "Column",
+"comment": "",
+"tr": "Kolon"
+},
+{
+"module": "Arch",
+"context": "BIM_Column",
+"source": "Creates a column at a specified location",
+"comment": "",
+"tr": "Belirtilen konumda kolon oluşturur."
+},
+{
+"module": "Arch",
+"context": "BIM_Common",
+"source": "Intersection",
+"comment": "",
+"tr": "Kesişim"
+},
+{
+"module": "Arch",
+"context": "BIM_Common",
+"source": "Creates an intersection of two shapes",
+"comment": "",
+"tr": "İki şeklin kesişimini oluşturur."
+},
+{
+"module": "Arch",
+"context": "BIM_Compound",
+"source": "Compound",
+"comment": "",
+"tr": "Bileşik şekil"
+},
+{
+"module": "Arch",
+"context": "BIM_Compound",
+"source": "Creates a compound of several shapes",
+"comment": "",
+"tr": "Birden çok şekli bileşik şekil olarak birleştirir."
+},
+{
+"module": "Arch",
+"context": "BIM_Convert",
+"source": "Convert to BIM",
+"comment": "",
+"tr": "BIM bileşenine dönüştür"
+},
+{
+"module": "Arch",
+"context": "BIM_Convert",
+"source": "Converts any object to a BIM component",
+"comment": "",
+"tr": "Herhangi bir nesneyi BIM bileşenine dönüştürür."
+},
+{
+"module": "Arch",
+"context": "BIM_Copy",
+"source": "Copy",
+"comment": "",
+"tr": "Kopyala"
+},
+{
+"module": "Arch",
+"context": "BIM_Copy",
+"source": "Copies selected objects to another location",
+"comment": "",
+"tr": "Seçili nesneleri başka konuma kopyalar."
+},
+{
+"module": "Arch",
+"context": "BIM_Covering",
+"source": "Covering",
+"comment": "",
+"tr": "Kaplama"
+},
+{
+"module": "Arch",
+"context": "BIM_Covering",
+"source": "Creates a covering (floor finish, cladding) on a selected face",
+"comment": "",
+"tr": "Seçili yüze zemin kaplaması veya cephe kaplaması ekler."
+},
+{
+"module": "Arch",
+"context": "BIM_Create2DViews",
+"source": "Create 2D Views",
+"comment": "",
+"tr": "Seçili nesnelerin 2B görünümlerini oluşturur."
+},
+{
+"module": "Arch",
+"context": "BIM_Cut",
+"source": "Difference",
+"comment": "",
+"tr": "Şekilleri çıkar"
+},
+{
+"module": "Arch",
+"context": "BIM_Cut",
+"source": "Creates a difference between two shapes",
+"comment": "",
+"tr": "İki şeklin farkını oluşturarak birini diğerinden çıkarır."
+},
+{
+"module": "Arch",
+"context": "BIM_Diff",
+"source": "IFC Shape Diff",
+"comment": "",
+"tr": "IFC şekil farkı"
+},
+{
+"module": "Arch",
+"context": "BIM_Diff",
+"source": "Shows the difference between two IFC-based documents",
+"comment": "",
+"tr": "IFC tabanlı iki belge arasındaki şekil farkını gösterir."
+},
+{
+"module": "Arch",
+"context": "BIM_DimensionAligned",
+"source": "Aligned Dimension",
+"comment": "",
+"tr": "Hizalı ölçü"
+},
+{
+"module": "Arch",
+"context": "BIM_DimensionAligned",
+"source": "Creates an aligned dimension",
+"comment": "",
+"tr": "Hizalı ölçü oluşturur."
+},
+{
+"module": "Arch",
+"context": "BIM_DimensionHorizontal",
+"source": "Horizontal Dimension",
+"comment": "",
+"tr": "Yatay ölçü"
+},
+{
+"module": "Arch",
+"context": "BIM_DimensionHorizontal",
+"source": "Creates an horizontal dimension",
+"comment": "",
+"tr": "Yatay ölçü oluşturur."
+},
+{
+"module": "Arch",
+"context": "BIM_DimensionVertical",
+"source": "Vertical Dimension",
+"comment": "",
+"tr": "Düşey ölçü"
+},
+{
+"module": "Arch",
+"context": "BIM_DimensionVertical",
+"source": "Creates a vertical dimension",
+"comment": "",
+"tr": "Düşey ölçü oluşturur."
+},
+{
+"module": "Arch",
+"context": "BIM_Door",
+"source": "Door",
+"comment": "",
+"tr": "Kapı yerleştir"
+},
+{
+"module": "Arch",
+"context": "BIM_Door",
+"source": "Places a door at a given location",
+"comment": "",
+"tr": "Belirtilen konuma kapı yerleştirir."
+},
+{
+"module": "Arch",
+"context": "BIM_DrawingView",
+"source": "2D Drawing",
+"comment": "",
+"tr": "2B çizim"
+},
+{
+"module": "Arch",
+"context": "BIM_DrawingView",
+"source": "Creates a drawing container to contain elements of a 2D view",
+"comment": "",
+"tr": "2B görünüm öğelerini içeren çizim kapsayıcısı oluşturur."
+},
+{
+"module": "Arch",
+"context": "BIM_EmptyTrash",
+"source": "Empty Trash",
+"comment": "",
+"tr": "Çöpü boşalt"
+},
+{
+"module": "Arch",
+"context": "BIM_EmptyTrash",
+"source": "Deletes all objects from the trash bin that are not used by any other",
+"comment": "",
+"tr": "Başka nesnelerin kullanmadığı nesneleri çöp kutusundan siler."
+},
+{
+"module": "Arch",
+"context": "BIM_Examples",
+"source": "BIM Examples",
+"comment": "",
+"tr": "BIM örnekleri"
+},
+{
+"module": "Arch",
+"context": "BIM_Examples",
+"source": "Download examples of BIM files made with FreeCAD",
+"comment": "",
+"tr": "FreeCAD ile hazırlanmış BIM dosyası örneklerini indirir."
+},
+{
+"module": "Arch",
+"context": "BIM_Extrude",
+"source": "Extrude",
+"comment": "",
+"tr": "Ekstrüzyon"
+},
+{
+"module": "Arch",
+"context": "BIM_Extrude",
+"source": "Extrudes a selected 2D shape",
+"comment": "",
+"tr": "Seçili 2B şekle kalınlık verir."
+},
+{
+"module": "Arch",
+"context": "BIM_ExtrudeFace",
+"source": "Extrude Face",
+"comment": "",
+"tr": "Yüzü ekstrüde et"
+},
+{
+"module": "Arch",
+"context": "BIM_ExtrudeFace",
+"source": "Extrudes a selected face into a solid",
+"comment": "",
+"tr": "Seçili yüzü uzatıp katı gövdeye çevirir."
+},
+{
+"module": "Arch",
+"context": "BIM_ExtrudeTools",
+"source": "Extrude Tools",
+"comment": "",
+"tr": "Ekstrüzyon araçlarını içerir."
+},
+{
+"module": "Arch",
+"context": "BIM_Fuse",
+"source": "Union",
+"comment": "",
+"tr": "Birleşim oluştur"
+},
+{
+"module": "Arch",
+"context": "BIM_Fuse",
+"source": "Creates a union of several shapes",
+"comment": "",
+"tr": "Birden çok şekli birleştirir."
+},
+{
+"module": "Arch",
+"context": "BIM_GenericTools",
+"source": "Generic 3D Tools",
+"comment": "",
+"tr": "Genel 3B modelleme araçlarını içerir."
+},
+{
+"module": "Arch",
+"context": "BIM_Glue",
+"source": "Glue",
+"comment": "",
+"tr": "Şekilleri kaynaştır"
+},
+{
+"module": "Arch",
+"context": "BIM_Glue",
+"source": "Joins selected shapes into one non-parametric shape",
+"comment": "",
+"tr": "Seçili şekilleri parametrik olmayan tek şekle birleştirir."
+},
+{
+"module": "Arch",
+"context": "BIM_Help",
+"source": "BIM Help",
+"comment": "",
+"tr": "BIM yardımı"
+},
+{
+"module": "Arch",
+"context": "BIM_Help",
+"source": "Opens the BIM help page on the FreeCAD documentation website",
+"comment": "",
+"tr": "FreeCAD belgelerindeki BIM yardım sayfasını açar."
+},
+{
+"module": "Arch",
+"context": "BIM_IfcElements",
+"source": "Manage IFC Elements",
+"comment": "",
+"tr": "IFC öğelerini yönet"
+},
+{
+"module": "Arch",
+"context": "BIM_IfcElements",
+"source": "Manages how the different elements of the BIM project will be exported to IFC",
+"comment": "",
+"tr": "BIM öğelerinin IFC biçiminde dışa aktarımını yönetir."
+},
+{
+"module": "Arch",
+"context": "BIM_IfcExplorer",
+"source": "IFC Explorer",
+"comment": "",
+"tr": "IFC gezgini"
+},
+{
+"module": "Arch",
+"context": "BIM_IfcExplorer",
+"source": "Opens the IFC explorer utility",
+"comment": "",
+"tr": "IFC gezgini aracını açar."
+},
+{
+"module": "Arch",
+"context": "BIM_IfcManageTools",
+"source": "IFC Management",
+"comment": "",
+"tr": "IFC yönetim araçlarını içerir."
+},
+{
+"module": "Arch",
+"context": "BIM_IfcProperties",
+"source": "Manage IFC Properties",
+"comment": "",
+"tr": "IFC özelliklerini yönet"
+},
+{
+"module": "Arch",
+"context": "BIM_IfcProperties",
+"source": "Manages the different IFC properties of the BIM objects",
+"comment": "",
+"tr": "BIM nesnelerinin IFC özelliklerini yönetir."
+},
+{
+"module": "Arch",
+"context": "BIM_IfcQuantities",
+"source": "Manage IFC Quantities",
+"comment": "",
+"tr": "IFC miktarlarını yönet"
+},
+{
+"module": "Arch",
+"context": "BIM_IfcQuantities",
+"source": "Manages how the quantities of different elements of the BIM project will be exported to IFC",
+"comment": "",
+"tr": "BIM öğelerinin IFC miktar aktarımını yönetir."
+},
+{
+"module": "Arch",
+"context": "BIM_ImagePlane",
+"source": "Image Plane",
+"comment": "",
+"tr": "Görüntü düzlemi"
+},
+{
+"module": "Arch",
+"context": "BIM_ImagePlane",
+"source": "Creates a plane from an image",
+"comment": "",
+"tr": "Bir görüntüden düzlem oluşturur."
+},
+{
+"module": "Arch",
+"context": "BIM_Layers",
+"source": "Manage Layers",
+"comment": "",
+"tr": "Katmanları yönet"
+},
+{
+"module": "Arch",
+"context": "BIM_Layers",
+"source": "Sets/modifies the different layers of your BIM project",
+"comment": "",
+"tr": "BIM projesinin katmanlarını ayarlar veya düzenler."
+},
+{
+"module": "Arch",
+"context": "BIM_Leader",
+"source": "Leader",
+"comment": "",
+"tr": "Ok çizgisi"
+},
+{
+"module": "Arch",
+"context": "BIM_Leader",
+"source": "Creates a polyline with an arrow at its endpoint",
+"comment": "",
+"tr": "Uç noktasında ok bulunan çoklu çizgi oluşturur."
+},
+{
+"module": "Arch",
+"context": "BIM_Library",
+"source": "Objects Library",
+"comment": "",
+"tr": "Nesne kitaplığı"
+},
+{
+"module": "Arch",
+"context": "BIM_Library",
+"source": "Opens the objects library",
+"comment": "",
+"tr": "Nesne kitaplığını açar."
+},
+{
+"module": "Arch",
+"context": "BIM_LinkMake",
+"source": "Make Link",
+"comment": "",
+"tr": "Bağlantı oluştur"
+},
+{
+"module": "Arch",
+"context": "BIM_LinkMake",
+"source": "Creates a Link to the selected object and immediately enables moving it",
+"comment": "",
+"tr": "Seçili nesneye bağlantı oluşturur ve taşımayı etkinleştirir."
+},
+{
+"module": "Arch",
+"context": "BIM_Material",
+"source": "Material",
+"comment": "",
+"tr": "Malzeme ata"
+},
+{
+"module": "Arch",
+"context": "BIM_Material",
+"source": "Sets or creates a material for selected objects",
+"comment": "",
+"tr": "Seçili nesnelere malzeme atar veya malzeme oluşturur."
+},
+{
+"module": "Arch",
+"context": "BIM_MoveView",
+"source": "Move View",
+"comment": "",
+"tr": "Görünümü taşı"
+},
+{
+"module": "Arch",
+"context": "BIM_MoveView",
+"source": "Moves this view to an existing page",
+"comment": "",
+"tr": "Görünümü mevcut bir sayfaya taşır."
+},
+{
+"module": "Arch",
+"context": "BIM_Nudge_Down",
+"source": "Nudge Down",
+"comment": "",
+"tr": "Aşağı kaydır"
+},
+{
+"module": "Arch",
+"context": "BIM_Nudge_Extend",
+"source": "Nudge Extend",
+"comment": "",
+"tr": "Kaydırma aralığını genişlet"
+},
+{
+"module": "Arch",
+"context": "BIM_Nudge_Left",
+"source": "Nudge Left",
+"comment": "",
+"tr": "Sola kaydır"
+},
+{
+"module": "Arch",
+"context": "BIM_Nudge_Right",
+"source": "Nudge Right",
+"comment": "",
+"tr": "Sağa kaydır"
+},
+{
+"module": "Arch",
+"context": "BIM_Nudge_RotateLeft",
+"source": "Nudge Rotate Left",
+"comment": "",
+"tr": "Sola döndür"
+},
+{
+"module": "Arch",
+"context": "BIM_Nudge_RotateRight",
+"source": "Nudge Rotate Right",
+"comment": "",
+"tr": "Sağa döndür"
+},
+{
+"module": "Arch",
+"context": "BIM_Nudge_Shrink",
+"source": "Nudge Shrink",
+"comment": "",
+"tr": "Kaydırma aralığını daralt"
+},
+{
+"module": "Arch",
+"context": "BIM_Nudge_Switch",
+"source": "Nudge Switch",
+"comment": "",
+"tr": "Kaydırma yönünü değiştir"
+},
+{
+"module": "Arch",
+"context": "BIM_Nudge_Up",
+"source": "Nudge Up",
+"comment": "",
+"tr": "Yukarı kaydır"
+},
+{
+"module": "Arch",
+"context": "BIM_Offset2D",
+"source": "2D Offset",
+"comment": "",
+"tr": "2B öteleme"
+},
+{
+"module": "Arch",
+"context": "BIM_Offset2D",
+"source": "Utility to offset planar shapes",
+"comment": "",
+"tr": "Düzlemsel şekilleri öteleyerek kopyalar."
+},
+{
+"module": "Arch",
+"context": "BIM_OffsetTools",
+"source": "Offset Tools",
+"comment": "",
+"tr": "Öteleme araçlarını içerir."
+},
+{
+"module": "Arch",
+"context": "BIM_Preflight",
+"source": "Preflight Checks",
+"comment": "",
+"tr": "Ön denetim"
+},
+{
+"module": "Arch",
+"context": "BIM_Preflight",
+"source": "Checks several characteristics of this model before exporting to IFC",
+"comment": "",
+"tr": "IFC dışa aktarımından önce model özelliklerini denetler."
+},
+{
+"module": "Arch",
+"context": "BIM_Project",
+"source": "IFC Project",
+"comment": "",
+"tr": "IFC projesi"
+},
+{
+"module": "Arch",
+"context": "BIM_Project",
+"source": "Creates an empty NativeIFC project",
+"comment": "",
+"tr": "Boş bir NativeIFC projesi oluşturur."
+},
+{
+"module": "Arch",
+"context": "BIM_ProjectManager",
+"source": "Setup Project",
+"comment": "",
+"tr": "Projeyi ayarla"
+},
+{
+"module": "Arch",
+"context": "BIM_ProjectManager",
+"source": "Creates or manages a BIM project",
+"comment": "",
+"tr": "BIM projesi oluşturur veya projeyi yönetir."
+},
+{
+"module": "Arch",
+"context": "BIM_Reextrude",
+"source": "Re-Extrude",
+"comment": "",
+"tr": "Yeniden ekstrüde et"
+},
+{
+"module": "Arch",
+"context": "BIM_Reextrude",
+"source": "Recreates an extruded structure from a selected face",
+"comment": "",
+"tr": "Seçili yüzden yapı elemanını yeniden uzatır."
+},
+{
+"module": "Arch",
+"context": "BIM_Reorder",
+"source": "Reorder Children",
+"comment": "",
+"tr": "Alt öğeleri sırala"
+},
+{
+"module": "Arch",
+"context": "BIM_Reorder",
+"source": "Reorders children of the selected object",
+"comment": "",
+"tr": "Seçili nesnenin alt öğelerini yeniden sıralar."
+},
+{
+"module": "Arch",
+"context": "BIM_ReportTools",
+"source": "Report Tools",
+"comment": "",
+"tr": "Rapor araçlarını içerir."
+},
+{
+"module": "Arch",
+"context": "BIM_ResetCloneColors",
+"source": "Reset Colors",
+"comment": "",
+"tr": "Klon renklerini sıfırla"
+},
+{
+"module": "Arch",
+"context": "BIM_ResetCloneColors",
+"source": "Resets the colors of this object from its cloned original",
+"comment": "",
+"tr": "Nesnenin renklerini, klonlandığı nesnenin renklerine döndürür."
+},
+{
+"module": "Arch",
+"context": "BIM_Rewire",
+"source": "Rewire",
+"comment": "",
+"tr": "Telleri yeniden oluştur"
+},
+{
+"module": "Arch",
+"context": "BIM_Rewire",
+"source": "Recreates wires from selected objects",
+"comment": "",
+"tr": "Seçili nesnelerden telleri yeniden oluşturur."
+},
+{
+"module": "Arch",
+"context": "BIM_SetWPFront",
+"source": "Working Plane Front",
+"comment": "",
+"tr": "Çalışma düzlemi: ön"
+},
+{
+"module": "Arch",
+"context": "BIM_SetWPFront",
+"source": "Sets the working plane to Front",
+"comment": "",
+"tr": "Çalışma düzlemini ön görünüme ayarlar."
+},
+{
+"module": "Arch",
+"context": "BIM_SetWPSide",
+"source": "Working Plane Side",
+"comment": "",
+"tr": "Çalışma düzlemi: yan"
+},
+{
+"module": "Arch",
+"context": "BIM_SetWPSide",
+"source": "Sets the working plane to Side",
+"comment": "",
+"tr": "Çalışma düzlemini yan görünüme ayarlar."
+},
+{
+"module": "Arch",
+"context": "BIM_SetWPTop",
+"source": "Working Plane Top",
+"comment": "",
+"tr": "Çalışma düzlemi: üst"
+},
+{
+"module": "Arch",
+"context": "BIM_SetWPTop",
+"source": "Sets the working plane to Top",
+"comment": "",
+"tr": "Çalışma düzlemini üst görünüme ayarlar."
+},
+{
+"module": "Arch",
+"context": "BIM_Setup",
+"source": "BIM Setup",
+"comment": "",
+"tr": "BIM ayarları"
+},
+{
+"module": "Arch",
+"context": "BIM_Setup",
+"source": "Sets common FreeCAD preferences for a BIM workflow",
+"comment": "",
+"tr": "BIM iş akışı için FreeCAD tercihlerini ayarlar."
+},
+{
+"module": "Arch",
+"context": "BIM_Shape2DCut",
+"source": "Section Cut",
+"comment": "",
+"tr": "Kesit çıkar"
+},
+{
+"module": "Arch",
+"context": "BIM_Shape2DCut",
+"source": "Creates a 2D projection of only the intersecting faces of the selected objects on the XY-plane.",
+"comment": "",
+"tr": "Seçili nesnelerin XY düzlemindeki kesişen yüzlerini 2B izdüşürür."
+},
+{
+"module": "Arch",
+"context": "BIM_Shape2DView",
+"source": "Section View",
+"comment": "",
+"tr": "Kesit görünümü"
+},
+{
+"module": "Arch",
+"context": "BIM_SimpleCopy",
+"source": "Simple Copy",
+"comment": "",
+"tr": "Basit kopya"
+},
+{
+"module": "Arch",
+"context": "BIM_SimpleCopy",
+"source": "Creates a simple non-parametric copy",
+"comment": "",
+"tr": "Parametrik olmayan basit bir kopya oluşturur."
+},
+{
+"module": "Arch",
+"context": "BIM_Sketch",
+"source": "New Sketch",
+"comment": "",
+"tr": "Yeni eskiz"
+},
+{
+"module": "Arch",
+"context": "BIM_Sketch",
+"source": "Creates a new sketch in the current working plane",
+"comment": "",
+"tr": "Geçerli çalışma düzleminde yeni eskiz oluşturur."
+},
+{
+"module": "Arch",
+"context": "BIM_Slab",
+"source": "Slab",
+"comment": "",
+"tr": "Döşeme"
+},
+{
+"module": "Arch",
+"context": "BIM_Slab",
+"source": "Creates a slab from a planar shape",
+"comment": "",
+"tr": "Düzlemsel şekilden döşeme oluşturur."
+},
+{
+"module": "Arch",
+"context": "BIM_SplineTools",
+"source": "Spline Tools",
+"comment": "",
+"tr": "Eğri oluşturma araçlarını içerir."
+},
+{
+"module": "Arch",
+"context": "BIM_TDPage",
+"source": "New Page",
+"comment": "",
+"tr": "Yeni sayfa"
+},
+{
+"module": "Arch",
+"context": "BIM_TDPage",
+"source": "Creates a new TechDraw page from a template",
+"comment": "",
+"tr": "Şablondan yeni TechDraw sayfası oluşturur."
+},
+{
+"module": "Arch",
+"context": "BIM_TDView",
+"source": "New View",
+"comment": "",
+"tr": "Yeni görünüm"
+},
+{
+"module": "Arch",
+"context": "BIM_Text",
+"source": "Text",
+"comment": "",
+"tr": "Metin"
+},
+{
+"module": "Arch",
+"context": "BIM_Text",
+"source": "Create a text in the current 3D view or TechDraw page",
+"comment": "",
+"tr": "Geçerli 3B görünümde veya TechDraw sayfasında metin oluşturur."
+},
+{
+"module": "Arch",
+"context": "BIM_Trash",
+"source": "Move to Trash",
+"comment": "",
+"tr": "Çöp kutusuna taşı"
+},
+{
+"module": "Arch",
+"context": "BIM_Trash",
+"source": "Moves the selected objects to the trash folder",
+"comment": "",
+"tr": "Seçili nesneleri çöp klasörüne taşır."
+},
+{
+"module": "Arch",
+"context": "BIM_Tutorial",
+"source": "BIM Tutorial",
+"comment": "",
+"tr": "BIM eğitimi"
+},
+{
+"module": "Arch",
+"context": "BIM_Tutorial",
+"source": "Starts or continues the BIM in-game tutorial",
+"comment": "",
+"tr": "BIM öğreticisini başlatır veya sürdürür."
+},
+{
+"module": "Arch",
+"context": "BIM_Unclone",
+"source": "Unclone",
+"comment": "",
+"tr": "Klon bağlantısını kaldır"
+},
+{
+"module": "Arch",
+"context": "BIM_Unclone",
+"source": "Creates a selected clone object independent from its original",
+"comment": "",
+"tr": "Seçili klonu özgün nesnesinden bağımsızlaştırır."
+},
+{
+"module": "Arch",
+"context": "BIM_Ungroup",
+"source": "Remove From Group",
+"comment": "",
+"tr": "Gruptan çıkar"
+},
+{
+"module": "Arch",
+"context": "BIM_Ungroup",
+"source": "Removes this object from its parent group",
+"comment": "",
+"tr": "Nesneyi üst grubundan çıkarır."
+},
+{
+"module": "Arch",
+"context": "BIM_Views",
+"source": "Views Manager",
+"comment": "",
+"tr": "Görünüm yöneticisi"
+},
+{
+"module": "Arch",
+"context": "BIM_Views",
+"source": "Shows or hides the views manager",
+"comment": "",
+"tr": "Görünüm yöneticisini gösterir veya gizler."
+},
+{
+"module": "Arch",
+"context": "BIM_WPView",
+"source": "Working Plane View",
+"comment": "",
+"tr": "Çalışma düzlemine hizala"
+},
+{
+"module": "Arch",
+"context": "BIM_WPView",
+"source": "Aligns the view to the current item in BIM Views Manager or to the current working plane",
+"comment": "",
+"tr": "Görünümü BIM yöneticisindeki öğeye veya çalışma düzlemine hizalar."
+},
+{
+"module": "Arch",
+"context": "BIM_Welcome",
+"source": "BIM Welcome Screen",
+"comment": "",
+"tr": "BIM karşılama ekranı"
+},
+{
+"module": "Arch",
+"context": "BIM_Welcome",
+"source": "Shows the BIM workbench welcome screen",
+"comment": "",
+"tr": "BIM çalışma tezgâhının karşılama ekranını gösterir."
+},
+{
+"module": "Arch",
+"context": "BIM_Windows",
+"source": "Manage Doors and Windows",
+"comment": "",
+"tr": "Kapı ve pencereleri yönet"
+},
+{
+"module": "Arch",
+"context": "BIM_Windows",
+"source": "Manages the different doors and windows of the BIM project",
+"comment": "",
+"tr": "BIM projesinin kapı ve pencerelerini yönetir."
+},
+{
+"module": "CAM",
+"context": "CAM_PropertyBag",
+"source": "Property Bag",
+"comment": "",
+"tr": "Özellik kümesi"
+},
+{
+"module": "CAM",
+"context": "CAM_PropertyBag",
+"source": "Creates an object which can be used to store reference properties",
+"comment": "",
+"tr": "Başvuru özelliklerini saklamak için kullanılabilecek nesne oluşturur."
+},
+{
+"module": "CAM",
+"context": "CAM_Simulator",
+"source": "Legacy CAM Simulator",
+"comment": "",
+"tr": "Eski CAM simülatörü"
+},
+{
+"module": "CAM",
+"context": "CAM_Simulator",
+"source": "Simulates G-code on stock",
+"comment": "",
+"tr": "G kodunu iş parçası üzerinde benzetir."
+},
+{
+"module": "Draft",
+"context": "Draft_Heal",
+"source": "Heal",
+"comment": "",
+"tr": "Draft nesnesini onar"
+},
+{
+"module": "Fem",
+"context": "FEM_Analysis",
+"source": "New Analysis",
+"comment": "",
+"tr": "Yeni analiz"
+},
+{
+"module": "Fem",
+"context": "FEM_Analysis",
+"source": "Creates an analysis container with default solver",
+"comment": "",
+"tr": "Varsayılan çözücüyle analiz kapsayıcısı oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_ClippingPlaneAdd",
+"source": "Clipping Plane on Face",
+"comment": "",
+"tr": "Yüzde kırpma düzlemi ekle"
+},
+{
+"module": "Fem",
+"context": "FEM_ClippingPlaneAdd",
+"source": "Adds a clipping plane on a selected face",
+"comment": "",
+"tr": "Seçili yüze kırpma düzlemi ekler."
+},
+{
+"module": "Fem",
+"context": "FEM_ClippingPlaneRemoveAll",
+"source": "Remove All Clipping Planes",
+"comment": "",
+"tr": "Tüm kırpma düzlemlerini kaldır"
+},
+{
+"module": "Fem",
+"context": "FEM_ClippingPlaneRemoveAll",
+"source": "Removes all clipping planes",
+"comment": "",
+"tr": "Tüm kırpma düzlemlerini kaldırır."
+},
+{
+"module": "Fem",
+"context": "CmdFemCompEmConstraints",
+"source": "Electromagnetic Boundary Conditions",
+"comment": "",
+"tr": "Elektromanyetik sınır koşulları"
+},
+{
+"module": "Fem",
+"context": "CmdFemCompEmConstraints",
+"source": "Electromagnetic boundary conditions",
+"comment": "",
+"tr": "Elektromanyetik sınır koşullarını listeler."
+},
+{
+"module": "Fem",
+"context": "CmdFemCompEmEquations",
+"source": "Electromagnetic Equations",
+"comment": "",
+"tr": "Elektromanyetik denklemler"
+},
+{
+"module": "Fem",
+"context": "CmdFemCompEmEquations",
+"source": "Electromagnetic equations for the Elmer solver",
+"comment": "",
+"tr": "Elmer çözücüsü için elektromanyetik denklemleri listeler."
+},
+{
+"module": "Fem",
+"context": "CmdFemCompMechEquations",
+"source": "Mechanical Equations",
+"comment": "",
+"tr": "Mekanik denklemler"
+},
+{
+"module": "Fem",
+"context": "CmdFemCompMechEquations",
+"source": "Mechanical equations for the Elmer solver",
+"comment": "",
+"tr": "Elmer çözücüsü için mekanik denklemleri listeler."
+},
+{
+"module": "Fem",
+"context": "FEM_CompSolvers",
+"source": "Solvers",
+"comment": "",
+"tr": "Çözücüler"
+},
+{
+"module": "Fem",
+"context": "FEM_CompSolvers",
+"source": "Creates a FEM solver",
+"comment": "",
+"tr": "FEM çözücüsü oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_ConstantVacuumPermittivity",
+"source": "Constant Vacuum Permittivity",
+"comment": "",
+"tr": "Vakum dielektrik sabiti"
+},
+{
+"module": "Fem",
+"context": "FEM_ConstantVacuumPermittivity",
+"source": "Creates a constant vacuum permittivity to overwrite standard value",
+"comment": "",
+"tr": "Standart değeri geçersiz kılacak sabit vakum dielektrik sabiti oluşturur."
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintBearing",
+"source": "Bearing Constraint",
+"comment": "",
+"tr": "Yatak sınır koşulu"
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintBearing",
+"source": "Creates a bearing constraint",
+"comment": "",
+"tr": "Yatak sınır koşulu oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_ConstraintBodyHeatSource",
+"source": "Body Heat Source",
+"comment": "",
+"tr": "Gövde ısı kaynağı"
+},
+{
+"module": "Fem",
+"context": "FEM_ConstraintBodyHeatSource",
+"source": "Creates a body heat source",
+"comment": "",
+"tr": "Gövde ısı kaynağı oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_ConstraintCentrif",
+"source": "Centrifugal Load",
+"comment": "",
+"tr": "Merkezkaç yükü"
+},
+{
+"module": "Fem",
+"context": "FEM_ConstraintCentrif",
+"source": "Creates a centrifugal load",
+"comment": "",
+"tr": "Merkezkaç yükü oluşturur."
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintContact",
+"source": "Contact Constraint",
+"comment": "",
+"tr": "Temas sınır koşulu"
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintContact",
+"source": "Creates a contact constraint between faces",
+"comment": "",
+"tr": "Yüzler arasında temas sınır koşulu oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_ConstraintCurrentDensity",
+"source": "Current Density Boundary Condition",
+"comment": "",
+"tr": "Akım yoğunluğu sınır koşulu"
+},
+{
+"module": "Fem",
+"context": "FEM_ConstraintCurrentDensity",
+"source": "Creates a current density boundary condition",
+"comment": "",
+"tr": "Akım yoğunluğu sınır koşulu oluşturur."
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintDisplacement",
+"source": "Displacement Boundary Condition",
+"comment": "",
+"tr": "Yer değiştirme sınır koşulu"
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintDisplacement",
+"source": "Creates a displacement boundary condition for a geometric entity",
+"comment": "",
+"tr": "Geometrik öğe için yer değiştirme sınır koşulu oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_ConstraintElectricChargeDensity",
+"source": "Electric Charge Density",
+"comment": "",
+"tr": "Elektrik yük yoğunluğu"
+},
+{
+"module": "Fem",
+"context": "FEM_ConstraintElectricChargeDensity",
+"source": "Creates an electric charge density",
+"comment": "",
+"tr": "Elektrik yük yoğunluğu oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_ConstraintElectromagnetic",
+"source": "Electromagnetic Boundary Condition",
+"comment": "",
+"tr": "Elektromanyetik sınır koşulu"
+},
+{
+"module": "Fem",
+"context": "FEM_ConstraintElectromagnetic",
+"source": "Creates an electromagnetic boundary condition",
+"comment": "",
+"tr": "Elektromanyetik sınır koşulu oluşturur."
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintFixed",
+"source": "Fixed Boundary Condition",
+"comment": "",
+"tr": "Sabitleme sınır koşulu"
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintFixed",
+"source": "Creates a fixed boundary condition for a geometric entity",
+"comment": "",
+"tr": "Geometrik öğe için sabitleme sınır koşulu oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_ConstraintFlowVelocity",
+"source": "Flow Velocity Boundary Condition",
+"comment": "",
+"tr": "Akış hızı sınır koşulu"
+},
+{
+"module": "Fem",
+"context": "FEM_ConstraintFlowVelocity",
+"source": "Creates a flow velocity boundary condition",
+"comment": "",
+"tr": "Akış hızı sınır koşulu oluşturur."
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintFluidBoundary",
+"source": "Fluid Boundary Condition",
+"comment": "",
+"tr": "Akışkan sınır koşulu"
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintFluidBoundary",
+"source": "Create fluid boundary condition on face entity for Computional Fluid Dynamics",
+"comment": "",
+"tr": "Akışkan analizi için bir yüze sınır koşulu verir."
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintForce",
+"source": "Force Load",
+"comment": "",
+"tr": "Kuvvet yükü"
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintForce",
+"source": "Creates a force load applied to a geometric entity",
+"comment": "",
+"tr": "Geometrik öğeye uygulanan kuvvet yükü oluşturur."
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintGear",
+"source": "Gear Constraint",
+"comment": "",
+"tr": "Dişli sınır koşulu"
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintGear",
+"source": "Creates a gear constraint",
+"comment": "",
+"tr": "Dişli sınır koşulu oluşturur."
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintHeatflux",
+"source": "Heat Flux Load",
+"comment": "",
+"tr": "Isı akısı yükü"
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintHeatflux",
+"source": "Creates a heat flux load acting on a face",
+"comment": "",
+"tr": "Yüze etki eden ısı akısı yükü oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_ConstraintInitialFlowVelocity",
+"source": "Initial Flow Velocity Condition",
+"comment": "",
+"tr": "Başlangıç akış hızı koşulu"
+},
+{
+"module": "Fem",
+"context": "FEM_ConstraintInitialFlowVelocity",
+"source": "Creates an initial flow velocity condition",
+"comment": "",
+"tr": "Başlangıç akış hızı koşulu oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_ConstraintInitialPressure",
+"source": "Initial Pressure Condition",
+"comment": "",
+"tr": "Başlangıç basıncı koşulu"
+},
+{
+"module": "Fem",
+"context": "FEM_ConstraintInitialPressure",
+"source": "Creates an initial pressure condition",
+"comment": "",
+"tr": "Başlangıç basıncı koşulu oluşturur."
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintInitialTemperature",
+"source": "Initial Temperature",
+"comment": "",
+"tr": "Başlangıç sıcaklığı"
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintInitialTemperature",
+"source": "Creates an initial temperature acting on a body",
+"comment": "",
+"tr": "Gövde için başlangıç sıcaklığı tanımlar."
+},
+{
+"module": "Fem",
+"context": "FEM_ConstraintMagnetization",
+"source": "Magnetization Boundary Condition",
+"comment": "",
+"tr": "Mıknatıslanma sınır koşulu"
+},
+{
+"module": "Fem",
+"context": "FEM_ConstraintMagnetization",
+"source": "Creates a magnetization boundary condition",
+"comment": "",
+"tr": "Mıknatıslanma sınır koşulu oluşturur."
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintPlaneRotation",
+"source": "Plane Multi-Point Constraint",
+"comment": "",
+"tr": "Düzlem dönmesi sınır koşulu"
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintPlaneRotation",
+"source": "Creates a plane multi-point constraint for a face",
+"comment": "",
+"tr": "Yüz için düzlemsel çok noktalı sınır koşulu oluşturur."
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintPressure",
+"source": "Pressure Load",
+"comment": "",
+"tr": "Basınç yükü"
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintPressure",
+"source": "Creates a pressure load acting on a face",
+"comment": "",
+"tr": "Yüze etki eden basınç yükü oluşturur."
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintPulley",
+"source": "Pulley Constraint",
+"comment": "",
+"tr": "Kasnak sınır koşulu"
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintPulley",
+"source": "Creates a pulley constraint",
+"comment": "",
+"tr": "Kasnak sınır koşulu oluşturur."
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintRigidBody",
+"source": "Rigid Body Constraint",
+"comment": "",
+"tr": "Rijit cisim sınır koşulu"
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintRigidBody",
+"source": "Creates a rigid body constraint for a geometric entity",
+"comment": "",
+"tr": "Geometrik öğe için rijit cisim sınır koşulu oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_ConstraintSectionPrint",
+"source": "Section Print Feature",
+"comment": "",
+"tr": "Kesit çıktısı özelliği"
+},
+{
+"module": "Fem",
+"context": "FEM_ConstraintSectionPrint",
+"source": "Creates a section print feature",
+"comment": "",
+"tr": "Kesit çıktısı özelliği oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_ConstraintSelfWeight",
+"source": "Gravity Load",
+"comment": "",
+"tr": "Öz ağırlık yükü"
+},
+{
+"module": "Fem",
+"context": "FEM_ConstraintSelfWeight",
+"source": "Creates a gravity load",
+"comment": "",
+"tr": "Yerçekimi yükü oluşturur."
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintSpring",
+"source": "Spring Boundary Condition",
+"comment": "",
+"tr": "Yay sınır koşulu"
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintSpring",
+"source": "Creates a spring boundary condition on a face",
+"comment": "",
+"tr": "Yüzde yay sınır koşulu oluşturur."
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintTemperature",
+"source": "Temperature Boundary Condition",
+"comment": "",
+"tr": "Sıcaklık sınır koşulu"
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintTemperature",
+"source": "Creates a temperature/concentrated heat flux load acting on a face",
+"comment": "",
+"tr": "Yüze sıcaklık veya yoğun ısı akısı yükü uygular."
+},
+{
+"module": "Fem",
+"context": "FEM_ConstraintTie",
+"source": "Tie Constraint",
+"comment": "",
+"tr": "Bağ sınır koşulu"
+},
+{
+"module": "Fem",
+"context": "FEM_ConstraintTie",
+"source": "Creates a tie constraint",
+"comment": "",
+"tr": "Bağ sınır koşulu oluşturur."
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintTransform",
+"source": "Local Coordinate System",
+"comment": "",
+"tr": "Yerel koordinat sistemi"
+},
+{
+"module": "Fem",
+"context": "CmdFemConstraintTransform",
+"source": "Creates a local coordinate system on a face",
+"comment": "",
+"tr": "Yüz üzerinde yerel koordinat sistemi oluşturur."
+},
+{
+"module": "Fem",
+"context": "CmdFemCreateElementsSet",
+"source": "Erase Elements",
+"comment": "",
+"tr": "Elemanları sil"
+},
+{
+"module": "Fem",
+"context": "CmdFemCreateElementsSet",
+"source": "Creates a FEM mesh elements set",
+"comment": "",
+"tr": "FEM ağının eleman kümesini oluşturur."
+},
+{
+"module": "Fem",
+"context": "CmdFemCreateNodesSet",
+"source": "Nodes Set",
+"comment": "",
+"tr": "Düğüm kümesi"
+},
+{
+"module": "Fem",
+"context": "CmdFemCreateNodesSet",
+"source": "Creates a FEM mesh nodes set",
+"comment": "",
+"tr": "FEM ağındaki düğüm kümesini oluşturur."
+},
+{
+"module": "Fem",
+"context": "CmdFemDefineElementsSet",
+"source": "Element Set From Polygon",
+"comment": "",
+"tr": "Çokgenden eleman kümesi"
+},
+{
+"module": "Fem",
+"context": "CmdFemDefineElementsSet",
+"source": "Creates a collection of elements selected by a polygon",
+"comment": "",
+"tr": "Çokgen seçimiyle belirlenen elemanlardan küme oluşturur."
+},
+{
+"module": "Fem",
+"context": "CmdFemDefineNodesSet",
+"source": "Node Set by Polygon",
+"comment": "",
+"tr": "Çokgenle düğüm kümesi"
+},
+{
+"module": "Fem",
+"context": "CmdFemDefineNodesSet",
+"source": "Creates a node set by polygon selection",
+"comment": "",
+"tr": "Çokgen seçimiyle düğüm kümesi oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_ElementFluid1D",
+"source": "Fluid Section for 1D Flow",
+"comment": "",
+"tr": "1B akışkan kesiti"
+},
+{
+"module": "Fem",
+"context": "FEM_ElementFluid1D",
+"source": "Creates a fluid section for 1D flow",
+"comment": "",
+"tr": "1B akış için akışkan kesiti oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_ElementGeometry1D",
+"source": "Beam Cross Section",
+"comment": "",
+"tr": "Kiriş kesiti"
+},
+{
+"module": "Fem",
+"context": "FEM_ElementGeometry1D",
+"source": "Creates a beam cross section",
+"comment": "",
+"tr": "Kiriş kesiti oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_ElementGeometry2D",
+"source": "Shell Plate Thickness",
+"comment": "",
+"tr": "Kabuk kalınlığı"
+},
+{
+"module": "Fem",
+"context": "FEM_ElementGeometry2D",
+"source": "Creates a shell plate thickness",
+"comment": "",
+"tr": "Kabuk plakası kalınlığı tanımlar."
+},
+{
+"module": "Fem",
+"context": "FEM_ElementRotation1D",
+"source": "Beam Rotation",
+"comment": "",
+"tr": "Kiriş dönmesi"
+},
+{
+"module": "Fem",
+"context": "FEM_ElementRotation1D",
+"source": "Creates a beam rotation",
+"comment": "",
+"tr": "Kiriş dönmesini tanımlar."
+},
+{
+"module": "Fem",
+"context": "FEM_EquationDeformation",
+"source": "Deformation Equation",
+"comment": "",
+"tr": "Şekil değiştirme denklemi"
+},
+{
+"module": "Fem",
+"context": "FEM_EquationDeformation",
+"source": "Creates an equation for deformation (nonlinear elasticity)",
+"comment": "",
+"tr": "Doğrusal olmayan elastisite için şekil değiştirme denklemi oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_EquationElasticity",
+"source": "Elasticity Equation",
+"comment": "",
+"tr": "Elastisite denklemi"
+},
+{
+"module": "Fem",
+"context": "FEM_EquationElasticity",
+"source": "Creates an equation for elasticity (stress)",
+"comment": "",
+"tr": "Gerilme analizi için elastisite denklemi oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_EquationElectricforce",
+"source": "Electricforce Equation",
+"comment": "",
+"tr": "Elektrik kuvveti denklemi"
+},
+{
+"module": "Fem",
+"context": "FEM_EquationElectricforce",
+"source": "Creates an equation for electric forces",
+"comment": "",
+"tr": "Elektrik kuvvetleri denklemi oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_EquationElectrostatic",
+"source": "Electrostatic Equation",
+"comment": "",
+"tr": "Elektrostatik denklemi"
+},
+{
+"module": "Fem",
+"context": "FEM_EquationElectrostatic",
+"source": "Creates an equation for electrostatic",
+"comment": "",
+"tr": "Elektrostatik denklemi oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_EquationFlow",
+"source": "Flow Equation",
+"comment": "",
+"tr": "Akış denklemi"
+},
+{
+"module": "Fem",
+"context": "FEM_EquationFlow",
+"source": "Creates an equation for flow",
+"comment": "",
+"tr": "Akış denklemi oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_EquationFlux",
+"source": "Flux Equation",
+"comment": "",
+"tr": "Akı denklemi"
+},
+{
+"module": "Fem",
+"context": "FEM_EquationFlux",
+"source": "Creates an equation for flux",
+"comment": "",
+"tr": "Akı denklemi oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_EquationHeat",
+"source": "Heat Equation",
+"comment": "",
+"tr": "Isı denklemi"
+},
+{
+"module": "Fem",
+"context": "FEM_EquationHeat",
+"source": "Creates an equation for heat",
+"comment": "",
+"tr": "Isı denklemi oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_EquationMagnetodynamic",
+"source": "Magnetodynamic Equation",
+"comment": "",
+"tr": "Manyetodinamik denklemi"
+},
+{
+"module": "Fem",
+"context": "FEM_EquationMagnetodynamic",
+"source": "Creates an equation for magnetodynamic forces",
+"comment": "",
+"tr": "Manyetodinamik kuvvet denklemi oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_EquationMagnetodynamic2D",
+"source": "Magnetodynamic 2D Equation",
+"comment": "",
+"tr": "2B manyetodinamik denklemi"
+},
+{
+"module": "Fem",
+"context": "FEM_EquationMagnetodynamic2D",
+"source": "Creates an equation for 2D magnetodynamic forces",
+"comment": "",
+"tr": "2B manyetodinamik kuvvet denklemi oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_EquationStaticCurrent",
+"source": "Static Current Equation",
+"comment": "",
+"tr": "Durağan akım denklemi"
+},
+{
+"module": "Fem",
+"context": "FEM_EquationStaticCurrent",
+"source": "Creates an equation for static current",
+"comment": "",
+"tr": "Durağan akım denklemi oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_Examples",
+"source": "FEM Examples",
+"comment": "",
+"tr": "FEM örnekleri"
+},
+{
+"module": "Fem",
+"context": "FEM_Examples",
+"source": "Opens the FEM examples",
+"comment": "",
+"tr": "FEM örneklerini açar."
+},
+{
+"module": "Fem",
+"context": "FEM_FEMMesh2Mesh",
+"source": "FEM Mesh to Mesh",
+"comment": "",
+"tr": "FEM ağını ağa dönüştür"
+},
+{
+"module": "Fem",
+"context": "FEM_FEMMesh2Mesh",
+"source": "Converts the surface of a FEM mesh to a mesh",
+"comment": "",
+"tr": "FEM ağının yüzeyini ağ nesnesine dönüştürür."
+},
+{
+"module": "Fem",
+"context": "FEM_MaterialEditor",
+"source": "Material Editor",
+"comment": "",
+"tr": "Malzeme düzenleyicisi"
+},
+{
+"module": "Fem",
+"context": "FEM_MaterialEditor",
+"source": "Opens the FreeCAD material editor",
+"comment": "",
+"tr": "FreeCAD malzeme düzenleyicisini açar."
+},
+{
+"module": "Fem",
+"context": "FEM_MaterialFluid",
+"source": "Fluid Material",
+"comment": "",
+"tr": "Akışkan malzeme"
+},
+{
+"module": "Fem",
+"context": "FEM_MaterialFluid",
+"source": "Creates a fluid material",
+"comment": "",
+"tr": "Akışkan malzeme oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_MaterialMechanicalNonlinear",
+"source": "Non-Linear Mechanical Material",
+"comment": "",
+"tr": "Doğrusal olmayan mekanik malzeme"
+},
+{
+"module": "Fem",
+"context": "FEM_MaterialMechanicalNonlinear",
+"source": "Add non-linear mechanical properties to material",
+"comment": "",
+"tr": "Malzemeye doğrusal olmayan mekanik özellikler ekler."
+},
+{
+"module": "Fem",
+"context": "FEM_MaterialReinforced",
+"source": "Reinforced Material (Concrete)",
+"comment": "",
+"tr": "Donatılı beton malzeme"
+},
+{
+"module": "Fem",
+"context": "FEM_MaterialReinforced",
+"source": "Creates a material for reinforced matrix material such as concrete",
+"comment": "",
+"tr": "Beton gibi donatılı matris malzemeler için malzeme oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_MaterialSolid",
+"source": "Solid Material",
+"comment": "",
+"tr": "Katı malzeme"
+},
+{
+"module": "Fem",
+"context": "FEM_MaterialSolid",
+"source": "Creates a solid material",
+"comment": "",
+"tr": "Katı malzeme oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_MeshAdvanced",
+"source": "Advanced Refinement Types",
+"comment": "",
+"tr": "Gelişmiş ağ sıklaştırma türleri"
+},
+{
+"module": "Fem",
+"context": "FEM_MeshAdvanced",
+"source": "Allows to define the mesh size by various advanced means",
+"comment": "",
+"tr": "Ağ boyutunu çeşitli gelişmiş yöntemlerle tanımlamanızı sağlar."
+},
+{
+"module": "Fem",
+"context": "FEM_MeshBoundaryLayer",
+"source": "2D Boundary Layer",
+"comment": "",
+"tr": "2B sınır katmanı"
+},
+{
+"module": "Fem",
+"context": "FEM_MeshBoundaryLayer",
+"source": "Adds a structured layer of mesh elements on 2D model boundaries",
+"comment": "",
+"tr": "2B model sınırlarına yapılandırılmış ağ elemanı katmanı ekler."
+},
+{
+"module": "Fem",
+"context": "FEM_MeshClear",
+"source": "Clear FEM Mesh",
+"comment": "",
+"tr": "FEM ağını temizle"
+},
+{
+"module": "Fem",
+"context": "FEM_MeshClear",
+"source": "Clears the mesh of a FEM mesh object",
+"comment": "",
+"tr": "FEM ağı nesnesindeki ağı temizler."
+},
+{
+"module": "Fem",
+"context": "FEM_MeshClearGroups",
+"source": "Clear Mesh Groups",
+"comment": "",
+"tr": "Ağ gruplarını temizle"
+},
+{
+"module": "Fem",
+"context": "FEM_MeshClearGroups",
+"source": "Remove groups from FEM mesh",
+"comment": "",
+"tr": "FEM ağındaki grupları kaldırır."
+},
+{
+"module": "Fem",
+"context": "FEM_MeshDisplayInfo",
+"source": "Display Mesh Info",
+"comment": "",
+"tr": "Ağ bilgilerini göster"
+},
+{
+"module": "Fem",
+"context": "FEM_MeshDisplayInfo",
+"source": "Displays FEM mesh information",
+"comment": "",
+"tr": "FEM ağı bilgilerini görüntüler."
+},
+{
+"module": "Fem",
+"context": "FEM_MeshDistance",
+"source": "Distance-Based Refinement",
+"comment": "",
+"tr": "Uzaklığa göre ağ sıklaştırma"
+},
+{
+"module": "Fem",
+"context": "FEM_MeshDistance",
+"source": "Sets mesh size based on the distance to vertices, edges, and faces",
+"comment": "",
+"tr": "Ağ boyutunu köşe, kenar ve yüzlere olan uzaklığa göre ayarlar."
+},
+{
+"module": "Fem",
+"context": "FEM_MeshGmshFromShape",
+"source": "Mesh From Shape by Gmsh",
+"comment": "",
+"tr": "Gmsh ile şekilden ağ oluştur"
+},
+{
+"module": "Fem",
+"context": "FEM_MeshGmshFromShape",
+"source": "Creates a FEM mesh from a shape by Gmsh mesher",
+"comment": "",
+"tr": "Gmsh ile şekilden FEM ağı oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_MeshGroup",
+"source": "Mesh Group",
+"comment": "",
+"tr": "Ağ grubu"
+},
+{
+"module": "Fem",
+"context": "FEM_MeshGroup",
+"source": "Creates a mesh group",
+"comment": "",
+"tr": "Ağ grubu oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_MeshManipulate",
+"source": "Manipulate Refinement",
+"comment": "",
+"tr": "Ağ sıklaştırmasını düzenle"
+},
+{
+"module": "Fem",
+"context": "FEM_MeshManipulate",
+"source": "Allows to manipulate the output of a refinement in various ways",
+"comment": "",
+"tr": "Ağ sıklaştırma çıktısını çeşitli biçimlerde düzenler."
+},
+{
+"module": "Fem",
+"context": "FEM_MeshNetgenFromShape",
+"source": "Mesh From Shape by Netgen",
+"comment": "",
+"tr": "Netgen ile şekilden ağ oluştur"
+},
+{
+"module": "Fem",
+"context": "FEM_MeshNetgenFromShape",
+"source": "Creates a FEM mesh from a solid or face shape by Netgen internal mesher",
+"comment": "",
+"tr": "Netgen ile katı veya yüzey şeklinden FEM ağı oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_MeshRegion",
+"source": "Mesh Refinement",
+"comment": "",
+"tr": "Ağ sıklaştırma"
+},
+{
+"module": "Fem",
+"context": "FEM_MeshRegion",
+"source": "Creates a FEM mesh refinement",
+"comment": "",
+"tr": "FEM ağı için sıklaştırma bölgesi oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_MeshShape",
+"source": "Shape-Based Refinement",
+"comment": "",
+"tr": "Şekle göre ağ sıklaştırma"
+},
+{
+"module": "Fem",
+"context": "FEM_MeshShape",
+"source": "Sets mesh size within and outside of a geometric shape (box, sphere, cylinder)",
+"comment": "",
+"tr": "Geometrik şeklin içinde ve dışında ağ boyutunu ayarlar."
+},
+{
+"module": "Fem",
+"context": "FEM_MeshTransfiniteCurve",
+"source": "Structured Transfinite Curve",
+"comment": "",
+"tr": "Yapılandırılmış eğri ağı"
+},
+{
+"module": "Fem",
+"context": "FEM_MeshTransfiniteCurve",
+"source": "Creates a fixed number of nodes on an edge with a structured algorithm",
+"comment": "",
+"tr": "Kenar üzerinde yapılandırılmış algoritmayla sabit sayıda düğüm oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_MeshTransfiniteSurface",
+"source": "Structured Transfinite Surface",
+"comment": "",
+"tr": "Yapılandırılmış yüzey ağı"
+},
+{
+"module": "Fem",
+"context": "FEM_MeshTransfiniteSurface",
+"source": "Creates a structured mesh on a face",
+"comment": "",
+"tr": "Yüz üzerinde yapılandırılmış ağ oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_MeshTransfiniteVolume",
+"source": "Structured Transfinite Volume",
+"comment": "",
+"tr": "Yapılandırılmış hacim ağı"
+},
+{
+"module": "Fem",
+"context": "FEM_MeshTransfiniteVolume",
+"source": "Creates a structured mesh in a 4- or 5-sided volume bounded by transfinite surfaces",
+"comment": "",
+"tr": "Transfinite yüzeylerle sınırlı dört veya beş yüzlü hacimde yapılandırılmış ağ oluşturur."
+},
+{
+"module": "Fem",
+"context": "CmdFemPostBranchFilter",
+"source": "Pipeline Branch",
+"comment": "",
+"tr": "Sonuç hattını dallandır"
+},
+{
+"module": "Fem",
+"context": "CmdFemPostBranchFilter",
+"source": "Branches the pipeline into a new path",
+"comment": "",
+"tr": "Sonuç hattını yeni bir kola ayırır."
+},
+{
+"module": "Fem",
+"context": "FEM_PostFilterGlyph",
+"source": "Glyph Filter",
+"comment": "",
+"tr": "Ok filtresi"
+},
+{
+"module": "Fem",
+"context": "FEM_PostFilterGlyph",
+"source": "Adds a post-processing filter that adds glyphs to the mesh vertices for vertex data visualization",
+"comment": "",
+"tr": "Köşe verilerini göstermek için ağ köşelerine ok simgeleri ekler."
+},
+{
+"module": "Fem",
+"context": "CmdFemPostPipelineFromResult",
+"source": "Post Pipeline From Result",
+"comment": "",
+"tr": "Sonuçtan sonuç hattı oluştur"
+},
+{
+"module": "Fem",
+"context": "CmdFemPostPipelineFromResult",
+"source": "Creates a post processing pipeline from a result object",
+"comment": "",
+"tr": "Sonuç nesnesinden son işlem hattı oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_PostVisualization",
+"source": "Data Visualizations",
+"comment": "",
+"tr": "Veri görselleştirmeleri"
+},
+{
+"module": "Fem",
+"context": "FEM_PostVisualization",
+"source": "Different visualizations to show post processing data in",
+"comment": "",
+"tr": "Son işlem verilerini göstermek için farklı görselleştirmeler sunar."
+},
+{
+"module": "Fem",
+"context": "FEM_ResultShow",
+"source": "Show Result",
+"comment": "",
+"tr": "Sonucu göster"
+},
+{
+"module": "Fem",
+"context": "FEM_ResultShow",
+"source": "Shows and visualizes the selected result data",
+"comment": "",
+"tr": "Seçili sonuç verisini gösterir ve görselleştirir."
+},
+{
+"module": "Fem",
+"context": "FEM_ResultsPurge",
+"source": "Purge Results",
+"comment": "",
+"tr": "Sonuçları temizle"
+},
+{
+"module": "Fem",
+"context": "FEM_ResultsPurge",
+"source": "Purges all results from the active analysis",
+"comment": "",
+"tr": "Etkin analizdeki tüm sonuçları temizler."
+},
+{
+"module": "Fem",
+"context": "FEM_SolverCalculiX",
+"source": "Solver CalculiX",
+"comment": "",
+"tr": "CalculiX çözücüsü"
+},
+{
+"module": "Fem",
+"context": "FEM_SolverCalculiX",
+"source": "Creates a FEM solver CalculiX",
+"comment": "",
+"tr": "CalculiX FEM çözücüsü oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_SolverCalculiXCcxTools",
+"source": "Solver CalculiX Standard",
+"comment": "",
+"tr": "CalculiX standart çözücüsü"
+},
+{
+"module": "Fem",
+"context": "FEM_SolverCalculiXCcxTools",
+"source": "Creates a standard FEM solver CalculiX with ccx tools",
+"comment": "",
+"tr": "ccx araçlarıyla standart CalculiX FEM çözücüsü oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_SolverControl",
+"source": "Solver Job Control",
+"comment": "",
+"tr": "Çözücü iş denetimi"
+},
+{
+"module": "Fem",
+"context": "FEM_SolverControl",
+"source": "Changes solver attributes and runs the calculations for the selected solver",
+"comment": "",
+"tr": "Çözücü ayarlarını değiştirir ve hesaplamaları çalıştırır."
+},
+{
+"module": "Fem",
+"context": "FEM_SolverElmer",
+"source": "Solver Elmer",
+"comment": "",
+"tr": "Elmer çözücüsü"
+},
+{
+"module": "Fem",
+"context": "FEM_SolverElmer",
+"source": "Creates a FEM solver Elmer",
+"comment": "",
+"tr": "Elmer FEM çözücüsü oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_SolverMystran",
+"source": "Solver Mystran",
+"comment": "",
+"tr": "Mystran çözücüsü"
+},
+{
+"module": "Fem",
+"context": "FEM_SolverMystran",
+"source": "Creates a FEM solver Mystran",
+"comment": "",
+"tr": "Mystran FEM çözücüsü oluşturur."
+},
+{
+"module": "Fem",
+"context": "FEM_SolverRun",
+"source": "Run Solver",
+"comment": "",
+"tr": "Çözücüyü çalıştır"
+},
+{
+"module": "Fem",
+"context": "FEM_SolverRun",
+"source": "Runs the calculations for the selected solver",
+"comment": "",
+"tr": "Seçili çözücünün hesaplamalarını çalıştırır."
+},
+{
+"module": "Fem",
+"context": "FEM_SolverZ88",
+"source": "Solver Z88",
+"comment": "",
+"tr": "Z88 çözücüsü"
+},
+{
+"module": "Fem",
+"context": "FEM_SolverZ88",
+"source": "Creates a FEM solver Z88",
+"comment": "",
+"tr": "Z88 FEM çözücüsü oluşturur."
+},
+{
+"module": "Arch",
+"context": "IFC_ConvertDocument",
+"source": "Convert Document",
+"comment": "",
+"tr": "Belgeyi IFC biçimine dönüştür"
+},
+{
+"module": "Arch",
+"context": "IFC_ConvertDocument",
+"source": "Converts the active document to an IFC document",
+"comment": "",
+"tr": "Etkin belgeyi IFC belgesine dönüştürür."
+},
+{
+"module": "Arch",
+"context": "IFC_Diff",
+"source": "IFC File Diff",
+"comment": "",
+"tr": "IFC dosya farkı"
+},
+{
+"module": "Arch",
+"context": "IFC_Diff",
+"source": "Shows the current unsaved changes in the IFC file",
+"comment": "",
+"tr": "IFC dosyasındaki kaydedilmemiş değişiklikleri gösterir."
+},
+{
+"module": "Arch",
+"context": "IFC_Expand",
+"source": "IFC Expand",
+"comment": "",
+"tr": "IFC ağacını genişlet"
+},
+{
+"module": "Arch",
+"context": "IFC_Expand",
+"source": "Expands the children of the selected objects or document",
+"comment": "",
+"tr": "Seçili nesnelerin veya belgenin alt öğelerini genişletir."
+},
+{
+"module": "Arch",
+"context": "IFC_MakeProject",
+"source": "Convert to IFC Project",
+"comment": "",
+"tr": "IFC projesine dönüştür"
+},
+{
+"module": "Arch",
+"context": "IFC_MakeProject",
+"source": "Converts the current selection to an IFC project",
+"comment": "",
+"tr": "Seçili öğeleri IFC projesine dönüştürür."
+},
+{
+"module": "Arch",
+"context": "IFC_Save",
+"source": "Save IFC File",
+"comment": "",
+"tr": "IFC dosyasını kaydet"
+},
+{
+"module": "Arch",
+"context": "IFC_Save",
+"source": "Saves the current IFC document",
+"comment": "",
+"tr": "Etkin IFC belgesini kaydeder."
+},
+{
+"module": "Arch",
+"context": "IFC_SaveAs",
+"source": "Saves the current IFC document as another file",
+"comment": "",
+"tr": "Etkin IFC belgesini başka dosyaya kaydeder."
+},
+{
+"module": "Arch",
+"context": "IFC_UpdateIOS",
+"source": "IfcOpenShell Update",
+"comment": "",
+"tr": "IfcOpenShell'i güncelle"
+},
+{
+"module": "Arch",
+"context": "IFC_UpdateIOS",
+"source": "Shows a dialog to update IfcOpenShell",
+"comment": "",
+"tr": "IfcOpenShell'i güncelleme penceresini açar."
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_AddOpenSCADElement",
+"source": "Add OpenSCAD Element",
+"comment": "",
+"tr": "OpenSCAD öğesi ekle"
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_AddOpenSCADElement",
+"source": "Adds an OpenSCAD element based on entered OpenSCAD code using the OpenSCAD binary",
+"comment": "",
+"tr": "Yazdığın OpenSCAD kodundan bir öğe oluşturur."
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_ColorCodeShape",
+"source": "Color Shapes",
+"comment": "",
+"tr": "Şekilleri renklendir"
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_ColorCodeShape",
+"source": "Colors shapes by validity and type",
+"comment": "",
+"tr": "Şekilleri geçerlilik ve türlerine göre renklendirir."
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_Edgestofaces",
+"source": "Convert Edges to Faces",
+"comment": "",
+"tr": "Kenarları yüze dönüştür"
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_Edgestofaces",
+"source": "Converts edges to faces",
+"comment": "",
+"tr": "Kenarları yüze dönüştürür."
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_ExpandPlacements",
+"source": "Expand Placements",
+"comment": "",
+"tr": "Konumları genişlet"
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_ExpandPlacements",
+"source": "Expands all placements downwards in the Tree View",
+"comment": "",
+"tr": "Ağaç görünümündeki tüm konumları alt öğelere yayar."
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_ExplodeGroup",
+"source": "Explode Group",
+"comment": "",
+"tr": "Grubu dağıt"
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_ExplodeGroup",
+"source": "Explodes a fusion or compound and applies random colors",
+"comment": "",
+"tr": "Birleşim veya bileşik şekli ayırıp rastgele renkler verir."
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_Hull",
+"source": "Hull",
+"comment": "",
+"tr": "Dışbükey zarf"
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_Hull",
+"source": "Creates a hull",
+"comment": "",
+"tr": "Dışbükey zarf oluşturur."
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_IncreaseToleranceFeature",
+"source": "Increase Tolerance Feature",
+"comment": "",
+"tr": "Toleransı artır"
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_IncreaseToleranceFeature",
+"source": "Creates a feature to increase the tolerance",
+"comment": "",
+"tr": "Toleransı artıran özellik oluşturur."
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_MeshBoolean",
+"source": "Mesh Boolean",
+"comment": "",
+"tr": "Ağda Boole işlemi"
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_MeshBoolean",
+"source": "Performs a boolean operation using the OpenSCAD binary",
+"comment": "",
+"tr": "OpenSCAD ile ağlar arasında Boole işlemi yapar."
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_Minkowski",
+"source": "Minkowski Sum",
+"comment": "",
+"tr": "Minkowski toplamı"
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_Minkowski",
+"source": "Creates a Minkowski sum",
+"comment": "",
+"tr": "Minkowski toplamı oluşturur."
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_MirrorMeshFeature",
+"source": "Mirror Mesh Feature",
+"comment": "",
+"tr": "Ağı aynala"
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_MirrorMeshFeature",
+"source": "Mirrors the mesh",
+"comment": "",
+"tr": "Ağı aynalar."
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_RefineShapeFeature",
+"source": "Refine Shape Feature",
+"comment": "",
+"tr": "Şekli iyileştir"
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_RefineShapeFeature",
+"source": "Creates a refined shape",
+"comment": "",
+"tr": "İyileştirilmiş şekil oluşturur."
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_RemoveSubtree",
+"source": "Remove Objects and Children",
+"comment": "",
+"tr": "Nesneleri ve alt öğeleri kaldır"
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_RemoveSubtree",
+"source": "Removes the selected objects and all children that are not referenced by other objects",
+"comment": "",
+"tr": "Seçili nesneleri ve başka yerde kullanılmayan alt öğelerini kaldırır."
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_ReplaceObject",
+"source": "Replace Object",
+"comment": "",
+"tr": "Nesneyi değiştir"
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_ReplaceObject",
+"source": "Replaces an object in the Tree View",
+"comment": "",
+"tr": "Ağaç görünümündeki nesneyi değiştirir."
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_ResizeMeshFeature",
+"source": "Resize Mesh Feature",
+"comment": "",
+"tr": "Ağı yeniden boyutlandır"
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_ResizeMeshFeature",
+"source": "Resizes the mesh",
+"comment": "",
+"tr": "Ağın boyutunu değiştirir."
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_ScaleMeshFeature",
+"source": "Scale Mesh Feature",
+"comment": "",
+"tr": "Ağı ölçekle"
+},
+{
+"module": "OpenSCAD",
+"context": "OpenSCAD_ScaleMeshFeature",
+"source": "Scales the mesh",
+"comment": "",
+"tr": "Ağı ölçeklendirir."
+},
+{
+"module": "PartDesign",
+"context": "CmdPartDesignMigrate",
+"source": "Migrate",
+"comment": "",
+"tr": "Parça tasarımı iş akışına geçir"
+},
+{
+"module": "PartDesign",
+"context": "CmdPartDesignMigrate",
+"source": "Migrates the document to the modern Part Design workflow",
+"comment": "",
+"tr": "Belgeyi modern Parça Tasarımı iş akışına geçirir."
+},
+{
+"module": "PartDesign",
+"context": "PartDesign_WizardShaftCallBack",
+"source": "Start the shaft design wizard",
+"comment": "",
+"tr": "Mil tasarım sihirbazını başlatır."
+},
+{
+"module": "Part",
+"context": "CmdPartChamfer",
+"source": "Chamfer",
+"comment": "",
+"tr": "Pah kır"
+},
+{
+"module": "Part",
+"context": "CmdPartChamfer",
+"source": "Chamfers the selected edges of a shape",
+"comment": "",
+"tr": "Şeklin seçili kenarlarına pah kırar."
+},
+{
+"module": "Part",
+"context": "CmdPartFillet",
+"source": "Fillet",
+"comment": "",
+"tr": "Kenarları yuvarlat"
+},
+{
+"module": "Part",
+"context": "CmdPartFillet",
+"source": "Fillets the selected edges of a shape",
+"comment": "",
+"tr": "Şeklin seçili kenarlarını yuvarlatır."
+},
+{
+"module": "Part",
+"context": "CmdPartMirror",
+"source": "Mirror",
+"comment": "",
+"tr": "Aynala"
+},
+{
+"module": "Part",
+"context": "CmdPartMirror",
+"source": "Mirrors the selected shape",
+"comment": "",
+"tr": "Seçili şekli aynalar."
+},
+{
+"module": "Part",
+"context": "CmdPartSimpleCylinder",
+"source": "Cylinder",
+"comment": "",
+"tr": "Silindir oluştur"
+},
+{
+"module": "Part",
+"context": "CmdPartSimpleCylinder",
+"source": "Creates a solid cylinder",
+"comment": "",
+"tr": "Katı silindir oluşturur."
+},
+{
+"module": "Points",
+"context": "CmdPointsConvert",
+"source": "Convert to Points",
+"comment": "",
+"tr": "Noktalara dönüştür"
+},
+{
+"module": "Points",
+"context": "CmdPointsConvert",
+"source": "Converts to points",
+"comment": "",
+"tr": "Seçili verileri noktalara dönüştürür."
+},
+{
+"module": "Points",
+"context": "CmdPointsExport",
+"source": "Exports a point cloud",
+"comment": "",
+"tr": "Nokta bulutunu dışa aktarır."
+},
+{
+"module": "Points",
+"context": "CmdPointsImport",
+"source": "Imports a point cloud",
+"comment": "",
+"tr": "Nokta bulutunu içe aktarır."
+},
+{
+"module": "Points",
+"context": "CmdPointsMerge",
+"source": "Merge Point Clouds",
+"comment": "",
+"tr": "Nokta bulutlarını birleştir"
+},
+{
+"module": "Points",
+"context": "CmdPointsMerge",
+"source": "Merges several point clouds into one",
+"comment": "",
+"tr": "Birden çok nokta bulutunu tek bulutta birleştirir."
+},
+{
+"module": "Points",
+"context": "CmdPointsPolyCut",
+"source": "Cut Point Cloud",
+"comment": "",
+"tr": "Nokta bulutunu kes"
+},
+{
+"module": "Points",
+"context": "CmdPointsPolyCut",
+"source": "Cuts a point cloud with a selected polygon",
+"comment": "",
+"tr": "Nokta bulutunu seçili çokgenle keser."
+},
+{
+"module": "Points",
+"context": "CmdPointsStructure",
+"source": "Structured Point Cloud",
+"comment": "",
+"tr": "Yapılandırılmış nokta bulutu"
+},
+{
+"module": "Points",
+"context": "CmdPointsStructure",
+"source": "Converts points to a structured point cloud",
+"comment": "",
+"tr": "Noktaları yapılandırılmış nokta bulutuna dönüştürür."
+},
+{
+"module": "Robot",
+"context": "CmdRobotAddToolShape",
+"source": "Tool",
+"comment": "",
+"tr": "Takım biçimi ekle"
+},
+{
+"module": "Robot",
+"context": "CmdRobotAddToolShape",
+"source": "Adds a tool shape to the robot",
+"comment": "",
+"tr": "Robota takım biçimi ekler."
+},
+{
+"module": "Robot",
+"context": "CmdRobotCreateTrajectory",
+"source": "Trajectory",
+"comment": "",
+"tr": "Yörünge oluştur"
+},
+{
+"module": "Robot",
+"context": "CmdRobotCreateTrajectory",
+"source": "Creates a new empty trajectory",
+"comment": "",
+"tr": "Boş bir yörünge oluşturur."
+},
+{
+"module": "Robot",
+"context": "CmdRobotEdge2Trac",
+"source": "Edge to Trajectory",
+"comment": "",
+"tr": "Kenarları yörüngeye dönüştür"
+},
+{
+"module": "Robot",
+"context": "CmdRobotEdge2Trac",
+"source": "Generates a trajectory from the selected edges",
+"comment": "",
+"tr": "Seçili kenarlardan yörünge oluşturur."
+},
+{
+"module": "Robot",
+"context": "CmdRobotExportKukaCompact",
+"source": "Kuka Compact Subroutine",
+"comment": "",
+"tr": "Kuka sıkıştırılmış alt yordamı"
+},
+{
+"module": "Robot",
+"context": "CmdRobotExportKukaCompact",
+"source": "Exports the trajectory as a compact KRL subroutine",
+"comment": "",
+"tr": "Yörüngeyi kısa bir KRL alt yordamı olarak dışa aktarır."
+},
+{
+"module": "Robot",
+"context": "CmdRobotExportKukaFull",
+"source": "Kuka Full Subroutine",
+"comment": "",
+"tr": "Kuka tam alt yordamı"
+},
+{
+"module": "Robot",
+"context": "CmdRobotExportKukaFull",
+"source": "Exports the trajectory as a full KRL subroutine",
+"comment": "",
+"tr": "Yörüngeyi tam KRL alt yordamı olarak dışa aktarır."
+},
+{
+"module": "Robot",
+"context": "CmdRobotInsertWaypoint",
+"source": "Insert in Trajectory",
+"comment": "",
+"tr": "Yörüngeye ara nokta ekle"
+},
+{
+"module": "Robot",
+"context": "CmdRobotInsertWaypoint",
+"source": "Inserts the robot tool location into the trajectory",
+"comment": "",
+"tr": "Robot takımının konumunu yörüngeye ekler."
+},
+{
+"module": "Robot",
+"context": "CmdRobotInsertWaypointPreselect",
+"source": "Insert in Trajectory",
+"comment": "",
+"tr": "Ön seçimi yörüngeye ekle"
+},
+{
+"module": "Robot",
+"context": "CmdRobotInsertWaypointPreselect",
+"source": "Inserts the preselection position into the trajectory (W)",
+"comment": "",
+"tr": "Ön seçili konumu yörüngeye ekler."
+},
+{
+"module": "Robot",
+"context": "CmdRobotRestoreHomePos",
+"source": "Move to Home",
+"comment": "",
+"tr": "Başlangıç konumuna git"
+},
+{
+"module": "Robot",
+"context": "CmdRobotRestoreHomePos",
+"source": "Moves to the home position",
+"comment": "",
+"tr": "Robotu başlangıç konumuna taşır."
+},
+{
+"module": "Robot",
+"context": "CmdRobotSetDefaultOrientation",
+"source": "Set Default Orientation",
+"comment": "",
+"tr": "Varsayılan yönelimi ayarla"
+},
+{
+"module": "Robot",
+"context": "CmdRobotSetDefaultOrientation",
+"source": "Sets the default orientation for subsequent commands for waypoint creation",
+"comment": "",
+"tr": "Sonraki ara nokta komutları için varsayılan yönelimi ayarlar."
+},
+{
+"module": "Robot",
+"context": "CmdRobotSetDefaultValues",
+"source": "Set Default Values",
+"comment": "",
+"tr": "Varsayılan değerleri ayarla"
+},
+{
+"module": "Robot",
+"context": "CmdRobotSetDefaultValues",
+"source": "Sets the default values for speed, acceleration, and continuity for subsequent commands of waypoint creation",
+"comment": "",
+"tr": "Sonraki ara noktalarda varsayılan hız, ivme ve sürekliliği kullanır."
+},
+{
+"module": "Robot",
+"context": "CmdRobotSetHomePos",
+"source": "Set Home Position",
+"comment": "",
+"tr": "Başlangıç konumunu ayarla"
+},
+{
+"module": "Robot",
+"context": "CmdRobotSetHomePos",
+"source": "Sets the home position",
+"comment": "",
+"tr": "Başlangıç konumunu ayarlar."
+},
+{
+"module": "Robot",
+"context": "CmdRobotSimulate",
+"source": "Simulate Trajectory",
+"comment": "",
+"tr": "Yörüngeyi benzet"
+},
+{
+"module": "Robot",
+"context": "CmdRobotSimulate",
+"source": "Simulates robot movement along a selected trajectory",
+"comment": "",
+"tr": "Robotun seçili yörüngedeki hareketini benzetir."
+},
+{
+"module": "Robot",
+"context": "CmdRobotTrajectoryCompound",
+"source": "Trajectory Compound",
+"comment": "",
+"tr": "Yörüngeleri birleştir"
+},
+{
+"module": "Robot",
+"context": "CmdRobotTrajectoryCompound",
+"source": "Groups and connects multiple trajectories into one",
+"comment": "",
+"tr": "Birden çok yörüngeyi gruplayıp tek yörüngeye bağlar."
+},
+{
+"module": "Robot",
+"context": "CmdRobotTrajectoryDressUp",
+"source": "Dress-Up Trajectory",
+"comment": "",
+"tr": "Yörüngeyi düzenle"
+},
+{
+"module": "Robot",
+"context": "CmdRobotTrajectoryDressUp",
+"source": "Creates a dress-up object that overrides aspects of a trajectory",
+"comment": "",
+"tr": "Yörüngenin bazı özelliklerini geçersiz kılan nesne oluşturur."
+},
+{
+"module": "Sketcher",
+"context": "CmdSketcherCompConstrainRadDia",
+"source": "Radius/Diameter Dimension",
+"comment": "",
+"tr": "Yarıçap/çap ölçüsü"
+},
+{
+"module": "Sketcher",
+"context": "CmdSketcherCompConstrainRadDia",
+"source": "Constrains the radius or diameter of an arc or a circle",
+"comment": "",
+"tr": "Yay veya çemberin yarıçapını ya da çapını sınırlar."
+},
+{
+"module": "Sketcher",
+"context": "Sketcher_CompCopy",
+"source": "Clone",
+"comment": "",
+"tr": "Geometriyi klonla"
+},
+{
+"module": "Sketcher",
+"context": "CmdSketcherCompCopy",
+"source": "Creates a clone of the geometry taking as reference the last selected point",
+"comment": "",
+"tr": "Son seçili noktayı dayanak alarak geometriyi klonlar."
+},
+{
+"module": "Sketcher",
+"context": "CmdSketcherConstrainCoincident",
+"source": "Coincident Constraint",
+"comment": "",
+"tr": "Çakıştır"
+},
+{
+"module": "Sketcher",
+"context": "CmdSketcherConstrainCoincident",
+"source": "Constrains the selected elements to be coincident",
+"comment": "",
+"tr": "Seçili noktaları üst üste getirir."
+},
+{
+"module": "Sketcher",
+"context": "CmdSketcherCreatePolylineLegacy",
+"source": "Polyline",
+"comment": "",
+"tr": "Çoklu doğru"
+},
+{
+"module": "Sketcher",
+"context": "CmdSketcherCreatePolylineLegacy",
+"source": "Creates a continuous polyline. Press the 'M' key to switch segment modes",
+"comment": "",
+"tr": "Sürekli çoklu doğru çizer; parça kipleri için M tuşuna basın."
+},
+{
+"module": "TechDraw",
+"context": "CmdTechDrawCosmeticVertexGroup",
+"source": "Cosmetic Vertex",
+"comment": "",
+"tr": "Yardımcı köşe"
+},
+{
+"module": "TechDraw",
+"context": "CmdTechDrawCosmeticVertexGroup",
+"source": "Inserts a cosmetic vertex",
+"comment": "",
+"tr": "Yardımcı köşe ekler."
+},
+{
+"module": "TechDraw",
+"context": "CmdTechDrawExportGroup",
+"source": "Print All Pages",
+"comment": "",
+"tr": "Tüm sayfaları yazdırır."
+},
+{
+"module": "TechDraw",
+"context": "CmdTechDrawExtensionCascadeDimensionGroup",
+"source": "Cascade Horizontal Dimensions",
+"comment": "",
+"tr": "Yatay ölçüleri eşit arala"
+},
+{
+"module": "TechDraw",
+"context": "CmdTechDrawExtensionCascadeDimensionGroup",
+"source": "Evenly spaces the selected horizontal dimensions:<br>- Specify the cascade spacing (optional)<br>- Select two or more horizontal dimensions<br>- The first dimension defines the position<br>- Click this tool",
+"comment": "",
+"tr": "Seçili yatay ölçüleri eşit aralıklarla dizer ve ilk ölçü konumu belirler."
+},
+{
+"module": "TechDraw",
+"context": "CmdTechDrawExtensionCircleCenterLinesGroup",
+"source": "Circle Centerlines",
+"comment": "",
+"tr": "Çember merkez çizgileri"
+},
+{
+"module": "TechDraw",
+"context": "CmdTechDrawExtensionCircleCenterLinesGroup",
+"source": "Adds centerlines to selected circles and arcs",
+"comment": "",
+"tr": "Seçili çember ve yaylara merkez çizgileri ekler."
+},
+{
+"module": "TechDraw",
+"context": "CmdTechDrawExtensionCreateChainDimensionGroup",
+"source": "Horizontal Chain Dimension",
+"comment": "",
+"tr": "Yatay zincir ölçüsü"
+},
+{
+"module": "TechDraw",
+"context": "CmdTechDrawExtensionCreateChainDimensionGroup",
+"source": "Inserts a sequence of aligned horizontal dimensions to at least three selected vertices, where the first two define the direction",
+"comment": "",
+"tr": "En az üç köşeye, ilk ikisinin yön verdiği yatay zincir ölçüsü ekler."
+},
+{
+"module": "TechDraw",
+"context": "CmdTechDrawExtensionCreateCoordDimensionGroup",
+"source": "Horizontal Coordinate Dimension",
+"comment": "",
+"tr": "Yatay koordinat ölçüsü"
+},
+{
+"module": "TechDraw",
+"context": "CmdTechDrawExtensionCreateCoordDimensionGroup",
+"source": "Adds evenly spaced horizontal dimensions between 3 or more vertices aligned to a shared baseline",
+"comment": "",
+"tr": "En az üç köşeyi ortak taban çizgisine göre yatay ve eşit aralıklarla ölçülendirir."
+},
+{
+"module": "TechDraw",
+"context": "CmdTechDrawExtensionIncreaseDecreaseGroup",
+"source": "Increase Decimal Places",
+"comment": "",
+"tr": "Ondalık basamakları artır"
+},
+{
+"module": "TechDraw",
+"context": "CmdTechDrawExtensionIncreaseDecreaseGroup",
+"source": "Increases the number of decimal places of the dimension",
+"comment": "",
+"tr": "Ölçünün ondalık basamak sayısını artırır."
+},
+{
+"module": "TechDraw",
+"context": "CmdTechDrawExtensionInsertPrefixGroup",
+"source": "Insert '⌀' Prefix",
+"comment": "",
+"tr": "⌀ öneki ekle"
+},
+{
+"module": "TechDraw",
+"context": "CmdTechDrawExtensionInsertPrefixGroup",
+"source": "Inserts a '⌀' symbol at the beginning of the dimension text",
+"comment": "",
+"tr": "Ölçü metninin başına ⌀ simgesi ekler."
+},
+{
+"module": "TechDraw",
+"context": "CmdTechDrawExtensionPosChainDimensionGroup",
+"source": "Align Horizontal Chain Dimensions",
+"comment": "",
+"tr": "Yatay zincir ölçülerini hizala"
+},
+{
+"module": "TechDraw",
+"context": "CmdTechDrawExtensionPosChainDimensionGroup",
+"source": "Aligns the horizontal dimensions to create a chain dimension:<br>- Select two or more horizontal dimensions<br>- The first dimension defines the position<br>- Click this tool",
+"comment": "",
+"tr": "Seçili yatay ölçüleri hizalayarak zincir ölçüsü oluşturur."
+},
+{
+"module": "TechDraw",
+"context": "CmdTechDrawExtensionThreadsGroup",
+"source": "Cosmetic Thread Hole Side View",
+"comment": "",
+"tr": "Delik yan görünümüne diş ekle"
+},
+{
+"module": "TechDraw",
+"context": "CmdTechDrawExtensionThreadsGroup",
+"source": "Adds a cosmetic thread to the side view of a selected hole between two selected parallel lines",
+"comment": "",
+"tr": "İki paralel çizgi arasındaki deliğin yan görünümüne yardımcı vida dişi ekler."
+},
+{
+"module": "BIM",
+"context": "BIM_Report",
+"source": "Report",
+"comment": "",
+"tr": "Rapor"
+},
+{
+"module": "BIM",
+"context": "BIM_Report",
+"source": "Create a new BIM Report to query model data with SQL",
+"comment": "",
+"tr": "Model verilerini SQL ile sorgulayan BIM raporu oluşturur."
+},
+{
+"module": "BIM",
+"context": "BIM_Shape2DView",
+"source": "Creates a 2D projection of the selected objects on the XY-plane.",
+"comment": "",
+"tr": "Seçili nesneleri XY düzlemine 2B izdüşürür."
+},
+{
+"module": "BIM",
+"context": "BIM_TDView",
+"source": "Inserts a drawing view on a page.",
+"comment": "",
+"tr": "Sayfaya çizim görünümü ekler."
+},
+{
+"module": "BIM",
+"context": "BIM_Trimex",
+"source": "Trimex",
+"comment": "",
+"tr": "Kırp veya uzat"
+},
+{
+"module": "BIM",
+"context": "BIM_Trimex",
+"source": "Trims or extends the selected object",
+"comment": "",
+"tr": "Seçili nesneyi kırpar veya uzatır."
+},
+{
+"module": "Draft",
+"context": "Draft_Heal",
+"source": "Heals faulty Draft objects saved with an earlier version of FreeCAD.",
+"comment": "",
+"tr": "Eski FreeCAD sürümünde kaydedilen hatalı Draft nesnelerini onarır."
+},
+{
+"module": "FEM",
+"context": "FEM_MeshGMSHRefinement",
+"source": "GMSH Refinements",
+"comment": "",
+"tr": "Gmsh ağ sıklaştırmaları"
+},
+{
+"module": "FEM",
+"context": "FEM_MeshGMSHRefinement",
+"source": "Mesh refinements for the GMSH mesh generation",
+"comment": "",
+"tr": "Gmsh ağ oluşturma için ağ sıklaştırma ayarlarını yapar."
+},
+{
+"module": "FEM",
+"context": "FEM_PostApplyChanges",
+"source": "Apply Changes to Pipeline",
+"comment": "",
+"tr": "Değişiklikleri hemen uygula"
+},
+{
+"module": "FEM",
+"context": "FEM_PostApplyChanges",
+"source": "Applies changes to parameters directly and not on recompute only",
+"comment": "",
+"tr": "Parametre değişikliklerini yalnızca yeniden hesaplamada değil, doğrudan uygular."
+},
+{
+"module": "FEM",
+"context": "FEM_PostCreateFunctions",
+"source": "Filter Functions",
+"comment": "",
+"tr": "Filtre işlevleri"
+},
+{
+"module": "FEM",
+"context": "FEM_PostCreateFunctions",
+"source": "Functions for use in postprocessing filter",
+"comment": "",
+"tr": "Son işlem filtrelerinde kullanılacak işlevleri sunar."
+},
+{
+"module": "FEM",
+"context": "FEM_PostFilterCalculator",
+"source": "Calculator Filter",
+"comment": "",
+"tr": "Hesaplayıcı filtresi"
+},
+{
+"module": "FEM",
+"context": "FEM_PostFilterCalculator",
+"source": "Creates a new field from current data",
+"comment": "",
+"tr": "Geçerli verilerden yeni alan oluşturur."
+},
+{
+"module": "FEM",
+"context": "FEM_PostFilterClipRegion",
+"source": "Region Clip Filter",
+"comment": "",
+"tr": "Bölge kırpma filtresi"
+},
+{
+"module": "FEM",
+"context": "FEM_PostFilterClipRegion",
+"source": "Defines a clip filter which uses functions to define the clipped region",
+"comment": "",
+"tr": "Kırpılacak bölgeyi işlevlerle tanımlar."
+},
+{
+"module": "FEM",
+"context": "FEM_PostFilterClipScalar",
+"source": "Scalar Clip Filter",
+"comment": "",
+"tr": "Skaler kırpma filtresi"
+},
+{
+"module": "FEM",
+"context": "FEM_PostFilterClipScalar",
+"source": "Defines a clip filter which clips a field with a scalar value",
+"comment": "",
+"tr": "Alanı skaler değere göre kırpar."
+},
+{
+"module": "FEM",
+"context": "FEM_PostFilterContours",
+"source": "Contours Filter",
+"comment": "",
+"tr": "Eş değer çizgileri filtresi"
+},
+{
+"module": "FEM",
+"context": "FEM_PostFilterContours",
+"source": "Defines a contours filter that displays iso contours",
+"comment": "",
+"tr": "Eş değer çizgilerini gösteren kontur filtresi tanımlar."
+},
+{
+"module": "FEM",
+"context": "FEM_PostFilterCutFunction",
+"source": "Function Cut Filter",
+"comment": "",
+"tr": "İşlevle kesme filtresi"
+},
+{
+"module": "FEM",
+"context": "FEM_PostFilterCutFunction",
+"source": "Cuts the data along an implicit function",
+"comment": "",
+"tr": "Veriyi örtük bir işlev boyunca keser."
+},
+{
+"module": "FEM",
+"context": "FEM_PostFilterDataAlongLine",
+"source": "Line Clip Filter",
+"comment": "",
+"tr": "Çizgi boyunca veri filtresi"
+},
+{
+"module": "FEM",
+"context": "FEM_PostFilterDataAlongLine",
+"source": "Defines a clip filter which clips a field along a line",
+"comment": "",
+"tr": "Alan verisini çizgi boyunca kırpar."
+},
+{
+"module": "FEM",
+"context": "FEM_PostFilterDataAtPoint",
+"source": "Data at Point Clip Filter",
+"comment": "",
+"tr": "Noktadaki veri filtresi"
+},
+{
+"module": "FEM",
+"context": "FEM_PostFilterDataAtPoint",
+"source": "Defines a clip filter which clips a field data at point",
+"comment": "",
+"tr": "Alan verisini noktada kırpar."
+},
+{
+"module": "FEM",
+"context": "FEM_PostFilterLinearizedStresses",
+"source": "Stress Linearization Plot",
+"comment": "",
+"tr": "Gerilme doğrusallaştırma grafiği"
+},
+{
+"module": "FEM",
+"context": "FEM_PostFilterLinearizedStresses",
+"source": "Defines a stress linearization plot",
+"comment": "",
+"tr": "Gerilme doğrusallaştırma grafiği tanımlar."
+},
+{
+"module": "FEM",
+"context": "FEM_PostFilterWarp",
+"source": "Warp Filter",
+"comment": "",
+"tr": "Şekil değiştirme filtresi"
+},
+{
+"module": "FEM",
+"context": "FEM_PostFilterWarp",
+"source": "Warps the geometry along a vector field by a certain factor",
+"comment": "",
+"tr": "Geometriyi vektör alanı boyunca belirli bir katsayıyla şekil değiştirir."
+},
+{
+"module": "FEM",
+"context": "FEM_PostVisualizationHistogram",
+"source": "Create Histogram",
+"comment": "",
+"tr": "Histogram oluştur"
+},
+{
+"module": "FEM",
+"context": "FEM_PostVisualizationHistogram",
+"source": "Create a Histogram post processing data visualization",
+"comment": "",
+"tr": "Son işlem verilerinden histogram oluşturur."
+},
+{
+"module": "FEM",
+"context": "FEM_PostVisualizationLineplot",
+"source": "Create Lineplot",
+"comment": "",
+"tr": "Çizgi grafiği oluştur"
+},
+{
+"module": "FEM",
+"context": "FEM_PostVisualizationLineplot",
+"source": "Create a Lineplot post processing data visualization",
+"comment": "",
+"tr": "Son işlem verilerinden çizgi grafiği oluşturur."
+},
+{
+"module": "FEM",
+"context": "FEM_PostVisualizationTable",
+"source": "Create Table",
+"comment": "",
+"tr": "Tablo oluştur"
+},
+{
+"module": "FEM",
+"context": "FEM_PostVisualizationTable",
+"source": "Create a Table post processing data visualization",
+"comment": "",
+"tr": "Son işlem verilerini tabloda gösterir."
+},
+{
+"module": "IFC",
+"context": "IFC_SaveAs",
+"source": "Save IFC File As",
+"comment": "",
+"tr": "IFC dosyasını farklı kaydet"
+},
+{
+"module": "Inspection",
+"context": "Inspection_InspectElement",
+"source": "Inspection",
+"comment": "",
+"tr": "Ölçüm bilgilerini incele"
+},
+{
+"module": "Inspection",
+"context": "Inspection_InspectElement",
+"source": "Inspects distance information",
+"comment": "",
+"tr": "Uzaklık bilgilerini inceler."
+},
+{
+"module": "Inspection",
+"context": "Inspection_VisualInspection",
+"source": "Visual Inspection",
+"comment": "",
+"tr": "Görsel denetim"
+},
+{
+"module": "Inspection",
+"context": "Inspection_VisualInspection",
+"source": "Inspects the objects visually",
+"comment": "",
+"tr": "Nesneleri görsel olarak denetler."
+},
+{
+"module": "MeshPart",
+"context": "MeshPart_Mesher",
+"source": "Mesh From Shape",
+"comment": "",
+"tr": "Şekilden ağ oluştur"
+},
+{
+"module": "MeshPart",
+"context": "MeshPart_Mesher",
+"source": "Tessellate shape",
+"comment": "",
+"tr": "Şekli ağ yüzeyine dönüştürür."
+},
+{
+"module": "PartDesign",
+"context": "PartDesign_WizardShaftCallBack",
+"source": "Shaft design wizard",
+"comment": "",
+"tr": "Mil tasarım sihirbazı"
+},
+{
+"module": "Points",
+"context": "Points_Export",
+"source": "Export Points",
+"comment": "",
+"tr": "Nokta bulutunu dışa aktar"
+},
+{
+"module": "Points",
+"context": "Points_Import",
+"source": "Import Points",
+"comment": "",
+"tr": "Nokta bulutunu içe aktar"
+},
+{
+"module": "Reen",
+"context": "Reen_ApproxCurve",
+"source": "Approximate B-Spline Curve",
+"comment": "",
+"tr": "B-spline eğrisi uydur"
+},
+{
+"module": "Reen",
+"context": "Reen_ApproxCurve",
+"source": "Approximates a B-spline curve",
+"comment": "",
+"tr": "Seçili noktalara en uygun B-spline eğrisini oluşturur."
+},
+{
+"module": "Reen",
+"context": "Reen_ApproxCylinder",
+"source": "Cylinder",
+"comment": "",
+"tr": "Silindir uydur"
+},
+{
+"module": "Reen",
+"context": "Reen_ApproxCylinder",
+"source": "Approximates a cylinder",
+"comment": "",
+"tr": "Seçime en uygun silindiri oluşturur."
+},
+{
+"module": "Reen",
+"context": "Reen_ApproxPlane",
+"source": "Plane",
+"comment": "",
+"tr": "Düzlem uydur"
+},
+{
+"module": "Reen",
+"context": "Reen_ApproxPlane",
+"source": "Approximates a plane",
+"comment": "",
+"tr": "Seçime en uygun düzlemi oluşturur."
+},
+{
+"module": "Reen",
+"context": "Reen_ApproxPolynomial",
+"source": "Polynomial Surface",
+"comment": "",
+"tr": "Polinom yüzeyi uydur"
+},
+{
+"module": "Reen",
+"context": "Reen_ApproxPolynomial",
+"source": "Approximates a polynomial surface",
+"comment": "",
+"tr": "Seçime en uygun polinom yüzeyini oluşturur."
+},
+{
+"module": "Reen",
+"context": "Reen_ApproxSphere",
+"source": "Sphere",
+"comment": "",
+"tr": "Küre uydur"
+},
+{
+"module": "Reen",
+"context": "Reen_ApproxSphere",
+"source": "Approximates a sphere",
+"comment": "",
+"tr": "Seçime en uygun küreyi oluşturur."
+},
+{
+"module": "Reen",
+"context": "Reen_ApproxSurface",
+"source": "Approximate B-Spline Surface",
+"comment": "",
+"tr": "B-spline yüzeyi uydur"
+},
+{
+"module": "Reen",
+"context": "Reen_ApproxSurface",
+"source": "Approximates a B-spline surface",
+"comment": "",
+"tr": "Seçime en uygun B-spline yüzeyini oluşturur."
+},
+{
+"module": "Reen",
+"context": "Reen_MeshBoundary",
+"source": "Wire From Mesh Boundary",
+"comment": "",
+"tr": "Ağ sınırından tel oluştur"
+},
+{
+"module": "Reen",
+"context": "Reen_MeshBoundary",
+"source": "Creates a wire from mesh boundaries",
+"comment": "",
+"tr": "Ağ sınırlarından tel oluşturur."
+},
+{
+"module": "Reen",
+"context": "Reen_PoissonReconstruction",
+"source": "Poisson",
+"comment": "",
+"tr": "Poisson yüzeyi oluştur"
+},
+{
+"module": "Reen",
+"context": "Reen_PoissonReconstruction",
+"source": "Performs Poisson surface reconstruction",
+"comment": "",
+"tr": "Noktalardan Poisson yöntemiyle yüzey oluşturur."
+},
+{
+"module": "Reen",
+"context": "Reen_Segmentation",
+"source": "Mesh Segmentation",
+"comment": "",
+"tr": "Ağı bölütle"
+},
+{
+"module": "Reen",
+"context": "Reen_Segmentation",
+"source": "Creates separate mesh segments based on surface types",
+"comment": "",
+"tr": "Yüzey türlerine göre ayrı ağ bölümleri oluşturur."
+},
+{
+"module": "Reen",
+"context": "Reen_SegmentationFromComponents",
+"source": "From Components",
+"comment": "",
+"tr": "Bileşenlerden bölütle"
+},
+{
+"module": "Reen",
+"context": "Reen_SegmentationFromComponents",
+"source": "Creates mesh segments from components",
+"comment": "",
+"tr": "Bileşenlerden ağ bölümleri oluşturur."
+},
+{
+"module": "Reen",
+"context": "Reen_SegmentationManual",
+"source": "Manual Segmentation",
+"comment": "",
+"tr": "Elle bölütle"
+},
+{
+"module": "Reen",
+"context": "Reen_SegmentationManual",
+"source": "Creates mesh segments manually",
+"comment": "",
+"tr": "Ağ bölümlerini elle oluşturur."
+},
+{
+"module": "Reen",
+"context": "Reen_ViewTriangulation",
+"source": "Structured Point Clouds",
+"comment": "",
+"tr": "Yapılandırılmış bulutları üçgenle"
+},
+{
+"module": "Reen",
+"context": "Reen_ViewTriangulation",
+"source": "Triangulation of structured point clouds",
+"comment": "",
+"tr": "Yapılandırılmış nokta bulutlarını üçgenlere böler."
+},
+{
+"module": "Robot",
+"context": "Robot_Create",
+"source": "Place Robot",
+"comment": "",
+"tr": "Robot yerleştir"
+},
+{
+"module": "Robot",
+"context": "Robot_Create",
+"source": "Places a robot in the scene",
+"comment": "",
+"tr": "Sahneye robot yerleştirir."
+},
+{
+"module": "Std",
+"context": "Std_MDITest1",
+"source": "Remove MDI 1",
+"comment": "",
+"tr": "MDI 1 penceresini kaldır"
+},
+{
+"module": "Std",
+"context": "Std_MDITest1",
+"source": "Remove MDI from main window",
+"comment": "",
+"tr": "MDI alanını ana pencereden kaldırır."
+},
+{
+"module": "Std",
+"context": "Std_MDITest2",
+"source": "Remove MDI 2",
+"comment": "",
+"tr": "MDI 2 görünümünü kaldır"
+},
+{
+"module": "Std",
+"context": "Std_MDITest2",
+"source": "Remove view from MDI area",
+"comment": "",
+"tr": "Görünümü MDI alanından kaldırır."
+},
+{
+"module": "Std",
+"context": "Std_MDITest3",
+"source": "Remove MDI 3",
+"comment": "",
+"tr": "MDI 3 penceresini kaldır"
+},
+{
+"module": "Std",
+"context": "Std_MDITest3",
+"source": "Unset parent and remove from main window",
+"comment": "",
+"tr": "Üst öğe bağlantısını kaldırıp ana pencereden çıkarır."
+},
+{
+"module": "Std",
+"context": "Std_MacroAttachDebugger",
+"source": "Attach to Remote Debugger",
+"comment": "",
+"tr": "Uzak hata ayıklayıcıya bağlan"
+},
+{
+"module": "Std",
+"context": "Std_MacroAttachDebugger",
+"source": "Attaches to a remotely running debugger",
+"comment": "",
+"tr": "Uzaktan çalışan hata ayıklayıcıya bağlanır."
+},
+{
+"module": "Std",
+"context": "Std_OpenGroup",
+"source": "Open",
+"comment": "",
+"tr": "Aç"
+},
+{
+"module": "Std",
+"context": "Std_OpenGroup",
+"source": "Opens a document or imports files",
+"comment": "",
+"tr": "Belge açar veya dosyaları içe aktarır."
+},
+{
+"module": "Std",
+"context": "Std_SaveGroup",
+"source": "Save",
+"comment": "",
+"tr": "Kaydet"
+},
+{
+"module": "Std",
+"context": "Std_SaveGroup",
+"source": "Saves the active document",
+"comment": "",
+"tr": "Etkin belgeyi kaydeder."
+},
+{
+"module": "Std",
+"context": "Std_Test1",
+"source": "Test1",
+"comment": "",
+"tr": "Test 1"
+},
+{
+"module": "Std",
+"context": "Std_Test1",
+"source": "Test function 1",
+"comment": "",
+"tr": "1 numaralı sınama işlevini çalıştırır."
+},
+{
+"module": "Std",
+"context": "Std_Test2",
+"source": "Test2",
+"comment": "",
+"tr": "Test 2"
+},
+{
+"module": "Std",
+"context": "Std_Test2",
+"source": "Test function 2",
+"comment": "",
+"tr": "2 numaralı sınama işlevini çalıştırır."
+},
+{
+"module": "Std",
+"context": "Std_Test3",
+"source": "Test3",
+"comment": "",
+"tr": "Test 3"
+},
+{
+"module": "Std",
+"context": "Std_Test3",
+"source": "Test function 3",
+"comment": "",
+"tr": "3 numaralı sınama işlevini çalıştırır."
+},
+{
+"module": "Std",
+"context": "Std_Test4",
+"source": "Test4",
+"comment": "",
+"tr": "Test 4"
+},
+{
+"module": "Std",
+"context": "Std_Test4",
+"source": "Test function 4",
+"comment": "",
+"tr": "4 numaralı sınama işlevini çalıştırır."
+},
+{
+"module": "Std",
+"context": "Std_Test5",
+"source": "Test5",
+"comment": "",
+"tr": "Test 5"
+},
+{
+"module": "Std",
+"context": "Std_Test5",
+"source": "Test function 5",
+"comment": "",
+"tr": "5 numaralı sınama işlevini çalıştırır."
+},
+{
+"module": "Std",
+"context": "Std_Test6",
+"source": "Test6",
+"comment": "",
+"tr": "Test 6"
+},
+{
+"module": "Std",
+"context": "Std_Test6",
+"source": "Test function 6",
+"comment": "",
+"tr": "6 numaralı sınama işlevini çalıştırır."
+},
+{
+"module": "Std",
+"context": "Std_TestCmdFuncs",
+"source": "Test Functions",
+"comment": "",
+"tr": "İşlevleri sına"
+},
+{
+"module": "Std",
+"context": "Std_TestCmdFuncs",
+"source": "Test functions",
+"comment": "",
+"tr": "Sınama işlevlerini listeler."
+},
+{
+"module": "Std",
+"context": "Std_TestConsoleOutput",
+"source": "Test Console Output",
+"comment": "",
+"tr": "Konsol çıktısını sına"
+},
+{
+"module": "Std",
+"context": "Std_TestConsoleOutput",
+"source": "Runs test cases to verify console messages",
+"comment": "",
+"tr": "Konsol iletilerini doğrulamak için sınamaları çalıştırır."
+},
+{
+"module": "Std",
+"context": "Std_TestProgress1",
+"source": "Breakable Bar",
+"comment": "",
+"tr": "Kesilebilir ilerleme çubuğu"
+},
+{
+"module": "Std",
+"context": "Std_TestProgress1",
+"source": "Test a breakable progress bar",
+"comment": "",
+"tr": "Kesilebilir ilerleme çubuğunu sınar."
+},
+{
+"module": "Std",
+"context": "Std_TestProgress2",
+"source": "Unbreakable Bar",
+"comment": "",
+"tr": "Kesilemez ilerleme çubuğu"
+},
+{
+"module": "Std",
+"context": "Std_TestProgress2",
+"source": "Test a unbreakable progress bar",
+"comment": "",
+"tr": "Kesilemez ilerleme çubuğunu sınar."
+},
+{
+"module": "Std",
+"context": "Std_TestProgress3",
+"source": "Nested Progress Bar",
+"comment": "",
+"tr": "İç içe ilerleme çubuğu"
+},
+{
+"module": "Std",
+"context": "Std_TestProgress3",
+"source": "Test nested progress bar",
+"comment": "",
+"tr": "İç içe ilerleme çubuğunu sınar."
+},
+{
+"module": "Std",
+"context": "Std_TestProgress4",
+"source": "Mixed Nested Bar",
+"comment": "",
+"tr": "Karma ilerleme çubuğu"
+},
+{
+"module": "Std",
+"context": "Std_TestProgress4",
+"source": "Test a mixed up nested progress bar",
+"comment": "",
+"tr": "Karma iç içe ilerleme çubuğunu sınar."
+},
+{
+"module": "Std",
+"context": "Std_TestProgress5",
+"source": "From Thread",
+"comment": "",
+"tr": "İş parçacığında ilerleme"
+},
+{
+"module": "Std",
+"context": "Std_TestProgress5",
+"source": "Test a progress bar from a thread",
+"comment": "",
+"tr": "İş parçacığından ilerleme çubuğunu sınar."
+},
+{
+"module": "Std",
+"context": "Std_TestQM",
+"source": "Test Translation Files",
+"comment": "",
+"tr": "Çeviri dosyalarını sına"
+},
+{
+"module": "Std",
+"context": "Std_TestQM",
+"source": "Runs a test to verify .qm translation files",
+"comment": "",
+"tr": "QM çeviri dosyalarını doğrulamak için sınama çalıştırır."
+},
+{
+"module": "Std",
+"context": "Std_TestReloadQM",
+"source": "Reload Translation Files",
+"comment": "",
+"tr": "Çeviri dosyalarını yeniden yükle"
+},
+{
+"module": "Std",
+"context": "Std_TestReloadQM",
+"source": "Reloads the translation files",
+"comment": "",
+"tr": "Çeviri dosyalarını yeniden yükler."
+},
+{
+"module": "Std",
+"context": "Std_ViewFullscreen",
+"source": "Fullscreen",
+"comment": "",
+"tr": "Tam ekran"
+},
+{
+"module": "Std",
+"context": "Std_ViewFullscreen",
+"source": "Displays the active view either in fullscreen, undocked, or docked mode",
+"comment": "",
+"tr": "Etkin görünümü tam ekran, ayrı veya sabitlenmiş kipte gösterir."
+},
+{
+"module": "TechDraw",
+"context": "TechDraw_ExtensionExtendShortenLineGroup",
+"source": "Extend Line",
+"comment": "",
+"tr": "Çizgiyi uzat"
+},
+{
+"module": "TechDraw",
+"context": "TechDraw_ExtensionExtendShortenLineGroup",
+"source": "Extends a selected cosmetic line or centerline at both ends by the specified delta distance",
+"comment": "",
+"tr": "Seçili yardımcı çizgi veya merkez çizgisini iki uçtan belirtilen miktarda uzatır."
+},
+{
+"module": "Arch",
+"context": "Workbench",
+"source": "Manage Tools",
+"comment": "",
+"tr": "Yönetim araçları"
+},
+{
+"module": "Arch",
+"context": "Workbench",
+"source": "Object Tools",
+"comment": "",
+"tr": "Nesne araçları"
+},
+{
+"module": "Arch",
+"context": "Workbench",
+"source": "3D Tools",
+"comment": "",
+"tr": "3B araçlar"
+},
+{
+"module": "Arch",
+"context": "Workbench",
+"source": "2D Tools",
+"comment": "",
+"tr": "2B araçlar"
+},
+{
+"module": "Arch",
+"context": "Workbench",
+"source": "General Tools",
+"comment": "",
+"tr": "Genel araçlar"
+},
+{
+"module": "Arch",
+"context": "Workbench",
+"source": "Drafting Tools",
+"comment": "",
+"tr": "Çizim araçları"
+},
+{
+"module": "Arch",
+"context": "Workbench",
+"source": "3D/BIM Tools",
+"comment": "",
+"tr": "3B/BIM araçları"
+},
+{
+"module": "Arch",
+"context": "Workbench",
+"source": "Annotation Tools",
+"comment": "",
+"tr": "Açıklama araçları"
+},
+{
+"module": "Arch",
+"context": "Workbench",
+"source": "&Reinforcement Tools",
+"comment": "",
+"tr": "&Donatı araçları"
+},
+{
+"module": "Arch",
+"context": "Workbench",
+"source": "M&odify",
+"comment": "",
+"tr": "&Değiştir"
+},
+{
+"module": "Arch",
+"context": "Workbench",
+"source": "Ma&nage",
+"comment": "",
+"tr": "&Yönet"
+},
+{
+"module": "Arch",
+"context": "Workbench",
+"source": "Fas&teners",
+"comment": "",
+"tr": "&Bağlantı elemanları"
+},
+{
+"module": "Arch",
+"context": "Workbench",
+"source": "Nudge",
+"comment": "",
+"tr": "Kaydır"
+},
+{
+"module": "Arch",
+"context": "Workbench",
+"source": "Solve",
+"comment": "",
+"tr": "Çöz"
+},
+{
+"module": "Arch",
+"context": "Workbench",
+"source": "Utilities",
+"comment": "",
+"tr": "Yardımcılar"
+},
+{
+"module": "Arch",
+"context": "Workbench",
+"source": "M&odel",
+"comment": "",
+"tr": "&Model"
+},
+{
+"module": "Arch",
+"context": "Workbench",
+"source": "Draft Creation",
+"comment": "",
+"tr": "Çizim"
+},
+{
+"module": "Arch",
+"context": "Workbench",
+"source": "Draft Annotation",
+"comment": "",
+"tr": "Açıklama"
+},
+{
+"module": "Arch",
+"context": "Workbench",
+"source": "Draft Modification",
+"comment": "",
+"tr": "Değiştir"
+},
+{
+"module": "Arch",
+"context": "Workbench",
+"source": "Draft Utility",
+"comment": "",
+"tr": "Yardımcılar"
+},
+{
+"module": "Arch",
+"context": "Workbench",
+"source": "Overwrite Constants",
+"comment": "",
+"tr": "Sabitleri değiştir"
+},
+{
+"module": "Arch",
+"context": "Workbench",
+"source": "&Overwrite Constants",
+"comment": "",
+"tr": "&Sabitleri değiştir"
+},
+{
+"module": "Arch",
+"context": "Arch",
+"source": "Wall Options",
+"comment": "",
+"tr": "Duvar seçenekleri"
+},
+{
+"module": "Arch",
+"context": "Dialog",
+"source": "Nudge",
+"comment": "",
+"tr": "Kaydır"
 }
 ]

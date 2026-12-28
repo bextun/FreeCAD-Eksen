@@ -1,0 +1,2035 @@
+{
+"texts": {
+"1 bölge seçili": "已选 1 个区域",
+"1 gövde": "1 个实体",
+"1 kenar": "1 条边",
+"1 yüz": "1 个面",
+"3 köşeden": "3 个顶点",
+"3B baskı": "3D 打印",
+"3MF kaydet": "保存 3MF",
+"ABS": "ABS",
+"ALT": "底部",
+"ANSI boru": "ANSI 管道",
+"ARKA": "后视",
+"ASA": "ASA",
+"Ad": "名称",
+"Ad harfle başlamalı; boşluk, işaret ve birim adı olmaz.": "名称须以字母开头，不能包含空格、符号或单位名称。",
+"Adet": "数量",
+"Adsız": "未命名",
+"Adım": "螺距",
+"Adım seç": "选择螺距",
+"Adım ve boy": "螺距和高度",
+"Adım ve tur": "螺距和圈数",
+"Adın": "你的名字",
+"Aklında üç şey kalsın; gerisini ekranda görürsün.": "记住三件事，其余的看屏幕就好。",
+"Alt yarıçap": "底部半径",
+"Alüminyum": "铝",
+"Alışık olduğun program": "你熟悉的程序",
+"Ana görünüm": "初始视图",
+"Analiz": "分析",
+"Antet": "标题栏",
+"Ara": "搜索",
+"Ara ve başlat": "搜索并运行",
+"Aradığını yaz": "输入要查找的内容",
+"Aralık": "范围",
+"Araç gövde": "工具实体",
+"Artık {} sürümündesin.": "你现在使用的是 {} 版本。",
+"Ayak": "支架",
+"Ayar klasörü": "设置文件夹",
+"Ayarlar": "设置",
+"Ayarlar alındı.": "设置已导入。",
+"Ayarlar ilk hâline döndü.": "设置已恢复初始状态。",
+"Ayarlarda ara": "搜索设置",
+"Ayarları dışa aktar": "导出设置",
+"Ayarları içe aktar": "导入设置",
+"Ayarların": "你的设置",
+"Ayarların kaydedildi: {}": "设置已保存：{}",
+"Ayna": "镜像",
+"Ayna düzlemi": "镜像平面",
+"Aynı düzlemdeki yüzleri birleştir": "合并同一平面上的面",
+"Ayrı duran parçalar tek gövdede olabilsin": "允许一个实体中包含分离的零件",
+"Ayrıca": "也",
+"Ayrıntı": "详情",
+"Aç": "打开",
+"Açtığın ve kaydettiğin dosyalar burada resimleriyle sıralanır.": "你打开并保存的文件会连同图片显示在这里。",
+"Açı": "角度",
+"Açık": "浅色",
+"Açık kalacak yüze tıkla": "点击要保持敞开的面",
+"Açık tasarımda ve yenilerinde geçerli olur. Kutulara her zaman başka birimle de yazabilirsin: 1 in, 2 cm gibi.": "应用于当前设计和新设计。你也可以在输入框中输入其他单位，例如 1 in 或 2 cm。",
+"Açık ya da koyu tema": "浅色或深色主题",
+"Açık yüzler": "开放面",
+"Ağ": "网格",
+"Ağaçta ara": "搜索模型树",
+"Ağırlık": "重量",
+"Aşağıdaki adımlardan birine çift tıkla ve ölçüsünü değiştir.": "双击下面的步骤之一并更改尺寸。",
+"BSF Whitworth": "BSF Whitworth",
+"BSW Whitworth": "BSW Whitworth",
+"Bakılıyor …": "正在检查…",
+"Bakır": "铜",
+"Bakış": "投影",
+"Bakış açısı değişmez; bütün model ekrana sığar.": "角度保持不变，整个模型会适合屏幕。",
+"Balonu koymak istediğin yere tıkla.": "点击要放置标注气泡的位置。",
+"Bambu, PrusaSlicer": "Bambu、PrusaSlicer",
+"Baskı denetimi": "打印检查",
+"Basılı tut": "按住",
+"Bağlamak için montajda en az iki parça gerekir.": "装配体至少需要两个零件才能添加关节。",
+"Bağlantı": "关节",
+"Bağlantı ayağı": "轴承支架",
+"Bağlantılar": "关节",
+"Baş derinliği": "头部深度",
+"Baş çapı": "头部直径",
+"Başa dön": "转到开头",
+"Başa dönsün": "闭合轮廓",
+"Başka bilgisayara taşı ya da birine ver. Adın, dosyaların ve klasörlerin içinde olmaz.": "可以带到另一台电脑上，也可以发给别人。文件中不包含你的姓名、文件和文件夹。",
+"Başka bir tuşa basarsan o sayılır": "按下另一个以替换它",
+"Başka yüze taşı": "重新附着草图",
+"Başkası": "另一个",
+"Başlangıç düzlemleri": "原点平面",
+"Başlangıç düzlemlerini göster": "显示原点平面",
+"Başlangıç noktası": "原点",
+"Başvuru": "参考",
+"Başı": "头部",
+"Bilgisayarım gibi": "跟我的电脑一样",
+"Bir daire çizince sıradakini çizmeye devam edersin.": "画完一个圆后，接着画下一个。",
+"Bir daireye tıkla, sonra yeniden bas.": "点击一个圆，然后再按一次。",
+"Bir düzlem seç ve çizmeye başla.": "选择一个平面并开始绘制草图。",
+"Bir gövde seçince altta ağırlığı da yazar.": "选择实体后，下方会显示它的重量。",
+"Bir kılavuz çizgisine tıkla, sonra yeniden bas.": "点击引线，然后再按一次。",
+"Bir satıra tıkla: tuşunu ya da işini değiştir. Çöp kutusu kaldırır.": "点击一行可更改鼠标按键或其功能。点击垃圾桶可移除该项。",
+"Bir sonraki açılışta böyle olacak. Şimdi istersen programı kapatıp yeniden aç.": "此更改将在下次启动时生效。要立即生效，请关闭程序并重新打开。",
+"Bir tek düz yüz seç.": "只选择一个平面。",
+"Bir ya da birkaç daireye tıkla, sonra yeniden bas.": "点击一个或多个圆，然后再按一次。",
+"Bir yaya tıkla, sonra yeniden bas.": "点击圆弧，然后再按一次。",
+"Bir yüzden": "从面",
+"Bir yüze ya da iki çizgiye tıkla, sonra yeniden bas.": "点击一个面或两条线，然后再按一次。",
+"Bir yüze, kenara ya da köşeye tıkla: oradan bakar. Sürükle: model döner.": "点击面、边或顶点可从该处观察；拖动可旋转模型。",
+"Bir yüzü DXF ya da SVG olarak al.": "将一个面导出为 DXF 或 SVG。",
+"Bir çap ölçüsüne tıkla, sonra yeniden bas.": "点击直径尺寸，然后再按一次。",
+"Biraz ondan, biraz bundan.": "各来一点。",
+"Birbirini tutmayan ölçü ya da kısıt var. Son ekleneni sil.": "尺寸或约束冲突。请删除最后一项。",
+"Birden çoksa sor": "有多个选项时询问",
+"Birim": "单位",
+"Birleşik dizi": "多重变换",
+"Birleştir": "合并",
+"Birleştirilecek gövdeye tıkla": "点击要合并的实体",
+"Birleştirmek için en az iki gövde gerekir. “Uzat” kartında “Yeni gövde” ile ikinciyi yapabilirsin.": "至少需要两个实体才能合并。在“拉伸”卡片中选择“新建实体”来创建第二个实体。",
+"Birlikte kalacak parçaları Ctrl ile seç, sonra yeniden bas.": "按住 Ctrl，选择要保持在一起的零件，然后再按一次。",
+"Bitir": "完成",
+"Biçim": "样式",
+"Blender": "Blender",
+"Blender gibi": "Blender 风格",
+"Boy": "高度",
+"Boy ve tur": "高度和圈数",
+"Boy, tur, büyüme": "高度、圈数和增长量",
+"Boş başla": "从空白开始",
+"Boş bir tasarım açar.": "打开一个空白设计。",
+"Boş bir çizim yüzeyi: parçada düz yüz olmayan bir yere eskiz çizmek için.": "没有平面时可用的空白绘图面，用来在零件上创建草图。",
+"Boş eskiz. Bir çizim aracı seçip düzleme tıkla.": "空草图。选择绘图工具并点击一个平面。",
+"Boşluk": "空白处",
+"Boşlukta sol tuş döndürür, sağ tuş kaydırır.": "在空白处，左键旋转，右键平移。",
+"Boşlukta sol tuşla sürükleyince": "在空白处左键拖动",
+"Boşlukta sürükle": "在空白处拖动",
+"Boşluğu sol tuşla tutup sürükle, model döner.": "在空白处按住左键拖动可旋转模型。",
+"Bu FreeCAD, Eksen'in denendiği sürümden yeni.": "此 FreeCAD 版本比用于测试 Eksen 的版本更新。",
+"Bu adım bir yüzden yapıldı; bölge seçilemez.": "此特征由一个面创建，因此无法选择区域。",
+"Bu adım hesaplanamadı. Çift tıkla, düzelt.": "无法计算此特征。双击它进行修复。",
+"Bu adıma dön": "回滚到此处",
+"Bu araç için önce uygun bir şey seç.": "请先为此工具选择对象。",
+"Bu araç seçtiğin şeyle çalışmıyor.": "此工具无法用于当前选择。",
+"Bu bilgisayarda bulunanlar.": "在这台电脑上找到的项目。",
+"Bu bilgisayarda dilimleyici bulamadım.": "这台电脑上没有找到切片软件。",
+"Bu dosya açılamadı.": "无法打开此文件。",
+"Bu dosyada Eksen ayarı yok.": "该文件不包含 Eksen 设置。",
+"Bu duvar kalınlığı parçaya sığmıyor. İncelt ya da başka yüz seç.": "此壁厚不适合该零件。请减薄或选择另一个面。",
+"Bu eksenle döndürülemedi. Eksen, eskizin içinden geçmemeli.": "无法绕此轴旋转。轴不能穿过草图。",
+"Bu gövdeler birleştirilemedi. Birbirine değiyorlar mı, bak.": "无法合并这些实体。请确认它们彼此接触。",
+"Bu komut bulunamadı.": "未找到命令。",
+"Bu komut şu an yüklenemedi.": "无法加载此命令。",
+"Bu programın fare ayarını değiştirdin.": "你已更改此程序的鼠标设置。",
+"Bu seçimle düzlem kurulamadı. Başka bir yüz seç.": "无法从当前选择创建平面。请选择另一个面。",
+"Bu sürümde": "此版本中",
+"Bu tezgâh açılamadı.": "无法打开此工作台。",
+"Bu tuş ölçü yazmak için gerekli. Başka bir tuş dene.": "此按键用于输入尺寸。请换一个按键。",
+"Bu yarıçap seçilen kenarlara sığmıyor. Küçült ya da bir kenarı çıkar.": "此半径不适合所选边。请减小半径或移除一条边。",
+"Bu yol boyunca süpürülemedi. Yol, kesitin düzleminden başlamalı; keskin dönüşler sorun çıkarabilir.": "无法沿此路径扫掠。路径必须从截面平面开始；急转弯可能导致问题。",
+"Bu yüz düz değil. Düz bir yüze ya da bir kenara tıkla.": "此面不是平面。请点击一个平面或边。",
+"Bu yüzden şimdi normal FreeCAD açıldı. Eksen yeniden denensin mi?": "这就是普通的 FreeCAD。要再试一次 Eksen 吗？",
+"Bu yüzün çizgileri okunamadı.": "无法读取此面的轮廓。",
+"Bu ölçüyle hesaplanamadı. Değeri küçültmeyi ya da seçimi değiştirmeyi dene.": "无法按这些尺寸计算。请尝试减小数值或更改选择。",
+"Bu ölçüyle uzatılamadı.": "无法按这些尺寸拉伸。",
+"Bu üç noktadan düzlem geçmiyor. Aynı çizgide olmayan üç köşeye tıkla.": "无法通过这三点创建平面。请点击不在同一直线上的三个顶点。",
+"Bundan sonra normal çizgi çizilir.": "新线条将设为普通线条。",
+"Bundan sonra yardımcı çizgi çizilir.": "新线条将设为构造线。",
+"Bundan sonra ölçüler yalnız gösterir, çizimi değiştirmez.": "新尺寸只显示数值，不再驱动草图。",
+"Bundan sonra ölçüler çizimi belirler.": "新尺寸将驱动草图。",
+"Bunları atla": "跳过",
+"Bunu anlayamadım: {}": "无法识别：{}",
+"Bunun için önce bir gövde gerekir.": "请先创建一个实体。",
+"Burada farenle dene": "在这里用鼠标试试",
+"Burada olmayan her şey orada durur.": "不在这里的内容都在那里。",
+"Buradan sonrası beklemede": "此后的特征待处理",
+"Bölgelere tıkla: seçilir ya da bırakılır": "点击区域以选择或取消选择",
+"Bölümler": "截面",
+"Bütün adımları gösterir.": "显示所有特征。",
+"Bütün ayarların tek dosyada": "你的所有设置都在一个文件中",
+"Bütün eskizleri gizle": "隐藏所有草图",
+"Bütün gövde": "整个实体",
+"Bütün gövdeleri göster": "显示所有实体",
+"Bütün kenarlar": "所有边",
+"Bütün tuşlar ilk hâline döndü.": "所有按键已恢复初始设置。",
+"Büyüme": "增长量",
+"Büyütülecek görünümü seç, sonra yeniden bas.": "选择要放大的视图，然后再按一次。",
+"Ctrl ile iki gövdeye tıkla, sonra yeniden bas.": "按住 Ctrl 并点击两个实体，然后再按一次。",
+"Ctrl ile iki kenara tıkla, sonra yeniden bas.": "按住 Ctrl 并点击两条边，然后再按一次。",
+"Ctrl ile iki çizgi seç, sonra yeniden bas.": "按住 Ctrl 并选择两条线，然后再按一次。",
+"Daire": "圆",
+"Dairesel dizi": "圆形阵列",
+"Dar": "窄",
+"Delik": "孔",
+"Delik açmak için önce bir gövde gerekir.": "请先创建实体，再创建孔。",
+"Delik açılamadı. Eskizde daire ya da nokta var mı, parçanın üstüne geliyor mu, bak.": "无法创建孔。请确认草图中有圆或点，并且位于零件上。",
+"Delik eskizi": "孔草图",
+"Delik yeri": "孔位置",
+"Deliği sürükle ya da yeni yerine tıkla": "拖动孔，或点击新的位置。",
+"Deliğin yerine tıkla: düz bir yüzün üstünde": "点击平面上的孔位置",
+"Denemek için bir küp": "试用方块",
+"Denetle": "检查",
+"Denetlenecek gövdeye tıkla, sonra yeniden bas.": "点击要检查的实体，然后再按一次。",
+"Dengeli": "平衡",
+"Derinlik": "深度",
+"Destek gerekmiyor": "无需支撑",
+"Destek isteyebilir": "可能需要支撑",
+"Devam": "继续",
+"Devre dışı bırak": "禁用",
+"Değer": "值",
+"Değişen yeri saydam göster": "以半透明预览显示更改",
+"Değişken": "变量",
+"Değişkeni sil": "删除变量",
+"Değişkenler": "变量",
+"Değiştir": "修改",
+"Dil": "语言",
+"Dil, programı kapatıp açınca değişir.": "下次启动程序时语言会更改。",
+"Dilimleyici": "切片软件",
+"Dilimleyici yanlış anlayabilir.": "切片软件可能无法正确读取。",
+"Dilimleyicide aç": "在切片软件中打开",
+"Dizi": "阵列",
+"Diğer": "其他",
+"Diğer seçenekler": "更多选项",
+"Dişli olsun": "带螺纹",
+"Dokunmatik yüzey": "触控板",
+"Dokunmatik yüzeyde iki parmakla kaydır": "在触控板上用两指平移",
+"Doldurulacak yüze tıkla, sonra yeniden bas.": "点击要填充的面，然后再按一次。",
+"Dosya": "文件",
+"Dosya aç": "打开文件",
+"Dosya işleri ve FreeCAD'in bütün menüleri.": "文件工具和所有 FreeCAD 菜单。",
+"Dosya ve görünüm": "文件和视图",
+"Dosya yazılamadı. Başka bir klasör dene.": "无法写入文件。请尝试其他文件夹。",
+"Dosya yazılamadı: {}": "无法写入文件：{}",
+"Dosyanın içindeki bilgiler": "文件中的信息",
+"Durulacak yüze tıkla": "点击终止面",
+"Duvar": "壁",
+"Döküm demir": "铸铁",
+"Dön": "切换",
+"Döndür": "旋转",
+"Döndürerek kes": "旋转切除",
+"Döndürme merkezi": "旋转中心",
+"Döndürme önde, takım yolu yanında.": "旋转在前，刀具路径在旁边。",
+"Döndür|bakış": "旋转",
+"Döndür|parça": "旋转",
+"Düz": "平面",
+"Düz bakışa geç": "下一个正交视图",
+"Düz bir yüz seç.": "选择一个平面。",
+"Düz yüzeylerle": "使用平面",
+"Düzenle": "编辑",
+"Düzlem": "平面",
+"Düzlem hazır. Şimdi üstüne çizebilirsin.": "平面已就绪。现在可以在上面绘制草图。",
+"Düzleme dik bak": "垂直于平面查看",
+"Düzlemin başlayacağı yüze tıkla. Kenara tıklarsan ona dik durur.": "点击平面起始的面。点击一条边可使平面与它垂直。",
+"Dışa aktar": "导出",
+"Dışa doğru": "向外",
+"Ekle": "添加",
+"Eklenti yöneticisini aç": "打开插件管理器",
+"Eklentiler": "插件",
+"Ekranın ortası": "屏幕中央",
+"Eksen": "轴",
+"Eksen ayarları": "Eksen设置",
+"Eksen geçen sefer açılırken FreeCAD kapandı.": "上次启动 Eksen 时，FreeCAD 意外关闭了。",
+"Eksen {tested} ile denendi, bu {now}. Yine de açılsın mı?": "Eksen 在 {tested} 上测试过，当前版本是 {now}。仍要打开吗？",
+"Eksen'in ayarları": "Eksen 设置",
+"Eksen'in ayarları ilk hâline dönsün mü?": "将 Eksen 的所有设置恢复初始状态？",
+"Elipsoid": "椭球",
+"En": "宽度",
+"En ince yer {}": "最薄处为 {}",
+"En yeni sürüm sende.": "你已使用最新版本。",
+"En çok gerekenler imlecin çevresinde açılır; istediğine doğru kaydırıp bırak.": "最需要的工具会在指针周围打开。移到所需工具上再松开。",
+"Eski ayarların geri geldi.": "之前的设置已恢复。",
+"Eski sürümler": "旧版本",
+"Eskiz": "草图",
+"Eskiz hazır.": "草图已就绪。",
+"Eskiz içinde": "在草图中",
+"Eskiz seç": "选择草图",
+"Eskiz yalnız düz bir yüze çizilir. Başka bir yüz seç.": "只能在平面上绘制草图。请选择另一个面。",
+"Eskiz çiz": "绘制草图",
+"Eskizde": "在草图中",
+"Eskizde kapalı bir alan bulunamadı. Çizgilerin uçları birleşiyor mu, bak.": "草图中没有找到封闭区域。请检查线段端点是否相连。",
+"Eskizdeki ve teknik resimdeki ölçüler için.": "用于草图和工程图中的尺寸。",
+"Eskize dik": "垂直于草图",
+"Eskizi aç": "打开草图",
+"Eskizi bitir": "完成草图",
+"Eskizin dik ekseni": "草图的竖直轴",
+"Eskizin düzlemini seç: renkli bir düzleme ya da modelin düz bir yüzüne tıkla": "选择草图平面：点击彩色平面或模型上的平面",
+"Eskizin yatay ekseni": "草图的水平轴",
+"Eskizler": "草图",
+"Eskizleri göster ya da gizle": "显示或隐藏草图",
+"Etkin gövde yap": "设为活动实体",
+"Eğilecek yüzlere tıkla": "点击要添加拔模的面",
+"Eğim": "拔模",
+"Eğim açısı": "拔模角度",
+"Eğimin başlayacağı düzleme tıkla": "点击拔模起始平面",
+"Eşit": "相等",
+"Fare": "鼠标",
+"Fare ayarı sıfırlandı.": "鼠标已恢复原状。",
+"Fare düzeni": "鼠标控制",
+"Fare ve dokunmatik yüzey": "鼠标和触控板",
+"Fare ve tuşlar FreeCAD'deki gibi.": "鼠标和按键与 FreeCAD 相同。",
+"Fare {}": "鼠标{}",
+"Fare, tekerlek ve kısayollar birlikte değişir. Sağdaki küpte hemen deneyebilirsin.": "鼠标、滚轮和快捷键会一起更改。可以马上在立方体上试试。",
+"Fare, tekerlek ve kısayollar birlikte değişir. Seçince hemen geçerli olur.": "选择后，鼠标、滚轮和快捷键会一起更改。",
+"Farenin ayarı yine {} gibi olur.": "鼠标会恢复为在 {} 中的操作方式。",
+"Fareyi oynat": "移动鼠标",
+"Fazla kısıtı kendiliğinden sil": "自动移除多余约束",
+"Firma": "公司",
+"FreeCAD": "FreeCAD",
+"FreeCAD Eksen açılsın mı?": "打开 FreeCAD Eksen？",
+"FreeCAD Eksen'e hoş geldin": "欢迎使用 FreeCAD Eksen",
+"FreeCAD kendi görünümüyle açılır, kendi ayarlarıyla. Görünüm menüsünden Eksen'e dönersin.": "FreeCAD 将以自己的界面外观和设置打开。通过“视图”菜单可以返回 Eksen。",
+"FreeCAD menüleri": "FreeCAD 菜单",
+"FreeCAD menüsü": "FreeCAD 菜单",
+"FreeCAD tasarımı aç.": "打开 FreeCAD 设计。",
+"FreeCAD {} ile çalışıyor.": "兼容 FreeCAD {}。",
+"FreeCAD {} çıktı. Eksen ile denenip hazır olunca buradan birlikte gelecek.": "FreeCAD {} 已发布。与 Eksen 测试完成后，两者会在此一起提供。",
+"FreeCAD {} çıktı. Eksen'in ona uyan sürümü çıkana kadar bu FreeCAD'de kalman iyi olur.": "FreeCAD {} 已发布。在 Eksen 有兼容版本之前，建议继续使用此版本的 FreeCAD。",
+"FreeCAD'de hangisini kullanıyorsan onu seç.": "选择你在 FreeCAD 中使用的设置。",
+"FreeCAD'in ayarlarında ara": "搜索 FreeCAD 设置",
+"FreeCAD'in bütün ayarları": "所有 FreeCAD 设置",
+"FreeCAD'in fare biçimi": "FreeCAD 鼠标样式",
+"Fusion": "Fusion",
+"Fusion gibi": "Fusion 风格",
+"Gelişmiş": "高级",
+"Genel": "常规",
+"Geniş": "宽",
+"Geniş olunca kenara yaklaşman yeter, çok küçük yüzleri seçmek zorlaşır.": "宽：指针靠近边缘就能选中，但很小的面会更难选中。",
+"Genişlik, derinlik, yükseklik.": "宽度、深度、高度。",
+"Geri": "返回",
+"Geri al": "撤销",
+"Geri alınabilen adım": "撤销步数",
+"Geçiş": "放样",
+"Geçiş için farklı düzlemlerde en az iki kapalı eskiz gerekir.": "放样至少需要两个位于不同平面的封闭草图。",
+"Geçiş kurulamadı. Eskizler birbirine paralel ve sıralı mı, bak.": "无法创建放样。请检查草图是否平行且顺序正确。",
+"Geçişin gideceği eskizlere sırayla tıkla": "按放样顺序点击草图",
+"Geçişle kes": "放样切除",
+"GitHub'a soruluyor …": "正在询问 GitHub…",
+"GitHub'a ulaşılamadı. İnternet bağlantısı var mı?": "无法连接 GitHub。网络连接正常吗？",
+"GitHub'da oku": "在 GitHub 上阅读",
+"GitHub'dan beklenmedik bir yanıt geldi.": "GitHub 返回了意外答复。",
+"Gizle": "隐藏",
+"Gizli kenarlar silinmiş": "隐藏边已移除",
+"Grup": "组",
+"Gönder": "发送",
+"Görünüm": "视图",
+"Görünüm biçimi": "显示样式",
+"Görünüm küpü": "视图立方体",
+"Görünüm, alışkanlık ve amaç: üç kısa seçim.": "外观、习惯和用途：三个简单选择。",
+"Görünüşler": "视图",
+"Görünüşler hazır, ölçek {}. Ölçü için bir çizgiye tıkla, D'ye bas.": "视图已就绪，比例为 {}。点击一条线添加尺寸，然后按 D。",
+"Göster": "显示",
+"Gösterme": "不显示",
+"Gövde": "实体",
+"Gövde seç": "选择实体",
+"Gövde ve kenarlar": "实体和边",
+"Gövdeler": "实体",
+"Gövdeye çevir": "转换为实体",
+"Güncelle": "更新",
+"Güncelleme": "更新",
+"Güncelleme olmadı, önceki sürümle devam ediyorsun.": "更新失败。将继续使用当前版本。",
+"Günde bir kez GitHub'a sorar. Senden ya da tasarımlarından hiçbir şey göndermez.": "每天向 GitHub 查询一次。不发送你的个人信息或设计。",
+"Güvende kalsın": "安全保存",
+"Halka": "圆环体",
+"Halka menü": "环形菜单",
+"Halka yarıçapı": "环形菜单半径",
+"Halkanın altındaki uzun liste ne zaman açılsın.": "何时打开环形菜单下方的长列表。",
+"Halkayı çek, parça o eksende döner.": "拖动圆环，使实体绕该轴旋转。",
+"Ham parça": "毛坯",
+"Hangi programa alışıksın?": "你习惯使用哪个程序？",
+"Hangi tuş olsun?": "哪个按钮？",
+"Hangi tuş olursa olsun": "任意鼠标键或键盘键",
+"Hangisiyle açılsın?": "用哪个程序打开？",
+"Hareket için montajda önce en az bir bağlantı kurulur.": "装配体中至少要有一个关节才能进行运动。",
+"Havşa açısı": "沉头角",
+"Havşa başlı": "沉头孔",
+"Hazır değerler": "设置表",
+"Hazırla": "准备",
+"Hazırlanıyor …": "正在准备…",
+"Hazırlanıyor … %{}. Bu sırada çalışmaya devam edebilirsin.": "正在准备…{}%。你可以先继续工作。",
+"Hazırlık": "设置",
+"Hazırsın": "准备就绪",
+"Henüz yayımlanmış bir sürüm yok.": "尚未发布任何版本。",
+"Hep açık dursun": "始终打开",
+"Hepsini gizle": "全部隐藏",
+"Hepsini göster": "全部显示",
+"Hepsini ilk hâline getir": "全部重置",
+"Hepsini sıfırla": "全部重置",
+"Her kayıtta bir önceki dosya .FCBak olarak yanında kalır.": "每次保存都会将上一个文件以 .FCBak 格式保存在旁边。",
+"Her şey": "全部",
+"Hiçbir şey": "无操作",
+"Hızlı": "快速",
+"ISO lastik supabı": "ISO 轮胎气门嘴",
+"ISO/BSP boru": "ISO/BSP 管道",
+"Inventor": "Inventor",
+"Izgaraya yapış": "捕捉到网格",
+"Izgarayı göster": "显示网格",
+"KDE şu tuşu başka bir işe ayırmış, program onu göremez: {}. Geri almak için KDE'nin Sistem Ayarları, Fare sayfasına bak.": "KDE 将此按钮用于其他功能，因此程序无法识别它：{}。要恢复此按钮，请在 KDE 系统设置中查看“鼠标”。",
+"Kabuk": "壳",
+"Kaburga": "肋",
+"Kaburga eskizi": "肋草图",
+"Kademeli": "阶梯形",
+"Kaldır": "移除",
+"Kalıbın açılacağı yöndeki kenara tıkla": "点击模具打开方向上的边",
+"Kalınlık yarıçapı": "管半径",
+"Kama": "楔形",
+"Kapalı": "关",
+"Kapalı bir eskize tıkla, sonra yeniden bas.": "点击一个封闭草图，然后再按一次。",
+"Kapalı bir yüzeye tıkla, sonra yeniden bas.": "点击一个封闭曲面，然后再按一次。",
+"Kapalı, sağlam katı": "封闭且完整的实体",
+"Kapat": "关闭",
+"Kapatınca üst bar incelir. Üzerine gelince adı yine görünür.": "不显示名称时，工具栏会更窄。将鼠标指向图标时，仍会显示名称。",
+"Karşılama ekranı": "欢迎界面",
+"Karşılıklı iki yüze tıkla, düzlem tam ortasına gelir": "点击两个相对的面，平面会位于正中间",
+"Katı": "实体",
+"Katıda açık ya da bozuk yer var": "实体有开口或损坏",
+"Kaydet": "保存",
+"Kaydır": "平移",
+"Kenar": "边",
+"Kenar sayısı": "边数",
+"Kenar seç": "选择边",
+"Kenar yumuşatma": "边平滑",
+"Kenara uzaklık": "到边缘",
+"Kenarlar": "边",
+"Kenarlar, tel kafes, perspektif, göster ve gizle.": "边、线框、透视、显示和隐藏。",
+"Kenarı yakalama mesafesi": "边缘选择范围",
+"Kendi FreeCAD'in yerinde duruyor: sol üstteki ≡ menüsünden tek tıkla dönersin, ayarların da aynen geri gelir.": "你自己的 FreeCAD 还在：在左上角的 ≡ 菜单中点击一次，就能连同原来的设置一起恢复。",
+"Kendi ayarım": "自定义设置",
+"Kendi sekmesi olanlar": "已在标签页中",
+"Kendi ölçüm": "自定义大小",
+"Kendi ölçüm …": "自定义大小…",
+"Kendiliğinden": "自动",
+"Kes": "切除",
+"Kesilecek görünümü seç, sonra yeniden bas.": "选择要打断的视图，然后再按一次。",
+"Kesit": "截面",
+"Kesiti kaldır": "移除截面",
+"Kesitin yeri": "截面位置",
+"Keskin": "尖锐",
+"Kesmek için önce bir gövde gerekir.": "请先创建实体再进行切除。",
+"Klasik ağaç ve özellikler": "经典模型树",
+"Klasik pencereler": "经典面板",
+"Klasörü aç": "打开文件夹",
+"Klavye tuşu": "键盘键",
+"Komut ara": "查找命令",
+"Komut ya da parça ara": "搜索命令或零件",
+"Komut ya da tuş ara": "搜索命令或按键",
+"Komut, parça ya da değişken yaz": "输入命令、零件或变量",
+"Koni": "圆锥",
+"Koni açısı": "圆锥角度",
+"Kontrplak": "胶合板",
+"Koordinat takımı": "坐标系",
+"Kopyalanacak gövdeye tıkla, sonra yeniden bas.": "点击要复制的实体，然后再按一次。",
+"Koyu": "深色",
+"Kulak": "凸耳",
+"Kulak eskizi": "凸耳草图",
+"Kurtarma kopyası": "恢复副本",
+"Kurucu başlatılamadı.": "无法启动安装程序。",
+"Kutu": "长方体",
+"Kutulara her zaman başka birimle de yazabilirsin.": "你随时可以在输入框中输入其他单位。",
+"Kutuyla seç": "框选",
+"Köşe seç": "选择顶点",
+"Köşeler": "顶点",
+"Küre": "球体",
+"Kütle": "质量",
+"Kılavuz çekilecek": "螺纹孔",
+"Kırmızı yerler {} altında": "红色区域小于 {}。",
+"Kırılacak görünüme tıkla, sonra yeniden bas.": "点击要断开的视图，然后再按一次。",
+"Kısa": "短",
+"Kısa görünüm": "精简视图",
+"Kısa yol: {}.": "更快：{}。",
+"Kısayollar": "快捷键",
+"Kısıt aracı açık kalsın": "保持约束工具开启",
+"Kısıtla": "添加约束",
+"Lazer": "激光",
+"Lazer ve sac": "激光和钣金",
+"Listede duran son dosya sayısı": "列表中显示的最近文件数",
+"Listeyi düzenle…": "编辑此列表…",
+"MDF": "MDF",
+"Makine ve ürün": "机床和产品",
+"Makrolar": "宏",
+"Malzeme": "材料",
+"Malzemesi seçilecek gövdeye tıkla, sonra yeniden bas.": "点击要指定材料的实体，然后再按一次。",
+"Mavi çizgiler hâlâ serbest: sürükleyebilir ya da ölçü (D) verebilirsin.": "蓝色线条仍可移动：拖动它们或添加尺寸 (D)。",
+"Menü": "菜单",
+"Mesafe": "距离",
+"Mesh": "网格",
+"Metre": "米",
+"Metrik (M)": "公制 (M)",
+"Metrik ince": "精密公制",
+"Mevcut parçayla": "使用现有零件",
+"Milimetre": "毫米",
+"Milimetre, CNC için mm/dk": "毫米，CNC 进给用 mm/min",
+"Mimari": "建筑",
+"Model": "模型",
+"Model görünümü": "模型视图",
+"Modelden seç…": "从模型中选择…",
+"Modeli köşeden bakışa çevirir ve ekrana sığdırır.": "将模型转到等轴测视图并适合屏幕。",
+"Modelin altında ölçüye göre sıklaşan çizgiler.": "模型下方随比例调整间距的线条。",
+"Modelin ortası": "模型中心",
+"Modelin yanında ölçü kutusu": "模型旁的尺寸输入框",
+"Modelin üstünde sol tuş her zaman seçer.": "在模型上，左键始终用于选择。",
+"Modelin üstündeki oklar": "模型上的箭头",
+"Modelleme": "建模",
+"Montaj": "装配体",
+"Montaj hazır. Şimdi parçaları getir.": "装配体已就绪。现在添加零件。",
+"Montajda henüz parça yok.": "装配体中还没有零件。",
+"Ne": "什么",
+"Ne geldiğini gör, tek tıkla geç.": "查看新增内容，点击一次即可切换。",
+"Ne için": "用途",
+"Ne tasarlıyoruz?": "我们要设计什么？",
+"Ne yapsın?": "要执行什么操作？",
+"Ne yapıyorsun?": "你做什么？",
+"Nereden": "从",
+"Nereye kadar": "到",
+"Nokta": "点",
+"Normal": "法线",
+"Normal FreeCAD": "普通 FreeCAD",
+"Normal FreeCAD'e dönülsün mü?": "切换到普通 FreeCAD？",
+"Not": "注释",
+"Numara verilecek görünümü seç, sonra yeniden bas.": "点击要标注的视图，然后再按一次。",
+"Offset": "偏移",
+"Ofset verilecek gövdeye ya da yüzeye tıkla, sonra yeniden bas.": "点击要偏移的实体或曲面，然后再按一次。",
+"Oku çek ya da sayıyı yaz": "拖动箭头或输入数值",
+"Oku çek, parça o yöne gider. Kareyi çek, iki yöne birden gider.": "拖动箭头，使实体沿该方向移动。拖动方块可同时向两个方向移动实体。",
+"Oldu. {} artık şunu yapar: {}. Kısayollar sayfasında da görürsün.": "完成。{} 现在执行此操作：{}。你也可以在快捷键页面查看。",
+"Olduğu gibi": "原样",
+"Olmadı: {}": "操作失败：{}",
+"Oluştur": "创建",
+"Onshape": "Onshape",
+"Orta": "中",
+"Orta tuş": "鼠标中键",
+"Orta tuş döndürür, Ctrl ile kaydırır.": "点击中键旋转，Ctrl+中键平移。",
+"Orta tuş döndürür, Shift ile kaydırır.": "点击中键旋转，Shift+中键平移。",
+"Orta tuş kaydırır, Shift ile döndürür.": "点击中键平移，Shift+中键旋转。",
+"Orta tuş kaydırır; orta ve sol tuş birlikte döndürür.": "按中键平移，或同时按中键和左键旋转。",
+"Ortadan": "中间",
+"Ortadan yana": "距中心横向距离",
+"Ortadan yukarı": "距中心向上",
+"Ortak": "公共体",
+"Ortası bulunamadı. İki düz yüze tıkla.": "未找到中间位置。请点击两个平面。",
+"Oturt": "放置",
+"PA (naylon)": "PA（尼龙）",
+"PETG": "PETG",
+"PLA": "PLA",
+"POM": "POM",
+"Pah": "倒角",
+"Pah kırılacak kenarlara tıkla": "点击要倒角的边",
+"Paralel": "平行",
+"Parmak hareketleri": "手势",
+"Parça": "零件",
+"Parça ağacı": "模型树",
+"Parça bu yüzün üstüne yattı.": "零件现在位于该面上。",
+"Parça ekle": "插入零件",
+"Parçalar": "零件",
+"Parçalar bağlantılara göre yerine oturtuldu.": "零件已根据关节移动到位。",
+"Parçanın adım adım oluşmasını oynatır.": "逐步播放零件的构建过程。",
+"Paslanmaz çelik": "不锈钢",
+"Perspektif": "透视",
+"Perspektifte uzaktaki kenarlar kısalır; paralelde ölçüler gerçek oranında durur.": "透视投影中，远处的边会缩短；平行投影中，尺寸保持实际比例。",
+"Pirinç": "黄铜",
+"Pleksi": "亚克力",
+"Polikarbonat": "聚碳酸酯",
+"Prizma": "棱柱",
+"Program kapanıp Eksen'le açılır. Açık tasarımların yine açık olur.": "程序将关闭并以 Eksen 重新打开。当前打开的设计也会再次打开。",
+"Program kapanıp FreeCAD'in kendi görünümü ve ayarlarıyla açılır. Açık tasarımların yine açık olur.\n\nEksen'e dönmek için: Görünüm menüsü > FreeCAD Eksen.": "程序将关闭，并以 FreeCAD 自带的外观和设置重新打开。当前打开的设计也会再次打开。\n\n要返回 Eksen：视图菜单 > FreeCAD Eksen。",
+"Program ya da elektrik giderse kaldığın yerden sürdürürsün.": "发生崩溃或断电后，可以从上次的位置继续工作。",
+"Programı kapatıp açınca değişir.": "下次启动程序时更改。",
+"Python konsolu": "Python 控制台",
+"Rakamlar ölçü yazmak için gerekli. Bunu farenin bir tuşu gönderiyorsa, farenin kendi programında o tuşa F13 gibi bir tuş ver.": "数字键用于输入尺寸。如果鼠标按钮发送此数字，请在鼠标配置软件中为该按钮分配一个按键，例如 F13。",
+"Rapor": "报告",
+"Rengi değişecek gövdeye tıkla, sonra yeniden bas.": "点击要更改颜色的实体，然后再按一次。",
+"Renk": "颜色",
+"Renk ve dil": "颜色和语言",
+"Resim kaydet": "保存图像",
+"Reçine": "树脂",
+"SAĞ": "右",
+"SOL": "左",
+"STEP, STL, DXF, SVG …": "STEP、STL、DXF、SVG …",
+"Sabit düzlem": "固定平面",
+"Santimetre": "厘米",
+"Sarmal": "螺旋",
+"Sarmal kurulamadı: kesit kendine değiyor olabilir. Adımı büyüt.": "无法创建螺旋：截面可能与自身相交。请增大螺距。",
+"Sarı yerler 45°'den yatık: {}": "黄色区域：{} 处倾斜超过 45°",
+"Saydam yap": "半透明",
+"Saydamlığı kapat": "恢复不透明",
+"Sayfa": "页面",
+"Sayfada henüz görünüm yok.": "页面上还没有视图。",
+"Sayfaya koyacak bir parça yok. Önce bir gövde yap ya da göster.": "页面上没有可放置的零件。请先创建或显示实体。",
+"Sayıların yazımı": "数字格式",
+"Sağ düzlem": "右平面",
+"Sağ düzlem (YZ)": "右平面 (YZ)",
+"Sağ tuş": "鼠标右键",
+"Sağ tuş döndürür, orta tuş kaydırır.": "右键旋转，中键平移。",
+"Sağ tuşu basılı tut": "按住右键",
+"Sağ tık hep halka menüyü açar. Sürükle'yi seç, yanında bir tuş basılı tut, ya da başka bir fare tuşu dene.": "单击右键始终会打开环形菜单。请选择「拖动」、同时按住一个按键，或试试其他鼠标按键。",
+"Sağ tık menüsü": "右键菜单",
+"Sağ tık menüsündeki liste": "右键菜单中的列表",
+"Sağ üstteki küp; yüzüne tıklayınca oradan bakar.": "右上角的视图立方体。点击一个面即可从该方向查看。",
+"Sağa sola döndür": "左右旋转",
+"Sağa sola kaydır": "左右平移",
+"Sağdaki kartı açar ya da kapatır.": "打开或关闭右侧卡片。",
+"Seç": "选择",
+"Seçilen dildeki gibi": "与所选语言一致",
+"Seçilen gövdeye kadar": "到实体",
+"Seçilen yüze kadar": "到面",
+"Seçilmedi": "未选择",
+"Seçim listesi": "选择列表",
+"Seçime dik bak": "正对所选对象查看",
+"Seçime yaklaş": "缩放到选择对象",
+"Shift ile kaydırır, Alt ile döndürür.": "Shift 平移，Alt 旋转。",
+"Sil": "删除",
+"Silindir": "圆柱体",
+"Silindir başlı": "沉孔",
+"Silindir yüz": "圆柱面",
+"Simetrik": "对称",
+"Simetrik uzat": "对称拉伸",
+"Sistem": "系统",
+"Sistem seçiliyken gündüz ve gece ayarını bilgisayarından alır.": "选择“系统”后，浅色或深色模式会跟随电脑设置。",
+"Sistemdeki gibi": "与系统一致",
+"Sistemin dili": "系统语言",
+"SketchUp": "SketchUp",
+"Sol": "左",
+"Sol tuşla sürükleyerek döndür.": "按住左键拖动以旋转视图。",
+"Sol tuşla sürükleyerek döndür. Kısa yol: Shift ile orta tuş.": "按住左键拖动以旋转。快捷方式：Shift + 中键。",
+"Sol tuşla sürükleyerek kaydır.": "按住左键拖动以平移视图。",
+"Sol tuşla sürükleyerek kaydır. Kısa yol: orta tuş.": "按住左键拖动以平移。快捷方式：中键。",
+"Sol tık hep seçer. Sürükle'yi seç, yanında Alt ya da bir klavye tuşu basılı tut, ya da başka bir fare tuşu dene.": "单击左键始终会选中项目。请选择「拖动」、按住 Alt 或其他按键，或试试其他鼠标按键。",
+"Sola saran": "左旋螺纹",
+"Soldaki kutuda farenin istediğin tuşuna bas. Sonra altından tıklama mı, sürükleme mi olacağını seç. Kutuda doğrudan sürükleyebilir, tekerleği çevirebilir, yanında Ctrl, Shift, Alt ya da bir klavye tuşu da basılı tutabilirsin.": "请在左侧方框中按下鼠标上的任意按键。然后在下方选择「点击」或「拖动」。你也可以在方框中拖动或转动滚轮，并同时按住 Ctrl、Shift、Alt 或其他按键。",
+"SolidWorks": "SolidWorks",
+"SolidWorks gibi": "SolidWorks 风格",
+"Son dosyalar": "最近文件",
+"Son kullanılan dosyalar": "最近使用的文件",
+"Son yüze kadar": "到最后一个面",
+"Sona git": "转到末尾",
+"Sonra denemek için: Görünüm menüsü > FreeCAD Eksen.": "稍后试用：视图菜单 > FreeCAD Eksen。",
+"Sonuna kadar": "贯穿全部",
+"Süpür": "扫掠",
+"Süpürerek kes": "扫掠切除",
+"Sürükle": "拖动",
+"Sürüm": "版本",
+"Sıfırla": "重置",
+"Sıkıştırınca yakınlaşır.": "捏合以缩放。",
+"Sığdır": "适合窗口",
+"TPU": "TPU",
+"Taban": "底座",
+"Taban eskizi": "底座草图",
+"Taban kenarı": "底边",
+"Tabla": "打印平台",
+"Tabla, destek denetimi, tek tıkla dilimleyici.": "打印平台、支撑检查，一键打开切片软件。",
+"Tablanın ortasında, yerde duruyor.": "零件位于打印平台中央，贴着底面。",
+"Tablanın ölçüsü": "打印平台尺寸",
+"Tablanın üstünde durmuyor": "未放在打印平台上",
+"Tablası yerde görünür; tasarım büyük gelirse kırmızı olur.": "打印平台显示在底部，设计过大时会变红。",
+"Tablaya az basıyor": "与打印平台接触很少",
+"Tablaya basacak düz yüze tıkla": "点击要放在打印平台上的平面",
+"Tablaya iyi basıyor": "稳稳地放在打印平台上",
+"Tablaya oturt": "放置到打印平台",
+"Tablaya sığmıyor": "超出打印机范围",
+"Tablaya sığıyor": "适合打印机",
+"Tablayı göster": "显示打印平台",
+"Tablo": "电子表格",
+"Takımlar": "工具",
+"Tam belirli: hiçbir çizgi kendiliğinden kaymaz.": "完全约束：没有线条可以自行移动。",
+"Tam ekran. F11 ile geri dönersin.": "全屏。按 F11 返回。",
+"Tamam": "完成",
+"Taslak": "草稿",
+"Taşı": "移动",
+"Taşımak istediğin parçaya tıkla": "点击要移动的零件。",
+"Tek": "一个",
+"Tekerlek": "滚轮",
+"Tekerlek tek başına hep yakınlaştırır. Yanında bir tuş basılı tut.": "单独转动滚轮始终会缩放视图。转动时请按住一个键或侧键。",
+"Tekerlek yönünü çevir": "反转滚轮方向",
+"Tekerleği ileri çevirince": "向前滚动滚轮时",
+"Teknik resim": "工程图",
+"Teknik resimler": "工程图",
+"Tel kafes": "线框",
+"Tema": "主题",
+"Tema, fare, kısayollar ve bu sayfadakiler. Tasarımlarına dokunmaz.": "主题、鼠标、快捷键和此页面中的设置。不会影响你的设计。",
+"Tema, fare, ızgara ve kısayollar.": "主题、鼠标、网格和快捷键。",
+"Ters yöne": "反向",
+"Tezgâhlar": "工作台",
+"Tinkercad": "Tinkercad",
+"Titanyum": "钛",
+"Topla": "连接",
+"Toplam açı": "总角度",
+"Toplam boy": "总长度",
+"Torna ve freze": "车铣",
+"Tur": "圈数",
+"Tutma": "捕捉",
+"Tuş ekle": "添加按钮",
+"Tuş ver": "设置按键",
+"Tuşa bas": "在此按下",
+"Tuşa bas …": "按下一个按键…",
+"Tüm seçenekler": "所有选项",
+"Tıkla": "点击",
+"Tıkla ya da basılı tut": "点击或按住",
+"Tıklayınca açılsın": "点击时打开",
+"UTS ince": "UTS 细牙",
+"UTS kaba": "UTS 粗牙",
+"UTS çok ince": "UTS 超细牙",
+"Uzaklaş": "缩小",
+"Uzaklık": "距离",
+"Uzat": "拉伸",
+"Uzatılacak bölgeye tıkla": "点击要拉伸的区域",
+"Uzatılacak yüze tıkla, sonra yeniden bas.": "点击要延伸的面，然后再按一次。",
+"Uzatırken ya da yuvarlarken ölçüyü okla çekersin.": "拉伸或圆角时，拖动箭头设置尺寸。",
+"Uzatırken ölçüyü modelin yanında yazarsın.": "拉伸时可在模型旁输入尺寸。",
+"Uzaydan": "3D 视图",
+"Vazgeç": "取消",
+"Vida delikleri": "螺钉孔",
+"Vida geçsin": "间隙",
+"Vida ölçüsü": "螺纹尺寸",
+"Vida, sac metal ve daha yüzlercesi; çalışma alanı olarak sekmelere gelir.": "螺钉、板材等数百种内容会以工作台标签的形式添加。",
+"Virgülden sonraki basamak": "小数位数",
+"X ekseni": "X 轴",
+"X yarıçapı": "X 半径",
+"Y ekseni": "Y 轴",
+"Y yarıçapı": "Y 半径",
+"Yaklaş": "放大",
+"Yaklaşık {} g {}": "约 {} g 的 {}",
+"Yakınlaş": "放大",
+"Yalnız bunu göster": "仅显示此项",
+"Yalnız gövde": "仅实体",
+"Yalnızca ekrandaki görüntü; modelin kendisi hep tam yuvarlaktır.": "只影响屏幕显示，模型本身始终是完美的圆形。",
+"Yana eğim": "向侧面倾斜",
+"Yana yatır": "侧倾",
+"Yandan": "侧视图",
+"Yanında basılı tut (istersen)": "同时按住（可选）",
+"Yapılışını izle": "播放构建过程",
+"Yapım sırasında gez": "在时间轴中移动",
+"Yardımcı": "参考几何",
+"Yardımcılar": "参考几何",
+"Yarıçap": "半径",
+"Yay": "圆弧",
+"Yazıcı": "打印机",
+"Yazıcını seç, sığıyor mu bakayım.": "选择打印机以检查零件是否放得下。",
+"Yeni FreeCAD": "新版 FreeCAD",
+"Yeni açılan pencerelerde geçerli olur. Yavaş ekran kartında kapat.": "应用于新打开的窗口。显卡较慢时请关闭。",
+"Yeni gövde": "新建实体",
+"Yeni iş": "新建任务",
+"Yeni parça": "新建零件",
+"Yeni sayfa": "新建页面",
+"Yeni sürüm var": "有新版本",
+"Yeni sürüm çıkınca haber ver": "有新版本时通知我",
+"Yeni tasarım": "新建设计",
+"Yeni tasarımların bilgilerine yazılır. Boş bırakabilirsin.": "写入新设计的详细信息中。可以留空。",
+"Yeniden adlandır": "重命名",
+"Yeniden başlat": "重启",
+"Yeniden dene": "重试",
+"Yeniden kat": "启用",
+"Yenilerini ekle…": "获取更多…",
+"Yenilikler": "更新内容",
+"Yer": "位置",
+"Yer ızgarası": "地面网格",
+"Yeri": "位置",
+"Yerinde kalacak parçaya tıkla, sonra yeniden bas.": "点击要固定不动的零件，然后再按一次。",
+"Yinele": "重做",
+"Yok, çapı ben yazarım": "自定义",
+"Yol": "路径",
+"Yol seç": "选择路径",
+"Yolu düzelt": "调整路径",
+"Yolu gösteren eskize tıkla": "点击定义路径的草图",
+"Yukarı aşağı kaydır": "上下平移",
+"Yumuşak bakış geçişleri": "平滑视图切换",
+"Yuva": "凸台",
+"Yuva eskizi": "凸台草图",
+"Yuvarla": "圆角",
+"Yuvarlak": "圆角处理",
+"Yuvarlak yüzeylerin inceliği": "圆角面的平滑度",
+"Yuvarlanacak kenarlara tıkla": "点击要圆角的边",
+"Yön": "方向",
+"Yönü çevir": "反向",
+"Yükseklik": "高度",
+"Yüz": "面",
+"Yüz seç": "选择面",
+"Yüze dik": "垂直于面",
+"Yüzey": "曲面",
+"Yüzler": "面",
+"Yüzü yere yatır": "将面放平",
+"Yüzün ortasına al": "在面上居中",
+"Z ekseni": "Z 轴",
+"Z yarıçapı": "Z 半径",
+"adet": "个实例",
+"adım": "步",
+"aldır": "移除 remove",
+"autosave recovery otomatik kayıt": "自动保存 恢复 备份 崩溃 autosave recovery backup crash",
+"bölge": "区域",
+"bölge seçili": "个区域已选中",
+"bölge|çok": "个区域",
+"company şirket": "公司 company organisation",
+"dark light koyu açık renk": "深色 浅色 颜色 模式 夜间 dark light colour color mode night",
+"değişken": "变量",
+"freecad.org sayfasını aç": "打开 freecad.org",
+"gövde": "个实体",
+"kenar": "边",
+"kenar|çok": "条边",
+"köşe": "顶点",
+"köşe|çok": "个顶点",
+"language türkçe english ingilizce": "语言 土耳其语 英语 翻译 language Turkish English translation",
+"nokta": "点",
+"nokta|çok": "个点",
+"orta tuş": "鼠标中键",
+"preview önizleme": "预览 透明 preview transparent",
+"purpose 3d print metal lathe laser baskı torna freze lazer amaç": "用途 3D打印 金属 车床 激光 铣削 工业 purpose 3d print metal lathe laser mill industrial",
+"reset sıfırla": "恢复默认 reset default factory",
+"sayı": "数值",
+"sağ tuş": "鼠标右键",
+"seçim": "个已选中",
+"sol tuş": "鼠标左键",
+"sonuna kadar": "贯穿全部",
+"tekerlek": "滚轮",
+"tezgâh": "工作台",
+"toplam": "总计",
+"unit mm inch metre inç": "单位 毫米 英寸 米 英尺 unit mm inch metre meter feet",
+"uzunluk": "长度",
+"vazgeç": "取消",
+"version update release güncelleme yenilik": "版本 更新 发布 新版 version update release new",
+"weight material density kütle yoğunluk": "重量 材料 密度 质量 weight material density mass",
+"wheel zoom invert tekerlek yön": "滚轮 缩放 反转 方向 滚动 wheel zoom invert direction scroll",
+"yarıçap": "半径",
+"yuv": "倒圆角 fil",
+"yüz": "面",
+"yüz|çok": "个面",
+"{name} açılıyor…": "正在打开 {name}…",
+"{} (kaynak)": "{}（源）",
+"{} ayrı parça": "{} 个分离零件",
+"{} açılamadı.": "无法打开 {}。",
+"{} açılıyor …": "正在打开 {} …",
+"{} dakikada bir": "每 {} 分钟",
+"{} değiyor": "{} 处接触",
+"{} hazır.": "{} 已就绪。",
+"{} hazır. Açık tasarımların yeniden açılacak.": "{} 已就绪。将重新打开你当前打开的设计。",
+"{} ile gelenler": "{} 新内容",
+"{} ile {}": "{} 和 {}",
+"{} için önce kapalı bir eskiz gerekir.": "{} 需要先有一个封闭草图。",
+"{} kaldırıldı.": "已移除：{}。",
+"{} olarak kaydet": "另存为 {}",
+"{} tuşuna bas, adını yazmaya başla: her komut bir satır uzakta.": "按 {} 并开始输入名称：每个命令只需一行。",
+"{} ve {}": "{} 和 {}",
+"{} × {}, kesim yolu {}": "{} × {}，切削路径 {}",
+"{} çıktı.": "{} 已发布。",
+"{} çıktı. Eklenti yöneticisinden güncellersin.": "Eksen {} 已发布。你可以在插件管理器中更新它。",
+"{}: önce düzlemi seç, renkli bir düzleme ya da düz bir yüze tıkla": "{}：请先点击彩色平面或平面来选择平面",
+"°": "°",
+"Çalıştır": "运行",
+"Çap": "直径",
+"Çekme yönü": "拉伸方向",
+"Çelik": "钢",
+"Çevir": "滚动",
+"Çiz": "绘制",
+"Çiz, uzat, köşeleri yuvarla. Aradığını bulamazsan {} tuşuna bas.": "绘制、拉伸并圆角处理。找不到工具时按 {}。",
+"Çizginin bağlanacağı görünüme tıkla, sonra yeniden bas.": "点击线条所属的视图，然后再按一次。",
+"Çizim aracı açık kalsın": "保持绘图工具开启",
+"Çizim sayfası": "工程图页面",
+"Çok parçalı işler, montaj, teknik resim.": "多个零件、装配体、工程图。",
+"Çoğalt": "阵列",
+"Çoğaltmak için önce bir gövde gerekir.": "请先创建实体再进行阵列。",
+"Çoğaltılacak adıma tıkla: ağaçta, yapım sırasında ya da modelde": "点击要阵列的特征：在模型树、时间轴或模型中",
+"Çoğaltılan parçalar gövdeye değmiyor ya da hesaplanamadı. Aralığı ya da yönü değiştir.": "阵列零件未接触实体或无法计算。请更改间距或方向。",
+"Çubuğu sürükle: yeni adım, çubuğun olduğu yere girer.": "拖动时间轴标记：新特征会放在标记所在位置。",
+"Çık": "退出",
+"Çıkar": "切除",
+"Çıktı": "输出",
+"ÖN": "前",
+"Öbür açı": "其他角度",
+"Öbür eskizler": "其他草图",
+"Öbür yarıyı göster": "显示另一半",
+"Öbür yön": "其他方向",
+"Ölçü": "尺寸",
+"Ölçü birimi": "单位",
+"Ölçü modelin yanında durur. 3/4 in ya da 2*12+3 de yazabilirsin.": "尺寸显示在模型旁。也可以输入 3/4 in 或 2*12+3。",
+"Ölçü ve açı": "尺寸和角度",
+"Ölçü ve birim": "单位",
+"Ölçü verince değerini hemen sor": "添加尺寸后立即询问数值",
+"Ölçülecek kenara tıkla, sonra yeniden bas.": "点击要标注的边，然后再按一次。",
+"Ölçüler": "尺寸",
+"Ölçülere ad ver, sonra herhangi bir kutuya adını yaz: genişlik / 2 gibi. Burada değiştirince bütün parça uyar.": "给尺寸命名，然后在任意输入框中输入名称，例如 宽度 / 2。在这里修改后，整个零件都会更新。",
+"Ölçülerin yanında birim yazmasın": "隐藏尺寸旁的单位",
+"Ölçüyü eskizin iki yanına eşit böler.": "将长度平均分配到草图两侧。",
+"Ön": "前视图",
+"Ön düzlem": "前平面",
+"Ön düzlem (XZ)": "前平面 (XZ)",
+"Önce açılacak adımı ya da eskizi seç.": "先选择要打开的特征或草图。",
+"Önce bir ağ (mesh) modeline tıkla, sonra yeniden bas.": "先点击一个网格模型，然后再按一次。",
+"Önce bir gövde yap ya da göster.": "请先创建或显示实体。",
+"Önce bir iş kurulur: parça, ham malzeme ve takım.": "先设置任务：选择零件、毛坯和刀具。",
+"Önce bir çizim sayfası gerekir.": "请先创建工程图页面。",
+"Önce düzlemin nereden başlayacağını seç.": "先选择平面的起始位置。",
+"Önce gizlenecek ya da gösterilecek öğeyi seç.": "先选择要隐藏或显示的对象。",
+"Önce modelin olduğu sekmeye geç.": "先切换到模型标签页。",
+"Önce soldaki kutuda bir fare tuşuna bas.": "请先在左侧方框中按下一个鼠标按键。",
+"Önden": "从前方",
+"Öne eğim": "向前倾斜",
+"Örnek parçayı aç": "打开示例零件",
+"Örnek: {}": "例如：{}",
+"Öteki kenara": "到另一边缘",
+"Özel yön": "自定义方向",
+"ÜST": "顶部",
+"Üretim": "制造",
+"Üst": "顶部",
+"Üst bar": "工具栏",
+"Üst düzlem": "上平面",
+"Üst düzlem (XY)": "上平面 (XY)",
+"Üst yarıçap": "顶部半径",
+"Üstten": "从上方",
+"Üstüne gelince açılsın": "悬停时打开",
+"Üç görünüş": "三视图",
+"Üç görünüş yap": "创建三视图",
+"Üç köşeye tıkla, düzlem üçünden de geçer": "点击三个顶点，平面会穿过它们",
+"Üç kısa seçimle sana göre kuralım. Hepsi sonradan Ayarlar'da da duruyor.": "简单三步，设置成你喜欢的样子。以后都可以在设置中更改。",
+"çap": "直径",
+"çizgi": "线",
+"çizgi|çok": "条线",
+"öğe seçili": "个项目已选中",
+"İki duvar ve %15 dolguyla; tam dolusu {} g": "双层壁、15% 填充；实心重量为 {} g",
+"İki parmakla kaydır, sıkıştırarak yakınlaş": "双指平移，捏合可放大。",
+"İki yön": "两个方向",
+"İki ölçü": "两个尺寸",
+"İkinci yön": "第二方向",
+"İkinci ölçü": "第二尺寸",
+"İkonların altında adları göster": "在图标下方显示名称",
+"İlgili sekmeler ve araçlar öne gelir; hiçbiri kaybolmaz.": "相关标签页和工具会移到前面。没有任何内容会消失。",
+"İlk adımdan sonraki hâli gösterir.": "显示第一个特征后的结果。",
+"İlk hâline getir": "重置",
+"İlk kez 3B": "初次接触 3D",
+"İlk yüze kadar": "到第一个面",
+"İmlecin altındaki nokta": "指针下的点",
+"İmlecin olduğu yere yakınlaş": "缩放到指针位置",
+"İmlecin yanında koordinat": "指针旁显示坐标",
+"İnce": "精细",
+"İnce yer aranıyor …": "正在查找薄壁…",
+"İnce yer var: {}": "薄壁：{}",
+"İnce yer yok": "没有薄壁",
+"İncele": "检查",
+"İndir": "下载",
+"İnen dosya bozuk. Yeniden dener misin?": "下载文件已损坏。请重试。",
+"İnç": "英寸",
+"İnç, kesirli": "英寸，分数",
+"İçe aktar": "导入",
+"İçe al": "导入",
+"İçe alınan katı": "导入的实体",
+"İçe doğru": "向内",
+"İçi boşaltılacak gövdeye tıkla, sonra yeniden bas.": "点击要掏空的实体，然后再按一次。",
+"İş": "任务",
+"İşle": "加工",
+"İşlem": "操作",
+"İşlem açıkken": "操作进行时",
+"İşlemden sonra gereksiz çizgi kalmaz.": "操作后不会留下多余线条。",
+"İşlemler": "操作",
+"İşlenecek bir parça yok. Önce bir gövde yap ya da göster.": "没有可加工的零件。请先创建或显示实体。",
+"Şimdi bak": "立即检查",
+"Şimdi hiçbir tuş görünümü döndürmüyor. Modelin altındaki çubuktan yine döndürebilirsin.": "现在没有按钮可旋转视图。仍可使用模型下方的工具栏旋转。",
+"Şimdi sürükle ya da bırak": "现在拖动或松开",
+"Şimdi {} tuşları geçerli. Bir komuta tıkla, sonra vermek istediğin tuşa bas.": "{} 的按键已被占用。点击一条命令，然后按下要分配的按键。",
+"Şimdi: {}. Ne yapsın?": "当前：{}。要执行什么操作？",
+"“{}” artık tuşsuz.": "“{}”当前没有快捷键。",
+"“{}” artık {} ile başlar.": "“{}”现在由 {} 启动。",
+"“{}” artık {} ile başlar. “{}” tuşsuz kaldı.": "“{}”现在由 {} 启动。“{}”不再有快捷键。",
+"“{}” için yeni tuşa bas. Esc vazgeçer, Sil tuşu boş bırakır.": "按下“{}”的新按键。Esc 取消，Delete 保留为空。",
+"“{}” kapalı bir alan içermiyor. Çizgilerin uçları birleşmeli.": "“{}”中没有封闭区域。线段端点必须相连。",
+"“{}” kaydedildi.": "“{}”已保存。",
+"“{}” kullanılıyor: {}. Önce orada değiştir.": "“{}”已被使用：{}。请先在那里更改。",
+"“{}” yine ilk tuşunda.": "“{}”已恢复为初始按键。",
+"“{}” zaten var.": "“{}”已存在。",
+"“{}”: FreeCAD'in ayarlarında ara": "“{}”：搜索 FreeCAD 设置"
+},
+"commands": {
+"Assembly_CreateAssembly": [
+"新建装配体",
+"创建装配体以连接零件。"
+],
+"Assembly_CreateBom": [
+"零件清单",
+"创建包含数量的零件清单。"
+],
+"Assembly_CreateJointAngle": [
+"角度关节",
+"保持两个面之间的指定角度。"
+],
+"Assembly_CreateJointBall": [
+"球形关节",
+"允许零件向任意方向旋转。"
+],
+"Assembly_CreateJointBelt": [
+"皮带关节",
+"使两个皮带轮同步旋转。"
+],
+"Assembly_CreateJointCylindrical": [
+"圆柱关节",
+"允许零件旋转和滑动。"
+],
+"Assembly_CreateJointDistance": [
+"距离关节",
+"保持两个面之间的指定距离。"
+],
+"Assembly_CreateJointFixed": [
+"固定关节",
+"连接两个零件，使其无法移动。"
+],
+"Assembly_CreateJointGears": [
+"齿轮关节",
+"按指定传动比联动两个零件。"
+],
+"Assembly_CreateJointParallel": [
+"平行关节",
+"保持两个面平行。"
+],
+"Assembly_CreateJointPerpendicular": [
+"垂直关节",
+"保持两个面垂直。"
+],
+"Assembly_CreateJointRackPinion": [
+"齿轮齿条",
+"将旋转运动转换为直线运动。"
+],
+"Assembly_CreateJointRevolute": [
+"旋转关节",
+"允许零件绕单一轴线旋转，如铰链。"
+],
+"Assembly_CreateJointRigidGroup": [
+"刚性组",
+"将所选零件固定在一起，作为一个零件。"
+],
+"Assembly_CreateJointScrew": [
+"螺旋关节",
+"旋转时沿轴向移动一个螺距。"
+],
+"Assembly_CreateJointSlider": [
+"滑动关节",
+"允许零件沿一个方向滑动，如抽屉。"
+],
+"Assembly_CreateSimulation": [
+"运动仿真",
+"播放由关节创建的运动。"
+],
+"Assembly_CreateSnapshot": [
+"保存位置",
+"保存零件的当前位置。"
+],
+"Assembly_CreateView": [
+"爆炸视图",
+"显示拆开的零件。"
+],
+"Assembly_Insert": [
+"插入零件",
+"从打开的文档或文件中导入零件。"
+],
+"Assembly_InsertNewPart": [
+"新建零件",
+"在装配体中创建空零件。"
+],
+"Assembly_SolveAssembly": [
+"求解装配体",
+"重新计算所有装配关节。"
+],
+"Assembly_ToggleGrounded": [
+"固定",
+"锁定零件或将其释放。"
+],
+"CAM_Adaptive": [
+"自适应铣削",
+"快速去除材料，同时避免刀具过载。"
+],
+"CAM_Deburr": [
+"去毛刺",
+"添加小倒角以去除毛刺。"
+],
+"CAM_DressupDogbone": [
+"狗骨",
+"去除刀具无法到达的内角材料。"
+],
+"CAM_DressupLeadInOut": [
+"引入/引出",
+"沿圆弧接近边缘。"
+],
+"CAM_DressupRampEntry": [
+"斜坡进刀",
+"以一定角度切入材料。"
+],
+"CAM_DressupTag": [
+"连接桥",
+"保留连接桥，使零件不会脱落。"
+],
+"CAM_Drilling": [
+"钻孔",
+"钻出孔。"
+],
+"CAM_Engrave": [
+"雕刻",
+"雕刻线条或文字。"
+],
+"CAM_Helix": [
+"螺旋镗孔",
+"沿螺旋路径加工大孔。"
+],
+"CAM_Inspect": [
+"检查刀具路径",
+"逐段显示刀具路径。"
+],
+"CAM_Job": [
+"新建任务",
+"选择模型、毛坯和刀具以开始任务。"
+],
+"CAM_MillFacing": [
+"端面铣削",
+"铣平顶部表面。"
+],
+"CAM_OperationCopy": [
+"复制操作",
+"复制所选操作。"
+],
+"CAM_Pocket3D": [
+"3D 型腔",
+"加工带曲面底部的型腔。"
+],
+"CAM_Pocket_Shape": [
+"型腔",
+"清除封闭区域中的材料。"
+],
+"CAM_Post": [
+"后处理",
+"为机床生成 G 代码。"
+],
+"CAM_Profile": [
+"轮廓",
+"沿零件外周切割。"
+],
+"CAM_SimulatorGL": [
+"仿真",
+"在屏幕上播放切削过程。"
+],
+"CAM_Slot": [
+"槽",
+"切出直槽。"
+],
+"CAM_Tapping": [
+"攻丝",
+"在孔中加工螺纹。"
+],
+"CAM_ThreadMilling": [
+"螺纹铣削",
+"使用铣刀加工螺纹。"
+],
+"CAM_ToolBitDock": [
+"刀具库",
+"显示铣刀和钻头。"
+],
+"PartDesign_Body": [
+"新建实体",
+"创建一个独立实体。"
+],
+"PartDesign_Chamfer": [
+"倒角",
+"沿所选边切出平面斜角。"
+],
+"PartDesign_CircularPattern": [
+"同心阵列",
+"将所选特征按同心圆重复排列。"
+],
+"PartDesign_Clone": [
+"克隆",
+"创建随原始实体更新的副本。"
+],
+"PartDesign_CompPrimitiveAdditive:0": [
+"长方体",
+"输入尺寸以添加长方体。"
+],
+"PartDesign_CompPrimitiveAdditive:1": [
+"圆柱体",
+"输入半径和高度以添加圆柱体。"
+],
+"PartDesign_CompPrimitiveAdditive:2": [
+"球体",
+"输入半径以添加球体。"
+],
+"PartDesign_CompPrimitiveAdditive:3": [
+"圆锥体",
+"输入两个半径和高度以添加圆锥体。"
+],
+"PartDesign_CompPrimitiveAdditive:4": [
+"椭球",
+"输入三个半径以添加椭球。"
+],
+"PartDesign_CompPrimitiveAdditive:5": [
+"圆环体",
+"添加圆环体。"
+],
+"PartDesign_CompPrimitiveAdditive:6": [
+"棱柱",
+"添加多边形棱柱，例如六棱柱。"
+],
+"PartDesign_CompPrimitiveAdditive:7": [
+"楔形",
+"添加带斜面的块体。"
+],
+"PartDesign_CoordinateSystem": [
+"坐标系",
+"添加局部坐标系。"
+],
+"PartDesign_Defeaturing": [
+"移除细节",
+"移除所选孔或圆角并封闭表面。"
+],
+"PartDesign_Draft": [
+"拔模",
+"倾斜面，使零件可以从模具中取出。"
+],
+"PartDesign_Fillet": [
+"圆角",
+"将所选边倒圆。"
+],
+"PartDesign_Hole": [
+"孔",
+"在草图点处创建普通孔、沉孔、沉头孔或螺纹孔。"
+],
+"PartDesign_InvoluteGear": [
+"齿轮",
+"根据齿数和模数创建齿轮轮廓。"
+],
+"PartDesign_Line": [
+"基准轴",
+"添加用于旋转和阵列的参考轴。"
+],
+"PartDesign_LinearPattern": [
+"线性阵列",
+"将所选特征沿直线重复排列。"
+],
+"PartDesign_Mirrored": [
+"镜像",
+"将所选特征复制到平面的另一侧。"
+],
+"PartDesign_MultiTransform": [
+"多重变换",
+"依次应用镜像和阵列。"
+],
+"PartDesign_PathPattern": [
+"路径阵列",
+"沿路径重复所选特征。"
+],
+"PartDesign_Plane": [
+"基准平面",
+"添加用于新草图的参考平面。"
+],
+"PartDesign_Point": [
+"基准点",
+"添加参考点。"
+],
+"PartDesign_PointPattern": [
+"点阵列",
+"在草图点处重复所选特征。"
+],
+"PartDesign_PolarPattern": [
+"圆形阵列",
+"围绕轴线重复所选特征。"
+],
+"PartDesign_Sprocket": [
+"链轮",
+"创建与链条匹配的链轮轮廓。"
+],
+"PartDesign_SubShapeBinder": [
+"形状绑定器",
+"将另一个实体的边或面链接到此实体。"
+],
+"PartDesign_Thickness": [
+"薄壳",
+"将实体挖空并保留壁厚，使所选面保持敞开。"
+],
+"PartDesign_WizardShaft": [
+"轴设计向导",
+"填写表格以创建阶梯轴。"
+],
+"Part_CheckGeometry": [
+"检查几何",
+"检查实体是否存在无效几何。"
+],
+"Part_Common": [
+"交集",
+"仅保留对象的公共体积。"
+],
+"Part_Cut": [
+"切除",
+"从第一个对象中减去第二个对象。"
+],
+"Part_Extrude": [
+"曲面拉伸",
+"将线或草图拉伸为曲面。"
+],
+"Part_Fuse": [
+"融合",
+"将所选对象合并为一个。"
+],
+"Part_Loft": [
+"曲面放样",
+"在线条之间延展曲面。"
+],
+"Part_MakeFace": [
+"创建面",
+"将封闭线框转换为平面区域。"
+],
+"Part_MakeSolid": [
+"创建实体",
+"从封闭曲面创建实体。"
+],
+"Part_Offset": [
+"曲面偏移",
+"按指定距离复制曲面。"
+],
+"Part_ProjectionOnSurface": [
+"曲面投影",
+"将文字或线条映射到曲面上。"
+],
+"Part_Revolve": [
+"曲面旋转",
+"绕轴旋转线条以创建曲面。"
+],
+"Part_RuledSurface": [
+"直纹曲面",
+"用直线连接两条边。"
+],
+"Part_Scale": [
+"缩放",
+"放大或缩小实体。"
+],
+"Part_Section": [
+"截面曲线",
+"创建两个对象相交处的曲线。"
+],
+"Part_SliceApart": [
+"切片分离",
+"使用另一个对象将对象切分成多个部分。"
+],
+"Part_Sweep": [
+"曲面扫掠",
+"沿路径扫掠线条以创建曲面。"
+],
+"Part_Thickness": [
+"加厚",
+"将实体转换为开放壳体。"
+],
+"Sketcher_CarbonCopy": [
+"复制草图几何",
+"将另一个草图中的线条作为关联几何导入。"
+],
+"Sketcher_ConstrainAngle": [
+"角度",
+"设置两条线之间的角度。"
+],
+"Sketcher_ConstrainBlock": [
+"固定",
+"将所选对象锁定在当前位置。"
+],
+"Sketcher_ConstrainCoincidentUnified": [
+"重合",
+"连接点或将点放在线上。"
+],
+"Sketcher_ConstrainDiameter": [
+"直径",
+"设置圆的直径。"
+],
+"Sketcher_ConstrainDistanceX": [
+"水平距离",
+"设置两点之间的水平距离。"
+],
+"Sketcher_ConstrainDistanceY": [
+"垂直距离",
+"设置两点之间的垂直距离。"
+],
+"Sketcher_ConstrainEqual": [
+"相等",
+"使所选项目大小相同。"
+],
+"Sketcher_ConstrainHorVer": [
+"水平/垂直",
+"将线条设为水平或垂直，选择较近的方向。"
+],
+"Sketcher_ConstrainHorizontal": [
+"水平",
+"保持线条水平。"
+],
+"Sketcher_ConstrainParallel": [
+"平行",
+"保持两条线平行。"
+],
+"Sketcher_ConstrainPerpendicular": [
+"垂直",
+"保持两条线垂直。"
+],
+"Sketcher_ConstrainRadius": [
+"半径",
+"设置圆弧或圆的半径。"
+],
+"Sketcher_ConstrainSymmetric": [
+"对称",
+"使两点到一条线的距离相等。"
+],
+"Sketcher_ConstrainTangent": [
+"相切",
+"平滑连接圆弧和直线。"
+],
+"Sketcher_ConstrainVertical": [
+"竖直",
+"保持线条竖直。"
+],
+"Sketcher_Create3PointArc": [
+"三点圆弧",
+"通过两个端点和一个中间点绘制圆弧。"
+],
+"Sketcher_Create3PointCircle": [
+"三点圆",
+"绘制经过三点的圆。"
+],
+"Sketcher_CreateArc": [
+"中心圆弧",
+"通过圆心和两个端点绘制圆弧。"
+],
+"Sketcher_CreateArcSlot": [
+"圆弧槽",
+"沿圆弧绘制长槽。"
+],
+"Sketcher_CreateBSpline": [
+"样条曲线",
+"使用控制点绘制自由曲线。"
+],
+"Sketcher_CreateBSplineByInterpolation": [
+"拟合样条",
+"绘制经过所放置点的曲线。"
+],
+"Sketcher_CreateChamfer": [
+"草图倒角",
+"在草图角部切出平面倒角。"
+],
+"Sketcher_CreateCircle": [
+"圆",
+"以圆心绘制圆。"
+],
+"Sketcher_CreateEllipseByCenter": [
+"椭圆",
+"以中心点绘制椭圆。"
+],
+"Sketcher_CreateFillet": [
+"草图圆角",
+"将两条草图线之间的角倒圆。"
+],
+"Sketcher_CreateHexagon": [
+"六边形",
+"以中心点绘制六边形。"
+],
+"Sketcher_CreateLine": [
+"直线",
+"在两点之间绘制一条线。"
+],
+"Sketcher_CreateOblong": [
+"圆角矩形",
+"绘制圆角矩形。"
+],
+"Sketcher_CreatePoint": [
+"点",
+"添加一个点，例如用于定位孔。"
+],
+"Sketcher_CreateRectangle": [
+"矩形",
+"通过两个角绘制矩形。"
+],
+"Sketcher_CreateRectangle_Center": [
+"中心矩形",
+"以中心点绘制矩形。"
+],
+"Sketcher_CreateRegularPolygon": [
+"多边形",
+"选择边数。"
+],
+"Sketcher_CreateSlot": [
+"槽",
+"绘制两端为圆弧的长槽。"
+],
+"Sketcher_CreateSquare": [
+"正方形",
+"以中心点绘制正方形。"
+],
+"Sketcher_CreateText": [
+"文本",
+"向草图添加文字。"
+],
+"Sketcher_CreateTriangle": [
+"三角形",
+"绘制等边三角形。"
+],
+"Sketcher_Dimension": [
+"尺寸",
+"根据选择添加长度、直径或角度尺寸。"
+],
+"Sketcher_EditSketch": [
+"编辑草图",
+"打开所选草图进行编辑。"
+],
+"Sketcher_Extend": [
+"延伸",
+"将线延伸到下一条线。"
+],
+"Sketcher_Intersection": [
+"相交",
+"添加模型与草图平面的交线。"
+],
+"Sketcher_MapSketch": [
+"重新附着草图",
+"将草图附着到另一个面或平面。"
+],
+"Sketcher_MergeSketches": [
+"合并草图",
+"将所选草图合并为一个。"
+],
+"Sketcher_MirrorSketch": [
+"镜像草图",
+"创建草图的镜像副本。"
+],
+"Sketcher_Offset": [
+"偏移",
+"按指定距离复制线条。"
+],
+"Sketcher_Projection": [
+"投影几何",
+"将模型边添加到草图中作为参考。"
+],
+"Sketcher_Rotate": [
+"旋转",
+"旋转所选对象或沿圆周重复它。"
+],
+"Sketcher_Scale": [
+"缩放",
+"放大或缩小所选对象。"
+],
+"Sketcher_Split": [
+"拆分",
+"在点击处拆分线条。"
+],
+"Sketcher_Symmetry": [
+"镜像",
+"将所选对象复制到直线的另一侧。"
+],
+"Sketcher_ToggleConstruction": [
+"构造几何",
+"将所选线条设为构造几何，不参与生成实体。"
+],
+"Sketcher_ToggleDrivingConstraint": [
+"参考尺寸",
+"将尺寸设为参考尺寸，不再驱动草图。"
+],
+"Sketcher_Translate": [
+"移动/复制",
+"移动所选对象或沿直线重复。"
+],
+"Sketcher_Trimming": [
+"修剪",
+"删除点击处的线段。"
+],
+"Sketcher_ValidateSketch": [
+"验证草图",
+"查找未闭合端点和缺失约束。"
+],
+"Sketcher_ViewSection": [
+"剖切",
+"隐藏草图平面前方的材料。"
+],
+"Spreadsheet_CreateSheet": [
+"电子表格",
+"打开用于尺寸和公式的表格。"
+],
+"Std_AddonMgr": [
+"插件",
+"安装或移除插件。"
+],
+"Std_AlignToSelection": [
+"对齐到面",
+"正对所选面查看。"
+],
+"Std_Copy": [
+"复制",
+"复制所选对象。"
+],
+"Std_Cut": [
+"剪切",
+"将所选对象剪切到剪贴板。"
+],
+"Std_Delete": [
+"删除",
+"删除所选对象。"
+],
+"Std_DlgCustomize": [
+"自定义快捷键",
+"更改按键和工具栏。"
+],
+"Std_DlgMacroExecute": [
+"宏",
+"打开已保存的宏。"
+],
+"Std_DlgPreferences": [
+"FreeCAD 设置",
+"打开所有 FreeCAD 设置。"
+],
+"Std_Export": [
+"导出",
+"将所选实体保存为 STEP、STL 或 3MF。"
+],
+"Std_Group": [
+"组",
+"创建文件夹以整理模型树项目。"
+],
+"Std_Import": [
+"导入",
+"将另一个文件导入此设计。"
+],
+"Std_MassProperties": [
+"质量属性",
+"显示体积、重量和质心。"
+],
+"Std_Measure": [
+"测量",
+"测量距离、直径、角度或面积。"
+],
+"Std_New": [
+"新建设计",
+"打开空白设计。"
+],
+"Std_Open": [
+"打开",
+"打开设计或 STEP、STL 等文件。"
+],
+"Std_OrthographicCamera": [
+"正交投影",
+"显示真实尺寸，不受透视影响。"
+],
+"Std_Part": [
+"新建零件",
+"创建用于容纳实体的零件。"
+],
+"Std_Paste": [
+"粘贴",
+"添加剪贴板中的内容。"
+],
+"Std_PerspectiveCamera": [
+"透视投影",
+"使远处的对象看起来更小。"
+],
+"Std_Print": [
+"打印",
+"打印视图。"
+],
+"Std_ProjectInfo": [
+"设计信息",
+"显示名称、备注和作者。"
+],
+"Std_Redo": [
+"重做",
+"重做上次撤销的操作。"
+],
+"Std_Refresh": [
+"重新计算",
+"重新计算已更改的特征。"
+],
+"Std_Save": [
+"保存",
+"保存设计。"
+],
+"Std_SaveAs": [
+"另存为",
+"使用新名称保存设计。"
+],
+"Std_SelectAll": [
+"全选",
+"选择所有内容。"
+],
+"Std_SetAppearance": [
+"外观",
+"更改实体的颜色和光泽。"
+],
+"Std_SetMaterial": [
+"材料",
+"为实体指定材料以计算重量。"
+],
+"Std_Undo": [
+"撤销",
+"撤销上一步操作。"
+],
+"Std_ViewBottom": [
+"底部",
+"从下方查看模型。"
+],
+"Std_ViewFitAll": [
+"适合全部",
+"角度保持不变，整个模型适合屏幕。"
+],
+"Std_ViewFitSelection": [
+"适合选择",
+"将所选对象适合到屏幕。"
+],
+"Std_ViewFront": [
+"前视图",
+"从前方查看模型。"
+],
+"Std_ViewLeft": [
+"左视图",
+"从左侧查看模型。"
+],
+"Std_ViewRear": [
+"后视图",
+"从后方查看模型。"
+],
+"Std_ViewRight": [
+"右视图",
+"从右侧查看模型。"
+],
+"Std_ViewScreenShot": [
+"保存图像",
+"将视图保存为图像。"
+],
+"Std_ViewTop": [
+"顶视图",
+"从上方查看模型。"
+],
+"Surface_BlendCurve": [
+"过渡曲线",
+"在两条边之间创建平滑曲线。"
+],
+"Surface_CurveOnMesh": [
+"网格曲线",
+"在网格上绘制曲线。"
+],
+"Surface_ExtendFace": [
+"延伸面",
+"从边缘向外延伸曲面。"
+],
+"Surface_Filling": [
+"填充",
+"用平滑曲面填充封闭边界内的区域。"
+],
+"Surface_GeomFillSurface": [
+"边界曲面",
+"在两条、三条或四条边之间创建曲面。"
+],
+"Surface_Sections": [
+"截面",
+"通过一系列曲线创建曲面。"
+],
+"TechDraw_ActiveView": [
+"活动视图",
+"将当前 3D 视图放到页面上。"
+],
+"TechDraw_AngleDimension": [
+"角度",
+"添加两条线之间的角度。"
+],
+"TechDraw_Annotation": [
+"注释",
+"在页面上添加备注。"
+],
+"TechDraw_Balloon": [
+"标注气泡",
+"为零件添加编号。"
+],
+"TechDraw_BrokenView": [
+"断裂视图",
+"在工程图中缩短长零件。"
+],
+"TechDraw_CenterLineGroup": [
+"中心线",
+"添加中心线。"
+],
+"TechDraw_DetailView": [
+"局部详图",
+"放大一个小区域。"
+],
+"TechDraw_DiameterDimension": [
+"直径",
+"添加圆的直径。"
+],
+"TechDraw_Dimension": [
+"尺寸",
+"添加与所选几何相符的尺寸。"
+],
+"TechDraw_ExportPageDXF": [
+"导出 DXF",
+"将页面保存为 DXF。"
+],
+"TechDraw_ExportPagePDF": [
+"导出 PDF",
+"将页面保存为 PDF。"
+],
+"TechDraw_ExportPageSVG": [
+"导出 SVG",
+"将页面保存为 SVG。"
+],
+"TechDraw_ExtensionCircleCenterLines": [
+"中心标记",
+"为圆添加十字形中心标记。"
+],
+"TechDraw_Hatch": [
+"剖面线",
+"为面填充剖面线。"
+],
+"TechDraw_HoleShaftFit": [
+"配合公差",
+"添加轴和孔的配合公差。"
+],
+"TechDraw_LeaderLine": [
+"引线",
+"绘制指向某个位置的箭头。"
+],
+"TechDraw_LengthDimension": [
+"长度",
+"标注两点之间或沿边的距离。"
+],
+"TechDraw_PageDefault": [
+"新建页面",
+"打开工程图页面。"
+],
+"TechDraw_PageTemplate": [
+"页面模板",
+"打开包含所选图纸和标题栏的页面。"
+],
+"TechDraw_PrintAll": [
+"打印全部",
+"打印所有页面。"
+],
+"TechDraw_ProjectionGroup": [
+"三视图",
+"放置对齐的前视图、顶视图和侧视图。"
+],
+"TechDraw_RadiusDimension": [
+"半径",
+"添加圆弧半径。"
+],
+"TechDraw_SectionView": [
+"剖视图",
+"从视图创建剖面。"
+],
+"TechDraw_SurfaceFinishSymbols": [
+"表面粗糙度",
+"添加表面粗糙度符号。"
+],
+"TechDraw_View": [
+"视图",
+"将所选实体的视图放到页面上。"
+],
+"TechDraw_WeldSymbol": [
+"焊接符号",
+"添加焊接符号。"
+],
+"y.3mf": [
+"3MF",
+"写入用于打印的 3MF 文件。零件保持独立并保留名称。"
+],
+"y.bed": [
+"打印平台",
+"在地面显示打印机的平台。在此选择打印机。"
+],
+"y.classictree": [
+"经典模型树",
+"打开 FreeCAD 自带的模型树和属性列表。"
+],
+"y.combine": [
+"合并",
+"合并实体、从一个实体中减去另一个，或保留公共体积。"
+],
+"y.cut": [
+"拉伸切除",
+"按草图形状移除材料。"
+],
+"y.edit": [
+"编辑",
+"打开所选特征或草图；如果已打开，则完成编辑。"
+],
+"y.extrude": [
+"拉伸",
+"从草图添加材料、切除材料或创建新实体。"
+],
+"y.facedxf": [
+"面导出 DXF",
+"将平面轮廓写入 DXF，用于激光切割或 CNC。"
+],
+"y.facesvg": [
+"面导出 SVG",
+"将平面轮廓写入 SVG，用于激光切割。"
+],
+"y.finish": [
+"完成草图",
+"关闭草图并返回模型。"
+],
+"y.fullscreen": [
+"全屏",
+"窗口会铺满整个屏幕；再次按同一个键即可返回。"
+],
+"y.grid": [
+"地面网格",
+"显示或隐藏模型下方的线条。"
+],
+"y.groove": [
+"旋转切除",
+"绕轴旋转草图以移除材料。"
+],
+"y.helix": [
+"螺旋",
+"将草图盘绕成弹簧状形状。"
+],
+"y.helixcut": [
+"螺旋切除",
+"切出螺旋槽，例如螺纹。"
+],
+"y.home": [
+"初始视图",
+"将模型转到等轴测视图并适合屏幕。"
+],
+"y.keys": [
+"快捷键",
+"显示所有单键快捷键。"
+],
+"y.laydown": [
+"放置到面上",
+"旋转零件，使所选平面放在打印平台上。"
+],
+"y.line": [
+"连续线",
+"绘制相连的线。双击或按 Esc 结束。"
+],
+"y.loft": [
+"放样",
+"平滑融合两个或多个草图。"
+],
+"y.loftcut": [
+"放样切除",
+"移除草图之间的体积。"
+],
+"y.look": [
+"显示样式",
+"边线、线框、透视：选择模型的显示方式。"
+],
+"y.move": [
+"移动",
+"使用箭头移动实体。也可以在同一面板中旋转实体。"
+],
+"y.normal": [
+"返回普通 FreeCAD",
+"FreeCAD 将以自己的界面外观和设置打开。通过“视图”菜单可以返回 Eksen。"
+],
+"y.orbit": [
+"旋转模式",
+"用左键旋转视图；再按一次结束。"
+],
+"y.origin": [
+"原点平面",
+"显示或隐藏原点平面。"
+],
+"y.pan": [
+"平移模式",
+"用左键平移视图；再按一次结束。"
+],
+"y.params": [
+"变量",
+"按名称管理尺寸，数值更改时模型会更新。"
+],
+"y.printcheck": [
+"打印检查",
+"检查是否放得下、是否需要支撑、有无薄壁以及重量。"
+],
+"y.projection": [
+"平行或透视",
+"更改投影类型。"
+],
+"y.repeat": [
+"重复上一个命令",
+"再次启动最近使用的命令。"
+],
+"y.revolve": [
+"旋转",
+"绕轴旋转草图以创建实体。"
+],
+"y.seat": [
+"放置到打印平台",
+"将零件移到平台中央并放到底部，不旋转零件。"
+],
+"y.section": [
+"截面",
+"切开屏幕上的模型以查看内部，不更改模型。"
+],
+"y.settings": [
+"设置",
+"主题、鼠标、网格和快捷键。"
+],
+"y.shapes": [
+"预制形状",
+"选择长方体、圆柱体、球体或圆锥体并设置尺寸。"
+],
+"y.sketch": [
+"草图",
+"在平面或模型的平面上创建草图。"
+],
+"y.sketches": [
+"显示或隐藏草图",
+"一次显示或隐藏所有草图。"
+],
+"y.slicer": [
+"在切片软件中打开",
+"在 Bambu Studio、OrcaSlicer、PrusaSlicer 或 Cura 中打开零件。"
+],
+"y.stl": [
+"STL",
+"写入用于打印的 STL 文件。"
+],
+"y.sweep": [
+"扫掠",
+"沿路径扫掠草图。"
+],
+"y.sweepcut": [
+"扫掠切除",
+"沿路径扫掠草图以移除材料。"
+],
+"y.theme": [
+"主题",
+"更改主题。"
+],
+"y.turn": [
+"旋转实体",
+"使用圆环使实体绕 X、Y 或 Z 轴旋转。"
+],
+"y.update": [
+"更新",
+"检查新版本。如有更新，点击一次即可切换。"
+],
+"y.views": [
+"视图",
+"视图简表：前视、顶视、侧视等。"
+],
+"y.visible": [
+"可见性",
+"更改所选对象的可见性。"
+],
+"y.welcome": [
+"欢迎界面",
+"再次选择外观、熟悉的程序和工作类型。"
+]
+}
+}

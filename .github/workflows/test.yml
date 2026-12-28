@@ -2,8 +2,8 @@ name: Tests
 # Builds the installers, installs FreeCAD Eksen with them on every system, and tests what was installed.
 on:
   push:
-    branches: [main]
-    paths: ["Eksen/**", "tests/**", "tools/**", "install/**", ".github/workflows/test.yml"]
+    branches: [dev]
+    paths: ["freecad/**", "tests/**", "tools/**", "install/**", "package.xml", ".github/workflows/test.yml"]
   pull_request:
   workflow_call:
     inputs:
@@ -143,6 +143,9 @@ jobs:
       - name: Tests
         if: ${{ !cancelled() && env.FREECAD != '' && inputs.names != 'none' }}
         run: python tests/run.py "$FREECAD" out --jobs ${{ runner.os == 'Linux' && 2 || 1 }} ${{ inputs.names }}
+      - name: As an add-on in somebody's own FreeCAD
+        if: ${{ !cancelled() && env.FREECAD != '' && inputs.names != 'none' }}
+        run: python tests/guest.py "$FREECAD" out/guest --jobs ${{ runner.os == 'Linux' && 2 || 1 }}
       - name: What macOS says about a crash
         if: ${{ failure() && runner.os == 'macOS' }}
         run: sleep 15; python tools/crash.py ~/Library/Logs/DiagnosticReports

@@ -5,7 +5,7 @@ import os
 import re
 import sys
 
-DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Eksen", "freecad", "eksen", "data")
+DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "freecad", "eksen", "data")
 read = lambda f: json.load(open(f, encoding="utf-8"))
 marks = lambda s: (sorted(re.findall(r"\{[^}]*\}", s)), re.findall(r"<[^>]+>", s), s.count("\n"))
 en, bad = read(os.path.join(DATA, "en.json")), []
