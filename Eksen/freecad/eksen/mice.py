@@ -5,16 +5,19 @@ from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QPointF, QRectF, Qt, Signal
 
 from . import layouts
-from .core import Later, keys, paints, params, tr
+from .core import Later, guard, keys, paints, params, tr
 from .events import bus
 from .theme import T, text_width
-from .widgets import draw_icon, draw_text, rounded
+from .widgets import Menu, draw_icon, draw_text, rounded
 
 B, M = Qt.MouseButton, Qt.KeyboardModifier
 BUTTONS = {"M": "orta tuş", "L": "sol tuş", "R": "sağ tuş"}
 WHAT = {"select": ("Seç", "imlec"), "orbit": ("Döndür", "orbit"), "pan": ("Kaydır", "pan"), "zoom": ("Yakınlaş", "ara"), "roll": ("Yana yatır", "yenile"),
         "step": ("Düz bakışa geç", "kup"),
-        "ring": ("Halka menü", "cember"), "box": ("Kutuyla seç", "cerceve")}
+        "ring": ("Halka menü", "cember"), "box": ("Kutuyla seç", "cerceve"), "none": ("Hiçbir şey", "carpi")}
+# What one may choose for each button, and the ways that are offered beside those of the program
+CHOICES = {"L": ("box", "orbit", "pan"), "R": ("ring", "orbit", "pan", "zoom"), "": ("orbit", "pan", "zoom", "roll", "step", "none")}
+OFFERED = ("M", "Shift+M", "Ctrl+M", "Alt+M", "Shift+R", "Ctrl+R", "M+L", "M+R")
 
 
 def spoken(way):
@@ -27,17 +30,25 @@ def spoken(way):
     return tr("{} ile {}").format(" + ".join(map(keys, held)), text) if held else text
 
 
-def lines(layout=None, freecad=None):
-    """[(buttons, held keys, how, what), …] in the order of the hand; without a layout: what is chosen now, own changes included."""
+def lines(layout=None, freecad=None, ways=None):
+    """[(buttons, held keys, how, what), …] in the order of the hand; without a layout: what is chosen now, own changes included.
+    `ways` gets the name of each as in layouts.py, None where there is nothing to choose."""
     table = layouts.mouse(layout, freecad)
+    ways = [] if ways is None else ways
     out = [("L", [], tr("Tıkla"), "select"), ("L", [], tr("Boşlukta sürükle"), table["L"])]
+    ways += [None, "L"]
+    if layout is None and layouts.current().id == layouts.OWN:
+        table = {**{w: table.get(w, "none") for w in OFFERED}, **table}
     for way, what in table.items():
         if way in ("L", "R"):
             continue
         parts = way.split("+")
+        ways.append(way)
         out.append(("".join(p for p in parts if p in BUTTONS), [p for p in parts if p not in BUTTONS], tr("Sürükle") if parts[-1] in BUTTONS else tr("Fareyi oynat"), what))
-    if table["R"] != "ring":
+    if table["R"] != "ring" or layout is None and layouts.current().id == layouts.OWN:
         out.append(("R", [], tr("Sürükle"), table["R"]))
+        ways.append("R")
+    ways += [None, None]
     out.append(("R", [], tr("Basılı tut") if table["R"] == "ring" else tr("Tıkla ya da basılı tut"), "ring"))
     out.append(("W", [], tr("Çevir"), "zoom"))
     return out
@@ -70,22 +81,56 @@ def draw_mouse(p, x, y, h, active, line=None, fill=None):
 
 
 class Ways(QtWidgets.QWidget):
-    """What every button does, one line each. A line lights up while the hand does it in the picture beside."""
+    """What every button does, one line each. A line lights up while the hand does it in the picture beside. A click on it chooses something else."""
     ROW = 30
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.lines, self.on = [], None
+        self.lines, self.ways, self.on, self.over = [], [], None, None
+        self.setMouseTracking(True)
+        self.setObjectName("mouseWays")
         self.fade = Later(lambda: self.light(None), 900, self)
         bus.theme.connect(self.update)
 
     def show_layout(self, layout=None, freecad=None):
-        self.lines, self.on = lines(layout, freecad), None
+        self.ways, self.on, self.over = [], None, None
+        self.lines = lines(layout, freecad, self.ways)
         self.setMinimumHeight(len(self.lines) * self.ROW)
         self.setMaximumHeight(len(self.lines) * self.ROW)
         self.setAccessibleName("; ".join(f"{' + '.join(h + [BUTTONS.get(b, b)])}: {tr(WHAT[w][0])}" for b, h, _, w in self.lines))
         self.updateGeometry()
         self.update()
+
+    # ---- choosing
+    def _at(self, pos):
+        i = int(pos.y() // self.ROW)
+        return i if 0 <= i < len(self.ways) and self.ways[i] is not None else None
+
+    def mouseMoveEvent(self, e):
+        i = self._at(e.position())
+        if i != self.over:
+            self.over = i
+            self.setCursor(Qt.CursorShape.ArrowCursor if i is None else Qt.CursorShape.PointingHandCursor)
+            self.update()
+
+    def leaveEvent(self, _):
+        self.over = None
+        self.update()
+
+    @guard
+    def mousePressEvent(self, e):
+        i = self._at(e.position())
+        if i is not None and e.button() == Qt.MouseButton.LeftButton:
+            self.choose(i)
+
+    def choose(self, i):
+        way, now = self.ways[i], self.lines[i][3]
+        m = Menu(self)
+        m.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        for what in CHOICES.get(way, CHOICES[""]):
+            m.add(tr(WHAT[what][0]), WHAT[what][1], lambda w=what: w != now and layouts.change(way, w), checked=what == now)
+        m.ensurePolished()
+        m.popup(self.mapToGlobal(QtCore.QPoint(self.width() - m.sizeHint().width(), (i + 1) * self.ROW)))
 
     def light(self, way):
         """way = (buttons, held, what)"""
@@ -103,8 +148,8 @@ class Ways(QtWidgets.QWidget):
         p = QtGui.QPainter(self)
         for i, (b, held, how, what) in enumerate(self.lines):
             y = i * self.ROW
-            if i == self.on:
-                rounded(p, QRectF(0, y + 1, self.width(), self.ROW - 2), 8, T.sel)
+            if i == self.on or i == self.over:
+                rounded(p, QRectF(0, y + 1, self.width(), self.ROW - 2), 8, T.sel if i == self.on else T.hov)
             draw_mouse(p, 9, y + 5, 20, b)
             x = 33.0
             for k in held:
@@ -114,10 +159,12 @@ class Ways(QtWidgets.QWidget):
                 x += w + 5
             name, icon = WHAT[what]
             draw_text(p, QRectF(x + 3, y, self.width() - x, self.ROW), how, T.mu, 13)
-            w = text_width(tr(name), 13, 600)
-            draw_text(p, QRectF(self.width() - w - 10, y, w + 6, self.ROW), tr(name), T.tx, 13, 600)
-            if x + 3 + text_width(how, 13) + 8 < self.width() - w - 34:
-                draw_icon(p, icon, self.width() - w - 34, y + 7, 16, self, T.mu)
+            w, right = text_width(tr(name), 13, 600), self.width() - 18
+            draw_text(p, QRectF(right - w - 10, y, w + 6, self.ROW), tr(name), T.mu if what == "none" else T.tx, 13, 600)
+            if self.ways[i] is not None:
+                draw_icon(p, "asagi", right, y + 9, 12, self, T.tx if i == self.over else T.mu)
+            if x + 3 + text_width(how, 13) + 8 < right - w - 34:
+                draw_icon(p, icon, right - w - 34, y + 7, 16, self, T.mu)
 
 
 FACES = (((0, 0, 1), 0), ((0, 0, -1), 3), ((1, 0, 0), 2), ((-1, 0, 0), 1), ((0, 1, 0), 2), ((0, -1, 0), 1))

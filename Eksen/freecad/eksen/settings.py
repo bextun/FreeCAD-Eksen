@@ -548,7 +548,7 @@ class KeyRows(QtWidgets.QWidget):
         elif k in ("Del", "Backspace"):
             layouts.set_key(id, "")
             self.said.emit(tr("“{}” artık tuşsuz.").format(c.name))
-        elif k in ("Enter", "Tab") and layouts.current().id not in ("solidworks", "blender") or k[:4] == "Num+" and layouts.current().id != "blender" or k.isdigit():
+        elif k in ("Enter", "Tab") and layouts.current().base not in ("solidworks", "blender") or k[:4] == "Num+" and layouts.current().base != "blender" or k.isdigit():
             self.said.emit(tr("Bu tuş ölçü yazmak için gerekli. Başka bir tuş dene."))
             return
         else:

@@ -740,6 +740,18 @@ class Menu(QtWidgets.QMenu):
         a.setDefaultWidget(host)
         self.addAction(a)
 
+    @paints
+    def paintEvent(self, e):
+        """Beside an icon Qt shows no tick: the chosen lines get one at the right."""
+        super().paintEvent(e)
+        p = None
+        for a in self.actions():
+            if a.isCheckable() and a.isChecked():
+                p, r = p or QtGui.QPainter(self), self.actionGeometry(a)
+                draw_icon(p, "tamam", r.right() - 21, r.y() + (r.height() - 15) / 2, 15, self, T.focus)
+        if p is not None:
+            p.end()
+
     def open_under(self, widget, right=False):
         self.ensurePolished()
         x = widget.width() - self.sizeHint().width() if right else 0

@@ -77,6 +77,16 @@ def job():
             done.clear()
             key(v, k, mods); yield 30
             check(f"{id}: {layouts.shown(wanted)} starts {wanted}", done == [wanted], done)
+    # the buttons under the model have keys as well, where the program leaves them free
+    bar = {"fusion": ((KEY.Key_O, NO, "y.orbit"), (KEY.Key_P, NO, "y.pan"), (KEY.Key_G, NO, "y.grid"), (KEY.Key_W, NO, "y.look")),
+           "blender": ((KEY.Key_Z, NO, "y.look"), (KEY.Key_O, NO, "y.orbit"), (KEY.Key_P, NO, "y.pan"), (KEY.Key_G, NO, "y.move")),
+           "freecad": ((KEY.Key_O, SHIFT, "y.orbit"), (KEY.Key_P, SHIFT, "y.pan"), (KEY.Key_G, SHIFT, "y.grid"), (KEY.Key_W, SHIFT, "y.look"))}
+    for id, table in bar.items():
+        layouts.choose(id); yield 60
+        for k, mods, wanted in table:
+            done.clear(); key(v, k, mods); yield 30
+            check(f"{id}: {layouts.shown(wanted)} starts {wanted}", done == [wanted], done)
+        check(f"{id}: the bar tells its keys", all(b.tip[2] == commands.get(c).key for b, c in nav.keys) and nav.orbit.tip[2], [b.tip[2] for b, _ in nav.keys])
     layouts.choose("onshape")
     # the numbers of the keys 1 and E on this system
     one, letter = ((0, 18), (0, 14)) if sys.platform == "darwin" else ((2, 0), (18, 0)) if sys.platform == "win32" else ((10, 0), (26, 0))
@@ -103,6 +113,24 @@ def job():
     layouts.reset_keys()
     check("back again", commands.get("y.extrude").key == "E")
     check("the ribbon says it", next(t for t in shell.ribbon.page.tools() if t.cmd.id == "y.extrude").tip[2] == "E")
+
+    # a mouse of one's own: one thing changes, all the rest stays
+    layouts.choose("solidworks")
+    before = layouts.mouse()
+    layouts.change("L", "pan"); camera.home(0); yield 40
+    check("one's own mouse", layouts.current().id == "own" and layouts.mouse() == {**before, "L": "pan"}, layouts.mouse())
+    check("it does what was chosen", moved(LB) == "pan" and moved(MB) == "orbit" and moved(MB, CTRL) == "pan")
+    done.clear(); key(v, KEY.Key_F); yield 30
+    check("the keys stay", done == ["Std_ViewFitAll"], done)
+    layouts.change("M", "none"); layouts.change("Shift+M", "orbit"); camera.home(0); yield 40
+    check("a button may do nothing", moved(MB) == "" and moved(MB, SHIFT) == "orbit")
+    layouts.set_left("box")
+    check("the switch for the left button changes it, too", layouts.current().id == "own" and layouts.mouse()["L"] == "box" and moved(LB) == "")
+    own = layouts.mouse()
+    layouts.choose("fusion")
+    check("another program", moved(MB) == "pan" and layouts.mouse() != own)
+    layouts.choose("own")
+    check("one's own is kept", layouts.mouse() == own and layouts.current().base == "solidworks")
 
     # someone chooses a style in FreeCAD's own settings
     App.ParamGet("User parameter:BaseApp/Preferences/View").SetString("NavigationStyle", "Gui::GestureNavigationStyle"); yield 80

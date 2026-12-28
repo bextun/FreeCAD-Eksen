@@ -6,7 +6,7 @@ import FreeCADGui as Gui
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QEvent, Qt
 
-from . import commands, layouts, preferences, state, theme, updates, words
+from . import commands, icons, layouts, preferences, state, theme, updates, words
 from .core import Later, complain, guard, keys, params, path, soon, tr
 from .events import bus
 from .theme import T
@@ -88,12 +88,13 @@ class Shell(QtCore.QObject):
 
     def parts(self):
         """Everything that floats over the model."""
-        from . import cards, chooser, classic, flows, handles, hands, palette, printing, ring, sheets, start, valuebox, viewport, voice
+        from . import cards, chooser, classic, flows, handles, hands, palette, place, printing, ring, sheets, start, valuebox, viewport, voice
         self.flows, self.classic = flows, classic.Classic(self)
         self.cube, self.nav = viewport.begin(self.stage)
         self.plate = printing.Plate()
         self.prompt = self.stage.add(chooser.Prompt(self.stage))
         self.planes, self.faces = chooser.PlaneChooser(self.stage), chooser.FaceChooser(self.stage)
+        self.place = place.Place(self.stage)
         self.card = self.stage.add(cards.TaskCard(self.stage))
         self.value = self.stage.add(valuebox.ValueBox(self.stage, self.card))
         self.ring, self.palette = ring.Ring(self.stage), self.stage.add(palette.Palette(self.stage))
@@ -144,7 +145,7 @@ class Shell(QtCore.QObject):
     def recent(self, command):
         """Remembers what is used: for the ring, the search and the highlight in the ribbon."""
         if command.id == "Std_Measure" or not command.id.startswith("Std_") and command.id not in (
-                "y.finish", "y.home", "y.fullscreen", "y.visible", "y.settings", "y.keys", "y.theme", "y.params", "y.classictree", "y.views", "y.orbit", "y.pan", "y.projection", "y.origin", "y.sketches",
+                "y.finish", "y.home", "y.fullscreen", "y.visible", "y.settings", "y.keys", "y.theme", "y.params", "y.classictree", "y.views", "y.orbit", "y.pan", "y.look", "y.grid", "y.projection", "y.origin", "y.sketches",
                 "y.edit", "y.repeat", "y.shapes", "y.bed", "y.printcheck", "y.slicer", "y.stl", "y.3mf", "y.facedxf", "y.facesvg", "y.welcome", "y.update"):       # worth doing once more
             self.last_command = command
         if not command.id.startswith(("Std_View", "Std_Undo", "Std_Redo")):
@@ -234,6 +235,23 @@ class _FirstShow(QtCore.QObject):
         return False
 
 
+class _Questions(QtCore.QObject):
+    """FreeCAD asks before it closes a design. The answer that throws the work away carries a red trash."""
+
+    def eventFilter(self, _, e):
+        if e.type() == QEvent.Type.WindowBlocked:
+            self.dress()
+            soon(self.dress)
+        return False
+
+    @guard
+    def dress(self):
+        box = QtWidgets.QApplication.activeModalWidget()
+        for b in box.buttons() if isinstance(box, QtWidgets.QMessageBox) else ():
+            if box.buttonRole(b) == QtWidgets.QMessageBox.ButtonRole.DestructiveRole and b.icon().isNull():
+                b.setIcon(icons.icon("cop", theme.SEMANTIC[T.dark]["cut"][1]))
+
+
 class _Title(QtCore.QObject):
     """FreeCAD writes its own name behind the name of the design; the window should carry ours."""
 
@@ -276,3 +294,5 @@ def begin():
     shell.title = _Title(mw)
     mw.installEventFilter(shell.title)
     shell.title.put(mw)
+    shell.questions = _Questions(mw)
+    mw.installEventFilter(shell.questions)

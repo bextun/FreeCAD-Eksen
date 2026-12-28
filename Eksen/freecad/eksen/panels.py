@@ -1,6 +1,7 @@
 """Short panels for the frequent steps. Each control drives one of FreeCAD's own fields, so preview, limits and undo stay FreeCAD's."""
 import operator
 
+import FreeCAD as App
 import FreeCADGui as Gui
 import shiboken6
 from PySide6 import QtCore, QtGui, QtWidgets
@@ -129,7 +130,7 @@ def readable(text):
 
 class Panel(QtWidgets.QWidget):
     """Base: rows with a name on the left and a control on the right."""
-    main, title, footer, more = None, "", True, True
+    main, title, icon, footer, more = None, "", "", True, True
     prompt = ""         # what to click in the model while the chip is waiting
 
     def __init__(self, d, card):
@@ -309,9 +310,11 @@ class Panel(QtWidgets.QWidget):
         soon(self._again)
 
     def _again(self):
+        if not self.d.there():      # closed in the meantime
+            return
         try:
             self.refresh()
-        except RuntimeError:    # closed in the meantime
+        except RuntimeError:
             pass
 
 
@@ -573,6 +576,7 @@ class Hole(Panel):
     main = "Diameter"
 
     def build(self):
+        self._place()
         self.choice("ThreadType", tr("Vida ölçüsü"), [tr(t) for t in ("Yok, çapı ben yazarım", "Metrik (M)", "Metrik ince", "UTS kaba", "UTS ince", "UTS çok ince", "ANSI boru", "ISO/BSP boru", "BSW Whitworth", "BSF Whitworth", "ISO lastik supabı")])
         self.choice("ThreadSize", tr("Boy"))
         self.choice("HoleType", tr("Ne için"), [tr("Vida geçsin"), tr("Kılavuz çekilecek"), tr("Dişli olsun")])
@@ -587,12 +591,64 @@ class Hole(Panel):
         for n in ("ThreadType", "HoleCutType"):
             self.d.find(n).currentIndexChanged.connect(self._later)
 
+    # ---- where it sits
+    def _place(self):
+        """How far it is from two edges, in the colours of the lines in the model. A hole on a sketch of one's own is moved there."""
+        from .place import TONES
+        from .shell import shell
+        p = self.spot = shell.place
+        self.where = []
+        if not p.begin(self.o, self.d.find("DepthType")):
+            s = self.o.Profile[0] if self.o.Profile else None
+            if state.is_sketch(s):
+                self.row("Place", tr("Yeri"), Button(tr("Eskizi aç"), "eskiz", "plain", 32, 16, radius=9, name="holeSketch", clicked=lambda: self._to_sketch(s)))
+            return
+        edges = p.edges is not None
+        for i, text in enumerate((tr("Kenara uzaklık"), tr("Öteki kenara")) if edges else (tr("Ortadan yana"), tr("Ortadan yukarı"))):
+            f = NumberField("mm", name=f"holePlace{i + 1}")
+            f.accepted.connect(self.card.accept)
+            f.rejected.connect(self.card.reject)
+            f.edited.connect(guard(lambda v, i=i: p.set_distance(i, v)))
+            self.row(f"Place{i + 1}", text, f)
+            t = self.rows[f"Place{i + 1}"].findChild(Label)
+            t.color = TONES[i]
+            self.where.append(f)
+        self.row("Center", "", Button(tr("Yüzün ortasına al"), "sigdir", "plain", 32, 15, radius=9, name="holeCenter", clicked=p.center))
+        p.changed.connect(self._moved)
+        self._moved()
+
+    @guard
+    def _moved(self):
+        for f, v in zip(self.where, self.spot.distances()):
+            f.set_value(v)
+
+    def _to_sketch(self, s):
+        from . import flows
+        self.card.accept()
+        soon(lambda: flows.edit(s), 80)
+
+    def ready(self):
+        if self.where:
+            from .shell import shell
+            shell.prompt.say(self, tr("Deliği sürükle ya da yeni yerine tıkla"), "tasi", key="")
+
+    def flush(self):
+        super().flush()
+        if self.where:
+            self.spot._compute()
+
+    def gone(self):
+        if self.where:
+            self.spot.changed.disconnect(self._moved)
+        self.spot.stop()
+        super().gone()
+
     def anchor(self):
         """Where the value box stands: at the mouth of the first hole; the hole itself may go far through the part."""
         sketch = next((x for x in (self.o.Profile[0] if self.o.Profile else None,) if state.is_sketch(x)), None)
         for i, g in enumerate(sketch.Geometry if sketch is not None else ()):
-            if hasattr(g, "Center") and not sketch.getConstruction(i):
-                return sketch.getGlobalPlacement().multVec(g.Center)
+            if not sketch.getConstruction(i) and (hasattr(g, "Center") or g.TypeId == "Part::GeomPoint"):
+                return sketch.getGlobalPlacement().multVec(g.Center if hasattr(g, "Center") else App.Vector(g.X, g.Y, 0))
         return None
 
     def _heads(self):
@@ -944,6 +1000,49 @@ class Sketch(Panel):
         return ""
 
 
+class Move(Panel):
+    """A part on its way: the arrows and arcs in the model, or the numbers here."""
+    icon, more = "tasi", True
+
+    def build(self):
+        self.title = tr("Taşı")
+        n = self.d.find("positionModeComboBox")
+        if n.count() > 1:
+            n.setCurrentIndex(1)        # X, Y, Z of the design, not U, V, W of the part
+            n = self.d.find("alignRotationCheckBox")
+            if n is not None and not n.isChecked():
+                n.click()       # and the arrows point the same way
+        for axis in "xyz":
+            self.number(f"{axis}PositionSpinBox", axis.upper())
+        self.box.addWidget(Label(tr("Döndür"), "mu", 12, 600))
+        for axis in "xyz":
+            self.number(f"{axis}RotationSpinBox", axis.upper(), unit="°", step=5.0)
+        for key, r in self.rows.items():        # in the colours of the arrows
+            r.findChild(Label).color = {"x": "bad", "y": "good", "z": "focus"}[key[0]]
+        self.row("Reset", "", Button(tr("Hepsini sıfırla"), "geriyukle", "plain", 32, 15, radius=9, name="moveReset", clicked=self._zero))
+        self.watch = QtCore.QTimer(self)        # FreeCAD does not tell while an arrow is pulled
+        self.watch.setInterval(60)
+        self.watch.timeout.connect(guard(self._read))
+        self.watch.start()
+
+    def _read(self):
+        for k in self.links.values():
+            if shiboken6.isValid(k.native):
+                k._from_native()
+
+    def _zero(self):
+        for k in self.links.values():
+            k.put(0.0)
+
+    def ready(self):
+        from .shell import shell
+        Gui.Selection.clearSelection()      # in the colour of a selection nobody sees the part itself
+        shell.prompt.say(self, tr("Oku çek: taşır. Yayı çek: döndürür."), "tasi", key="")
+
+    def trouble(self, status):
+        return ""
+
+
 PANELS = {"Sketcher::SketchObject": Sketch, "PartDesign::Plane": Plane, "PartDesign::Pad": Extrude, "PartDesign::Pocket": Extrude, "PartDesign::Revolution": Revolve, "PartDesign::Groove": Revolve, "PartDesign::Fillet": Fillet,
           "PartDesign::Chamfer": Chamfer, "PartDesign::Thickness": Shell, "PartDesign::Draft": Draft, "PartDesign::Hole": Hole, "PartDesign::Mirrored": Mirror_,
           "PartDesign::LinearPattern": Linear, "PartDesign::PolarPattern": Polar, "PartDesign::Boolean": Combine, "PartDesign::AdditiveLoft": Loft,
@@ -956,7 +1055,7 @@ def make(d, card):
     if d.obj is None:
         return None
     t = d.obj.TypeId
-    c = PANELS.get(t)
+    c = PANELS.get(t) if d.find("xPositionSpinBox") is None else Move
     if c is None and t.startswith(("PartDesign::Additive", "PartDesign::Subtractive")) and t.split("tive")[-1] in Primitive.FIELDS:
         c = Primitive
     if c is None:

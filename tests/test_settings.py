@@ -105,6 +105,21 @@ def job():
     click(find("setLeft").button("orbit")); yield 30
     check("the left button turns the view", layouts.mouse()["L"] == "orbit" and ("L", "orbit") in way())
     click(find("setLeft").button("box")); yield 30
+    # every line can be changed; then it is one's own, and the list begins to show what is not used
+    n = len(ways().lines)
+    i = ways().ways.index("M")
+    click(ways(), 60, ways().ROW * i + 12); yield 150
+    m = popup()
+    check("a click on a line shows what the button may do", m is not None and [a.text() for a in m.actions() if a.isChecked()] == ["Kaydır"], m and [a.text() for a in m.actions()])
+    grab("choice")
+    next(a for a in m.actions() if a.text() == "Yakınlaş").trigger(); m.close(); yield 150
+    check("it is one's own now", layouts.current().id == "own" and layouts.current().base == "fusion" and layouts.mouse()["M"] == "zoom" and ("M", "zoom") in way() and len(ways().lines) > n)
+    p = names.spot("own")
+    check("the list says so", names.rect().contains(p) and ("Alt+M", "none") in way(), way())
+    grab("own")
+    p = names.spot("fusion")
+    click(names, p.x(), p.y()); yield 30
+    check("and back to a program", layouts.current().id == "fusion" and layouts.mouse()["M"] == "pan")
     near_ = P("View").GetBool("InvertZoom")
     click(find("setWheel").button(not near_)); yield 30
     check("the wheel turns round", P("View").GetBool("InvertZoom") != near_)

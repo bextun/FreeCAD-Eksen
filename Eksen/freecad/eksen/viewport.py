@@ -308,8 +308,6 @@ class NavBar(Card):
         row = QtWidgets.QHBoxLayout(self)
         row.setContentsMargins(4, 3, 4, 3)
         row.setSpacing(2)
-        self.style = 0
-
         def b(icon, tip, body, run, key="", name=None):
             x = Button(icon=icon, tip=tip, body=body, key=key, clicked=run, icon_size=17, height=30, name=name)
             x.tip_side = "above"
@@ -323,6 +321,7 @@ class NavBar(Card):
         self.eye = b("goz", tr("Görünüm biçimi"), tr("Kenarlar, tel kafes, perspektif, göster ve gizle."), self.menu, name="navStyle")
         self.grid = b("izgara", tr("Yer ızgarası"), "", self.toggle_grid, name="navGrid")
         self.grid.setChecked(pref("Grid", True))
+        self.keys = ((self.home, "y.home"), (self.orbit, "y.orbit"), (self.pan, "y.pan"), (self.fit, "Std_ViewFitAll"), (self.eye, "y.look"), (self.grid, "y.grid"))
         self.active = None      # "orbit", "pan" or None: what the left mouse button does
         self.adjustSize()
         bus.theme.connect(self._theme)
@@ -337,7 +336,8 @@ class NavBar(Card):
         for b, what, text in ((self.orbit, "orbit", tr("Sol tuşla sürükleyerek döndür.")), (self.pan, "pan", tr("Sol tuşla sürükleyerek kaydır."))):
             way = next((mice.spoken(k) for k, x in table.items() if x == what), "")
             b.set_tip(b.tip[0], f"{text} {tr('Kısa yol: {}.').format(way)}" if way else text, "", "above")
-        self.fit.set_tip(self.fit.tip[0], self.fit.tip[1], commands.get("Std_ViewFitAll").key, "above")
+        for b, id in self.keys:
+            b.set_tip(b.tip[0], b.tip[1], commands.get(id).key, "above")
 
     def _theme(self):
         for w in self.findChildren(QtWidgets.QWidget):
@@ -370,23 +370,33 @@ class NavBar(Card):
         m = Menu(self)
         for id, text, icon in STYLES:
             n = int(id.split(":")[1])
-            m.add(tr(text), icon, lambda n=n: self.set_style(n), checked=self.style == n)
+            m.add(tr(text), icon, lambda n=n: self.set_style(n), checked=self.style() == n)
         m.addSeparator()
         flat = state.view().getCameraType() == "Orthographic"
         m.add(tr("Paralel"), "paralelbak", lambda: set_projection(False), checked=flat)
         m.add(tr("Perspektif"), "perspektif", lambda: set_projection(True), checked=not flat)
         m.addSeparator()
-        m.add(tr("Başlangıç düzlemlerini göster"), "duzlem", toggle_origin)
-        m.add(tr("Eskizleri göster ya da gizle"), "eskiz", toggle_sketches)
+        m.add(tr("Başlangıç düzlemleri"), "duzlem", toggle_origin, checked=origin_shown())
+        m.add(tr("Eskizler"), "eskiz", toggle_sketches, checked=sketches_shown())
+        m.add(tr("Yer ızgarası"), "izgara", self.grid.click, checked=self.grid.isChecked())
         m.addSeparator()
         m.add(tr("Resim kaydet"), "enstantane", lambda: trigger("Std_ViewScreenShot"))
         m.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
         m.ensurePolished()
         m.popup(self.eye.mapToGlobal(QtCore.QPoint(-60, -m.sizeHint().height() - 8)))
 
-    def set_style(self, n):
-        self.style = n
+    @staticmethod
+    def style():
+        """How the view in front shows the model. FreeCAD does not say it, so it stands on the view itself."""
+        w = state.page(state.view())
+        return (w.property("eksenStyle") if w is not None else None) or 0
+
+    @staticmethod
+    def set_style(n):
         Gui.runCommand("Std_DrawStyle", n)
+        w = state.page(state.view())
+        if w is not None:
+            w.setProperty("eksenStyle", n)
 
 
 def set_projection(perspective):
@@ -399,11 +409,15 @@ def set_projection(perspective):
         camera.follow()
 
 
+def origin_shown():
+    b = state.body()
+    return b is not None and b.Origin.Visibility and any(f.Visibility for f in b.Origin.OriginFeatures)
+
+
 def toggle_origin():
     b = state.body()
     if b is not None:
-        o = b.Origin
-        on = not (o.Visibility and any(f.Visibility for f in o.OriginFeatures))
+        o, on = b.Origin, not origin_shown()
         for f in o.OriginFeatures:
             if f.TypeId == "App::Plane":
                 f.Visibility = on
@@ -411,11 +425,15 @@ def toggle_origin():
         bus.structure.emit()
 
 
+def sketches_shown():
+    return any(o.Visibility for o in state.doc().Objects if state.is_sketch(o))
+
+
 def toggle_sketches():
-    s = [o for o in state.doc().Objects if state.is_sketch(o)]
-    on = not any(o.Visibility for o in s)
-    for o in s:
-        o.Visibility = on
+    on = not sketches_shown()
+    for o in state.doc().Objects:
+        if state.is_sketch(o):
+            o.Visibility = on
 
 
 grid = None

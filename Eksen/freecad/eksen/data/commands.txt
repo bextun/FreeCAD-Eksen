@@ -250,6 +250,8 @@ y.visible | goz | | Göster ya da gizle | Seçilenin görünürlüğünü deği�
 y.views | kup | | Görünüşler | Önden, üstten, yandan: bakışı seçtiren küçük liste. | standard views orientation görünüş
 y.orbit | orbit | | Döndürme kipi | Sol tuşla sürükleyerek döndürür; bir daha basınca biter. | orbit rotate view
 y.pan | pan | | Kaydırma kipi | Sol tuşla sürükleyerek kaydırır; bir daha basınca biter. | pan move view hand
+y.look | goz | | Görünüm biçimi | Kenarlar, tel kafes, perspektif: modelin nasıl göründüğünü seçtirir. | display style wireframe shading edges
+y.grid | izgara | | Yer ızgarası | Modelin altındaki çizgileri gösterir ya da gizler. | grid floor lines
 y.projection | perspektif | | Paralel ya da perspektif | Bakış türünü değiştirir. | projection orthographic perspective
 y.origin | duzlem | | Başlangıç düzlemleri | Başlangıç düzlemlerini gösterir ya da gizler. | origin planes show hide
 y.sketches | eskiz | | Eskizleri göster ya da gizle | Bütün eskizleri birden gösterir ya da gizler. | show hide sketches

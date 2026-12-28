@@ -3,6 +3,7 @@ turns and moves the view, what the left button does on empty space, the directio
 
 Mouse: M, L, R are the buttons, held keys stand before them ("Shift+M"), two buttons together are "M+L".
 Keys:  KEY=command; a key without a command takes one away that would be there otherwise."""
+import copy
 import json
 import os
 import sys
@@ -22,10 +23,18 @@ DRAW = ("L=y.line R=Sketcher_CreateRectangle C=Sketcher_CreateCircle A=Sketcher_
         "M=Sketcher_Translate P=Sketcher_Projection X=Sketcher_ToggleConstruction I=Std_Measure")
 
 
+BAR = "O=y.orbit P=y.pan W=y.look G=y.grid"     # the buttons under the model, where the program leaves these letters free
+
+
 class Layout:
     def __init__(self, id, name, text, mouse, left="box", both="", solid=SOLID, sketch=DRAW, forward="in", native="Gui::RevitNavigationStyle"):
         self.id, self.name, self.text, self.mouse, self.left, self.forward, self.native = id, name, text, mouse, left, forward, native
+        self.base = id      # whose keys these are
         self.solid, self.sketch = (self._keys(f"{ALWAYS} {both} {t}") for t in (solid, sketch))
+        for table, shift in ((self.solid, "Shift+" if id == "freecad" else ""), (self.sketch, "Shift+")):
+            for key, command in self._keys(BAR).items():
+                if command not in table.values():
+                    table.setdefault(shift + key, command)
 
     @staticmethod
     def _keys(text):
@@ -66,7 +75,7 @@ LAYOUTS = {x.id: x for x in (
            native="Gui::TinkerCADNavigationStyle"),
     Layout("blender", "Blender", "Orta tuş döndürür, Shift ile kaydırır.", {"M": "orbit", "Shift+M": "pan", "Ctrl+M": "zoom", "Alt+M": "step"},
            both="Home=Std_ViewFitAll Num+.=Std_ViewFitSelection Num+1=Std_ViewFront Num+3=Std_ViewRight Num+7=Std_ViewTop Ctrl+Num+1=Std_ViewRear Ctrl+Num+3=Std_ViewLeft "
-                "Ctrl+Num+7=Std_ViewBottom Num+0=y.home Num+5=y.projection F3=search H=y.visible X=Std_Delete Tab=y.edit A=Std_SelectAll",
+                "Ctrl+Num+7=Std_ViewBottom Num+0=y.home Num+5=y.projection Z=y.look F3=search H=y.visible X=Std_Delete Tab=y.edit A=Std_SelectAll",
            solid="E=y.extrude G=y.move R=y.move Ctrl+B=PartDesign_Fillet Ctrl+M=PartDesign_Mirrored Shift+A=y.shapes K=y.sketch I=Std_Measure",
            sketch="E=y.extrude L=y.line R=Sketcher_CreateRectangle C=Sketcher_CreateCircle D=Sketcher_Dimension T=Sketcher_Trimming O=Sketcher_Offset G=Sketcher_Translate P=Sketcher_Projection "
                   "I=Std_Measure", native="Gui::BlenderNavigationStyle"),
@@ -97,8 +106,24 @@ with open(path("data", "freecad_keys.json"), encoding="utf-8") as _f:
     NATIVE = json.load(_f)      # the keys FreeCAD gives to its commands
 
 
+OWN = "own"      # a mouse one has put together oneself
+
+
 def current():
-    return LAYOUTS.get(pref("Layout", "fusion")) or LAYOUTS["fusion"]
+    id = pref("Layout", "fusion")
+    return _own() if id == OWN else LAYOUTS.get(id) or LAYOUTS["fusion"]
+
+
+def _own():
+    """What every button does was chosen one by one. The keys stay those of the program one began with."""
+    base = LAYOUTS.get(pref("OwnBase", "")) or LAYOUTS["fusion"]
+    x = copy.copy(base)
+    try:
+        table = {str(k): str(v) for k, v in json.loads(pref("OwnMouse", "") or "{}").items()}
+    except (ValueError, AttributeError):
+        table = {}
+    x.id, x.name, x.left, x.mouse = OWN, "Kendi ayarım", table.pop("L", base.left), table or base.mouse
+    return x
 
 
 def style():
@@ -118,6 +143,15 @@ def mouse(layout=None, freecad=None):
 # ---------------------------------------------------------------- choosing
 def choose(id, freecad=None):
     """Mouse, wheel and keys of another program."""
+    if id == OWN:
+        if pref("OwnMouse", ""):
+            set_pref("Layout", OWN)
+            set_pref("LeftDrag", "")
+            _write(_own().native)
+            apply()
+        else:
+            change("L", mouse()["L"])       # begins with what one has
+        return
     x = LAYOUTS[id]
     set_pref("Layout", id)
     set_pref("LeftDrag", "")
@@ -126,8 +160,21 @@ def choose(id, freecad=None):
     apply()
 
 
+def change(way, what):
+    """One thing of the mouse is to be different ("none": nothing at all), all the rest stays: from now on it is one's own."""
+    base, table = current().base, {**mouse(), way: what}
+    set_pref("OwnMouse", json.dumps(table))
+    set_pref("OwnBase", base)
+    set_pref("Layout", OWN)
+    set_pref("LeftDrag", "")
+    apply()
+
+
 def set_left(what):
     """What the left button does on empty space, whatever the program: "box", "orbit" or "pan"; "" = as the program has it."""
+    if current().id == OWN:
+        change("L", what or "box")
+        return
     set_pref("LeftDrag", what)
     apply()
 
@@ -264,7 +311,7 @@ def shown(id, tables=None, layout=None, own=None):
     if own and own.get(id) == "":
         return ""
     k = NATIVE.get(id, "")
-    if (layout or current()).id == "freecad":
+    if (layout or current()).base == "freecad":
         return k or FILE_KEYS.get(id, "")
     if FILE_KEYS.get(id):
         return "" if FILE_KEYS[id] in solid else FILE_KEYS[id]
@@ -340,5 +387,5 @@ def middle_scrolls():
 
 
 def action(buttons, modifiers):
-    """What this does with the view: "orbit", "pan", "zoom", "roll", "step", "ring", "box"; None if nothing."""
+    """What this does with the view: "orbit", "pan", "zoom", "roll", "step", "ring", "box"; "none" if it shall do nothing, None if nobody said."""
     return mouse().get(held(buttons, modifiers))

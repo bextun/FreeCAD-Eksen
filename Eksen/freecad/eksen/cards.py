@@ -265,7 +265,7 @@ class TaskCard(Card):
             self.panel = None
         c, o = d.command, d.obj
         whole = state.is_a(o, "Assembly::AssemblyObject")       # there the command says more than the object
-        self.icon = objects.icon(o) if o is not None and not (whole and c is not None) else c.icon if c is not None else "ayar"
+        self.icon = self.panel.icon if self.panel is not None and self.panel.icon else objects.icon(o) if o is not None and not (whole and c is not None) else c.icon if c is not None else "ayar"
         self.title.setText(self.panel.title if self.panel and self.panel.title else o is not None and objects.kind(o) or (c.name if c is not None else o.Label if o is not None else self._native_title(d)))
         self.sub.setText("" if o is None or d.creating or objects.label(o) == self.title.text() else objects.label(o))
         self.open_more = False

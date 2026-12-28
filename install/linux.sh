@@ -33,10 +33,10 @@ same() { [ "$(sha256sum "$1" | cut -d' ' -f1)" = "$2" ]; }
 main() {
   local arch sum size data program menu icon bin work here free image= next
   data=${XDG_DATA_HOME:-$HOME/.local/share}; program=$data/FreeCAD-Eksen/program; next=$data/FreeCAD-Eksen/next
-  menu=$data/applications/$ID.desktop; icon=$data/icons/hicolor/scalable/apps/$ID.svg; bin=$HOME/.local/bin/freecad-eksen
+  menu=$data/applications/$ID.desktop; icon=$data/icons/hicolor/scalable/apps/$ID; bin=$HOME/.local/bin/freecad-eksen
 
   if [ "${1:-}" = remove ]; then
-    rm -rf "$program" "$next" "$menu" "$icon"
+    rm -rf "$program" "$next" "$menu" "$icon"*.svg
     [ -L "$bin" ] && rm "$bin"
     [ "${2:-}" = --all ] && rm -rf "$data/FreeCAD-Eksen"
     update-desktop-database "$data/applications" 2>/dev/null || true
@@ -95,7 +95,9 @@ main() {
   rm -rf "$program/Eksen"; mv "$work/eksen/Eksen" "$program/Eksen"
   cp "$work/eksen/linux/freecad-eksen" "$work/eksen/LICENSE" "$work/eksen/NOTICE.md" "$program/"; chmod +x "$program/freecad-eksen"
   mkdir -p "$(dirname "$menu")" "$(dirname "$icon")" "$(dirname "$bin")"
-  cp "$program/Eksen/freecad/eksen/brand/eksen.svg" "$icon"
+  # The desktop remembers a picture by its name: a new logo gets a new one, or the old logo would stay in sight until the next login.
+  rm -f "$icon"*.svg; icon=$icon-$(cksum < "$program/Eksen/freecad/eksen/brand/eksen.svg" | cut -d' ' -f1)
+  cp "$program/Eksen/freecad/eksen/brand/eksen.svg" "$icon.svg"
   [ ! -e "$bin" ] || [ -L "$bin" ] && ln -sfn "$program/freecad-eksen" "$bin"
   cat > "$menu" <<END
 [Desktop Entry]
@@ -106,7 +108,7 @@ GenericName[tr]=3B tasarım
 Comment=FreeCAD with a clear, modern interface
 Comment[tr]=Sade ve modern arayüzlü FreeCAD
 Exec="$program/freecad-eksen" %F
-Icon=$ID
+Icon=${icon##*/}
 Terminal=false
 StartupNotify=true
 StartupWMClass=$ID
@@ -115,7 +117,8 @@ Keywords=cad;freecad;eksen;3d;design;tasarım;çizim;
 MimeType=application/x-extension-fcstd;model/step;model/iges;model/stl;
 END
   update-desktop-database "$data/applications" 2>/dev/null || true
-  gtk-update-icon-cache -q "$data/icons/hicolor" 2>/dev/null || true
+  touch "$data/icons/hicolor"; gtk-update-icon-cache -q "$data/icons/hicolor" 2>/dev/null || true
+  dbus-send --session --type=signal /KIconLoader org.kde.KIconLoader.iconChanged int32:0 2>/dev/null || true
   say "Done. FreeCAD Eksen is in your menu now." "Bitti. FreeCAD Eksen artık menünde."
 }
 main "$@"

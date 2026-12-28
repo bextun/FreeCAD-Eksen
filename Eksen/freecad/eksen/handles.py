@@ -12,7 +12,7 @@ from .presets import HANDLE
 from .theme import T
 
 V = App.Vector
-LINEAR, TURNING = "SoLinearDraggerContainer", "SoRotationDraggerContainer"
+LINEAR, TURNING, MOVING = "SoLinearDraggerContainer", "SoRotationDraggerContainer", "SoTransformDragger"
 ARROW = {"coneBottomRadius": 1.35, "coneHeight": 3.4, "cylinderHeight": 3.1, "cylinderRadius": .3}      # FreeCAD has .8, 2.5, 3.5, .2
 ARC = {"sphereRadius": 1.25, "arcThickness": 5.0}      # .8, 4
 
@@ -37,6 +37,8 @@ def paths(root, kind, first=False):
             found = [all_[i] for i in range(all_.getLength())]
         out = []
         for p in found:
+            if p.getTail().getTypeId().getName().getString() != kind:       # one of the six inside the cross that moves a whole part
+                continue
             p = p.copy()
             p.ref()
             out.append(p)
@@ -103,6 +105,28 @@ def dress():
                     if f is not None and abs(f.getValue() - size) > 1e-6:
                         f.setValue(size)
             p.unref()
+    for p in paths(v.getSceneGraph(), MOVING):
+        cross(p.getTail())
+        p.unref()
+
+
+def cross(node):
+    """The arrows and arcs that move a whole part: three axes in the colours the card has for them, thick enough to take hold of."""
+    for axis, plane, color in (("x", "yz", T.bad), ("y", "zx", T.good), ("z", "xy", T.focus)):
+        for kind, part, sizes in (("Translator", "arrow", {"coneBottomRadius": 1.2, "cylinderRadius": .3}), ("Rotator", "rotator", ARC)):
+            box = node.getPart(f"{axis}{kind}Dragger", False)
+            d = box and box.getPart("dragger", False)
+            if not d:
+                continue
+            d.getField("color").setValue(rgb(color.name()))
+            shape = d.getPart(part, False)
+            for name, size in sizes.items() if shape else ():
+                f = shape.getField(name)
+                if f is not None and abs(f.getValue() - size) > 1e-6:
+                    f.setValue(size)
+        flat = node.getPart(f"{plane}PlanarTranslatorColor", False)
+        if flat:
+            flat.rgb.setValue(rgb(color.name()))
 
 
 def begin(shell):

@@ -264,7 +264,7 @@ class Names(QtWidgets.QWidget):
 
     def __init__(self):
         super().__init__()
-        self.ids, self.over = list(layouts.LAYOUTS), None
+        self.ids, self.over = [*layouts.LAYOUTS, layouts.OWN], None
         self.setFixedHeight(len(self.ids) * self.ROW)
         self.setMouseTracking(True)
         self.setFocusPolicy(Qt.FocusPolicy.TabFocus)
@@ -316,7 +316,7 @@ class Names(QtWidgets.QWidget):
                 p.setPen(Qt.PenStyle.NoPen)
                 p.setBrush(T.tx)
                 p.drawEllipse(c, 3.6, 3.6)
-            name = tr(layouts.LAYOUTS[id].name)
+            name = tr(layouts.LAYOUTS[id].name) if id != layouts.OWN else tr("Kendi ayarım")
             draw_text(p, QRectF(34, r.y(), self.width() - 40, r.height()), elide(name, self.width() - 42, 13, 600 if on else 500), T.tx if on else T.mu, 13, 600 if on else 500)
         if self.hasFocus():
             rounded(p, self.rect(), 9, None, T.focus, 1.5)
@@ -370,6 +370,9 @@ class Programs(QtWidgets.QWidget):
         middle = QtWidgets.QVBoxLayout()
         middle.setSpacing(0)
         middle.addWidget(self.ways)
+        middle.addSpacing(8)
+        self.how = Paragraph(tr("Bir satıra tıkla, o tuşun işini değiştir. Gerisi olduğu gibi kalır."), 12)
+        middle.addWidget(self.how)
         middle.addStretch(1)
         top.addLayout(middle, 1)
         top.addWidget(self.cube)
@@ -391,6 +394,7 @@ class Programs(QtWidgets.QWidget):
 
     def _show(self):
         self.ways.show_layout()
+        self.how.setVisible(layouts.current().id != layouts.OWN)
         self.cube.show_layout()
         self.names.update()
 

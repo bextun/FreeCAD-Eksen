@@ -148,6 +148,8 @@ class Hands(QtCore.QObject):
             self.hint.again()
         if self.hold is not None:
             return self._going(t, e)
+        if sh.place.active and self._placed(t, e):
+            return True
         if t in DOWN:
             sh.ring.close()
             sh.palette.close()
@@ -174,13 +176,20 @@ class Hands(QtCore.QObject):
             QtCore.QTimer.singleShot(0, sh.value.take_focus)
         return False
 
+    def _placed(self, t, e):
+        """The hole that is open follows the hand; its own arrow goes before, and so do the buttons under the model."""
+        p, pos = self.shell.place, e.position()
+        if t in DOWN and (self.on_handle(pos) or self.shell.nav.active and not p.over(pos)):
+            return False
+        return p.mouse("down" if t in DOWN else "move" if t == E.MouseMove else "up", pos, e.button(), e.buttons(), e.modifiers(), self._hit)
+
     # ---- turning and moving the view
     def _begin(self, t, e):
         """Does this button move the view? Then it is ours until it is let go."""
         sh, b, mods = self.shell, e.button(), e.modifiers()
         what = layouts.action(e.buttons(), mods) or layouts.action(b, mods)
         if b == B.LeftButton:
-            if sh.nav.active and not mods:      # the buttons under the model
+            if sh.nav.active and not mods and not self.on_handle(e.position()):      # the buttons under the model; an arrow under the pointer is still pulled
                 what = sh.nav.active
             elif what in (None, "box") or sh.flows.tool_active() or not mods and not sh.planes.active and not self._empty(e.position()):
                 return False
@@ -204,7 +213,7 @@ class Hands(QtCore.QObject):
                     return True
                 h.moved = True
                 self.wait.stop()
-                QtWidgets.QApplication.setOverrideCursor(Qt.CursorShape.ClosedHandCursor if h.what == "pan" else Qt.CursorShape.SizeAllCursor)
+                QtWidgets.QApplication.setOverrideCursor(Qt.CursorShape.ClosedHandCursor if h.what == "pan" else Qt.CursorShape.ArrowCursor if h.what == "none" else Qt.CursorShape.SizeAllCursor)
             d, h.last = pos - h.last, QtCore.QPointF(pos)
             self._turn(h, h.what, d, e.modifiers())
         elif t in DOWN:             # a second button: together they may mean something else
@@ -294,8 +303,8 @@ class Hands(QtCore.QObject):
             self._turn(self.bare, what, self.bare.start - last.start)
         return True
 
-    def _hit(self, pos):
-        """What lies under the pointer: a point in the model, or None. Handles, sketches and planes count as well."""
+    def _picked(self, pos, look):
+        """What lies under the pointer, handles, sketches and planes as well: look(it), or None if there is nothing."""
         v = state.view()
         w, h = v.getSize()
         a = coin.SoRayPickAction(coin.SbViewportRegion(w, h))
@@ -303,7 +312,15 @@ class Hands(QtCore.QObject):
         a.setRadius(5)
         a.apply(v.getViewer().getSoRenderManager().getSceneGraph())
         p = a.getPickedPoint()
-        return None if p is None else V(*p.getPoint().getValue())
+        return None if p is None else look(p)
+
+    def _hit(self, pos):
+        """The point of the model under the pointer, or None."""
+        return self._picked(pos, lambda p: V(*p.getPoint().getValue()))
+
+    def on_handle(self, pos):
+        """Is one of the arrows and arcs there, with which a measure or a part is pulled?"""
+        return bool(self._picked(pos, lambda p: any("Dragger" in p.getPath().getNode(i).getTypeId().getName().getString() for i in range(p.getPath().getLength()))))
 
     def _empty(self, pos):
         return self._hit(pos) is None

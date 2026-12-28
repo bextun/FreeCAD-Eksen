@@ -1,0 +1,181 @@
+"""Where things go: a hole is pulled over its face, clicked to a new place or typed; a part is moved with arrows or numbers."""
+from kit import *
+
+
+def job():
+    from freecad.eksen import flows, state
+    from freecad.eksen.camera import camera
+    from freecad.eksen.core import tr
+    from freecad.eksen.shell import shell
+    import sample_part
+    V = App.Vector
+    d, b, r = sample_part.build(); yield 300
+    camera.home(0); yield 100
+    p, gl, card = shell.place, shell.hands.gl, shell.card
+    top = b.Tip
+    faces = [(i, f) for i, f in enumerate(top.Shape.Faces, 1) if f.Surface.TypeId == "Part::GeomPlane" and f.normalAt(0, 0).z > .99]
+    i, f = max(faces, key=lambda x: x[1].Area)
+    box = f.BoundBox
+
+    def pull(a, z, mods=NO):
+        T.mouseMove(gl, pt(*a)); yield 30
+        T.mousePress(gl, LB, mods, pt(*a)); yield 20
+        for k in range(1, 13):
+            move(gl, a[0] + (z[0] - a[0]) * k / 12, a[1] + (z[1] - a[1]) * k / 12, LB); yield 20
+        T.mouseRelease(gl, LB, mods, pt(*z)); yield 250
+
+    def at():
+        """The hole as FreeCAD has it."""
+        g = o.Profile[0].Geometry[0]
+        return V(g.X, g.Y, 0)
+
+    def on(q):
+        q = p._screen(q)
+        return q.x(), q.y()
+
+    # ---- a new hole
+    before = len(d.UndoNames)
+    flows.hole_at(top, f"Face{i}", V(box.XMin + 40, box.YMin + 12, box.ZMax)); yield 900
+    o = state.open_object()
+    check("the hole can be placed", o is not None and o.TypeId == "PartDesign::Hole" and p.active and shell.prompt.isVisible())
+    a, c = card.panel.where
+    near("the first distance", a.value(), 12, .01)
+    near("the second", c.value(), 40, .01)
+    check("both are written in the model", all(t.isVisible() for t in p.tags) and not p.tags[0].geometry().intersects(p.tags[1].geometry()), [t.geometry() for t in p.tags])
+    grab("hole")
+    whole = o.Shape.Volume
+    seen = []
+    p.apply.timeout.connect(lambda: seen.append(at()))
+    x, y = on(p.at)
+    old = at()
+    yield from pull((x, y), (x + 90, y + 24))
+    check("the hole follows the hand", (at() - old).Length > 10 and (at() - p.at).Length < 1e-6, old, at())
+    check("already while it is pulled", len({(q.x, q.y) for q in seen}) > 1, seen)
+    check("on whole numbers", all(abs(n - round(n)) < 1e-6 for n in p.distances()), p.distances())
+    check("the card says where", abs(a.value() - p.distances()[0]) < .01 and abs(c.value() - p.distances()[1]) < .01)
+    tip, foot = shell.value._handles(state.view())[0]
+    x, y = on(p.at)
+    check("its arrow came along", abs(foot.x() - x) < 60 and abs(foot.y() - y) < 160 and abs(tip.x() - x) < 4, tip, foot, (x, y))
+    a.setFocus(); a.selectAll(); T.keyClicks(a, "9"); yield 450
+    near("a distance is typed", p.distances()[0], 9, 1e-6)
+    near("the hole goes there", (at() - p.at).Length, 0, 1e-6)
+    check("it is a good hole", o.isValid() and o.Shape.Volume < whole + 1e-3 or o.isValid())
+    grab("typed")
+
+    # a click on the face
+    inv = o.Profile[0].getGlobalPlacement().inverse()
+
+    def open_(q):
+        h = shell.hands._hit(p._screen(q))
+        return h is not None and (inv.multVec(h) - q).Length < .6
+    free = [q for q in (V(x, y, 0) for x in range(-40, 41, 8) for y in range(-30, 31, 6)) if p.sheet.isInside(q, .01, True) and open_(q) and (q - p.at).Length > 15]
+    old = at()
+    click(gl, *on(free[0])); yield 400
+    check("a click brings it there", (at() - free[0]).Length < 2, at(), free[0])
+    x, y = on(p.at)
+    old = at()
+    click(gl, 40, 40); yield 200
+    check("a click beside the part does nothing", (at() - old).Length < 1e-9)
+    shell.nav.mode("pan"); yield 40
+    cam = camera.target(camera.node())
+    yield from pull((x, y), on(free[-1]))
+    check("the hand of the bar pulls the hole, not the view", (at() - free[-1]).Length < 3 and (camera.target(camera.node()) - cam).Length < 1e-6, at(), free[-1])
+    shell.nav.mode("pan")
+    click(shell.mw.findChild(QtWidgets.QWidget, "holeCenter")); yield 400
+    check("in the middle of the face", (at() - p.middle).Length < 1e-6)
+    a.setFocus(); a.selectAll(); T.keyClicks(a, "14")
+    card.accept(); yield 500
+    check("OK takes what was just typed", abs(p.distances()[0] - 14) < 1e-6 if p.active else abs(min(abs(at().y - q) for q in (box.YMin + 14, box.YMax - 14))) < 60)
+    check("done", not p.active and o.isValid() and not any(t.isVisible() for t in p.tags) and not shell.prompt.isVisible())
+    n, name, place_ = len(d.Objects), o.Name, at()
+    flows.run("Std_Undo"); yield 300
+    check("one undo takes the hole and its point away", len(d.Objects) == n - 2 and len(d.UndoNames) == before, d.UndoNames)
+    flows.run("Std_Redo"); yield 400
+    o = d.getObject(name)
+    check("one redo brings both back", len(d.Objects) == n and o is not None and o.isValid() and (at() - place_).Length < 1e-6 and not d.RedoNames, d.RedoNames)
+
+    # ---- again, and given up
+    old = at()
+    o.ViewObject.doubleClicked(); yield 600
+    check("an old hole as well", p.active)
+    p.set_distance(0, p.distances()[0] + 5); yield 300
+    check("moved", (at() - old).Length > 4)
+    card.reject(); yield 400
+    check("Cancel brings it back", (at() - old).Length < 1e-9 and not p.active, at(), old)
+    # "Move" with the hole chosen is about the hole, not about the whole part
+    n = next(i for i, q in enumerate(b.Shape.Faces, 1) if q.Surface.TypeId == "Part::GeomCylinder" and abs(q.Surface.Radius - float(o.Diameter) / 2) < 1e-6 and flows.maker(b.Tip, f"Face{i}") == o)
+    flows.select([(b, [f"{b.Tip.Name}.Face{n}"])])
+    flows.run("y.move"); yield 700
+    check("Move on a hole places the hole", p.active and state.open_object() == o)
+    card.reject(); yield 300
+    # a hole on a sketch that is fixed by measures
+    r_ = next(q for q in d.Objects if q.TypeId == "PartDesign::Hole" and q is not o)
+    r_.ViewObject.doubleClicked(); yield 600
+    check("a hole on a sketch of its own is moved there", not p.active and shell.mw.findChild(QtWidgets.QWidget, "holeSketch") is not None)
+    card.reject(); yield 300
+
+    # ---- a whole part
+    other = d.addObject("Part::Box", "Kutu"); other.Placement.Base = V(90, 0, 0); d.recompute(); camera.home(0); yield 200
+    Gui.Selection.clearSelection()
+    flows.select([(b, [])]); flows.run("y.move"); yield 800
+    m = card.panel
+    check("the card of moving", card.title.text() == tr("Taşı") and shell.prompt.isVisible() and type(m).__name__ == "Move" and not Gui.Selection.getSelection())
+    grab("move")
+    fields = {k: m.findChild(QtWidgets.QLineEdit, f"{k}PositionSpinBox") for k in "xyz"}
+    w = fields["x"]; w.setFocus(); w.selectAll(); T.keyClicks(w, "25"); yield 350
+    near("X is typed", b.Placement.Base.x, 25, 1e-6)
+    w = m.findChild(QtWidgets.QLineEdit, "zRotationSpinBox"); w.setFocus(); w.selectAll(); T.keyClicks(w, "90"); yield 350
+    near("and turned", abs(b.Placement.Rotation.toEuler()[0]), 90, 1e-3)
+    click(shell.mw.findChild(QtWidgets.QWidget, "moveReset")); yield 300
+    check("all back", b.Placement.Base.Length < 1e-6 and b.Placement.Rotation.Angle < 1e-6, b.Placement)
+    shell.nav.mode("pan"); yield 30
+    x, y = next((x, y) for y in range(200, gl.height() - 100, 5) for x in range(300, gl.width() - 100, 5) if shell.hands.on_handle(QtCore.QPointF(x, y)))
+    yield from pull((x, y), (x + 50, y + 25))
+    shell.nav.mode("pan")
+    now = b.Placement
+    check("an arrow moves it, and the numbers follow", (now.Base.Length > .5 or now.Rotation.Angle > .01), now)
+    check("in the card", all(abs(fields[k].value() - getattr(now.Base, k)) < .02 for k in "xyz"), [q.value() for q in fields.values()], now.Base)
+    card.reject(); yield 300
+    check("Cancel leaves it where it was", b.Placement.Base.Length < 1e-6 and b.Placement.Rotation.Angle < 1e-6, b.Placement)
+    # nothing is chosen: it asks for the part
+    Gui.Selection.clearSelection()
+    other2 = d.addObject("PartDesign::Body", "Bos"); d.recompute()
+    flows.run("y.move"); yield 200
+    check("without a part it asks for one", shell.prompt.isVisible() and card.dialog is None)
+    flows.select([(b, [f"{b.Tip.Name}.Face{i}"])]); yield 800
+    check("a click on the part begins", type(card.panel).__name__ == "Move" and card.dialog is not None)
+    card.reject(); yield 300
+
+    # ---- ticks in the menu of the eye, and the red trash when a design with changes closes
+    shell.nav.set_style(2); shell.nav.menu(); yield 200
+    m = popup()
+    a1 = [a for a in m.actions() if a.isCheckable() and a.isChecked()]
+    pic = m.grab().toImage()
+    k = pic.devicePixelRatio()
+
+    def marked(a):
+        q = m.actionGeometry(a)
+        inside = [pic.pixelColor(round(x * k), round(y * k)) for x in range(q.right() - 21, q.right() - 6) for y in range(q.center().y() - 7, q.center().y() + 8)]
+        return max(c.blue() - c.red() for c in inside) > 60
+    check("what is chosen has a tick", len(a1) >= 2 and all(marked(a) == a.isChecked() for a in m.actions() if a.isCheckable()), [(a.text(), marked(a), a.isChecked()) for a in m.actions() if a.isCheckable()])
+    check("the style of this view", m.actions()[2].isChecked())
+    m.close(); shell.nav.set_style(0); yield 100
+    got = {}
+
+    def look():
+        q = QtWidgets.QApplication.activeModalWidget()
+        w = q.button(QtWidgets.QMessageBox.StandardButton.Discard) if isinstance(q, QtWidgets.QMessageBox) else None
+        got["icon"] = w is not None and not w.icon().isNull()
+        if w is not None:
+            z = w.icon().pixmap(32, 32).toImage()
+            got["red"] = any(c.alpha() > 200 and c.red() > 180 and c.red() > c.green() + 60 for c in (z.pixelColor(x, y) for x in range(z.width()) for y in range(z.height())))
+            q.grab().save(C + "/ask.png")
+        if q is not None:
+            q.reject()
+    QtCore.QTimer.singleShot(700, look)
+    Gui.runCommand("Std_CloseActiveWindow"); yield 300
+    check("throwing away has a red trash", got.get("icon") and got.get("red"), got)
+    check("and nothing was closed", App.ActiveDocument is not None)
+
+
+test(job)

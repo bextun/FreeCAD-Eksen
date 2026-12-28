@@ -689,7 +689,7 @@ def hole_at(o, sub, at):
         b = take_in(o)
         o = b.Tip
     state.activate(b)
-    at = at or face.CenterOfMass
+    at = b.getGlobalPlacement().inverse().multVec(at) if at else face.CenterOfMass       # a click is told in the coordinates of the whole design
     d.openTransaction(tr("Delik"))
     s = b.newObject("Sketcher::SketchObject", "Sketch")
     s.Label = objects.next_label(d, tr("Delik yeri"))
@@ -801,6 +801,16 @@ def undo():
         native(commands.get("Std_Undo"))
         return
     d.undo()
+    if names[1:2] == [tr("Delik")]:     # a hole and the point it sits on were made by one click
+        d.undo()
+
+
+def redo():
+    d = state.doc()
+    both = d is not None and d.RedoNames[:1] == [tr("Delik")]
+    native(commands.get("Std_Redo"))
+    if both and d.RedoNames:
+        native(commands.get("Std_Redo"))
 
 
 def rings():
@@ -841,11 +851,17 @@ def combine():
 
 
 def move():
-    p = state.Picked()
-    o = next(iter(p.objects + [x for x, _ in p.faces + p.edges]), None) if p else None
+    p = state.Picked() if state.doc() is not None else None
+    if p is None:
+        return
+    made = {f.Name: f for f in p.objects + [maker(o, x) for o, x in p.faces + p.edges] if f is not None}
+    if len(made) == 1 and state.is_a(f := next(iter(made.values())), "PartDesign::Hole"):        # a hole goes over its face, not the part away under it
+        edit(f)
+        return
+    o = next(iter(p.objects + [x for x, _ in p.faces + p.edges]), None)
     o = state.body_of(o) or o if o is not None else (state.bodies() or [None])[-1] if len(state.bodies()) == 1 else None
     if o is None:
-        say(tr("Taşınacak gövdeyi seç, sonra yeniden dene."), "ipucu")
+        shell().faces.start(move, tr("Taşımak istediğin parçaya tıkla"), any_=True)
         return
     Gui.Selection.clearSelection()
     Gui.Selection.addSelection(o)
@@ -948,9 +964,9 @@ OWN = {
     "PartDesign_Fillet": dress("PartDesign_Fillet"), "PartDesign_Chamfer": dress("PartDesign_Chamfer"), "PartDesign_Thickness": dress("PartDesign_Thickness"),
     "PartDesign_Draft": dress("PartDesign_Draft"), "y.combine": combine, "y.move": move, "y.visible": visible, "y.line": line, "y.finish": finish,
     "y.views": views, "y.shapes": shapes, "y.projection": projection, "y.origin": lambda: viewport.toggle_origin(), "y.sketches": lambda: viewport.toggle_sketches(),
-    "y.orbit": lambda: shell().nav.mode("orbit"), "y.pan": lambda: shell().nav.mode("pan"), "y.edit": open_chosen, "y.repeat": repeat_last,
+    "y.orbit": lambda: shell().nav.mode("orbit"), "y.pan": lambda: shell().nav.mode("pan"), "y.look": lambda: shell().nav.menu(), "y.grid": lambda: shell().nav.grid.click(), "y.edit": open_chosen, "y.repeat": repeat_last,
     "y.home": lambda: camera.home(), "Std_ViewFitAll": lambda: camera.fit(), "Std_ViewFitSelection": fit_selection, "y.theme": switch_theme, "Std_New": new_design,
-    **{n: repeat(n) for n in ("PartDesign_Mirrored", "PartDesign_LinearPattern", "PartDesign_PolarPattern", "PartDesign_PathPattern", "PartDesign_PointPattern", "PartDesign_MultiTransform")}, "PartDesign_CircularPattern": rings, "Std_Undo": undo,
+    **{n: repeat(n) for n in ("PartDesign_Mirrored", "PartDesign_LinearPattern", "PartDesign_PolarPattern", "PartDesign_PathPattern", "PartDesign_PointPattern", "PartDesign_MultiTransform")}, "PartDesign_CircularPattern": rings, "Std_Undo": undo, "Std_Redo": redo,
     **{f"y.{n}": window(n) for n in ("settings", "params", "section", "keys", "classictree")},
     "Std_DlgPreferences": lambda: preferences.show(),
     "y.welcome": welcome.show, "y.update": updates.show, "y.fullscreen": lambda: shell().classic.large(),

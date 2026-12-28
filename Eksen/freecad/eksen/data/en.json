@@ -924,6 +924,10 @@
 "Full screen",
 "Spreads the window over the whole screen; the same key brings it back."
 ],
+"y.grid": [
+"Ground grid",
+"Shows or hides the lines below the model."
+],
 "y.groove": [
 "Revolve cut",
 "Revolve a sketch around an axis to remove material."
@@ -959,6 +963,10 @@
 "y.loftcut": [
 "Loft cut",
 "Remove the volume between sketches."
+],
+"y.look": [
+"Display style",
+"Edges, wireframe, perspective: choose how the model is shown."
 ],
 "y.move": [
 "Move",
@@ -1146,6 +1154,7 @@
 "Bir düzlem seç ve çizmeye başla.": "Select a plane and start sketching.",
 "Bir gövde seçince altta ağırlığı da yazar.": "Select a body and its weight is told below.",
 "Bir kılavuz çizgisine tıkla, sonra yeniden bas.": "Click a leader line, then press again.",
+"Bir satıra tıkla, o tuşun işini değiştir. Gerisi olduğu gibi kalır.": "Click a line to change what that button does. Everything else stays as it is.",
 "Bir tek düz yüz seç.": "Select just one flat face.",
 "Bir ya da birkaç daireye tıkla, sonra yeniden bas.": "Click one or more circles, then press again.",
 "Bir yaya tıkla, sonra yeniden bas.": "Click an arc, then press again.",
@@ -1233,6 +1242,7 @@
 "Delik açılamadı. Eskizde daire ya da nokta var mı, parçanın üstüne geliyor mu, bak.": "Could not make the hole. Check that the sketch contains a circle or point and that it lies on the part.",
 "Delik eskizi": "Hole sketch",
 "Delik yeri": "Hole position",
+"Deliği sürükle ya da yeni yerine tıkla": "Drag the hole, or click its new place",
 "Deliğin yerine tıkla: düz bir yüzün üstünde": "Click where you want the hole: on a flat face",
 "Denemek için bir küp": "A cube to try it with",
 "Denetle": "Check",
@@ -1402,8 +1412,10 @@
 "Hepsini gizle": "Hide all",
 "Hepsini göster": "Show all",
 "Hepsini ilk hâline getir": "Reset all",
+"Hepsini sıfırla": "Reset all",
 "Her kayıtta bir önceki dosya .FCBak olarak yanında kalır.": "Each save keeps the previous file beside it as .FCBak.",
 "Her şey": "Everything",
+"Hiçbir şey": "Nothing",
 "Hızlı": "Fast",
 "ISO lastik supabı": "ISO tire valve",
 "ISO/BSP boru": "ISO/BSP pipe",
@@ -1433,9 +1445,11 @@
 "Kenar sayısı": "Number of sides",
 "Kenar seç": "Select edge",
 "Kenar yumuşatma": "Edge smoothing",
+"Kenara uzaklık": "To the edge",
 "Kenarlar": "Edges",
 "Kenarlar, tel kafes, perspektif, göster ve gizle.": "Edges, wireframe, perspective, show, and hide.",
 "Kenarı yakalama mesafesi": "Reach for edges",
+"Kendi ayarım": "My own setup",
 "Kendi ölçüm": "My own size",
 "Kendi ölçüm …": "My own size …",
 "Kendiliğinden": "Automatic",
@@ -1524,6 +1538,7 @@
 "Offset": "Offset",
 "Ofset verilecek gövdeye ya da yüzeye tıkla, sonra yeniden bas.": "Click the body or surface to offset, then press again.",
 "Oku çek ya da sayıyı yaz": "Pull the arrow or type a number",
+"Oku çek: taşır. Yayı çek: döndürür.": "Pull an arrow to move, an arc to turn.",
 "Olduğu gibi": "As is",
 "Olmadı: {}": "That did not work: {}",
 "Oluştur": "Create",
@@ -1535,6 +1550,8 @@
 "Orta tuş kaydırır, Shift ile döndürür.": "Middle-click to pan, or Shift+middle-click to rotate.",
 "Orta tuş kaydırır; orta ve sol tuş birlikte döndürür.": "Pan with the middle button, or rotate with the middle and left buttons together.",
 "Ortadan": "Midway",
+"Ortadan yana": "Across from center",
+"Ortadan yukarı": "Up from center",
 "Ortak": "Common",
 "Ortası bulunamadı. İki düz yüze tıkla.": "No middle found. Click two flat faces.",
 "Oturt": "Place",
@@ -1654,7 +1671,8 @@
 "Tam ekran. F11 ile geri dönersin.": "Full screen. F11 brings you back.",
 "Tamam": "Done",
 "Taslak": "Draft",
-"Taşınacak gövdeyi seç, sonra yeniden dene.": "Select a body to move, then try again.",
+"Taşı": "Move",
+"Taşımak istediğin parçaya tıkla": "Click the part you want to move",
 "Tek": "One",
 "Tekerlek": "Wheel",
 "Tekerlek yönünü çevir": "Reverse wheel direction",
@@ -1735,6 +1753,7 @@
 "Yenilikler": "What's new",
 "Yer": "Position",
 "Yer ızgarası": "Ground grid",
+"Yeri": "Position",
 "Yerinde kalacak parçaya tıkla, sonra yeniden bas.": "Click the part that stays in place, then press again.",
 "Yinele": "Redo",
 "Yok, çapı ben yazarım": "Custom",
@@ -1758,6 +1777,7 @@
 "Yüzey": "Surface",
 "Yüzler": "Faces",
 "Yüzü yere yatır": "Lay on face",
+"Yüzün ortasına al": "Center on the face",
 "Z ekseni": "Z axis",
 "Z yarıçapı": "Z radius",
 "adet": "count",
@@ -1862,6 +1882,7 @@
 "Öne eğim": "Tilt forward",
 "Örnek parçayı aç": "Open the sample part",
 "Örnek: {}": "Example: {}",
+"Öteki kenara": "To the other edge",
 "Özel yön": "Custom orientation",
 "ÜST": "TOP",
 "Üretim": "Manufacturing",

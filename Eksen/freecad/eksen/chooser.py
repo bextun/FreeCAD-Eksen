@@ -91,6 +91,22 @@ PLANES = (("XY_Plane", "ÜST", V(0, 0, 1), V(1, 0, 0), V(0, 1, 0), "add"), ("XZ_
           ("YZ_Plane", "SAĞ", V(1, 0, 0), V(0, 1, 0), V(0, 0, 1), "cut"))
 
 
+def ray(v, pos):
+    """Where the eye looks through this pixel of the view: a point and a direction."""
+    k = dpr(v)
+    w, h = v.getSize()
+    x, y = pos.x() * k, h - pos.y() * k
+    cam = v.getCameraNode()
+    r, hh = camera.rotation(cam), camera.height(cam)
+    look = r.multVec(V(0, 0, -1))
+    t = camera.target(cam)
+    p = t + r.multVec(V((x - w / 2) / h * hh, (y - h / 2) / h * hh, 0))
+    if cam.isOfType(coin.SoPerspectiveCamera.getClassTypeId()):
+        eye = V(*cam.position.getValue().getValue())
+        return eye, (p - eye).normalize()
+    return p - look * 1e5, look
+
+
 class PlaneChooser(QtCore.QObject):
     """Three coloured sheets at the origin and every flat face of the model wait for a click."""
 
@@ -188,23 +204,8 @@ class PlaneChooser(QtCore.QObject):
         sheet["tex"].image.setValue(coin.SbVec2s(n, n), 4, bytes(im.constBits()))
 
     # ---- mouse; called by hands.py, positions in the pixels of the view
-    def _ray(self, pos):
-        v = self.view
-        k = dpr(v)
-        w, h = v.getSize()
-        x, y = pos.x() * k, h - pos.y() * k
-        cam = v.getCameraNode()
-        r, hh = camera.rotation(cam), camera.height(cam)
-        look = r.multVec(V(0, 0, -1))
-        t = camera.target(cam)
-        p = t + r.multVec(V((x - w / 2) / h * hh, (y - h / 2) / h * hh, 0))
-        if cam.isOfType(coin.SoPerspectiveCamera.getClassTypeId()):
-            eye = V(*cam.position.getValue().getValue())
-            return eye, (p - eye).normalize()
-        return p - look * 1e5, look
-
     def _sheet_at(self, pos):
-        o, d = self._ray(pos)
+        o, d = ray(self.view, pos)
         best = None
         for s in self.sheets:
             k = d.dot(s["normal"])
@@ -226,7 +227,7 @@ class PlaneChooser(QtCore.QObject):
     def _nearest(self, pos):
         s, f = self._sheet_at(pos), self._face_at(pos)
         if s and f:
-            o, d = self._ray(pos)
+            o, d = ray(self.view, pos)
             if (V(f["x"], f["y"], f["z"]) - o).dot(d) < s[0] - 1e-3:
                 return None, f
             return s, None
@@ -266,19 +267,19 @@ class PlaneChooser(QtCore.QObject):
 
 
 class FaceChooser(QtCore.QObject):
-    """Waits for a click on a flat face and keeps the point."""
+    """Waits for a click on a flat face and keeps the point; or, if `any_`, for a click on any part."""
 
     def __init__(self, stage):
         super().__init__(stage)
-        self.done, self.busy = None, False
+        self.done, self.any_ = None, False
         bus.selection.connect(self._picked)
 
     @property
     def active(self):
         return self.done is not None
 
-    def start(self, done, text):
-        self.done = done
+    def start(self, done, text, any_=False):
+        self.done, self.any_ = done, any_
         Gui.Selection.clearSelection()
         from .shell import shell
         shell.prompt.say(self, text)
@@ -294,6 +295,13 @@ class FaceChooser(QtCore.QObject):
         if self.done is None:
             return
         p = state.Picked()
+        if self.any_:
+            o = next(iter(p.objects + [x for x, _ in p.faces + p.edges + p.points]), None)
+            if o is not None:
+                done = self.done
+                self.stop()
+                done()
+            return
         if len(p.flat_faces) == 1:
             o, n = p.flat_faces[0]
             at = next((q for i in p.items if i.Object is o for q in i.PickedPoints), None)
