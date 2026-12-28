@@ -8,6 +8,7 @@ def job():
     import Import
     import sample_part
     d, b, r = sample_part.build(); yield 200
+    shell.mdi.subWindowActivated.connect(lambda s: log("in front:", s.windowTitle() if s else None, "| design:", App.ActiveDocument and App.ActiveDocument.Label, "| focus:", type(QtWidgets.QApplication.focusWidget()).__name__))
     vol, f = b.Shape.Volume, C + "/Flans.step"
     Import.export([b], f)
     asked = []
@@ -30,13 +31,13 @@ def job():
     Gui.Selection.addSelection(d.Name, o.Name, f"Edge{edge}"); flows.run("PartDesign_Fillet"); yield 700
     check("fillet opens", shell.card.dialog is not None and shell.card.title.text() == "Yuvarla", shell.card.title.text())
     shell.card.reject(); yield 400
-    check("Cancel takes the body away again", len(d.Objects) == n and o.Visibility and not state.bodies(), [x.Label for x in d.Objects], n, o.Visibility, state.bodies(), f"Edge{edge}", d.UndoNames)
+    check("Cancel takes the body away again", len(d.Objects) == n and o.Visibility and not state.bodies(), [x.Label for x in d.Objects], n, o.Visibility, state.bodies(), App.ActiveDocument.Label, f"Edge{edge}", d.UndoNames)
     Gui.Selection.clearSelection(); Gui.Selection.addSelection(d.Name, o.Name, f"Edge{edge}"); flows.run("PartDesign_Fillet"); yield 700
     base = state.open_object().Base if state.open_object() is not None else None
     shell.card.accept(); yield 400
     b = state.bodies()[0]
     check("card is closed", shell.card.dialog is None)
-    check("fillet is made", b.Tip.TypeId == "PartDesign::Fillet" and b.Tip.isValid() and b.Shape.isValid() and abs(b.Shape.Volume - vol) > 1, b.Tip.TypeId, b.Tip.State, b.Shape.Volume, vol, base, [(round(e.Length, 3), str(e.Curve)) for e in (o.Shape.Edges[edge - 1],)])
+    check("fillet is made", b.Tip.TypeId == "PartDesign::Fillet" and b.Tip.isValid() and b.Shape.isValid() and abs(b.Shape.Volume - vol) > 1, b.Tip.TypeId, b.Tip.State, App.ActiveDocument.Label, b.Shape.Volume, vol, base, [(round(e.Length, 3), str(e.Curve)) for e in (o.Shape.Edges[edge - 1],)])
     check("body has the name of the solid", b.Label == "Ayak", b.Label)
     check("solid is shown once in the tree", sum("Ayak" in x.text for x in shell.tree.rows.rows) == 1, [x.text for x in shell.tree.rows.rows])
     grab("yuvarla")

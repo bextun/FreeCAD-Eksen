@@ -18,18 +18,19 @@ def job():
     def ours(when, but=()):
         """Nothing beside our interface, and the task panel at its place."""
         dock = shell.card.host.dock
+        yield from until(lambda: shell.box.width() == mw.width() and (but or shell.box.height() == mw.height()))
         parts = [w.objectName() for c in (QtWidgets.QDockWidget, QtWidgets.QToolBar) for w in mw.findChildren(c, options=direct) if w.isVisible() and w.objectName() not in but]
         check(f"{when}: the window is ours", shell.box.width() == mw.width() and (but or shell.box.height() == mw.height()) and not parts, shell.box.size(), mw.size(), parts)
         check(f"{when}: the task panel is in the card", dock.parentWidget() is shell.card.native and not dock.isHidden(), dock.parentWidget())
 
     name = "second start" if SECOND else "first start"
-    ours(name)
+    yield from ours(name)
     sample.build(tr=tr); yield 300
     camera.home(0); yield 100
     flows.run("PartDesign_Fillet"); yield 300
-    ours(f"{name}, a step is open")
+    yield from ours(f"{name}, a step is open")
     shell.card.toggle_more() if shell.card.isVisible() else shell.card.toggle_card() or shell.card.toggle_more(); yield 200
-    ours(f"{name}, all options")
+    yield from ours(f"{name}, all options")
     page = shell.card.host.view.currentWidget()
     check(f"{name}: FreeCAD's fields can be seen in the card", page.isVisible() and page.window() is mw and shell.card.native.height() > 80 and shell.card.isAncestorOf(page), shell.card.native.size())
     shell.card.reject(); yield 200
@@ -48,28 +49,29 @@ def job():
         if d.objectName() == "Tasks":
             mw.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, d); d.show()
     yield 100
-    ours("moved to the edge")
+    yield from ours("moved to the edge")
     mw.restoreState(old); yield 100
-    ours("a saved window")
+    yield from ours("a saved window")
     asked = watch_modal("ok")
     Gui.runCommand("Std_DlgPreferences"); yield 700
-    ours("OK in FreeCAD's settings")
+    yield from ours("OK in FreeCAD's settings")
     for id in ("DraftWorkbench", "PartWorkbench", "PartDesignWorkbench"):
         Gui.activateWorkbench(id); yield 150
-        yield from until(lambda: shell.box.height() == mw.height())
-        ours(id)
+        yield from ours(id)
     Gui.runCommand("Std_DockOverlayAll"); yield 200
     Gui.runCommand("Std_DockOverlayAll"); yield 200
-    ours("FreeCAD's overlay")
+    yield from ours("FreeCAD's overlay")
     # the view stays in our window: F11 makes the whole window large, "V, U" does nothing
     v = shell.hands.viewer
     size = mw.size()
     for layout in ("fusion", "solidworks", "freecad"):
         layouts.choose(layout); yield 50
-        key(v, Qt.Key.Key_F11); yield 400
-        check(f"{layout}: F11 makes the whole window large", mw.isFullScreen() and len(shell.mdi.subWindowList()) == 1 and shell.stage.isVisible())
-        ours(f"{layout}: large")
         key(shell.hands.viewer, Qt.Key.Key_F11); yield 400
+        yield from until(lambda: mw.isFullScreen())
+        check(f"{layout}: F11 makes the whole window large", mw.isFullScreen() and len(shell.mdi.subWindowList()) == 1 and shell.stage.isVisible())
+        yield from ours(f"{layout}: large")
+        key(shell.hands.viewer, Qt.Key.Key_F11); yield 400
+        yield from until(lambda: not mw.isFullScreen() and mw.size() == size)
         check(f"{layout}: F11 again: as before", not mw.isFullScreen() and mw.size() == size, mw.size(), size)
         key(shell.hands.viewer, Qt.Key.Key_V); key(shell.hands.viewer, Qt.Key.Key_U); yield 200
         check(f"{layout}: the view stays", len(shell.mdi.subWindowList()) == 1)
@@ -85,9 +87,9 @@ def job():
     check("Ctrl+0 shows the report", report.isVisible())
     Gui.activateWorkbench("PartWorkbench"); yield 200
     check("it stays with another workbench", report.isVisible())
-    ours("with the report", ("Report view", "Python console"))
+    yield from ours("with the report", ("Report view", "Python console"))
     key(shell.hands.viewer, Qt.Key.Key_0, CTRL); yield 300
-    ours("without it")
+    yield from ours("without it")
     tree = mw.findChild(QtWidgets.QDockWidget, "Model")
     def choose_in_menu(part):
         """View > Panels in FreeCAD's menus, as they open under our own."""
@@ -105,10 +107,10 @@ def job():
     yield from choose_in_menu(tree)
     check("FreeCAD's tree comes when it is asked for", tree.isVisible())
     yield from choose_in_menu(tree)
-    ours("and goes")
+    yield from ours("and goes")
     task = mw.findChild(QtWidgets.QDockWidget, "Tasks")
     task.toggleViewAction().trigger(); yield 200
-    ours("its task panel switched off in a menu")
+    yield from ours("its task panel switched off in a menu")
 
 
 test(job)

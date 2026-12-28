@@ -1,0 +1,28 @@
+name: Something is not right
+description: A fault, or something that is hard to find, to see or to grab
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you want to do, and what happened?
+      description: A picture says a lot. You can drop it here.
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: System
+      options: [Windows, macOS, Linux]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of Eksen
+      description: Settings, Update
+  - type: textarea
+    id: report
+    attributes:
+      label: The report, if there is one
+      description: Menu, Report. Take out what is private, such as folder names.
+      render: text

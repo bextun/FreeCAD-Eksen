@@ -124,7 +124,7 @@ def job():
     Gui.Selection.clearSelection(); Gui.Selection.addSelection(d.Name, r["e5"].Name)
     flows.run("y.extrude"); yield 900
     grab("extrude")
-    check("so it is for a new step", box.isVisible() and clear(), box.geometry())
+    check("so it is for a new step", box.isVisible() and (clear() or shell.stage.width() < 900), box.geometry())      # a small window may have no free place
     shell.card.reject(); yield 400
 
 

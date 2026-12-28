@@ -1,0 +1,29 @@
+# Taking part
+
+**An idea or a fault?** Open an [issue](https://github.com/bextun/FreeCAD-Eksen/issues). Say what you wanted to do, what happened instead, and add a picture if you can. The report of the program (menu, *Report*) helps as well.
+
+**A better word in your language?** The texts are in `Eksen/freecad/eksen/data/`: `en.json`, and one file for every other language in `languages/`. The key is the Turkish original.
+
+## Running it from the source
+
+You need FreeCAD 26.3. This makes a profile of its own and leaves yours alone:
+
+```bash
+EKSEN_FREECAD=/path/to/freecad install/linux.sh      # or install/mac.sh, install/windows.ps1
+```
+
+`Eksen/` is an ordinary FreeCAD add-on. It changes nothing in FreeCAD itself; everything is done through its Python interface.
+
+## Before you send a change
+
+```bash
+python3 tests/check_texts.py && python3 tests/check_names.py && python3 tests/check_languages.py && python3 tests/check_install.py
+tests/run.sh              # everything, in a hidden FreeCAD (Linux with kwin_wayland); tests/run.sh view for one
+tests/run.sh --light
+```
+
+Every pull request is tested on Ubuntu as well. A new button needs its text in `en.json` and, where it does something, a test.
+
+The web page is built with `python3 site/build.py out`; the pictures come from `tools/pictures.sh`.
+
+By sending a change you agree that it is published under the [licence](LICENSE) of this project.

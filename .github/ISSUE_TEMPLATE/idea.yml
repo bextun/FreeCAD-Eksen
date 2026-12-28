@@ -1,0 +1,10 @@
+name: An idea
+description: What would make it easier?
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to do more easily?
+      description: How do you do it now, and how do other programs do it?
+    validations:
+      required: true

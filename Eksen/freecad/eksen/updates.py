@@ -204,7 +204,8 @@ class Updates(QtCore.QObject):
                 text = f.read()
         except OSError:
             pass
-        shutil.rmtree(place(), ignore_errors=True)
+        if self.state not in ("fetching", "ready"):      # someone was quicker than this first look: that one is needed
+            shutil.rmtree(place(), ignore_errors=True)
         lines = [x.strip() for x in text.splitlines() if x.strip()]
         if lines and lines[-1] != "exit 0":
             App.Console.PrintWarning("The update of FreeCAD Eksen did not work out:\n" + text + "\n")

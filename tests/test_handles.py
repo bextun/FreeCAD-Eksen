@@ -22,7 +22,9 @@ def job():
         check(f"{o.Label}: arrows are there", bool(hands))
         for turn in ((0, 0), (70, 0), (0, 40), (110, -30)):
             camera.turn(*turn); yield 180
-            covered = [h for h in box._handles(v) if box.geometry().intersects(box._around(h))]
+            find = lambda: [h for h in box._handles(v) if box.geometry().intersects(box._around(h))]      # noqa: E731
+            yield from until(lambda: not find(), 1500)
+            covered = find()
             check(f"{o.Label}: the box covers none, view {turn}", not covered, covered, box.geometry())
             check(f"{o.Label}: the box is in the view, {turn}", shell.stage.rect().contains(box.geometry()), box.geometry())
         path = handles.paths(v.getSceneGraph(), handles.LINEAR, first=True)[0]

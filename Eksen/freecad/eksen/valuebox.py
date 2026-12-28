@@ -223,29 +223,37 @@ class ValueBox(Card):
         w, h, x, y = self.width(), self.height(), at.x(), at.y()
         nav = shell.nav.geometry()
         taken = taken + [q for q in (self.card.zone(), shell.cube.geometry() if shell.cube.isVisible() else QRect(), nav) if not q.isNull()]
-        room, best = r.adjusted(10, 10, -10, -10), None
-        for n in range(16):
-            a = math.tau * n / 16
-            dx, dy = math.cos(a), -math.sin(a)
-            for far in range(0, 421, 14):
-                # the edge of the box that looks at the arrow starts this far from it
-                q = QRect(round(x + dx * (far + 22 + w / 2) - w / 2), round(y + dy * (far + 22 + h / 2) - h / 2), w, h)
-                if not room.contains(q):
-                    if far > 60:
-                        break
-                    continue
-                if any(q.intersects(t) for t in taken) or part is not None and part.meets(q.x() - 8, q.y() - 8, q.x() + w + 8, q.y() + h + 8):
-                    continue
-                cost = far + (0 if n == self.side else 45) + (14 if n in (0, 8) else 0)
-                if best is None or cost < best[0]:
-                    best = cost, n, q
-                break
-        if best is not None:
-            self.side = best[1]
-            return best[2]
-        # no free place: at the bottom, where the hand and the eye do not work
-        left, right = 10, (self.card.zone().left() if not self.card.zone().isNull() and self.card.zone().bottom() > nav.top() - h - 12 else r.width()) - 10
-        return QRect(max(left, min(right - w, nav.center().x() - w // 2)), nav.top() - h - 10, w, h)
+        room = r.adjusted(10, 10, -10, -10)
+
+        def nearest(part):
+            best = None
+            for n in range(16):
+                a = math.tau * n / 16
+                dx, dy = math.cos(a), -math.sin(a)
+                for far in range(0, 421, 14):
+                    # the edge of the box that looks at the arrow starts this far from it
+                    q = QRect(round(x + dx * (far + 22 + w / 2) - w / 2), round(y + dy * (far + 22 + h / 2) - h / 2), w, h)
+                    if not room.contains(q):
+                        if far > 60:
+                            break
+                        continue
+                    if any(q.intersects(t) for t in taken) or part is not None and part.meets(q.x() - 8, q.y() - 8, q.x() + w + 8, q.y() + h + 8):
+                        continue
+                    cost = far + (0 if n == self.side else 45) + (14 if n in (0, 8) else 0)
+                    if best is None or cost < best[0]:
+                        best = cost, n, q
+                    break
+            return best
+        best = nearest(part)
+        if best is None:
+            # no free place: at the bottom, where the hand and the eye do not work, unless an arrow is just there
+            left, right = 10, (self.card.zone().left() if not self.card.zone().isNull() and self.card.zone().bottom() > nav.top() - h - 12 else r.width()) - 10
+            low = QRect(max(left, min(right - w, nav.center().x() - w // 2)), nav.top() - h - 10, w, h)
+            if not any(low.intersects(t) for t in taken):
+                return low
+            best = nearest(None) or (0, self.side, low)
+        self.side = best[1]
+        return best[2]
 
 
 def hull(points):
