@@ -896,6 +896,10 @@
 "Extrude cut",
 "Remove material in the shape of the sketch."
 ],
+"y.edit": [
+"Edit",
+"Opens the chosen step or sketch; finishes it when it is open."
+],
 "y.extrude": [
 "Extrude",
 "Add material, cut it away, or create a new body from a sketch."
@@ -940,9 +944,29 @@
 "Move",
 "Move or rotate the body with the arrows and rings."
 ],
+"y.orbit": [
+"Orbit mode",
+"Turn the view with the left button; press again to end it."
+],
+"y.origin": [
+"Origin planes",
+"Shows or hides the origin planes."
+],
+"y.pan": [
+"Pan mode",
+"Pan the view with the left button; press again to end it."
+],
 "y.params": [
 "Variables",
 "Manage dimensions by name so the model updates when values change."
+],
+"y.projection": [
+"Parallel or perspective",
+"Changes the kind of projection."
+],
+"y.repeat": [
+"Repeat last command",
+"Starts the command you used last once more."
 ],
 "y.revolve": [
 "Revolve",
@@ -956,9 +980,17 @@
 "Settings",
 "Theme, mouse, grid, and shortcuts."
 ],
+"y.shapes": [
+"Ready-made shapes",
+"Box, cylinder, sphere, cone: choose a shape and give its size."
+],
 "y.sketch": [
 "Sketch",
 "Start a sketch on a plane or flat face."
+],
+"y.sketches": [
+"Show or hide sketches",
+"Shows or hides all sketches at once."
 ],
 "y.sweep": [
 "Sweep",
@@ -971,6 +1003,10 @@
 "y.theme": [
 "Theme",
 "Change the theme."
+],
+"y.views": [
+"Views",
+"A short list of views: front, top, side and more."
 ],
 "y.visible": [
 "Visibility",
@@ -1013,6 +1049,7 @@
 "Ağaçta ara": "Search tree",
 "Bakış açısı değişmez; bütün model ekrana sığar.": "The angle stays; the whole model fits on screen.",
 "Balonu koymak istediğin yere tıkla.": "Click where the balloon goes.",
+"Basılı tut": "Hold",
 "Bağlamak için montajda en az iki parça gerekir.": "The assembly needs at least two parts to add a joint.",
 "Bağlantı": "Joint",
 "Bağlantılar": "Joints",
@@ -1051,6 +1088,9 @@
 "Boş bir çizim yüzeyi: parçada düz yüz olmayan bir yere eskiz çizmek için.": "An empty surface to draw on, for places where the part has no flat face.",
 "Boş eskiz. Bir çizim aracı seçip düzleme tıkla.": "Empty sketch. Choose a drawing tool and click a plane.",
 "Boşluk": "Gap",
+"Boşlukta sol tuş döndürür, sağ tuş kaydırır.": "The left button turns on empty space, the right button pans.",
+"Boşlukta sürükle": "Drag on empty space",
+"Boşluğu sol tuşla tutup sürükle, model döner.": "Drag empty space with the left button to turn the model.",
 "Bu adım bir yüzden yapıldı; bölge seçilemez.": "This feature was made from a face, so you cannot select a region.",
 "Bu adım hesaplanamadı. Çift tıkla, düzelt.": "This feature could not be computed. Double-click it to fix it.",
 "Bu adıma dön": "Roll back to here",
@@ -1075,6 +1115,7 @@
 "Bundan sonra ölçüler çizimi belirler.": "New dimensions now drive the sketch.",
 "Bunu anlayamadım: {}": "I could not understand this: {}",
 "Bunun için önce bir gövde gerekir.": "Create a body first.",
+"Burada farenle dene": "Try it here with your mouse",
 "Buradan sonrası beklemede": "Features after this are pending",
 "Bölgelere tıkla: seçilir ya da bırakılır": "Click regions: select or deselect them",
 "Bütün adımları gösterir.": "Shows all features.",
@@ -1095,6 +1136,7 @@
 "Delik açılamadı. Eskizde daire ya da nokta var mı, parçanın üstüne geliyor mu, bak.": "Could not make the hole. Check that the sketch contains a circle or point and that it lies on the part.",
 "Delik yeri": "Hole position",
 "Deliğin yerine tıkla: düz bir yüzün üstünde": "Click where you want the hole: on a flat face",
+"Denemek için bir küp": "A cube to try it with",
 "Denetlenecek gövdeye tıkla, sonra yeniden bas.": "Click the body to check, then press again.",
 "Derinlik": "Depth",
 "Devre dışı bırak": "Disable",
@@ -1152,6 +1194,8 @@
 "Fare": "Mouse",
 "Fare düzeni": "Mouse controls",
 "Fare ve dokunmatik yüzey": "Mouse and touchpad",
+"Fare ve tuşlar FreeCAD'deki gibi.": "Mouse and keys as in FreeCAD.",
+"Fareyi oynat": "Move the mouse",
 "FreeCAD menüleri": "FreeCAD menus",
 "FreeCAD menüsü": "FreeCAD menu",
 "FreeCAD tasarımı aç.": "Open a FreeCAD design.",
@@ -1229,6 +1273,7 @@
 "Kopyalanacak gövdeye tıkla, sonra yeniden bas.": "Click the body to copy, then press again.",
 "Koyu": "Dark",
 "Kutu": "Box",
+"Kutuyla seç": "Box select",
 "Köşe seç": "Select corner",
 "Köşeler": "Vertices",
 "Küre": "Sphere",
@@ -1236,6 +1281,7 @@
 "Kılavuz çekilecek": "Tapped",
 "Kırılacak görünüme tıkla, sonra yeniden bas.": "Click the view to break, then press again.",
 "Kısa görünüm": "Fewer options",
+"Kısa yol: {}.": "Quicker: {}.",
 "Kısayollar": "Shortcuts",
 "Kısıtla": "Constrain",
 "Malzeme": "Material",
@@ -1306,8 +1352,10 @@
 "Sağ düzlem": "Right plane",
 "Sağ düzlem (YZ)": "Right plane (YZ)",
 "Sağ tuş": "Right mouse button",
+"Sağ tuş döndürür, orta tuş kaydırır.": "The right button turns, the middle button pans.",
 "Sağ tık menüsü": "Right-click menu",
 "Sağdaki kartı açar ya da kapatır.": "Opens or closes the card on the right.",
+"Seç": "Select",
 "Seçilen gövdeye kadar": "Up to body",
 "Seçilen yüze kadar": "Up to face",
 "Seçilmedi": "Nothing selected",
@@ -1322,7 +1370,9 @@
 "Simetrik": "Even",
 "Simetrik uzat": "Symmetric extrude",
 "Sol": "Left",
+"Sol tuşla sürükleyerek döndür.": "Drag with the left button to turn the view.",
 "Sol tuşla sürükleyerek döndür. Kısa yol: Shift ile orta tuş.": "Drag with the left button to rotate. Shortcut: Shift and middle button.",
+"Sol tuşla sürükleyerek kaydır.": "Drag with the left button to pan the view.",
 "Sol tuşla sürükleyerek kaydır. Kısa yol: orta tuş.": "Drag with the left button to pan. Shortcut: middle button.",
 "Sola saran": "Left-handed",
 "SolidWorks gibi": "SolidWorks",
@@ -1333,6 +1383,7 @@
 "Sonuna kadar": "Through all",
 "Süpür": "Sweep",
 "Süpürerek kes": "Sweep cut",
+"Sürükle": "Drag",
 "Sığdır": "Fit",
 "Tablo": "Spreadsheet",
 "Takımlar": "Tools",
@@ -1354,6 +1405,8 @@
 "Toplam boy": "Total length",
 "Tur": "Turns",
 "Tüm seçenekler": "All options",
+"Tıkla": "Click",
+"Tıkla ya da basılı tut": "Click or hold",
 "Tıklayınca açılsın": "Opens with a click",
 "UTS ince": "UTS fine",
 "UTS kaba": "UTS coarse",
@@ -1375,6 +1428,7 @@
 "Yalnız bunu göster": "Show only this",
 "Yalnız gövde": "Body only",
 "Yana eğim": "Tilt sideways",
+"Yana yatır": "Roll",
 "Yandan": "Side view",
 "Yapılışını izle": "Play the build",
 "Yapım sırasında gez": "Move in the timeline",
@@ -1421,8 +1475,11 @@
 "kenar": "edge",
 "köşe": "corner",
 "nokta": "point",
+"orta tuş": "middle button",
 "sayı": "number",
+"sağ tuş": "right button",
 "seçim": "selected",
+"sol tuş": "left button",
 "sonuna kadar": "through all",
 "toplam": "total",
 "uzunluk": "length",
@@ -1430,13 +1487,16 @@
 "yarıçap": "radius",
 "yüz": "face",
 "{} (kaynak)": "{} (source)",
+"{} ile {}": "{} and {}",
 "{} için önce kapalı bir eskiz gerekir.": "{} needs a closed sketch first.",
+"{} ve {}": "{} and {}",
 "{}: önce düzlemi seç, renkli bir düzleme ya da düz bir yüze tıkla": "{}: Select a plane first by clicking a colored plane or a flat face",
 "Çalıştır": "Run",
 "Çap": "Diameter",
 "Çekme yönü": "Pull direction",
+"Çevir": "Scroll",
 "Çiz": "Draw",
-"Çiz, uzat, köşeleri yuvarla. Aradığını bulamazsan S tuşuna bas.": "Draw, extrude, and fillet corners. Press S if you cannot find a tool.",
+"Çiz, uzat, köşeleri yuvarla. Aradığını bulamazsan {} tuşuna bas.": "Draw, extrude, and fillet corners. Press {} if you cannot find a tool.",
 "Çizginin bağlanacağı görünüme tıkla, sonra yeniden bas.": "Click the view the line belongs to, then press again.",
 "Çizim sayfası": "Drawing page",
 "Çoğalt": "Pattern",
@@ -1461,6 +1521,7 @@
 "Ön": "Front",
 "Ön düzlem": "Front plane",
 "Ön düzlem (XZ)": "Front plane (XZ)",
+"Önce açılacak adımı ya da eskizi seç.": "Choose the step or sketch to open first.",
 "Önce bir ağ (mesh) modeline tıkla, sonra yeniden bas.": "Click a mesh first, then press again.",
 "Önce bir iş kurulur: parça, ham malzeme ve takım.": "First set up a job: choose a part, stock, and tool.",
 "Önce bir çizim sayfası gerekir.": "Create a drawing page first.",
@@ -1490,6 +1551,7 @@
 "İkinci yön": "Second direction",
 "İkinci ölçü": "Second dimension",
 "İlk adımdan sonraki hâli gösterir.": "Shows the result after the first feature.",
+"İlk kez 3B": "New to 3D",
 "İlk yüze kadar": "Up to first face",
 "İncele": "Inspect",
 "İçe al": "Import",

@@ -1,9 +1,9 @@
-# command | icon | key | name | what it does | other words it is found by (Fusion and FreeCAD names)
+# command | icon | key (single letters are in layouts.py) | name | what it does | other words it is found by (Fusion and FreeCAD names)
 # "y." = our own command (flows.py); "Name:3" = the fourth entry of a FreeCAD group command
 
 ## solid: create
-y.sketch | eskiz | K | Eskiz | Bir düzlemde ya da düz bir yüzde çizmeye başlar. | sketch yeni eskiz çizim
-y.extrude | uzat | E | Uzat | Eskize kalınlık verir: malzeme ekler, keser ya da yeni gövde yapar. | extrude pad pocket press pull kalınlaştır çıkıntı cep
+y.sketch | eskiz | | Eskiz | Bir düzlemde ya da düz bir yüzde çizmeye başlar. | sketch yeni eskiz çizim
+y.extrude | uzat | | Uzat | Eskize kalınlık verir: malzeme ekler, keser ya da yeni gövde yapar. | extrude pad pocket press pull kalınlaştır çıkıntı cep
 y.cut | kes | | Keserek uzat | Eskizin biçiminde malzeme çıkarır. | extrude cut pocket cep oy
 y.revolve | dondur | | Döndür | Eskizi bir eksen çevresinde döndürerek katı yapar. | revolve revolution torna
 y.groove | kanal | | Döndürerek kes | Eskizi eksen çevresinde döndürüp malzeme çıkarır. | groove revolve cut kanal
@@ -13,7 +13,7 @@ y.loft | gecis | | Geçiş | İki ya da daha çok eskizi yumuşakça birleştiri
 y.loftcut | kes_gecis | | Geçişle kes | Eskizler arasındaki hacmi çıkarır. | loft cut subtractive
 y.helix | sarmal | | Sarmal | Eskizi yay gibi sararak uzatır. | helix coil spring yay diş vida
 y.helixcut | kes_sarmal | | Sarmal kes | Diş gibi sarmal bir oluk açar. | helix cut thread diş açma
-PartDesign_Hole | delik | H | Delik | Eskizdeki noktalara vida ölçülü, havşalı ya da dişli delik açar. | hole vida havşa diş matkap
+PartDesign_Hole | delik | | Delik | Eskizdeki noktalara vida ölçülü, havşalı ya da dişli delik açar. | hole vida havşa diş matkap
 PartDesign_CompPrimitiveAdditive:0 | govde | | Kutu | Ölçüsünü yazarak kutu ekler. | box küp prizma
 PartDesign_CompPrimitiveAdditive:1 | silindir | | Silindir | Yarıçap ve yükseklikle silindir ekler. | cylinder
 PartDesign_CompPrimitiveAdditive:2 | kure | | Küre | Yarıçapını yazarak küre ekler. | sphere top
@@ -27,8 +27,8 @@ PartDesign_Sprocket | zincir_disli | | Zincir dişlisi | Zincir ölçüsüne uyg
 PartDesign_WizardShaft | mil | | Mil | Basamaklı mili tablo doldurarak yapar. | shaft wizard
 
 ## solid: change
-PartDesign_Fillet | yuvarla | F | Yuvarla | Seçtiğin kenarları yuvarlatır. | fillet radyus round köşe
-PartDesign_Chamfer | pah | C | Pah | Seçtiğin kenarları düz keserek kırar. | chamfer pah kır
+PartDesign_Fillet | yuvarla | | Yuvarla | Seçtiğin kenarları yuvarlatır. | fillet radyus round köşe
+PartDesign_Chamfer | pah | | Pah | Seçtiğin kenarları düz keserek kırar. | chamfer pah kır
 PartDesign_Thickness | kabuk | | Kabuk | İçini boşaltıp duvar bırakır; seçtiğin yüz açık kalır. | shell thickness kalınlık et
 PartDesign_Draft | egim | | Eğim | Yüzleri kalıptan çıkacak kadar eğer. | draft kalıp açı
 y.combine | birlestir | | Birleştir | Gövdeleri birleştirir, birini ötekinden çıkarır ya da ortak yerlerini bırakır. | combine boolean join fuse cut birleşim
@@ -57,22 +57,22 @@ Std_Group | grup | | Grup | Ağaçta öğeleri toplayan klasör açar. | folder 
 y.params | degisken | | Değişken | Ölçüleri adla yönetir: değeri değiştir, model uysun. | change parameters variables varset tablo formül
 
 ## look and measure
-Std_Measure | olc | I | Ölç | Uzaklık, çap, açı, alan ölçer. | measure inspect mesafe uzaklık
+Std_Measure | olc | | Ölç | Uzaklık, çap, açı, alan ölçer. | measure inspect mesafe uzaklık
 y.section | kesit | | Kesit | Modelin içini görmek için ekranda keser; modeli değiştirmez. | section analysis clipping iç
 Std_MassProperties | kutle | | Kütle | Hacim, ağırlık ve ağırlık merkezini gösterir. | mass properties weight volume hacim
 Part_CheckGeometry | denetle | | Denetle | Gövdede bozuk geometri var mı bakar. | check geometry validate
-Std_SetAppearance | gorunum_renk | A | Renk | Gövdenin rengini ve parlaklığını değiştirir. | appearance color material görünüm
+Std_SetAppearance | gorunum_renk | | Renk | Gövdenin rengini ve parlaklığını değiştirir. | appearance color material görünüm
 Std_SetMaterial | malzeme | | Malzeme | Gövdeye malzeme atar; ağırlık ona göre çıkar. | material physical
 
 ## sketch: draw
-y.line | cizgi | L | Çizgi | Uç uca çizgiler çizer. Çift tık ya da Esc bitirir. | line polyline
+y.line | cizgi | | Çizgi | Uç uca çizgiler çizer. Çift tık ya da Esc bitirir. | line polyline
 Sketcher_CreateLine | cizgi | | Tek çizgi | İki nokta arasına tek çizgi çizer. | line single
-Sketcher_CreateRectangle | dikdortgen | R | Dikdörtgen | İki köşeden dikdörtgen çizer. | rectangle kare
+Sketcher_CreateRectangle | dikdortgen | | Dikdörtgen | İki köşeden dikdörtgen çizer. | rectangle kare
 Sketcher_CreateRectangle_Center | dikdortgen_merkez | | Merkezden dikdörtgen | Ortasından dikdörtgen çizer. | center rectangle
 Sketcher_CreateOblong | dikdortgen_yuvarlak | | Yuvarlak köşeli | Köşeleri yuvarlak dikdörtgen çizer. | oblong rounded rectangle
-Sketcher_CreateCircle | daire | C | Daire | Merkezden daire çizer. | circle çember
+Sketcher_CreateCircle | daire | | Daire | Merkezden daire çizer. | circle çember
 Sketcher_Create3PointCircle | daire3 | | Üç noktadan daire | Üç noktadan geçen daire çizer. | 3 point circle
-Sketcher_Create3PointArc | yay | A | Yay | İki uç ve bir ara noktayla yay çizer. | arc 3 point
+Sketcher_Create3PointArc | yay | | Yay | İki uç ve bir ara noktayla yay çizer. | arc 3 point
 Sketcher_CreateArc | yay_merkez | | Merkezden yay | Merkez ve iki uçla yay çizer. | center arc
 Sketcher_CreateSlot | yuva | | Uzun delik | İki ucu yuvarlak uzun delik çizer. | slot oval
 Sketcher_CreateArcSlot | yuva_yay | | Yay biçimli delik | Yay boyunca uzun delik çizer. | arc slot
@@ -85,26 +85,26 @@ Sketcher_CreateBSpline | egri | | Eğri | Kontrol noktalarıyla serbest eğri ç
 Sketcher_CreateBSplineByInterpolation | egri | | Noktalardan eğri | Koyduğun noktaların içinden geçen eğri çizer. | fit point spline
 Sketcher_CreatePoint | nokta | | Nokta | Nokta koyar; delikler için yeterlidir. | point
 Sketcher_CreateText | yazi | | Yazı | Eskize yazı koyar. | text
-Sketcher_ToggleConstruction | yardimci | X | Yardımcı çizgi | Seçili çizgiyi yardımcı yapar; katıya dönüşmez. | construction yapım çizgisi
+Sketcher_ToggleConstruction | yardimci | | Yardımcı çizgi | Seçili çizgiyi yardımcı yapar; katıya dönüşmez. | construction yapım çizgisi
 
 ## sketch: change
 Sketcher_CreateFillet | kose_yuvarla | | Köşe yuvarla | Eskizde iki çizginin köşesini yuvarlatır. | sketch fillet
 Sketcher_CreateChamfer | kose_pah | | Köşe pahı | Eskizde köşeyi düz keser. | sketch chamfer
-Sketcher_Trimming | buda | T | Buda | Çizginin tıkladığın parçasını siler. | trim kırp
+Sketcher_Trimming | buda | | Buda | Çizginin tıkladığın parçasını siler. | trim kırp
 Sketcher_Extend | kenar_uzat | | Uzat | Çizgiyi bir sonraki çizgiye kadar uzatır. | extend
 Sketcher_Split | bol | | Böl | Çizgiyi tıkladığın yerden ikiye ayırır. | break split
-Sketcher_Offset | ofset | O | Ofset | Çizgilerin belli uzaklıkta kopyasını çizer. | offset öteleme
+Sketcher_Offset | ofset | | Ofset | Çizgilerin belli uzaklıkta kopyasını çizer. | offset öteleme
 Sketcher_Symmetry | ayna_e | | Ayna | Seçtiklerini bir çizginin öbür yanına kopyalar. | mirror symmetry
-Sketcher_Translate | tasi | M | Taşı, çoğalt | Seçtiklerini taşır ya da sıra halinde çoğaltır. | move copy array dizi
+Sketcher_Translate | tasi | | Taşı, çoğalt | Seçtiklerini taşır ya da sıra halinde çoğaltır. | move copy array dizi
 Sketcher_Rotate | dondur_e | | Çevir | Seçtiklerini döndürür ya da daire üzerinde çoğaltır. | rotate polar
 Sketcher_Scale | olcekle | | Ölçekle | Seçtiklerini büyütür ya da küçültür. | scale
-Sketcher_Projection | yansit | P | Yansıt | Modelin kenarını eskize başvuru olarak alır. | project external geometry
+Sketcher_Projection | yansit | | Yansıt | Modelin kenarını eskize başvuru olarak alır. | project external geometry
 Sketcher_Intersection | kesit_izi | | Kesişimi al | Modelin eskiz düzlemini kestiği yeri alır. | intersect
 Sketcher_CarbonCopy | bagli_kopya | | Başka eskizi al | Başka bir eskizin çizgilerini bağlı olarak getirir. | carbon copy
 Sketcher_ViewSection | kesit | | Eskizden kes | Eskiz düzleminin önündeki malzemeyi gizler. | slice section
 
 ## sketch: rules
-Sketcher_Dimension | olcu | D | Ölçü | Uzunluk, çap ya da açı yazar; ne seçtiğine göre kendi bulur. | dimension smart ölçülendir
+Sketcher_Dimension | olcu | | Ölçü | Uzunluk, çap ya da açı yazar; ne seçtiğine göre kendi bulur. | dimension smart ölçülendir
 Sketcher_ConstrainCoincidentUnified | k_cakis | | Çakıştır | Noktaları birleştirir ya da noktayı çizginin üstüne koyar. | coincident
 Sketcher_ConstrainHorVer | k_yataydikey | | Yatay/dikey | Çizgiyi yatar mı durur mu, yakın olana göre düzeltir. | horizontal vertical
 Sketcher_ConstrainHorizontal | k_yatay | | Yatay | Çizgiyi yatay tutar. | horizontal
@@ -157,7 +157,7 @@ Assembly_Insert | parca_ekle | | Parça ekle | Açık belgelerden ya da dosyadan
 Assembly_InsertNewPart | yeni_parca | | Yeni parça | Montajın içinde boş parça başlatır. | new component
 Assembly_ToggleGrounded | sabitle | | Yere sabitle | Parçayı yerinde kilitler ya da serbest bırakır. | ground pin fix
 Assembly_CreateJointFixed | m_sabit | | Sabit | İki parçayı oynamayacak biçimde bağlar. | rigid joint fixed
-Assembly_CreateJointRevolute | m_doner | J | Döner | Menteşe gibi tek eksende döndürür. | revolute joint hinge menteşe
+Assembly_CreateJointRevolute | m_doner | | Döner | Menteşe gibi tek eksende döndürür. | revolute joint hinge menteşe
 Assembly_CreateJointSlider | m_kayar | | Kayar | Çekmece gibi tek doğrultuda kaydırır. | slider joint
 Assembly_CreateJointCylindrical | m_silindir | | Silindirik | Hem döner hem kayar. | cylindrical joint
 Assembly_CreateJointBall | m_kuresel | | Küresel | Her yöne döner. | ball joint bilye
@@ -185,7 +185,7 @@ TechDraw_SectionView | t_kesit | | Kesit | Görünümden kesit alır. | section 
 TechDraw_DetailView | t_detay | | Detay | Küçük bir bölgeyi büyütür. | detail view
 TechDraw_BrokenView | t_kirik | | Kırık görünüm | Uzun parçayı kısaltarak gösterir. | break view
 TechDraw_ActiveView | t_etkin | | Ekrandaki görüntü | 3B ekranın şimdiki görüntüsünü koyar. | active view image
-TechDraw_Dimension | olcu | D | Ölçü | Seçtiğin çizgiye uygun ölçüyü koyar. | dimension
+TechDraw_Dimension | olcu | | Ölçü | Seçtiğin çizgiye uygun ölçüyü koyar. | dimension
 TechDraw_LengthDimension | m_mesafe | | Uzunluk | İki nokta ya da bir kenar arasını ölçülendirir. | length dimension
 TechDraw_DiameterDimension | k_cap | | Çap | Dairenin çapını yazar. | diameter dimension
 TechDraw_RadiusDimension | k_yaricap | | Yarıçap | Yayın yarıçapını yazar. | radius dimension
@@ -233,7 +233,7 @@ Std_New | belge | Ctrl+N | Yeni tasarım | Boş bir tasarım açar. | new docume
 Std_Open | klasor | Ctrl+O | Aç | Tasarım ya da STEP, STL gibi dosya açar. | open
 Std_Save | kaydet | Ctrl+S | Kaydet | Tasarımı kaydeder. | save
 Std_SaveAs | kaydet | Ctrl+Shift+S | Farklı kaydet | Tasarımı yeni adla kaydeder. | save as
-Std_Import | iceri | Ctrl+I | İçe al | Başka bir dosyayı bu tasarıma getirir. | import insert step stl
+Std_Import | iceri | Ctrl+Shift+I | İçe al | Başka bir dosyayı bu tasarıma getirir. | import insert step stl
 Std_Export | disari | Ctrl+E | Dışa aktar | Seçili gövdeyi STEP, STL, 3MF olarak kaydeder. | export step stl 3mf yazıcı baskı
 Std_Print | yazdir | Ctrl+P | Yazdır | Görünümü yazdırır. | print
 Std_ProjectInfo | bilgi | | Tasarım bilgisi | Ad, not ve yazar bilgisini gösterir. | properties
@@ -244,9 +244,18 @@ Std_Copy | kopyala | Ctrl+C | Kopyala | Seçileni kopyalar. | copy
 Std_Paste | yapistir | Ctrl+V | Yapıştır | Panodakini ekler. | paste
 Std_Delete | cop | Del | Sil | Seçileni siler. | delete remove
 Std_SelectAll | cerceve | Ctrl+A | Hepsini seç | Her şeyi seçer. | select all
-Std_Refresh | yenile | Ctrl+R | Yeniden hesapla | Değişen adımları yeniden hesaplar. | compute recompute refresh
-y.move | tasi | M | Taşı | Gövdeyi ok ve halkalarla taşır, döndürür. | move transform rotate
-y.visible | goz | V | Göster ya da gizle | Seçilenin görünürlüğünü değiştirir. | show hide visibility
+Std_Refresh | yenile | F5 | Yeniden hesapla | Değişen adımları yeniden hesaplar. | compute recompute refresh
+y.move | tasi | | Taşı | Gövdeyi ok ve halkalarla taşır, döndürür. | move transform rotate
+y.visible | goz | | Göster ya da gizle | Seçilenin görünürlüğünü değiştirir. | show hide visibility
+y.views | kup | | Görünüşler | Önden, üstten, yandan: bakışı seçtiren küçük liste. | standard views orientation görünüş
+y.orbit | orbit | | Döndürme kipi | Sol tuşla sürükleyerek döndürür; bir daha basınca biter. | orbit rotate view
+y.pan | pan | | Kaydırma kipi | Sol tuşla sürükleyerek kaydırır; bir daha basınca biter. | pan move view hand
+y.projection | perspektif | | Paralel ya da perspektif | Bakış türünü değiştirir. | projection orthographic perspective
+y.origin | duzlem | | Başlangıç düzlemleri | Başlangıç düzlemlerini gösterir ya da gizler. | origin planes show hide
+y.sketches | eskiz | | Eskizleri göster ya da gizle | Bütün eskizleri birden gösterir ya da gizler. | show hide sketches
+y.shapes | c_3b | | Hazır şekiller | Küp, silindir, küre, koni: bir şekil seç ve ölçüsünü ver. | primitives shapes box cylinder sphere cone kutu
+y.edit | kalem | | Düzenle | Seçili adımı ya da eskizi açar; açıksa bitirir. | edit open modify
+y.repeat | yenile | | Son komutu yinele | En son kullandığın komutu yeniden başlatır. | repeat last command again
 y.home | ev | | Ana görünüm | Modeli köşeden bakışa çevirir ve ekrana sığdırır. | home isometric
 Std_ViewFitAll | sigdir | F6 | Sığdır | Bakış açısı değişmez; bütün model ekrana sığar. | fit all
 Std_ViewFitSelection | durbun | | Seçime yaklaş | Seçileni ekrana sığdırır. | fit selection zoom

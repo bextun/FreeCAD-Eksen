@@ -1,0 +1,124 @@
+"""Every program people come from: its mouse, its keys, and what the left button does on empty space."""
+from kit import *
+
+ALT = Qt.KeyboardModifier.AltModifier
+
+
+def job():
+    from freecad.eksen import commands, layouts, state
+    from freecad.eksen.camera import camera
+    from freecad.eksen.shell import shell
+    import sample_part
+    d, b, r = sample_part.build(); yield 300
+    v, gl, nav = shell.hands.viewer, shell.hands.gl, shell.nav
+    done = []
+    hook = commands._hook
+    commands.set_hook(lambda id, value=None: done.append(id))
+
+    def look():
+        cam = camera.node()
+        return camera.rotation(cam), camera.target(cam), camera.height(cam)
+
+    def moved(button, mods=NO, a=(60, 60), z=(140, 110)):
+        """What a drag does with the view."""
+        r0, t0, h0 = look()
+        drag(gl, *a, *z, button=button, mods=mods)
+        r1, t1, h1 = look()
+        inplane = abs((t1 - t0).dot(r1.multVec(App.Vector(0, 0, 1)))) < 1e-3
+        what = "zoom" if abs(h1 / h0 - 1) > 1e-3 else "orbit" if r0.inverted().multiply(r1).Angle > 1e-3 else "pan" if (t1 - t0).Length > 1e-3 else ""
+        if what == "orbit" and r0.multVec(App.Vector(0, 0, 1)).getAngle(r1.multVec(App.Vector(0, 0, 1))) < 1e-4:
+            what = "roll"
+        return what if what != "pan" or inplane else "odd pan"
+
+    want = {
+        "easy": {(MB, NO): "pan", (MB, SHIFT): "orbit", (LB, NO): "orbit"}, "fusion": {(MB, NO): "pan", (MB, SHIFT): "orbit", (LB, NO): ""},
+        "solidworks": {(MB, NO): "orbit", (MB, CTRL): "pan", (MB, SHIFT): "zoom", (MB, ALT): "roll", (LB, NO): ""}, "inventor": {(MB, NO): "pan", (MB, SHIFT): "orbit"},
+        "onshape": {(RB, NO): "orbit", (MB, NO): "pan", (RB, CTRL): "pan", (LB, NO): ""}, "blender": {(MB, NO): "orbit", (MB, SHIFT): "pan", (MB, CTRL): "zoom"},
+        "sketchup": {(MB, NO): "orbit", (MB, SHIFT): "pan"}, "tinkercad": {(RB, NO): "orbit", (MB, NO): "pan", (RB, SHIFT): "pan", (LB, CTRL): "orbit"},
+        "slicer": {(LB, NO): "orbit", (RB, NO): "pan", (MB, NO): "pan"}, "freecad": {(MB, NO): "pan", (RB, SHIFT): "orbit", (RB, CTRL): "pan", (LB, NO): ""}}
+    check("all programs are tested", set(want) == set(layouts.LAYOUTS))
+    for id, table in want.items():
+        layouts.choose(id)
+        camera.home(0); yield 60
+        got = {k: moved(*k) for k in table}
+        Gui.Selection.clearSelection()
+        check(f"{id}: the mouse", got == table, {str(k): (got[k], table[k]) for k in table if got[k] != table[k]})
+        # a right click brings the ring everywhere, also where the button moves the view
+        T.mousePress(gl, RB, NO, pt(600, 300)); yield 30
+        T.mouseRelease(gl, RB, NO, pt(600, 300)); yield 60
+        check(f"{id}: a right click opens the ring", shell.ring.isVisible())
+        shell.ring.close()
+        T.mousePress(gl, RB, NO, pt(600, 300)); yield 330
+        check(f"{id}: the button held still as well", shell.ring.isVisible() and shell.ring.pulling)
+        T.mouseRelease(gl, RB, NO, pt(600, 300)); yield 30
+        shell.ring.close()
+        # what is chosen by a click
+        Gui.Selection.clearSelection()
+        x, y = pixel(App.Vector(0, 0, 58))
+        click(gl, x, y); yield 60
+        check(f"{id}: a click chooses", bool(Gui.Selection.getSelection()))
+        click(gl, 50, 50); yield 60
+        check(f"{id}: a click on empty space lets go", not Gui.Selection.getSelection())
+
+    # keys
+    KEY = Qt.Key
+    keys = {"fusion": ((KEY.Key_E, NO, "y.extrude"), (KEY.Key_Q, NO, "y.extrude"), (KEY.Key_L, NO, "y.line"), (KEY.Key_C, NO, "Sketcher_CreateCircle"), (KEY.Key_F6, NO, "Std_ViewFitAll")),
+            "solidworks": ((KEY.Key_F, NO, "Std_ViewFitAll"), (KEY.Key_1, CTRL, "Std_ViewFront"), (KEY.Key_7, CTRL, "y.home"), (KEY.Key_Space, NO, "y.views"), (KEY.Key_Return, NO, "y.repeat")),
+            "inventor": ((KEY.Key_S, NO, "y.sketch"), (KEY.Key_R, NO, "y.revolve"), (KEY.Key_F4, NO, "y.orbit"), (KEY.Key_Home, NO, "Std_ViewFitAll")),
+            "onshape": ((KEY.Key_E, SHIFT, "y.extrude"), (KEY.Key_S, SHIFT, "y.sketch"), (KEY.Key_F, NO, "Std_ViewFitAll"), (KEY.Key_N, NO, "Std_AlignToSelection"), (KEY.Key_BracketLeft, NO, "Std_Measure")),
+            "blender": ((KEY.Key_G, NO, "y.move"), (KEY.Key_1, Qt.KeyboardModifier.KeypadModifier, "Std_ViewFront"), (KEY.Key_1, CTRL | Qt.KeyboardModifier.KeypadModifier, "Std_ViewRear"), (KEY.Key_Tab, NO, "y.edit"), (KEY.Key_A, SHIFT, "y.shapes")),
+            "sketchup": ((KEY.Key_P, NO, "y.extrude"), (KEY.Key_Z, SHIFT, "Std_ViewFitAll"), (KEY.Key_T, NO, "Std_Measure")),
+            "tinkercad": ((KEY.Key_F, NO, "Std_ViewFitAll"), (KEY.Key_A, NO, "y.shapes"), (KEY.Key_M, NO, "PartDesign_Mirrored")),
+            "slicer": ((KEY.Key_0, NO, "y.home"), (KEY.Key_E, NO, "y.extrude")), "easy": ((KEY.Key_C, NO, "PartDesign_Chamfer"), (KEY.Key_K, NO, "y.sketch")),
+            "freecad": ((KEY.Key_E, NO, "y.extrude"), (KEY.Key_Space, NO, "y.visible"))}
+    for id, table in keys.items():
+        layouts.choose(id)
+        for k, mods, wanted in table:
+            done.clear()
+            key(v, k, mods); yield 30
+            check(f"{id}: {layouts.shown(wanted)} starts {wanted}", done == [wanted], done)
+    layouts.choose("onshape")
+    e = QtGui.QKeyEvent(QtCore.QEvent.Type.KeyPress, KEY.Key_Exclam, SHIFT, 10, 0, 0, "!")
+    check("Shift and a digit are known by their place", layouts.pressed(e) == "Shift+1", layouts.pressed(e))
+    e = QtGui.QKeyEvent(QtCore.QEvent.Type.KeyPress, 0x0423, NO, 26, 0, 0, "у")
+    check("a Russian keyboard as well", layouts.pressed(e) == "E", layouts.pressed(e))
+
+    # own choices on top
+    layouts.choose("fusion")
+    layouts.set_left("orbit"); camera.home(0); yield 40
+    check("the left button turns the view when one says so", moved(LB) == "orbit")
+    x, y = pixel(App.Vector(0, 0, 58))
+    check("but not from a face", moved(LB, a=(x, y), z=(x + 60, y + 40)) == "")
+    layouts.set_left("pan")
+    check("or moves it", moved(LB) == "pan")
+    layouts.set_key("y.extrude", "Z")
+    done.clear(); key(v, KEY.Key_Z); yield 30
+    check("an own key", done == ["y.extrude"] and commands.get("y.extrude").key == "Z", done)
+    done.clear(); key(v, KEY.Key_E); yield 30
+    check("the old one is free then", "y.extrude" not in done, done)
+    layouts.set_key("y.move", "Z")
+    check("a key has one owner", commands.get("y.extrude").key == "" and commands.get("y.move").key == "Z")
+    layouts.reset_keys()
+    check("back again", commands.get("y.extrude").key == "E")
+    check("the ribbon says it", next(t for t in shell.ribbon.page.tools() if t.cmd.id == "y.extrude").tip[2] == "E")
+
+    # someone chooses a style in FreeCAD's own settings
+    App.ParamGet("User parameter:BaseApp/Preferences/View").SetString("NavigationStyle", "Gui::GestureNavigationStyle"); yield 80
+    check("FreeCAD's own settings count", layouts.current().id == "freecad" and layouts.style() == "Gesture" and moved(LB) == "orbit" and moved(RB) == "pan")
+    layouts.choose("freecad", "Touchpad"); camera.home(0); yield 40
+    r0 = look()
+    for i in range(6):
+        QtWidgets.QApplication.sendEvent(gl, QtGui.QMouseEvent(QtCore.QEvent.Type.MouseMove, QtCore.QPointF(100 + 9 * i, 100), QtCore.QPointF(gl.mapToGlobal(pt(100 + 9 * i, 100))), Qt.MouseButton.NoButton, Qt.MouseButton.NoButton, ALT))
+    check("the touch pad style turns with Alt alone", r0[0].inverted().multiply(look()[0]).Angle > .01)
+
+    # in a sketch the sheet stays flat, and points can still be pulled
+    commands.set_hook(hook)
+    layouts.choose("easy")
+    shell.flows.edit(r["e1"]); yield 700
+    check("in a sketch an empty drag moves the sheet", moved(LB, a=(40, 40), z=(120, 90)) == "pan")
+    x, y = pixel(r["e1"].getGlobalPlacement().multVec(r["e1"].Geometry[0].EndPoint))
+    check("on a point it does not", moved(LB, a=(x, y), z=(x, y)) == "")
+    shell.flows.finish(); yield 300
+
+
+test(job)

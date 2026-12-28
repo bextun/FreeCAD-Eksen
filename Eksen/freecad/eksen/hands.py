@@ -1,24 +1,27 @@
-"""Mouse and keys over the model: choosing a plane, turning with the left button, touch pad, ring, one-letter commands."""
+"""Mouse and keys over the model: turning and moving the view the way the chosen program does it, the ring, picking a plane, one-key commands."""
+import math
+
+import FreeCADGui as Gui
+from pivy import coin
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QEvent, Qt
 
-import FreeCADGui as Gui
-
-from . import commands, state
-from .camera import camera
-from .core import Later, complain, pref, soon
+from . import commands, layouts, state
+from .camera import V, camera, dpr
+from .core import Later, complain, guard, pref, soon
 from .events import bus
 
-E, B, M = QEvent.Type, Qt.MouseButton, Qt.KeyboardModifier
-SOLID = ("y.sketch", "y.extrude", "PartDesign_Hole", "PartDesign_Fillet", "PartDesign_Chamfer", "y.move", "Std_Measure", "Std_SetAppearance", "y.visible", "Std_ViewFitAll")
-SKETCH = ("y.line", "Sketcher_CreateRectangle", "Sketcher_CreateCircle", "Sketcher_Create3PointArc", "Sketcher_Dimension", "Sketcher_Trimming", "Sketcher_Offset",
-          "Sketcher_Translate", "Sketcher_Projection", "Sketcher_ToggleConstruction")
+E, B, M, K = QEvent.Type, Qt.MouseButton, Qt.KeyboardModifier, Qt.Key
 WHILE_DRAWING = "LCDTX"     # the other letters belong to the tool that is drawing (M changes its way of working, …)
+DOWN = (E.MouseButtonPress, E.MouseButtonDblClick)
+STILL, WAIT = 4, 220        # pixels a hand may shake; ms until a button held still means the ring
 
 
 class SheetKeys(QtCore.QObject):
+    """On a drawing sheet only the key of the search is ours."""
+
     def eventFilter(self, w, e):
-        if e.type() in (E.ShortcutOverride, E.KeyPress) and e.key() == Qt.Key.Key_S and not e.modifiers() and pref("Letters", True):
+        if e.type() in (E.ShortcutOverride, E.KeyPress) and pref("Letters", True) and layouts.table(False).get(layouts.pressed(e)) == "search":
             e.accept()
             if e.type() == E.KeyPress and not e.isAutoRepeat():
                 self.parent().shell.search_here()
@@ -26,13 +29,24 @@ class SheetKeys(QtCore.QObject):
         return False
 
 
+class Hold:
+    """A mouse button that is down and belongs to us until it is let go."""
+
+    def __init__(self, button, what, pos, held, twice):
+        self.button, self.what, self.start, self.last, self.held, self.twice = button, what, QtCore.QPointF(pos), QtCore.QPointF(pos), held, twice
+        self.moved, self.around = False, None
+
+
 class Hands(QtCore.QObject):
     def __init__(self, shell):
         super().__init__(shell)
-        self.shell, self.viewer, self.gl, self.last, self.press, self.right = shell, None, None, None, None, None
-        self.passing = False
-        self.solid, self.drawing = ({commands.get(i).key: i for i in ids if commands.get(i) and len(commands.get(i).key) == 1} for ids in (SOLID, SKETCH))
+        self.shell, self.viewer, self.gl, self.press, self.right, self.hold = shell, None, None, None, None, None
+        self.passing, self.bare = False, None
         self.sheet = SheetKeys(self)
+        self.wait = QtCore.QTimer(self)
+        self.wait.setSingleShot(True)
+        self.wait.setInterval(WAIT)
+        self.wait.timeout.connect(guard(self._held_still))
         shell.tree.rows.installEventFilter(self)
         self.hint = Later(shell.show_hint, 60, self)
         bus.editing.connect(self.hint)
@@ -44,13 +58,14 @@ class Hands(QtCore.QObject):
         """Listens to the 3D view that is in front."""
         s = self.shell.mdi.currentSubWindow()       # also while another program is in front: then none is active
         page = s.widget().findChild(QtWidgets.QGraphicsView) if s is not None and s.widget() is not None and state.view() is None else None
-        if page is not None and not page.property("eksenHands"):       # on a drawing sheet: S for the search; the other keys are FreeCAD's
+        if page is not None and not page.property("eksenHands"):       # on a drawing sheet: the search; the other keys are FreeCAD's
             page.setProperty("eksenHands", True)
             page.installEventFilter(self.sheet)
             page.viewport().installEventFilter(self.sheet)
         viewer = s.widget().findChild(QtWidgets.QGraphicsView) if s is not None and s.widget() is not None and state.view() is not None else None
         if viewer is self.viewer:
             return
+        self._let_go()
         self.viewer, self.gl = viewer, viewer.viewport() if viewer is not None else None
         if viewer is not None and not viewer.property("eksenHands"):
             viewer.setProperty("eksenHands", True)
@@ -58,21 +73,22 @@ class Hands(QtCore.QObject):
             viewer.viewport().installEventFilter(self)
             viewer.viewport().setMouseTracking(True)
             state.view().setPopupMenuEnabled(False)
+            state.view().setNavigationType("Gui::RevitNavigationStyle")     # what we leave to FreeCAD: clicks, dragging things, the selection box
 
     def eventFilter(self, w, e):
         t = e.type()
         try:
-            if self.passing and t in (E.MouseButtonPress, E.MouseButtonRelease):
-                self.passing = t == E.MouseButtonPress
+            if self.passing and (t in DOWN or t == E.MouseButtonRelease):
+                self.passing = t in DOWN
                 return False
-            if t in (E.MouseMove, E.MouseButtonPress, E.MouseButtonRelease):
+            if t == E.MouseMove or t in DOWN or t == E.MouseButtonRelease:
                 return self._mouse(t, e)
             if t == E.Wheel:
                 return self._wheel(e)
             if t == E.NativeGesture:
                 return self._pinch(e)
             if t == E.ShortcutOverride:
-                if self._letter(e) is not None or self._digit(e):
+                if self._digit(e) or self._command(e) is not None:
                     e.accept()
                     return True
             elif t == E.KeyPress:
@@ -83,41 +99,180 @@ class Hands(QtCore.QObject):
 
     # ---- mouse
     def _mouse(self, t, e):
-        pos, sh = e.position(), self.shell
+        pos, sh, b = e.position(), self.shell, e.button()
         if t != E.MouseMove and state.in_sketch():
             self.hint.again()
-        if t == E.MouseButtonPress:
+        if self.hold is not None:
+            return self._going(t, e)
+        if t in DOWN:
             sh.ring.close()
             sh.palette.close()
-        mode = sh.nav.active
-        if mode and (e.button() == B.LeftButton or e.buttons() & B.LeftButton):
-            if t == E.MouseButtonPress:
-                self.last = pos
-            elif t == E.MouseMove and self.last is not None:
-                d, self.last = pos - self.last, pos
-                camera.orbit(d.x() * .5, d.y() * .5) if mode == "orbit" else camera.pan(d.x(), d.y())
-            else:
-                self.last = None
+            if self._begin(t, e):
+                return True
+        elif t == E.MouseMove and not e.buttons() and self._bare(e):
             return True
         if sh.planes.active:
             if t == E.MouseMove and not e.buttons():
                 return sh.planes.move(pos)
-            if e.button() == B.LeftButton:
-                if t == E.MouseButtonPress:
+            if b == B.LeftButton:
+                if t in DOWN:
                     self.press = pos
                 elif self.press is not None and (pos - self.press).manhattanLength() < 6:
                     self.press = None
                     sh.planes.click(pos)
                 return True
-            if t == E.MouseButtonPress and e.button() == B.RightButton:
+            if t in DOWN and b == B.RightButton:
                 sh.planes.stop()
                 return True
-        if (e.button() == B.RightButton or self.right is not None and t == E.MouseMove) and self._right(t, e):
+        if (b == B.RightButton or self.right is not None and t == E.MouseMove) and self._right(t, e):
             return True
-        if t == E.MouseButtonRelease and e.button() == B.LeftButton and sh.value.isVisible():
+        if t == E.MouseButtonRelease and b == B.LeftButton and sh.value.isVisible():
             QtCore.QTimer.singleShot(0, sh.value.take_focus)
         return False
 
+    # ---- turning and moving the view
+    def _begin(self, t, e):
+        """Does this button move the view? Then it is ours until it is let go."""
+        sh, b, mods = self.shell, e.button(), e.modifiers()
+        what = layouts.action(e.buttons(), mods) or layouts.action(b, mods)
+        if b == B.LeftButton:
+            if sh.nav.active and not mods:      # the buttons under the model
+                what = sh.nav.active
+            elif what in (None, "box") or sh.flows.tool_active() or not mods and not sh.planes.active and not self._empty(e.position()):
+                return False
+            elif what == "orbit" and not mods and state.in_sketch():
+                what = "pan"        # a sketch stays flat
+        elif what in (None, "ring"):
+            return False
+        self.hold = Hold(b, what, e.position(), mods, t == E.MouseButtonDblClick)
+        if b == B.RightButton and not mods:
+            self.wait.start()
+        return True
+
+    def _going(self, t, e):
+        h, pos = self.hold, e.position()
+        if t == E.MouseMove:
+            if not e.buttons():     # it was let go where we could not see it
+                self._let_go()
+                return False
+            if not h.moved:
+                if (pos - h.start).manhattanLength() < STILL:
+                    return True
+                h.moved = True
+                self.wait.stop()
+                QtWidgets.QApplication.setOverrideCursor(Qt.CursorShape.ClosedHandCursor if h.what == "pan" else Qt.CursorShape.SizeAllCursor)
+            d, h.last = pos - h.last, QtCore.QPointF(pos)
+            self._turn(h, h.what, d)
+        elif t in DOWN:             # a second button: together they may mean something else
+            h.what = layouts.action(e.buttons(), e.modifiers()) or h.what
+            self.wait.stop()
+        elif e.buttons():
+            h.what = layouts.action(e.buttons(), e.modifiers()) or h.what
+        else:
+            self._let_go()
+            if not h.moved:
+                self._clicked(h, e)
+        return True
+
+    def _turn(self, h, what, d):
+        if what == "pan":
+            camera.pan(d.x(), d.y())
+        elif what == "orbit":
+            if h.around is None:
+                h.around = self._pivot(h.start)
+            camera.orbit(d.x() * .5, d.y() * .5, h.around)
+        elif what == "zoom":
+            camera.zoom(math.exp(max(-1, min(1, d.y() * .008))), h.start)
+        elif what == "roll":
+            c = QtCore.QPointF(self.gl.width() / 2, self.gl.height() / 2)
+            a, b = h.last - d - c, h.last - c
+            camera.roll(math.degrees(math.remainder(math.atan2(b.y(), b.x()) - math.atan2(a.y(), a.x()), math.tau)))
+
+    def _let_go(self):
+        self.wait.stop()
+        h, self.hold = self.hold, None
+        if h is not None and h.moved:
+            QtWidgets.QApplication.restoreOverrideCursor()
+
+    def _clicked(self, h, e):
+        """Pressed and let go in place: a click after all."""
+        sh = self.shell
+        if h.button == B.MiddleButton:
+            if h.twice:
+                commands.trigger("Std_ViewFitAll")
+        elif sh.planes.active:
+            sh.planes.click(e.position()) if h.button == B.LeftButton else sh.planes.stop()
+        elif h.button == B.RightButton and not sh.flows.tool_active():
+            sh.ring.open(QtCore.QPointF(self.gl.mapTo(sh.stage, e.position().toPoint())))
+        else:
+            self._pass(h.button, e.position(), h.held)
+            if h.button == B.LeftButton and sh.value.isVisible():
+                QtCore.QTimer.singleShot(0, sh.value.take_focus)
+
+    def _held_still(self):
+        """In a layout whose right button moves the view, holding it still brings the ring."""
+        h = self.hold
+        if h is None or h.moved or self.shell.flows.tool_active() or self.shell.planes.active:
+            return
+        self._let_go()
+        self.right = QtCore.QPointF(self.gl.mapTo(self.shell.stage, h.start.toPoint()))
+        self.shell.ring.open(self.right, pulling=True)
+
+    def _bare(self, e):
+        """FreeCAD's touch pad style: keys alone move the view."""
+        what = layouts.action(B.NoButton, e.modifiers()) if e.modifiers() else None
+        if what is None:
+            self.bare = None
+            return False
+        last, self.bare = self.bare, Hold(B.NoButton, what, e.position(), e.modifiers(), False)
+        if last is not None:
+            self.bare.around = last.around
+            self._turn(self.bare, what, self.bare.start - last.start)
+        return True
+
+    def _hit(self, pos):
+        """What lies under the pointer: a point in the model, or None. Handles, sketches and planes count as well."""
+        v = state.view()
+        w, h = v.getSize()
+        a = coin.SoRayPickAction(coin.SbViewportRegion(w, h))
+        a.setPoint(coin.SbVec2s(round(pos.x() * dpr(v)), round(h - 1 - pos.y() * dpr(v))))
+        a.setRadius(5)
+        a.apply(v.getViewer().getSoRenderManager().getSceneGraph())
+        p = a.getPickedPoint()
+        return None if p is None else V(*p.getPoint().getValue())
+
+    def _empty(self, pos):
+        return self._hit(pos) is None
+
+    def _pivot(self, pos):
+        """The point the view turns around: what the hand took hold of, else the middle of what is there, else the middle of the picture."""
+        way = pref("Pivot", "pointer")
+        hit = self._hit(pos) if way == "pointer" else None
+        if hit is not None:
+            return hit
+        v, cam = state.view(), camera.node()
+        box = camera.bounds(v)
+        if box is None:
+            return None
+        t, look = camera.target(cam), camera.rotation(cam).multVec(V(0, 0, 1))
+        c = box.Center
+        off = (c - t) - look * (c - t).dot(look)        # how far the model is from the middle of the picture
+        w, h = v.getSize()
+        size = camera.height(cam)
+        if way == "model" or off.Length < size * .5 * max(1, w / max(1, h)):
+            return c
+        return t + look * (c - t).dot(look)
+
+    def _pass(self, button, pos, mods=M.NoModifier):
+        """Gives FreeCAD a click that we had kept."""
+        self.passing = True
+        try:
+            for t, down in ((E.MouseButtonPress, button), (E.MouseButtonRelease, B.NoButton)):
+                QtWidgets.QApplication.sendEvent(self.gl, QtGui.QMouseEvent(t, pos, QtCore.QPointF(self.gl.mapToGlobal(pos.toPoint())), button, down, mods))
+        finally:
+            self.passing = False
+
+    # ---- the ring
     def _drop_ring(self):
         if self.shell.ring.pulling:
             self.right = False
@@ -125,22 +280,19 @@ class Hands(QtCore.QObject):
 
     def native_menu(self, at):
         """FreeCAD's own right button menu, whole: it gets the click that we keep from it otherwise. `at` is a point of the stage."""
-        view, pos = state.view(), QtCore.QPointF(self.gl.mapFrom(self.shell.stage, at.toPoint()))
+        view = state.view()
         view.setPopupMenuEnabled(True)
-        self.passing = True
         try:
-            for t, held in ((E.MouseButtonPress, B.RightButton), (E.MouseButtonRelease, B.NoButton)):
-                QtWidgets.QApplication.sendEvent(self.gl, QtGui.QMouseEvent(t, pos, QtCore.QPointF(self.gl.mapToGlobal(pos.toPoint())), B.RightButton, held, Qt.KeyboardModifier.NoModifier))
+            self._pass(B.RightButton, QtCore.QPointF(self.gl.mapFrom(self.shell.stage, at.toPoint())))
         finally:
-            self.passing = False
             view.setPopupMenuEnabled(False)
 
     def _right(self, t, e):
         """Right button: the ring, as soon as the button is down. Pulled to a command it starts there; let go at once, it stays.
         While a tool is drawing the button ends the tool, as FreeCAD does it."""
         ring, at = self.shell.ring, QtCore.QPointF(self.gl.mapTo(self.shell.stage, e.position().toPoint()))
-        if t == E.MouseButtonPress:
-            if e.buttons() != B.RightButton or self.shell.flows.tool_active():
+        if t in DOWN:
+            if e.buttons() != B.RightButton or e.modifiers() or self.shell.flows.tool_active():
                 return False
             self.right = at
             ring.open(at, pulling=True)
@@ -156,6 +308,7 @@ class Hands(QtCore.QObject):
             ring.release() if ring.left else ring.open(at)
         return True
 
+    # ---- wheel and touch pad
     def _wheel(self, e):
         """Two fingers on a touch pad move the picture, with Shift they turn it; a mouse wheel zooms as always."""
         if e.phase() == Qt.ScrollPhase.NoScrollPhase or e.pixelDelta().isNull() or not pref("TouchPad", True):
@@ -175,29 +328,33 @@ class Hands(QtCore.QObject):
             return True
         return False
 
-    # ---- letters
-    def _letter(self, e):
-        """The command behind a single letter, or None."""
-        if e.modifiers() & ~M.KeypadModifier & ~M.ShiftModifier or not pref("Letters", True):
+    # ---- keys
+    def _command(self, e):
+        """What a key starts here: a command, "search", "turn:…", "zoom:…", or None if it is not ours."""
+        if not pref("Letters", True):
             return None
-        k = e.key()
-        if k == Qt.Key.Key_S and not self.shell.flows.tool_active():
-            return "search"
-        if not Qt.Key.Key_A <= k <= Qt.Key.Key_Z:
+        k, drawing = layouts.pressed(e), self.shell.flows.tool_active()
+        if not k or drawing and len(k) == 1 and k.isalpha() and k not in WHILE_DRAWING:
             return None
-        k = chr(k)
-        if not state.in_sketch():
-            return self.solid.get(k)
-        return self.drawing.get(k) if k in WHILE_DRAWING or not self.shell.flows.tool_active() else None
+        return layouts.table(state.in_sketch()).get(k)
 
     def _digit(self, e):
-        """Numbers go into the value box while a step is open, not to FreeCAD's keys 1 to 6 for the views."""
+        """Numbers go into the value box while a step is open, not to the keys for the views."""
         return self.shell.value.isVisible() and bool(e.text()) and e.text() in "0123456789.,-+"
 
     def _start(self, e):
-        id = self._letter(e)
-        if id is None or e.isAutoRepeat():
-            return id is not None
+        id = self._command(e)
+        if id is None:
+            return False
+        kind, _, rest = id.partition(":")
+        if kind == "turn":
+            camera.turn(*map(float, rest.split(":")))
+            return True
+        if kind == "zoom":
+            camera.zoom(float(rest))
+            return True
+        if e.isAutoRepeat():
+            return True
         self._drop_ring()
         if id == "search":
             self.shell.search_here()
@@ -208,41 +365,40 @@ class Hands(QtCore.QObject):
     # ---- keys that reach the view
     def _key(self, e):
         k, sh = e.key(), self.shell
-        if self._start(e):
-            return True
-        if k == Qt.Key.Key_Escape:
-            if sh.ring.isVisible():
-                self._drop_ring()
-                return True
-            for c in (sh.planes, sh.faces):
-                if c.active:
-                    c.stop()
-                    return True
-            if sh.flows.regions().sketch is not None:
-                sh.flows.regions().stop()
-                return True
-            if sh.nav.active:
-                sh.nav.mode(sh.nav.active)
-                return True
-            if sh.card.dialog is not None and not state.in_sketch():
-                sh.card.reject()
-                return True
-            if state.in_sketch():
-                if not sh.flows.tool_active():      # FreeCAD would leave the sketch here; that surprises people
-                    Gui.Selection.clearSelection()
-                    return True
-                self.hint.again()
-                return False
-            Gui.Selection.clearSelection()
-            return True
-        elif k in (Qt.Key.Key_Return, Qt.Key.Key_Enter) and sh.card.dialog is not None and not state.in_sketch():
-            sh.card.accept()
-            return True
-        elif self._digit(e):
+        if self._digit(e):
             sh.value.field.setFocus()
             sh.value.field.selectAll()
             sh.value.field.insert(e.text())
             sh.value.field.setModified(True)
             sh.value.field.textEdited.emit(sh.value.field.text())
             return True
-        return False
+        if k in (K.Key_Return, K.Key_Enter) and sh.card.dialog is not None and not state.in_sketch():
+            sh.card.accept()
+            return True
+        if k == K.Key_Escape:
+            return self._escape()
+        return self._start(e)
+
+    def _escape(self):
+        sh = self.shell
+        if sh.ring.isVisible():
+            self._drop_ring()
+            return True
+        for c in (sh.planes, sh.faces):
+            if c.active:
+                c.stop()
+                return True
+        if sh.flows.regions().sketch is not None:
+            sh.flows.regions().stop()
+            return True
+        if sh.nav.active:
+            sh.nav.mode(sh.nav.active)
+            return True
+        if sh.card.dialog is not None and not state.in_sketch():
+            sh.card.reject()
+            return True
+        if state.in_sketch() and sh.flows.tool_active():
+            self.hint.again()
+            return False
+        Gui.Selection.clearSelection()      # in a sketch FreeCAD would leave it here; that surprises people
+        return True

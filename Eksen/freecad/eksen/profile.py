@@ -134,6 +134,8 @@ def make(folder, dark=None, linked=False):
         doc = ET.Element("FCParameters")
         root = ET.SubElement(doc, "FCParamGroup", Name="Root")
     P = "BaseApp/Preferences/"
+    if not fresh:       # profiles from before the layouts: they worked like Fusion
+        put(root, P + "Mod/Eksen", "Layout", "fusion", only_new=True)
     for g, values in presets.FIRST.items():
         for name, value in values.items():
             put(root, P + g, name, value, only_new=True)

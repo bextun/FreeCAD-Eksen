@@ -66,9 +66,12 @@ class Tool(Hinted, QtWidgets.QAbstractButton):
         self.setObjectName(cmd.id)
         self.setAttribute(Qt.WidgetAttribute.WA_Hover)
         self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-        self.set_tip(cmd.name, cmd.help, cmd.key)
+        self.key()
         self.setFixedSize(max(58, round(text_width(cmd.name, 11.5, 500)) + 12), 54)
         self.clicked.connect(guard(lambda *_: trigger(cmd.id)))
+
+    def key(self):
+        self.set_tip(self.cmd.name, self.cmd.help, self.cmd.key)
 
     def set_on(self, on):
         if on != self.on:
@@ -281,7 +284,13 @@ class Ribbon(QtWidgets.QWidget):
         bus.theme.connect(self._theme)
         bus.workbench.connect(self._workbench)
         bus.editing.connect(self._editing)
+        bus.keys.connect(self._keys)
         self.show_page("solid")
+
+    def _keys(self):
+        for page in self.pages.values():
+            for t in page.tools():
+                t.key()
 
     def _theme(self):
         for w in self.findChildren(QtWidgets.QWidget):

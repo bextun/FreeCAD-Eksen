@@ -4,19 +4,19 @@ import time
 import FreeCAD as App
 import FreeCADGui as Gui
 import Part
-from PySide6 import QtCore, QtWidgets
+from PySide6 import QtCore, QtGui, QtWidgets
 
-from . import commands, jobs, objects, state
+from . import commands, jobs, objects, state, viewport
 from .camera import camera
 from .core import guard, set_pref, soon, tr
 from .events import bus
 from .theme import T
-from .widgets import TipCard
+from .widgets import Menu, TipCard
 
 V = App.Vector
 # Commands that may run while a step or a sketch is open.
 FREE = ("Std_View", "Std_Draw", "Std_Persp", "Std_Ortho", "Std_Save", "Std_Undo", "Std_Redo", "Std_Align", "Std_DlgP", "Std_DlgC", "Std_Select",
-        "Std_Toggle", "Std_Copy", "Std_Paste", "Std_Refresh", "Std_DlgMacro", "Std_AddonMgr", "y.home", "y.section", "y.theme", "y.settings", "y.keys", "y.visible", "y.params", "y.classictree", "y.finish")
+        "Std_Toggle", "Std_Copy", "Std_Paste", "Std_Refresh", "Std_DlgMacro", "Std_AddonMgr", "y.home", "y.views", "y.orbit", "y.pan", "y.projection", "y.origin", "y.sketches", "y.edit", "y.repeat", "y.section", "y.theme", "y.settings", "y.keys", "y.visible", "y.params", "y.classictree", "y.finish")
 IN_SKETCH = ("Sketcher_", "y.line", "Std_Delete", "Std_Cut", "Std_Measure")
 DRAW = ("Sketcher_Create", "y.line")
 
@@ -847,6 +847,54 @@ def fit_selection():
         camera.fit(box, margin=2 if any(s.HasSubObjects for s in Gui.Selection.getSelectionEx()) else 1.18)
 
 
+def popup(ids, checked=None):
+    """A short list of commands where the pointer is."""
+    m = Menu(shell().box)
+    m.setAttribute(QtCore.Qt.WidgetAttribute.WA_DeleteOnClose)
+    for i in ids:
+        c = commands.get(i) if i != "-" else None
+        if c is None:
+            m.addSeparator()
+        else:
+            m.add(c.name, c.qicon(), lambda i=i: run(i), c.key)
+    m.popup(QtGui.QCursor.pos())
+
+
+def shapes():
+    popup([f"PartDesign_CompPrimitiveAdditive:{i}" for i in range(8)])
+
+
+def views():
+    popup(["y.home", "Std_ViewFitAll", "-", *(f"Std_View{x}" for x in ("Front", "Rear", "Left", "Right", "Top", "Bottom")), "-", "Std_AlignToSelection"])
+
+
+def projection():
+    v = state.view()
+    if v is not None:
+        viewport.set_projection(v.getCameraType() == "Orthographic")
+
+
+def open_chosen():
+    """Opens the chosen step or sketch; what is open already is finished."""
+    if state.in_sketch():
+        return finish()
+    card = shell().card
+    if card.dialog is not None:
+        return card.accept()
+    p = state.Picked() if state.doc() is not None else None
+    o = next(iter(p.objects + [maker(o, x) for o, x in p.faces + p.edges]), None) if p else None
+    if o is None:
+        say(tr("Önce açılacak adımı ya da eskizi seç."), "ipucu")
+    else:
+        edit(o.Tip if state.is_body(o) and o.Tip is not None else o)
+
+
+def repeat_last():
+    c = shell().last_command
+    if c is not None:
+        run(c.id)
+
+
 def switch_theme():
     from .theme import switch
     switch(not T.dark, bus)
@@ -862,6 +910,8 @@ OWN = {
     "y.sweepcut": lambda: sweep(True), "y.loft": loft, "y.loftcut": lambda: loft(True), "y.helix": helix, "y.helixcut": lambda: helix(True), "PartDesign_Hole": hole,
     "PartDesign_Fillet": dress("PartDesign_Fillet"), "PartDesign_Chamfer": dress("PartDesign_Chamfer"), "PartDesign_Thickness": dress("PartDesign_Thickness"),
     "PartDesign_Draft": dress("PartDesign_Draft"), "y.combine": combine, "y.move": move, "y.visible": visible, "y.line": line, "y.finish": finish,
+    "y.views": views, "y.shapes": shapes, "y.projection": projection, "y.origin": lambda: viewport.toggle_origin(), "y.sketches": lambda: viewport.toggle_sketches(),
+    "y.orbit": lambda: shell().nav.mode("orbit"), "y.pan": lambda: shell().nav.mode("pan"), "y.edit": open_chosen, "y.repeat": repeat_last,
     "y.home": lambda: camera.home(), "Std_ViewFitAll": lambda: camera.fit(), "Std_ViewFitSelection": fit_selection, "y.theme": switch_theme, "Std_New": new_design,
     **{n: repeat(n) for n in ("PartDesign_Mirrored", "PartDesign_LinearPattern", "PartDesign_PolarPattern", "PartDesign_CircularPattern", "PartDesign_PathPattern", "PartDesign_PointPattern", "PartDesign_MultiTransform")},
     **{f"y.{n}": window(n) for n in ("settings", "params", "section", "keys", "classictree")},

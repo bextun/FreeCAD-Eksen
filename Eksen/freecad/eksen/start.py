@@ -5,9 +5,9 @@ import zipfile
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QRectF, Qt
 
-from . import icons
+from . import icons, layouts
 from .commands import trigger
-from .core import Later, complain, paints, soon, tr
+from .core import Later, complain, keys, paints, soon, tr
 from .events import bus
 from .theme import T, elide
 from .widgets import Hinted, draw_icon, draw_text, rounded
@@ -123,7 +123,7 @@ class Start(QtWidgets.QWidget):
         p.fillRect(self.rect(), g)
         p.setRenderHint(QtGui.QPainter.RenderHint.SmoothPixmapTransform)
         draw_text(p, QRectF(self.left, self.top, self.wide, 40), tr("Ne tasarlıyoruz?"), T.tx, 28, 700)
-        draw_text(p, QRectF(self.left, self.top + 42, self.wide, 22), tr("Çiz, uzat, köşeleri yuvarla. Aradığını bulamazsan S tuşuna bas."), T.mu, 14)
+        draw_text(p, QRectF(self.left, self.top + 42, self.wide, 22), tr("Çiz, uzat, köşeleri yuvarla. Aradığını bulamazsan {} tuşuna bas.").format(keys(layouts.search_key())), T.mu, 14)
         if len(self.spots) > len(WAYS):
             draw_text(p, QRectF(self.left, self.below + 8, self.wide, 24), tr("Son çalıştıkların"), T.tx, 14, 600)
         for s in self.spots:

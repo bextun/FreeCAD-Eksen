@@ -23,6 +23,7 @@ class Bus(QtCore.QObject):
     workbench = Signal(str)
     task = Signal()             # a task panel opened or closed
     theme = Signal()
+    keys = Signal()             # other mouse and keys were chosen
 
     def __init__(self):
         super().__init__()

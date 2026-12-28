@@ -19,7 +19,7 @@ class Camera(QtCore.QObject):
 
     def __init__(self):
         super().__init__()
-        self._sensor, self._node, self._flight = None, None, None
+        self._sensor, self._node, self._flight, self._goal = None, None, None, None
         self._moved = Later(self.moved.emit, 0, self)
         self._follow = Later(self.follow, 0, self)
         bus.view.connect(self._follow)
@@ -105,11 +105,16 @@ class Camera(QtCore.QObject):
         a.setDuration(ms)
         a.setEasingCurve(QtCore.QEasingCurve.Type.InOutCubic)
         a.valueChanged.connect(guard(step))
-        a.finished.connect(a.deleteLater)
+        a.finished.connect(guard(lambda: self._landed(a)))
         a.start()
 
+    def _landed(self, a):
+        if self._flight is a:
+            self._flight = self._goal = None
+        a.deleteLater()
+
     def stop(self):
-        a, self._flight = self._flight, None
+        a, self._flight, self._goal = self._flight, None, None
         try:
             if a is not None and a.state() != QtCore.QAbstractAnimation.State.Stopped:
                 a.stop()
@@ -119,10 +124,30 @@ class Camera(QtCore.QObject):
     def orbit(self, dx, dy, around=None):
         """Turns like a globe on a table: sideways about the vertical, up and down over the pole at most."""
         cam = self.node()
+        if cam is not None:
+            self.stop()
+            self.put(cam, *self._orbited(self.rotation(cam), self.target(cam), dx, dy, around), self.height(cam))
+
+    def turn(self, dx, dy, ms=140):
+        """The same as a small flight, for the arrow keys. A key pressed in the middle of one goes on from its end."""
+        cam = self.node()
         if cam is None:
             return
-        self.stop()
-        r, t, h = self.rotation(cam), self.target(cam), self.height(cam)
+        r, t = self._goal if self._flight is not None and self._goal is not None else (self.rotation(cam), self.target(cam))
+        goal = self._orbited(r, t, dx, dy)
+        self.fly(*goal, ms=ms)
+        self._goal = goal
+
+    def roll(self, angle):
+        """Turns the picture about its middle, by degrees."""
+        cam = self.node()
+        if cam is not None:
+            self.stop()
+            r = self.rotation(cam)
+            self.put(cam, R(r.multVec(V(0, 0, 1)), angle).multiply(r), self.target(cam), self.height(cam))
+
+    @staticmethod
+    def _orbited(r, t, dx, dy, around=None):
         c = around or t
         right = r.multVec(V(1, 0, 0))
         up = r.multVec(V(0, 1, 0))
@@ -131,7 +156,7 @@ class Camera(QtCore.QObject):
         now = math.degrees(math.asin(max(-1, min(1, look.z))))
         tilt = max(-90 - now, min(90 - now, dy)) if up.z >= -1e-6 else 0
         q = turn.multiply(R(right, -tilt))
-        self.put(cam, q.multiply(r), c + q.multVec(t - c), h)
+        return q.multiply(r), c + q.multVec(t - c)
 
     def pan(self, dx, dy):
         """Moves the picture by pixels."""

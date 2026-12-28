@@ -68,8 +68,11 @@ def errors():
     return [l for l in text.splitlines() if "Eksen," in l or "Traceback" in l]
 
 
-def test(job, ms=600):
+def test(job, ms=600, layout="fusion"):
+    """Most tests were written for the mouse and keys of Fusion."""
     def end():
+        from freecad.eksen import layouts
+        layouts.choose(layout)
         yield from job()
         e = errors()
         check("no errors in the report", not e, report()[-1500:])

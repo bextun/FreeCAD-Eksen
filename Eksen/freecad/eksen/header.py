@@ -6,6 +6,7 @@ import FreeCADGui as Gui
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QRectF, QSize, Qt
 
+from . import layouts, state
 from .commands import trigger
 from .core import Later, guard, paints, tr
 from .events import bus
@@ -159,7 +160,7 @@ class SearchBox(Hinted, QtWidgets.QAbstractButton):
         draw_icon(p, "ara", 11, 7.5, 15, self, T.mu)
         room = self.width() - 34 - 34
         draw_text(p, QRectF(34, 0, room, self.height()), elide(tr("Komut ya da parça ara"), room), T.mu)
-        draw_keycap(p, self.width() - 8, self.height() / 2, "S")
+        draw_keycap(p, self.width() - 8, self.height() / 2, layouts.search_key(state.in_sketch()))
 
 
 class SaveButton(Button):

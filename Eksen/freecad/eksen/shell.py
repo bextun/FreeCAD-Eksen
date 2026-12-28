@@ -6,7 +6,7 @@ import FreeCADGui as Gui
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QEvent, Qt
 
-from . import state, theme, words
+from . import layouts, state, theme, words
 from .core import Later, complain, guard, path, soon, tr
 from .events import bus
 from .theme import T
@@ -56,6 +56,7 @@ class Shell(QtCore.QObject):
         from .ribbon import Ribbon
         from .timeline import Timeline
         from .tree import Tree
+        layouts.start()
         mw = self.mw
         mdi = self.mdi = mw.takeCentralWidget()
         self.stage = Stage(mdi)
@@ -134,7 +135,8 @@ class Shell(QtCore.QObject):
     def recent(self, command):
         """Remembers what is used: for the ring, the search and the highlight in the ribbon."""
         if command.id == "Std_Measure" or not command.id.startswith("Std_") and command.id not in (
-                "y.finish", "y.home", "y.visible", "y.settings", "y.keys", "y.theme", "y.params", "y.classictree"):       # worth doing once more
+                "y.finish", "y.home", "y.visible", "y.settings", "y.keys", "y.theme", "y.params", "y.classictree", "y.views", "y.orbit", "y.pan", "y.projection", "y.origin", "y.sketches",
+                "y.edit", "y.repeat", "y.shapes"):       # worth doing once more
             self.last_command = command
         if not command.id.startswith(("Std_View", "Std_Undo", "Std_Redo")):
             self.palette.used(command.id)

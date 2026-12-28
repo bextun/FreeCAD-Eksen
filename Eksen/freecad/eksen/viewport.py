@@ -7,7 +7,7 @@ from pivy import coin
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QPointF, QRectF, Qt
 
-from . import state
+from . import commands, state
 from .camera import camera, dpr
 from .commands import trigger
 from .core import guard, paints, pref, set_pref, tr
@@ -294,16 +294,27 @@ class NavBar(Card):
             row.addWidget(x)
             return x
         b("ev", tr("Ana görünüm"), tr("Modeli köşeden bakışa çevirir ve ekrana sığdırır."), lambda: camera.home(), name="navHome")
-        self.orbit = b("orbit", tr("Döndür"), tr("Sol tuşla sürükleyerek döndür. Kısa yol: Shift ile orta tuş."), lambda: self.mode("orbit"), name="navOrbit")
-        self.pan = b("pan", tr("Kaydır"), tr("Sol tuşla sürükleyerek kaydır. Kısa yol: orta tuş."), lambda: self.mode("pan"), name="navPan")
-        b("sigdir", tr("Sığdır"), tr("Bakış açısı değişmez; bütün model ekrana sığar."), lambda: camera.fit(), "F6", name="navFit")
+        self.orbit = b("orbit", tr("Döndür"), "", lambda: self.mode("orbit"), name="navOrbit")
+        self.pan = b("pan", tr("Kaydır"), "", lambda: self.mode("pan"), name="navPan")
+        self.fit = b("sigdir", tr("Sığdır"), tr("Bakış açısı değişmez; bütün model ekrana sığar."), lambda: camera.fit(), name="navFit")
         self.eye = b("goz", tr("Görünüm biçimi"), tr("Kenarlar, tel kafes, perspektif, göster ve gizle."), self.menu, name="navStyle")
         self.grid = b("izgara", tr("Yer ızgarası"), "", self.toggle_grid, name="navGrid")
         self.grid.setChecked(pref("Grid", True))
         self.active = None      # "orbit", "pan" or None: what the left mouse button does
         self.adjustSize()
         bus.theme.connect(self._theme)
+        bus.keys.connect(self._ways)
         camera.moved.connect(self._show)
+        self._ways()
+
+    def _ways(self):
+        """The hints name the shorter way of the chosen program."""
+        from . import layouts, mice
+        table = layouts.mouse()
+        for b, what, text in ((self.orbit, "orbit", tr("Sol tuşla sürükleyerek döndür.")), (self.pan, "pan", tr("Sol tuşla sürükleyerek kaydır."))):
+            way = next((mice.spoken(k) for k, x in table.items() if x == what), "")
+            b.set_tip(b.tip[0], f"{text} {tr('Kısa yol: {}.').format(way)}" if way else text, "", "above")
+        self.fit.set_tip(self.fit.tip[0], self.fit.tip[1], commands.get("Std_ViewFitAll").key, "above")
 
     def _theme(self):
         for w in self.findChildren(QtWidgets.QWidget):

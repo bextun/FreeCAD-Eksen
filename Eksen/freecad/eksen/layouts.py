@@ -1,0 +1,323 @@
+"""Mouse and keys the way people know them from the program they come from. One choice changes all of it together: which button
+turns and moves the view, what the left button does on empty space, the direction of the wheel, and the keys.
+
+Mouse: M, L, R are the buttons, held keys stand before them ("Shift+M"), two buttons together are "M+L".
+Keys:  KEY=command; a key without a command takes one away that would be there otherwise."""
+import json
+import sys
+
+import FreeCADGui as Gui
+from PySide6 import QtCore, QtGui
+from PySide6.QtCore import Qt
+
+from . import commands
+from .core import guard, params, path, pref, set_pref
+from .events import bus
+
+B, M, K = Qt.MouseButton, Qt.KeyboardModifier, Qt.Key
+ALWAYS = "S=search Ctrl+K=search F6=Std_ViewFitAll Ctrl+Y=Std_Redo Left=turn:-15:0 Right=turn:15:0 Up=turn:0:-15 Down=turn:0:15"
+SOLID = "E=y.extrude H=PartDesign_Hole F=PartDesign_Fillet C=PartDesign_Chamfer M=y.move K=y.sketch I=Std_Measure V=y.visible A=Std_SetAppearance"
+DRAW = ("L=y.line R=Sketcher_CreateRectangle C=Sketcher_CreateCircle A=Sketcher_Create3PointArc D=Sketcher_Dimension T=Sketcher_Trimming O=Sketcher_Offset "
+        "M=Sketcher_Translate P=Sketcher_Projection X=Sketcher_ToggleConstruction I=Std_Measure")
+
+
+class Layout:
+    def __init__(self, id, name, text, mouse, left="box", both="", solid=SOLID, sketch=DRAW, forward="in", native="Gui::RevitNavigationStyle"):
+        self.id, self.name, self.text, self.mouse, self.left, self.forward, self.native = id, name, text, mouse, left, forward, native
+        self.solid, self.sketch = (self._keys(f"{ALWAYS} {both} {t}") for t in (solid, sketch))
+
+    @staticmethod
+    def _keys(text):
+        found = {}
+        for pair in text.split():
+            key, _, id = pair.rpartition("=")
+            found.pop(key, None)
+            if id:
+                found[key] = id
+        return found
+
+
+# The keys are the default keys of these programs (their own help pages, December 2026). Where a program has none for a tool, ours stay.
+LAYOUTS = {x.id: x for x in (
+    Layout("easy", "İlk kez 3B", "Boşluğu sol tuşla tutup sürükle, model döner.", {"M": "pan", "Shift+M": "orbit"}, left="orbit"),
+    Layout("fusion", "Fusion", "Orta tuş kaydırır, Shift ile döndürür.", {"M": "pan", "Shift+M": "orbit"},
+           both="V=y.visible Ctrl+B=Std_Refresh",
+           solid=f"{SOLID} Q=y.extrude J=Assembly_CreateJointRevolute L=y.line R=Sketcher_CreateRectangle C=Sketcher_CreateCircle D=Sketcher_Dimension",
+           sketch=f"{DRAW} E=y.extrude"),
+    Layout("solidworks", "SolidWorks", "Orta tuş döndürür, Ctrl ile kaydırır.", {"M": "orbit", "Ctrl+M": "pan", "Shift+M": "zoom", "Alt+M": "roll"}, forward="out",
+           both="F=Std_ViewFitAll Z=zoom:1.25 Shift+Z=zoom:.8 Space=y.views Ctrl+1=Std_ViewFront Ctrl+2=Std_ViewRear Ctrl+3=Std_ViewLeft Ctrl+4=Std_ViewRight Ctrl+5=Std_ViewTop "
+                "Ctrl+6=Std_ViewBottom Ctrl+7=y.home Ctrl+8=Std_AlignToSelection Ctrl+B=Std_Refresh Enter=y.repeat W=search Tab=y.visible",
+           solid="E=y.extrude H=PartDesign_Hole C=PartDesign_Chamfer M=y.move K=y.sketch I=Std_Measure A=Std_SetAppearance L=y.line", native="Gui::SolidWorksNavigationStyle"),
+    Layout("inventor", "Inventor", "Orta tuş kaydırır, Shift ile döndürür.", {"M": "pan", "Shift+M": "orbit"}, forward="out",
+           both="F2=y.pan F4=y.orbit F6=y.home Home=Std_ViewFitAll F7=y.section S=",
+           solid="S=y.sketch E=y.extrude R=y.revolve H=PartDesign_Hole F=PartDesign_Fillet C=PartDesign_Chamfer M=Std_Measure L=y.line V=y.visible",
+           sketch="S=y.finish L=y.line D=Sketcher_Dimension X=Sketcher_Trimming C=Sketcher_CreateCircle R=Sketcher_CreateRectangle A=Sketcher_Create3PointArc O=Sketcher_Offset "
+                  "P=Sketcher_Projection M=Std_Measure E=y.extrude"),
+    Layout("onshape", "Onshape", "Sağ tuş döndürür, orta tuş kaydırır.", {"R": "orbit", "M": "pan", "Ctrl+R": "pan"},
+           both="F=Std_ViewFitAll Z=zoom:1.25 Shift+Z=zoom:.8 Shift+1=Std_ViewFront Shift+2=Std_ViewRear Shift+3=Std_ViewLeft Shift+4=Std_ViewRight Shift+5=Std_ViewTop "
+                "Shift+6=Std_ViewBottom Shift+7=y.home N=Std_AlignToSelection Shift+X=y.section [=Std_Measure Y=y.visible P=y.origin Shift+H=y.sketches Alt+C=search "
+                "Shift+E=y.extrude Shift+W=y.revolve",
+           solid="Shift+S=y.sketch Shift+F=PartDesign_Fillet H=PartDesign_Hole M=y.move",
+           sketch="L=y.line G=Sketcher_CreateRectangle R=Sketcher_CreateRectangle_Center C=Sketcher_CreateCircle A=Sketcher_Create3PointArc D=Sketcher_Dimension M=Sketcher_Trimming "
+                  "O=Sketcher_Offset U=Sketcher_Projection Q=Sketcher_ToggleConstruction X=Sketcher_Extend Shift+F=Sketcher_CreateFillet E=Sketcher_ConstrainEqual "
+                  "H=Sketcher_ConstrainHorizontal V=Sketcher_ConstrainVertical T=Sketcher_ConstrainTangent I=Sketcher_ConstrainCoincidentUnified B=Sketcher_ConstrainParallel "
+                  "Shift+L=Sketcher_ConstrainPerpendicular Shift+Q=Sketcher_ConstrainSymmetric Shift+S=Sketcher_CreatePoint Shift+J=Sketcher_ConstrainBlock",
+           native="Gui::TinkerCADNavigationStyle"),
+    Layout("blender", "Blender", "Orta tuş döndürür, Shift ile kaydırır.", {"M": "orbit", "Shift+M": "pan", "Ctrl+M": "zoom"},
+           both="Home=Std_ViewFitAll Num+.=Std_ViewFitSelection Num+1=Std_ViewFront Num+3=Std_ViewRight Num+7=Std_ViewTop Ctrl+Num+1=Std_ViewRear Ctrl+Num+3=Std_ViewLeft "
+                "Ctrl+Num+7=Std_ViewBottom Num+0=y.home Num+5=y.projection F3=search H=y.visible X=Std_Delete Tab=y.edit A=Std_SelectAll",
+           solid="E=y.extrude G=y.move R=y.move Ctrl+B=PartDesign_Fillet Ctrl+M=PartDesign_Mirrored Shift+A=y.shapes K=y.sketch I=Std_Measure",
+           sketch="E=y.extrude L=y.line R=Sketcher_CreateRectangle C=Sketcher_CreateCircle D=Sketcher_Dimension T=Sketcher_Trimming O=Sketcher_Offset G=Sketcher_Translate P=Sketcher_Projection "
+                  "I=Std_Measure", native="Gui::BlenderNavigationStyle"),
+    Layout("sketchup", "SketchUp", "Orta tuş döndürür, Shift ile kaydırır.", {"M": "orbit", "Shift+M": "pan"},
+           both="Shift+Z=Std_ViewFitAll O=y.orbit H=y.pan T=Std_Measure E=Std_Delete B=Std_SetAppearance P=y.extrude L=y.line R=Sketcher_CreateRectangle C=Sketcher_CreateCircle "
+                "A=Sketcher_Create3PointArc",
+           solid="M=y.move Q=y.move K=y.sketch V=y.visible F=PartDesign_Fillet", sketch="S=Sketcher_Scale M=Sketcher_Translate Q=Sketcher_Rotate F=Sketcher_Offset D=Sketcher_Dimension X=Sketcher_ToggleConstruction",
+           native="Gui::BlenderNavigationStyle"),
+    Layout("tinkercad", "Tinkercad", "Sağ tuş döndürür, orta tuş kaydırır.", {"R": "orbit", "M": "pan", "Shift+R": "pan", "Ctrl+L": "orbit"},
+           both="F=Std_ViewFitAll R=Std_Measure",
+           solid="D=y.laydown W=PartDesign_Plane M=PartDesign_Mirrored A=y.shapes E=y.extrude H=PartDesign_Hole K=y.sketch V=y.visible Ctrl+D=PartDesign_Clone",
+           sketch=f"{DRAW} R=Sketcher_CreateRectangle", native="Gui::TinkerCADNavigationStyle"),
+    Layout("slicer", "Bambu Studio, PrusaSlicer", "Boşlukta sol tuş döndürür, sağ tuş kaydırır.", {"R": "pan", "M": "pan"}, left="orbit",
+           both="0=y.home", solid=f"{SOLID} Shift+A=y.shapes", native="Gui::GestureNavigationStyle"),
+    Layout("freecad", "FreeCAD", "Fare ve tuşlar FreeCAD'deki gibi.", {}, both="F6= Space=y.visible Ctrl+D=Std_SetAppearance F5=Std_Refresh Home=y.home Left= Right= Up= Down=",
+           solid="E=y.extrude H=PartDesign_Hole F=PartDesign_Fillet C=PartDesign_Chamfer M=y.move K=y.sketch I=Std_Measure", sketch="S= Space=", native="Gui::CADNavigationStyle"),
+)}
+# FreeCAD's own mouse styles, by the names of its settings: (mouse, left button on empty space)
+FREECAD = {
+    "CAD": ({"M": "pan", "M+L": "orbit", "M+R": "orbit", "Shift+R": "orbit", "Ctrl+R": "pan"}, "box"), "Blender": ({"M": "orbit", "Shift+M": "pan"}, "box"),
+    "Gesture": ({"R": "pan", "M": "orbit"}, "orbit"), "MayaGesture": ({"Alt+M": "pan", "Alt+L": "orbit", "Alt+R": "zoom"}, "box"),
+    "OpenCascade": ({"Ctrl+M": "pan", "Ctrl+R": "orbit", "Ctrl+L": "zoom"}, "box"), "Inventor": ({"M": "pan"}, "orbit"),
+    "OpenSCAD": ({"R": "pan", "M": "zoom", "Shift+R": "zoom"}, "orbit"), "Revit": ({"M": "pan", "Shift+M": "orbit"}, "box"),
+    "SiemensNX": ({"M": "orbit", "M+R": "pan", "Shift+M": "pan"}, "box"), "SolidWorks": ({"M": "orbit", "Ctrl+M": "pan", "Shift+M": "zoom"}, "box"),
+    "TinkerCAD": ({"R": "orbit", "M": "pan"}, "box"), "Touchpad": ({"Shift": "pan", "Alt": "orbit", "Ctrl+Shift": "zoom"}, "box"),
+}
+with open(path("data", "freecad_keys.json"), encoding="utf-8") as _f:
+    NATIVE = json.load(_f)      # the keys FreeCAD gives to its commands
+
+
+def current():
+    return LAYOUTS.get(pref("Layout", "fusion")) or LAYOUTS["fusion"]
+
+
+def style():
+    """The name of FreeCAD's mouse style, for those who keep FreeCAD's mouse."""
+    n = params("View").GetString("NavigationStyle", "Gui::CADNavigationStyle").removeprefix("Gui::").removesuffix("NavigationStyle")
+    return n if n in FREECAD else "CAD"
+
+
+def mouse(layout=None, freecad=None):
+    """What the buttons do: {"M": "pan", …}; "L" is the left button on empty space, "R" always there."""
+    x = layout or current()
+    table, left = FREECAD[freecad or style()] if x.id == "freecad" else (x.mouse, x.left)
+    own = pref("LeftDrag", "") if layout is None else ""
+    return {"R": "ring", **table, "L": own or left}
+
+
+# ---------------------------------------------------------------- choosing
+def choose(id, freecad=None):
+    """Mouse, wheel and keys of another program."""
+    x = LAYOUTS[id]
+    set_pref("Layout", id)
+    set_pref("LeftDrag", "")
+    _write(f"Gui::{freecad}NavigationStyle" if freecad else x.native)
+    params("View").SetBool("InvertZoom", x.forward == "in")
+    apply()
+
+
+def set_left(what):
+    """What the left button does on empty space, whatever the program: "box", "orbit" or "pan"; "" = as the program has it."""
+    set_pref("LeftDrag", what)
+    apply()
+
+
+_writing = [False]
+
+
+def _write(style):
+    _writing[0] = True
+    try:
+        params("View").SetString("NavigationStyle", style)     # drawings follow it; the 3D view has our own hands
+    finally:
+        _writing[0] = False
+
+
+class _Watch:
+    """Someone chose a mouse style in FreeCAD's own settings: then that one counts."""
+
+    @guard
+    def onChange(self, group, name):
+        if name == "NavigationStyle" and not _writing[0]:
+            set_pref("Layout", "freecad")
+            set_pref("LeftDrag", "")
+            QtCore.QTimer.singleShot(0, guard(apply))
+
+
+_watch, _group = _Watch(), []     # FreeCAD forgets who listens as soon as the group it was told through is gone
+
+
+def start():
+    _group[:] = [params("View")]
+    _group[0].Attach(_watch)
+    apply()
+
+
+def stop():
+    if _group:
+        _group.pop().Detach(_watch)
+
+
+# ---------------------------------------------------------------- keys
+_tables = ({}, {})
+FILE_KEYS = {}      # what data/commands.txt says: keys that are the same everywhere
+
+
+def in_sketch(id):
+    return id.startswith("Sketcher_") or id in ("y.line", "y.finish")
+
+
+def own_keys():
+    """{command: key} the user has chosen; "" means none."""
+    g = params("Mod/Eksen/Keys")
+    return {id: g.GetString(id) for id in g.GetStrings()}
+
+
+def set_key(id, key):
+    """Gives a command a key of its own; the command that had it loses it. key=None: back to what the layout says."""
+    g = params("Mod/Eksen/Keys")
+    if key is None:
+        g.RemString(id)
+    else:
+        for other in clash(id, key):
+            g.SetString(other, "")
+        g.SetString(id, key)
+    apply()
+
+
+def clash(id, key):
+    """The commands that have this key at the same place."""
+    where = (True, False) if not in_sketch(id) else (True,)
+    return {x for s in where for k, x in _tables[s].items() if k == key and x != id} if key else set()
+
+
+def reset_keys():
+    g = params("Mod/Eksen/Keys")
+    for id in g.GetStrings():
+        g.RemString(id)
+    apply()
+
+
+def _build(layout, own):
+    solid, sketch = dict(layout.solid), dict(layout.sketch)
+    for id, key in own.items():
+        for table in (solid, sketch):
+            for k in [k for k, x in table.items() if x == id]:
+                del table[k]
+        if key and (id in commands.BY_ID or ":" in id or id == "search"):
+            sketch[key] = id
+            if not in_sketch(id):
+                solid[key] = id
+    return solid, sketch
+
+
+def apply():
+    """Puts the keys where they are shown and where they are read."""
+    global _tables
+    if not FILE_KEYS:
+        FILE_KEYS.update({i: c.key for i, c in commands.BY_ID.items()})
+    x, own = current(), own_keys()
+    _tables = _build(x, own)
+    for i, c in commands.BY_ID.items():
+        c.key = shown(i, own=own)
+    if state_ready():
+        for v in views():
+            v.setNavigationType("Gui::RevitNavigationStyle")
+    bus.keys.emit()
+
+
+def state_ready():
+    return hasattr(Gui, "getMainWindow") and Gui.getMainWindow() is not None
+
+
+def views():
+    """All open 3D views. Under our hands they all have the same style of FreeCAD: one where the left button only selects."""
+    import FreeCAD as App
+    found = []
+    for name in App.listDocuments():
+        d = Gui.getDocument(name)
+        if d is not None:
+            found += d.mdiViewsOfType("Gui::View3DInventor")
+    return found
+
+
+def shown(id, tables=None, layout=None, own=None):
+    """The key of a command as it is written beside its name."""
+    solid, sketch = tables or _tables
+    for table in ((sketch, solid) if in_sketch(id) else (solid, sketch)):
+        for k, x in table.items():
+            if x == id:
+                return k
+    if own and own.get(id) == "":
+        return ""
+    k = NATIVE.get(id, "")
+    if (layout or current()).id == "freecad":
+        return k or FILE_KEYS.get(id, "")
+    if FILE_KEYS.get(id):
+        return "" if FILE_KEYS[id] in solid else FILE_KEYS[id]
+    return k if k and "," not in k and k not in (sketch if in_sketch(id) else solid) and k != "S" else ""      # FreeCAD's own key works as well, where ours leave it free
+
+
+def table(sketch):
+    """{key: command} for what is open."""
+    return _tables[1 if sketch else 0]
+
+
+def search_key(sketch=False):
+    return next((k for k, x in _tables[1 if sketch else 0].items() if x == "search"), "Ctrl+K")
+
+
+# ---- reading events
+# Where the keys lie on a keyboard, for people whose keyboard writes other letters there: numbers of Linux and Windows, then of macOS.
+_ROWS = {2: "1234567890", 16: "QWERTYUIOP[]", 30: "ASDFGHJKL", 44: "ZXCVBNM"}
+PLACES = {n + i: ch for n, row in _ROWS.items() for i, ch in enumerate(row)}
+MAC_PLACES = dict(zip((18, 19, 20, 21, 23, 22, 26, 28, 25, 29, 12, 13, 14, 15, 17, 16, 32, 34, 31, 35, 33, 30, 0, 1, 2, 3, 5, 4, 38, 40, 37, 6, 7, 8, 9, 11, 45, 46), "".join(_ROWS.values())))
+HELD = ((M.ControlModifier, "Ctrl"), (M.AltModifier, "Alt"), (M.ShiftModifier, "Shift"))
+SILENT = {K.Key_Shift, K.Key_Control, K.Key_Alt, K.Key_AltGr, K.Key_Meta, K.Key_CapsLock, K.Key_NumLock, K.Key_unknown, 0}
+
+
+def place(e):
+    """The letter or digit that stands on this key of an American keyboard."""
+    if sys.platform == "darwin":
+        return MAC_PLACES.get(e.nativeVirtualKey(), "") if e.nativeVirtualKey() or e.nativeScanCode() else ""
+    n = e.nativeScanCode()
+    return PLACES.get(n - 8 if sys.platform.startswith("linux") else n, "") if n else ""
+
+
+def pressed(e):
+    """The key of an event the way it stands in the tables: E, Shift+E, Ctrl+1, F6, Num+7, Home. "" for a held key alone."""
+    k, held = e.key(), e.modifiers()
+    if k in SILENT or held & M.MetaModifier:
+        return ""
+    pad = bool(held & M.KeypadModifier) and (K.Key_0 <= k <= K.Key_9 or k in (K.Key_Period, K.Key_Comma))
+    if pad:
+        name = "." if k == K.Key_Comma else chr(k)
+    elif k in (K.Key_Return, K.Key_Enter):
+        name = "Enter"
+    elif K.Key_A <= k <= K.Key_Z or K.Key_0 <= k <= K.Key_9:
+        name = chr(k)
+    elif k > 0x7f and k < 0x01000000 or held & M.ShiftModifier and k < 0x7f and k != K.Key_Space:       # another alphabet, or a digit with Shift
+        name = place(e) or QtGui.QKeySequence(k).toString()
+    else:
+        name = {K.Key_Backtab: "Tab"}.get(k) or QtGui.QKeySequence(k).toString(QtGui.QKeySequence.SequenceFormat.PortableText)
+    return "+".join([n for m, n in HELD if held & m] + (["Num"] if pad else []) + [name]) if name else ""
+
+
+# ---- reading the mouse
+def held(buttons, modifiers):
+    """The name of what is held down, as in the tables above."""
+    return "+".join([n for m, n in HELD if modifiers & m] + [n for b, n in ((B.MiddleButton, "M"), (B.LeftButton, "L"), (B.RightButton, "R")) if buttons & b])
+
+
+def action(buttons, modifiers):
+    """What this does with the view: "orbit", "pan", "zoom", "roll", "ring", "box"; None if nothing."""
+    return mouse().get(held(buttons, modifiers))

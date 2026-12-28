@@ -56,6 +56,7 @@ BODY, EDGE = "#A9B4C2", "#1B2027"
 
 # What a new profile starts with. {group: {name: value}}; the type of the value is the type of the setting.
 FIRST = {
+    "Mod/Eksen": {"Layout": "freecad"},      # people choose at the first start; until then the keys are those of FreeCAD
     "General": {"AutoloadModule": "PartDesignWorkbench", "ShowSplasher": True},
     "Mod/Start": {"ShowOnStartup": False, "FirstStart2024": False, "CloseStart": True},
     "MainWindow": {"QtStyle": "FreeCAD", "StatusBar": False, "TiledBackground": False, "OverlayActiveStyleSheet": ""},
