@@ -157,6 +157,13 @@ class Case:
             if log.count("\nCLOSED") + log.count("\nERROR") >= len(steps.split()) or got == "no answer" or code:
                 break
             time.sleep(.2)
+        if not code and "\nCLOSED" in log:      # FreeCAD writes its settings a moment after that line
+            def written():
+                return os.stat(self.cfg).st_mtime_ns if os.path.exists(self.cfg) else 0
+            said, end = os.stat(os.path.join(folder, "log.txt")).st_mtime_ns, time.time() + 10
+            while written() < said and time.time() < end:
+                time.sleep(.1)
+            time.sleep(.3)
         with open(os.path.join(folder, "out.txt"), encoding="utf-8", errors="replace") as f:
             tail = f.read()[-1200:]
         self.lines += [x for x in log.splitlines() if x.startswith(("ok", "FAIL", "      ", "ERROR", "TIME"))]
