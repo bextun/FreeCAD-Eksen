@@ -106,7 +106,7 @@ def job():
     click(find("setLeft").button("orbit")); yield 30
     check("the left button turns the view", layouts.mouse()["L"] == "orbit" and ("L", "orbit") in way())
     click(find("setLeft").button("box")); yield 30
-    # every line can be changed; then it is one's own, and the list begins to show what is not used
+    # every line can be changed; then it is one's own, and the list has a line more: the right button may move the view as well
     n = len(ways().lines)
     i = ways().ways.index("M")
     click(ways(), 60, ways().ROW * i + 12); yield 150
@@ -116,7 +116,7 @@ def job():
     next(a for a in m.actions() if a.text() == "Yakınlaş").trigger(); m.close(); yield 150
     check("it is one's own now", layouts.current().id == "own" and layouts.current().base == "fusion" and layouts.mouse()["M"] == "zoom" and ("M", "zoom") in way() and len(ways().lines) > n)
     p = names.spot("own")
-    check("the list says so", names.rect().contains(p) and ("Alt+M", "none") in way(), way())
+    check("the list says so, and shows only what has a job", names.rect().contains(p) and "none" not in {w for _, w in way()} and find("gestureAdd").isVisible(), way())
     grab("own")
     p = names.spot("fusion")
     click(names, p.x(), p.y()); yield 30

@@ -1,9 +1,10 @@
 """Mouse and keys the way people know them from the program they come from. One choice changes all of it together: which button
 turns and moves the view, what the left button does on empty space, the direction of the wheel, and the keys.
 
-Mouse: M, L, R are the buttons, held keys stand before them ("Shift+M"), two buttons together are "M+L".
+Mouse: M, L, R are the buttons, held keys stand before them ("Shift+M"), two buttons together are "M+L"; gestures.py has all the rest.
 Keys:  KEY=command; a key without a command takes one away that would be there otherwise."""
 import copy
+import functools
 import json
 import os
 import sys
@@ -12,9 +13,10 @@ import FreeCADGui as Gui
 from PySide6 import QtCore, QtGui
 from PySide6.QtCore import Qt
 
-from . import commands
+from . import commands, gestures
 from .core import guard, params, path, pref, set_pref
 from .events import bus
+from .gestures import DRAG, HELD
 
 B, M, K = Qt.MouseButton, Qt.KeyboardModifier, Qt.Key
 ALWAYS = "S=search Ctrl+K=search F6=Std_ViewFitAll F11=y.fullscreen Ctrl+Z=Std_Undo Ctrl+Y=Std_Redo Left=turn:-15:0 Right=turn:15:0 Up=turn:0:-15 Down=turn:0:15"
@@ -117,13 +119,18 @@ def current():
 def _own():
     """What every button does was chosen one by one. The keys stay those of the program one began with."""
     base = LAYOUTS.get(pref("OwnBase", "")) or LAYOUTS["fusion"]
-    x = copy.copy(base)
-    try:
-        table = {str(k): str(v) for k, v in json.loads(pref("OwnMouse", "") or "{}").items()}
-    except (ValueError, AttributeError):
-        table = {}
-    x.id, x.name, x.left, x.mouse = OWN, "Kendi ayarım", table.pop("L", base.left), table or base.mouse
+    x, table = copy.copy(base), _read(pref("OwnMouse", ""))
+    x.id, x.name, x.left, x.mouse = OWN, "Kendi ayarım", table.get("L", base.left), {k: v for k, v in table.items() if k != "L"} if table else base.mouse
     return x
+
+
+@functools.lru_cache(8)
+def _read(text):
+    """{way: what} as it was written down; empty if nothing in it can be used."""
+    try:
+        return {k: v for k, v in json.loads(text).items() if gestures.fits(k, v, commands.BY_ID)}
+    except (ValueError, AttributeError):
+        return {}
 
 
 def style():
@@ -167,14 +174,27 @@ def follow(style):
     apply()
 
 
-def change(way, what):
+def change(way, what, rest=None):
     """One thing of the mouse is to be different ("none": nothing at all), all the rest stays: from now on it is one's own."""
-    base, table = current().base, {**mouse(), way: what}
+    base, table = current().base, {**(rest or mouse()), way: what}
     set_pref("OwnMouse", json.dumps(table))
     set_pref("OwnBase", base)
     set_pref("Layout", OWN)
     set_pref("LeftDrag", "")
     apply()
+
+
+def remove(way):
+    """This shall do nothing any more; the right button alone opens the ring again."""
+    table = {k: v for k, v in {**mouse(), **({"R": "ring"} if way == "R" else {})}.items() if k != way or way in ("L", "R")}
+    change("L", table["L"], table)
+
+
+def begin_again():
+    """One's own mouse is again that of the program one began with."""
+    x = LAYOUTS[current().base]
+    table, left = FREECAD[style()] if x.id == "freecad" else (x.mouse, x.left)
+    change("L", left, {"R": "ring", **table})
 
 
 def set_left(what):
@@ -339,7 +359,6 @@ def search_key(sketch=False):
 _ROWS = {2: "1234567890", 16: "QWERTYUIOP[]", 30: "ASDFGHJKL", 44: "ZXCVBNM"}
 PLACES = {n + i: ch for n, row in _ROWS.items() for i, ch in enumerate(row)}
 MAC_PLACES = dict(zip((18, 19, 20, 21, 23, 22, 26, 28, 25, 29, 12, 13, 14, 15, 17, 16, 32, 34, 31, 35, 33, 30, 0, 1, 2, 3, 5, 4, 38, 40, 37, 6, 7, 8, 9, 11, 45, 46), "".join(_ROWS.values())))
-HELD = ((M.ControlModifier, "Ctrl"), (M.AltModifier, "Alt"), (M.ShiftModifier, "Shift"))
 SILENT = {K.Key_Shift, K.Key_Control, K.Key_Alt, K.Key_AltGr, K.Key_Meta, K.Key_CapsLock, K.Key_NumLock, K.Key_unknown, 0}
 
 
@@ -353,8 +372,14 @@ def place(e):
 
 def pressed(e):
     """The key of an event the way it stands in the tables: E, Shift+E, Ctrl+1, F6, Num+7, Home. "" for a held key alone."""
+    name = "" if e.modifiers() & M.MetaModifier else key_name(e)
+    return "+".join([n for m, n in HELD if e.modifiers() & m] + [name]) if name else ""
+
+
+def key_name(e):
+    """The key alone, whatever is held with it."""
     k, held = e.key(), e.modifiers()
-    if k in SILENT or held & M.MetaModifier:
+    if k in SILENT:
         return ""
     pad = bool(held & M.KeypadModifier) and (K.Key_0 <= k <= K.Key_9 or k in (K.Key_Period, K.Key_Comma))
     if pad:
@@ -367,15 +392,19 @@ def pressed(e):
         name = place(e) or QtGui.QKeySequence(k).toString()
     else:
         name = {K.Key_Backtab: "Tab"}.get(k) or QtGui.QKeySequence(k).toString(QtGui.QKeySequence.SequenceFormat.PortableText)
-    return "+".join([n for m, n in HELD if held & m] + (["Num"] if pad else []) + [name]) if name else ""
+    return ("Num+" if pad else "") + name if name else ""
+
+
+def holds(e):
+    """The key of this event if one's own mouse uses it: held down, it changes what the buttons do."""
+    name = key_name(e)
+    if not name or current().id != OWN or e.modifiers() & M.MetaModifier:
+        return ""
+    now = {n for m, n in HELD if e.modifiers() & m}
+    return name if any(key == name and now <= set(mods) for mods, key, _, _ in map(gestures.split, mouse())) else ""
 
 
 # ---- reading the mouse
-def held(buttons, modifiers):
-    """The name of what is held down, as in the tables above."""
-    return "+".join([n for m, n in HELD if modifiers & m] + [n for b, n in ((B.MiddleButton, "M"), (B.LeftButton, "L"), (B.RightButton, "R")) if buttons & b])
-
-
 _wheels = []
 
 
@@ -393,6 +422,24 @@ def middle_scrolls():
     return _wheels[0]
 
 
-def action(buttons, modifiers):
-    """What this does with the view: "orbit", "pan", "zoom", "roll", "step", "ring", "box"; "none" if it shall do nothing, None if nobody said."""
-    return mouse().get(held(buttons, modifiers))
+def taken():
+    """The buttons that KDE has given to something else ("X2"): they never arrive here."""
+    found = []
+    if sys.platform.startswith("linux"):
+        try:
+            with open(os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "kcminputrc"), encoding="utf-8") as f:
+                inside = False
+                for line in map(str.strip, f):
+                    if line.startswith("["):
+                        inside = line.startswith("[ButtonRebinds][Mouse]")
+                    elif inside and line.startswith("ExtraButton") and "=" in line and not line.endswith("="):
+                        found.append("X" + line.partition("=")[0].removeprefix("ExtraButton"))
+        except OSError:
+            pass
+    return [x for x in gestures.NAMES if x in found]
+
+
+def action(buttons, modifiers, key="", kind=DRAG):
+    """What this does with the view: "orbit", "pan", "zoom", "roll", "step", "ring", "box"; "none" if it shall do nothing, None if nobody said.
+    A click answers with a command."""
+    return mouse().get(gestures.name(buttons, modifiers, key, kind))

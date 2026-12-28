@@ -82,13 +82,18 @@ def job():
     # what a person asks for is shown, and stays when the workbench changes
     layouts.choose("fusion")
     mw.activateWindow()
-    for _ in range(140):     # a key of FreeCAD's own works only in the active window, and that takes a moment after the full screen
-        if mw.isActiveWindow():
+    calm = 0
+    for i in range(140):     # a key of FreeCAD's own works only in Qt's active window, and after the full screen that takes a moment (mw.isActiveWindow() says yes too early)
+        calm = calm + 1 if QtWidgets.QApplication.activeWindow() is not None else 0
+        if calm > 4:
             break
         yield 50
+    log(f"the window is active after {i * 50} ms")
     key(shell.hands.viewer, Qt.Key.Key_0, CTRL); yield 300
     report = mw.findChild(QtWidgets.QDockWidget, "Report view")
-    check("Ctrl+0 shows the report", report.isVisible())
+    app = QtWidgets.QApplication
+    check("Ctrl+0 shows the report", report.isVisible(), "window active:", mw.isActiveWindow(), "keyboard:", app.focusWidget(), "in front:", app.activeWindow(), app.activePopupWidget(), app.activeModalWidget(),
+          "view:", shell.hands.viewer.isVisible(), "key held:", shell.hands.key, [(x.isEnabled(), x.isVisible(), x.shortcut().toString()) for x in Gui.Command.get("Std_ToggleBottomPanels").getAction() or ()])
     Gui.activateWorkbench("PartWorkbench"); yield 200
     check("it stays with another workbench", report.isVisible())
     yield from ours("with the report", ("Report view", "Python console"))

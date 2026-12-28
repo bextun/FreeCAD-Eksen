@@ -4,30 +4,56 @@ import math
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QPointF, QRectF, Qt, Signal
 
-from . import layouts
-from .core import Later, guard, keys, paints, params, tr
+from . import commands, gestures, layouts
+from .core import Later, guard, keys, paints, params, tr, turkish
 from .events import bus
+from .gestures import CLICK, DRAG, WHEEL
 from .theme import T, elide, text_width
 from .widgets import Menu, draw_icon, draw_text, rounded
 
 B, M = Qt.MouseButton, Qt.KeyboardModifier
-BUTTONS = {"M": "orta tuş", "L": "sol tuş", "R": "sağ tuş"}
-WHAT = {"select": ("Seç", "imlec"), "orbit": ("Döndür", "orbit"), "pan": ("Kaydır", "pan"), "zoom": ("Yakınlaş", "ara"), "roll": ("Yana yatır", "yenile"),
+BUTTONS = {"M": "orta tuş", "L": "sol tuş", "R": "sağ tuş", "X1": "arka yan tuş", "X2": "ön yan tuş"}
+WHAT = {"select": ("Seç", "imlec"), "orbit": ("Döndür|bakış", "orbit"), "pan": ("Kaydır", "pan"), "zoom": ("Yakınlaş", "ara"), "roll": ("Yana yatır", "yenile"),
         "step": ("Düz bakışa geç", "kup"),
-        "ring": ("Halka menü", "cember"), "box": ("Kutuyla seç", "cerceve"), "none": ("Hiçbir şey", "carpi")}
-# What one may choose for each button, and the ways that are offered beside those of the program
-CHOICES = {"L": ("box", "orbit", "pan"), "R": ("ring", "orbit", "pan", "zoom"), "": ("orbit", "pan", "zoom", "roll", "step", "none")}
-OFFERED = ("M", "Shift+M", "Ctrl+M", "Alt+M", "Shift+R", "Ctrl+R", "M+L", "M+R")
+        "ring": ("Halka menü", "cember"), "box": ("Kutuyla seç", "cerceve"), "none": ("Hiçbir şey", "carpi"),
+        "updown": ("Yukarı aşağı kaydır", "pan"), "sideways": ("Sağa sola kaydır", "pan"), "spin": ("Sağa sola döndür", "orbit")}
+# What one may choose for the two that are always there; for all others see gestures.WAYS
+CHOICES = {"L": ("box", "orbit", "pan"), "R": ("ring", "orbit", "pan", "zoom")}
+ORDER = {DRAG: 0, gestures.MOVE: 1, CLICK: 2, WHEEL: 3}
+
+
+def button(b):
+    return tr(BUTTONS[b]) if b in BUTTONS else tr("ek tuş {}").format(b[1:])
+
+
+def label(what):
+    """(name, picture) of what a gesture does: something with the view, or a command."""
+    if what in WHAT:
+        return tr(WHAT[what][0]), WHAT[what][1]
+    c = commands.get(what)
+    return (c.name, c.icon) if c is not None else (what, "")
 
 
 def spoken(way):
     """ "Shift+M" → "Shift ile orta tuş" """
-    *mods, last = way.split("+") if way else [""]
-    if last not in BUTTONS:
-        return keys(way)
-    held = [m for m in mods if m not in BUTTONS]
-    text = tr("{} ve {}").format(tr(BUTTONS[mods[-1]]), tr(BUTTONS[last])) if mods and mods[-1] in BUTTONS else tr(BUTTONS[last])
-    return tr("{} ile {}").format(" + ".join(map(keys, held)), text) if held else text
+    mods, key, buttons, kind = gestures.split(way)
+    held = " + ".join(map(keys, (*mods, *([key] if key else []))))
+    names = [button(b) for b in buttons] + ([tr("tekerlek")] if kind == WHEEL else [])
+    if not names:
+        return held
+    text = tr("{} ve {}").format(*names[-2:]) if len(names) > 1 else names[0]
+    return tr("{} ile {}").format(held, text) if held else text
+
+
+def how(way):
+    return {DRAG: tr("Sürükle"), CLICK: tr("Tıkla"), WHEEL: tr("Çevir"), gestures.MOVE: tr("Fareyi oynat")}[gestures.split(way)[3]]
+
+
+def sentence(way):
+    """ "X1!" → "Arka yan tuş: Tıkla" """
+    text = spoken(way)
+    first = text[:1].replace("i", chr(0x130)) if turkish() else text[:1]
+    return f"{first.upper()}{text[1:]}: {how(way)}"
 
 
 def lines(layout=None, freecad=None, ways=None):
@@ -37,14 +63,12 @@ def lines(layout=None, freecad=None, ways=None):
     ways = [] if ways is None else ways
     out = [("L", [], tr("Tıkla"), "select"), ("L", [], tr("Boşlukta sürükle"), table["L"])]
     ways += [None, "L"]
-    if layout is None and layouts.current().id == layouts.OWN:
-        table = {**{w: table.get(w, "none") for w in OFFERED}, **table}
-    for way, what in table.items():
-        if way in ("L", "R"):
-            continue
-        parts = way.split("+")
+    more = [w for w, what in table.items() if w not in ("L", "R") and what != "none"]
+    for way in sorted(more, key=lambda w: ORDER[gestures.split(w)[3]]) if layout is None and layouts.current().id == layouts.OWN else more:
+        mods, key, buttons, kind = gestures.split(way)
         ways.append(way)
-        out.append(("".join(p for p in parts if p in BUTTONS), [p for p in parts if p not in BUTTONS], tr("Sürükle") if parts[-1] in BUTTONS else tr("Fareyi oynat"), what))
+        side = {"X1": tr("arka"), "X2": tr("ön")}.get(buttons[0] if buttons else "")       # the picture is small
+        out.append(("".join(buttons) + ("W" if kind == WHEEL else ""), [*mods, *([key] if key else [])], f"{how(way)} · {side}" if side else how(way), table[way]))
     if table["R"] != "ring" or layout is None and layouts.current().id == layouts.OWN:
         out.append(("R", [], tr("Sürükle"), table["R"]))
         ways.append("R")
@@ -54,8 +78,9 @@ def lines(layout=None, freecad=None, ways=None):
     return out
 
 
-def draw_mouse(p, x, y, h, active, line=None, fill=None):
-    """A small mouse; the buttons in `active` ("M", "ML", "R", "W" for the wheel) are filled."""
+def draw_mouse(p, x, y, h, active, line=None, fill=None, sides=False):
+    """A small mouse; the buttons in `active` ("M", "ML", "R", "X1", "W" for the wheel) are filled. The two at the side are only seen
+    where they are meant, or with `sides`."""
     w = h * .66
     body = QtGui.QPainterPath()
     body.addRoundedRect(QRectF(x, y, w, h), w / 2, w / 2)
@@ -63,6 +88,15 @@ def draw_mouse(p, x, y, h, active, line=None, fill=None):
     p.setPen(Qt.PenStyle.NoPen)
     p.fillPath(body, T.fld)
     cut, fill = y + h * .44, fill or T.focus
+    small = h < 40
+    for b, at in (("X2", .24 if small else .47), ("X1", .58 if small else .65)):
+        if sides or "X1" in active or "X2" in active:
+            side = QRectF(x - 3.4, y + h * at, 6, h * .27) if small else QRectF(x - h * .035, y + h * at, h * .09, h * .15)
+            p.setBrush(fill if b in active else T.fld)
+            p.setPen(QtGui.QPen(fill if b in active else line or T.mu, 1 if small else 1.2))
+            p.drawRoundedRect(side, side.width() / 2, side.width() / 2)
+            p.setPen(Qt.PenStyle.NoPen)
+            p.fillPath(body, T.fld)
     for b, rect in (("L", QRectF(x, y, w / 2, cut - y)), ("R", QRectF(x + w / 2, y, w / 2, cut - y))):
         if b in active:
             q = QtGui.QPainterPath()
@@ -83,10 +117,12 @@ def draw_mouse(p, x, y, h, active, line=None, fill=None):
 class Ways(QtWidgets.QWidget):
     """What every button does, one line each. A line lights up while the hand does it in the picture beside. A click on it chooses something else."""
     ROW = 30
+    wanted = Signal(str)        # this gesture shall start a command that is not in the short menu
 
     def __init__(self, parent=None):
         super().__init__(parent)
         self.lines, self.ways, self.on, self.over = [], [], None, None
+        self.short = set()          # the lines whose words had to be shortened
         self.setMouseTracking(True)
         self.setObjectName("mouseWays")
         self.fade = Later(lambda: self.light(None), 900, self)
@@ -97,7 +133,7 @@ class Ways(QtWidgets.QWidget):
         self.lines = lines(layout, freecad, self.ways)
         self.setMinimumHeight(len(self.lines) * self.ROW)
         self.setMaximumHeight(len(self.lines) * self.ROW)
-        self.setAccessibleName("; ".join(f"{' + '.join(h + [BUTTONS.get(b, b)])}: {tr(WHAT[w][0])}" for b, h, _, w in self.lines))
+        self.setAccessibleName("; ".join(f"{' + '.join(h + [button(b) if b in BUTTONS else b])} {way}: {label(w)[0]}" for b, h, way, w in self.lines))
         self.updateGeometry()
         self.update()
 
@@ -108,6 +144,8 @@ class Ways(QtWidgets.QWidget):
 
     def mouseMoveEvent(self, e):
         i = self._at(e.position())
+        n = int(e.position().y() // self.ROW)
+        self.setToolTip(f"{self.lines[n][2]}: {label(self.lines[n][3])[0]}" if n in self.short and n < len(self.lines) else "")
         if i != self.over:
             self.over = i
             self.setCursor(Qt.CursorShape.ArrowCursor if i is None else Qt.CursorShape.PointingHandCursor)
@@ -127,8 +165,18 @@ class Ways(QtWidgets.QWidget):
         way, now = self.ways[i], self.lines[i][3]
         m = Menu(self)
         m.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
-        for what in CHOICES.get(way, CHOICES[""]):
-            m.add(tr(WHAT[what][0]), WHAT[what][1], lambda w=what: w != now and layouts.change(way, w), checked=what == now)
+        kind = gestures.split(way)[3]
+        if kind == CLICK:
+            from .record import OFTEN
+            for what in OFTEN if now in OFTEN else (now, *OFTEN):
+                m.add(*label(what), lambda w=what: w != now and layouts.change(way, w), checked=what == now)
+            m.add(tr("Başka bir komut …"), "ara", lambda: self.wanted.emit(way))
+        else:
+            for what in CHOICES.get(way) or [w for w in gestures.WAYS[kind] if kind != WHEEL or w != "zoom" or now == w]:
+                m.add(*label(what), lambda w=what: w != now and layouts.change(way, w), checked=what == now)
+        if way not in CHOICES:
+            m.addSeparator()
+            m.add(tr("Kaldır"), "cop", lambda: layouts.remove(way), tint=T.bad)
         m.ensurePolished()
         m.popup(self.mapToGlobal(QtCore.QPoint(self.width() - m.sizeHint().width(), (i + 1) * self.ROW)))
 
@@ -146,6 +194,7 @@ class Ways(QtWidgets.QWidget):
     @paints
     def paintEvent(self, _):
         p = QtGui.QPainter(self)
+        self.short.clear()
         for i, (b, held, how, what) in enumerate(self.lines):
             y = i * self.ROW
             if i == self.on or i == self.over:
@@ -157,14 +206,18 @@ class Ways(QtWidgets.QWidget):
                 rounded(p, QRectF(x, y + 6, w, 18), 5, T.fld, T.ln)
                 draw_text(p, QRectF(x, y + 6, w, 18), keys(k), T.mu, 11, 500, Qt.AlignmentFlag.AlignHCenter)
                 x += w + 5
-            name, icon = WHAT[what]
-            w, right = text_width(tr(name), 13, 600), self.width() - 18
+            name, icon = label(what)
+            right = self.width() - 18
+            name = elide(name, max(60, right - x - min(text_width(how, 13), 56) - 24), 13, 600)
+            w = text_width(name, 13, 600)
             how = elide(how, max(24, right - w - 18 - x), 13)       # some languages need more words than there is room
+            if (how, name) != (self.lines[i][2], label(what)[0]):
+                self.short.add(i)
             draw_text(p, QRectF(x + 3, y, self.width() - x, self.ROW), how, T.mu, 13)
-            draw_text(p, QRectF(right - w - 10, y, w + 6, self.ROW), tr(name), T.mu if what == "none" else T.tx, 13, 600)
+            draw_text(p, QRectF(right - w - 10, y, w + 6, self.ROW), name, T.mu if what == "none" else T.tx, 13, 600)
             if self.ways[i] is not None:
                 draw_icon(p, "asagi", right, y + 9, 12, self, T.tx if i == self.over else T.mu)
-            if x + 3 + text_width(how, 13) + 8 < right - w - 34:
+            if icon and x + 3 + text_width(how, 13) + 8 < right - w - 34:
                 draw_icon(p, icon, right - w - 34, y + 7, 16, self, T.mu)
 
 
@@ -180,8 +233,10 @@ class TryIt(QtWidgets.QWidget):
         super().__init__(parent)
         self.setMinimumSize(220, 200)
         self.setCursor(Qt.CursorShape.OpenHandCursor)
-        self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
         self.setAccessibleName(tr("Denemek için bir küp"))
+        self.key, self.word, self.wheeled = "", "", False
+        self.hush = Later(self._hush, 1400, self)
         self.layout_, self.freecad = None, None
         self.home()
         self.ring = self.box = None
@@ -213,15 +268,52 @@ class TryIt(QtWidgets.QWidget):
         self.update()
 
     # ---- the mouse
-    def _action(self, e):
+    def _action(self, e, buttons=None, kind=DRAG):
         table = layouts.mouse(self.layout_, self.freecad)
-        way = layouts.held(e.buttons(), e.modifiers())
+        for key in (self.key, ""):
+            way = gestures.name(e.buttons() if buttons is None else buttons, e.modifiers(), key, kind)
+            if way in table:
+                break
         return way, table.get(way)
+
+    def _hush(self):
+        self.word = ""
+        self.update()
+
+    # ---- a key that is held with it
+    def enterEvent(self, e):
+        if any(gestures.split(w)[1] for w in layouts.mouse()):
+            self.setFocus()
+        super().enterEvent(e)
+
+    def event(self, e):
+        if e.type() == QtCore.QEvent.Type.ShortcutOverride and layouts.holds(e):
+            e.accept()
+            return True
+        return super().event(e)
+
+    def keyPressEvent(self, e):
+        name = layouts.holds(e)
+        if name:
+            self.key = name
+        else:
+            super().keyPressEvent(e)
+
+    def keyReleaseEvent(self, e):
+        if self.key and layouts.key_name(e) == self.key and not e.isAutoRepeat():
+            self.key = ""
+        else:
+            super().keyReleaseEvent(e)
+
+    def focusOutEvent(self, e):
+        self.key = ""
+        super().focusOutEvent(e)
 
     def mousePressEvent(self, e):
         self.spin.stop()
         self.ring = self.box = None
         self.start = self.last = e.position()
+        self.wheeled = False
         self.held, self.what = self._action(e)
         if self.held == "L" and self._on_cube(self.start):
             self.what = "select"
@@ -244,8 +336,8 @@ class TryIt(QtWidgets.QWidget):
             self.update()
 
     def _tell(self):
-        parts = self.held.split("+")
-        self.used.emit(("".join(x for x in parts if x in BUTTONS), [x for x in parts if x not in BUTTONS], self.what))
+        mods, key, buttons, kind = gestures.split(self.held)
+        self.used.emit(("".join(buttons) + ("W" if kind == WHEEL else ""), [*mods, *([key] if key else [])], self.what))
 
     def mouseMoveEvent(self, e):
         d, self.last = e.position() - self.last, e.position()
@@ -276,7 +368,12 @@ class TryIt(QtWidgets.QWidget):
 
     def mouseReleaseEvent(self, e):
         self.wait.stop()
-        if self.what == "box":
+        way, does = self._action(e, e.button(), CLICK)
+        if does is not None and not e.buttons() and not self.wheeled and (e.position() - self.start).manhattanLength() < 4:
+            self.held, self.what, self.word = way, does, label(does)[0]
+            self.hush.again()
+            self._tell()
+        elif self.what == "box":
             self.picked = self.box is not None and self.box.contains(self._middle())
         elif self.held == "L" and self.what != "select" and (e.position() - self.start).manhattanLength() < 4:
             self.picked = False
@@ -291,9 +388,20 @@ class TryIt(QtWidgets.QWidget):
     def wheelEvent(self, e):
         up = e.angleDelta().y() > 0
         near = params("View").GetBool("InvertZoom", True) if self.layout_ is None else self.layout_.forward == "in"
-        self._zoom(1.12 if up == near else 1 / 1.12)
-        self.held, self.what = "W", "zoom"
-        self.used.emit(("W", [], "zoom"))
+        self.wheeled = True
+        n = (e.angleDelta().y() or e.angleDelta().x()) / 120
+        self.held, self.what = self._action(e, kind=WHEEL)
+        if self.what in (None, "zoom"):
+            self._zoom(1.12 if up == near else 1 / 1.12)
+        elif self.what in ("updown", "sideways"):
+            self.off += QPointF(0, n * 14) if self.what == "updown" else QPointF(n * 14, 0)
+        elif self.what == "spin":
+            self.yaw += n * 15
+        elif self.what == "roll":
+            self.roll += n * 5
+        if self.what is None:
+            self.held, self.what = "W", "zoom"
+        self._tell()
         self.update()
         e.accept()
 
@@ -378,4 +486,4 @@ class TryIt(QtWidgets.QWidget):
         p.setPen(QtGui.QPen(T.ln, 1))
         p.setBrush(Qt.BrushStyle.NoBrush)
         p.drawPath(frame)
-        draw_text(p, QRectF(0, self.height() - 28, self.width(), 20), tr("Burada farenle dene"), T.mu, 12, 500, Qt.AlignmentFlag.AlignHCenter)
+        draw_text(p, QRectF(0, self.height() - 28, self.width(), 20), elide(self.word, self.width() - 16, 13, 600) if self.word else tr("Burada farenle dene"), T.tx if self.word else T.mu, 13 if self.word else 12, 600 if self.word else 500, Qt.AlignmentFlag.AlignHCenter)

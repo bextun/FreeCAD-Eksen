@@ -315,7 +315,7 @@ class NavBar(Card):
             row.addWidget(x)
             return x
         self.home = b("ev", tr("Ana görünüm"), tr("Modeli köşeden bakışa çevirir ve ekrana sığdırır."), lambda: camera.home(), name="navHome")
-        self.orbit = b("orbit", tr("Döndür"), "", lambda: self.mode("orbit"), name="navOrbit")
+        self.orbit = b("orbit", tr("Döndür|bakış"), "", lambda: self.mode("orbit"), name="navOrbit")
         self.pan = b("pan", tr("Kaydır"), "", lambda: self.mode("pan"), name="navPan")
         self.fit = b("sigdir", tr("Sığdır"), tr("Bakış açısı değişmez; bütün model ekrana sığar."), lambda: camera.fit(), name="navFit")
         self.eye = b("goz", tr("Görünüm biçimi"), tr("Kenarlar, tel kafes, perspektif, göster ve gizle."), self.menu, name="navStyle")

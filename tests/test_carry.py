@@ -15,7 +15,7 @@ def job():
 
     # ---- someone has set everything their own way
     dark = colors.dark
-    layouts.choose("solidworks"); layouts.change("L", "orbit"); layouts.set_key("y.extrude", "J")
+    layouts.choose("solidworks"); layouts.change("L", "orbit"); layouts.change("[Space]+X1", "pan"); layouts.change("X2!", "Std_Undo"); layouts.set_key("y.extrude", "J")
     theme.choose("light" if dark else "dark"); purpose.choose("print")
     core.set_pref("ToolNames", False); shell.ribbon.names()
     settings.show_grid(False)

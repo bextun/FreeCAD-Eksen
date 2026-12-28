@@ -287,7 +287,7 @@ class Welcome(Page):
 
     def _habit(self):
         w, box = self._page(tr("Hangi programa alışıksın?"), tr("Fare, tekerlek ve kısayollar birlikte değişir. Sağdaki küpte hemen deneyebilirsin."))
-        box.addWidget(Programs())
+        box.addWidget(Programs(room=8))
         box.addStretch(1)
         return w
 

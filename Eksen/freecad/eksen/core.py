@@ -159,11 +159,12 @@ def language():
 
 
 def tr(text):
-    """The text in the user's language: Turkish as it is written here, English where we do not have theirs."""
+    """The text in the user's language: Turkish as it is written here, English where we do not have theirs.
+    What stands behind a "|" tells two meanings of one Turkish word apart and is never shown."""
     _load_table()
     if text not in _table["texts"] and _table is not _TURKISH:
         misses.add(text)
-    text = _table["texts"].get(text, text)
+    text = _table["texts"].get(text) or text.partition("|")[0]
     return text.replace("Ctrl", "⌘") if MAC else text
 
 

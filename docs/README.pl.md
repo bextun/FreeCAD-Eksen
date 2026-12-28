@@ -46,7 +46,7 @@ Bez konta i hasła administratora. Aby usunąć program, otwórz w Windows *Usta
 
 ## Jeśli przechodzisz z innego programu
 
-Wybierz go przy pierwszym uruchomieniu albo później w ustawieniach. Mysz, kółko i skróty klawiszowe dopasują się razem do **Fusion, SolidWorks, Inventor, Onshape, Blender, SketchUp, Tinkercad, Bambu Studio i PrusaSlicer** albo do obsługi FreeCAD. Każdy klawisz możesz zmienić.
+Wybierz go przy pierwszym uruchomieniu albo później w ustawieniach. Mysz, kółko i skróty klawiszowe dopasują się razem do **Fusion, SolidWorks, Inventor, Onshape, Blender, SketchUp, Tinkercad, Bambu Studio i PrusaSlicer** albo do obsługi FreeCAD. Każdy klawisz możesz zmienić. Możesz też skonfigurować mysz po swojemu: wykonaj gest, opcjonalnie przytrzymując boczny przycisk lub klawisz, i wybierz, co ma robić.
 
 ## Pytania
 

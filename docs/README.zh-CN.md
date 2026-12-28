@@ -46,7 +46,7 @@ FreeCAD 几乎什么都能做。Eksen 让你更容易找到需要的工具。它
 
 ## 从其他程序切换过来
 
-首次启动时或之后在设置中选择。鼠标、滚轮和快捷键会一起适配 **Fusion、SolidWorks、Inventor、Onshape、Blender、SketchUp、Tinkercad、Bambu Studio 和 PrusaSlicer** 的操作方式，也可以使用 FreeCAD 自己的方式。每个按键都可以更改。
+首次启动时或之后在设置中选择。鼠标、滚轮和快捷键会一起适配 **Fusion、SolidWorks、Inventor、Onshape、Blender、SketchUp、Tinkercad、Bambu Studio 和 PrusaSlicer** 的操作方式，也可以使用 FreeCAD 自己的方式。每个按键都可以更改。你还可以按自己的习惯设置鼠标：做出一个手势，也可以按住侧键或键盘按键，然后选择这个手势的功能。
 
 ## 常见问题
 

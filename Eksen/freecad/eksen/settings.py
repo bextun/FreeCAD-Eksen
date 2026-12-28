@@ -89,7 +89,7 @@ def mouse():
               "MayaGesture": "Maya", "OpenCascade": "OpenCascade", "OpenSCAD": "OpenSCAD", "TinkerCAD": "TinkerCAD", "Siemens NX": "Siemens NX", "SiemensNX": "Siemens NX", "Inventor": "Open Inventor"}
     own = combo([(k, styles.get(k, k)) for k in layouts.FREECAD], layouts.style(), lambda k: layouts.choose("freecad", k), "setFreecadMouse")
     fine = Row(tr("FreeCAD'in fare biçimi"), own, tr("FreeCAD'de hangisini kullanıyorsan onu seç."), "navigation style gesture touchpad", 210)
-    left = Segment([("box", tr("Kutuyla seç"), None), ("orbit", tr("Döndür"), None), ("pan", tr("Kaydır"), None)], layouts.mouse()["L"], name="setLeft")
+    left = Segment([("box", tr("Kutuyla seç"), None), ("orbit", tr("Döndür|bakış"), None), ("pan", tr("Kaydır"), None)], layouts.mouse()["L"], name="setLeft")
     left.changed.connect(guard(layouts.set_left))
     wheel = Segment([(True, tr("Yakınlaş"), None), (False, tr("Uzaklaş"), None)], view.GetBool("InvertZoom", True), name="setWheel")
     wheel.changed.connect(guard(lambda near: (view.SetBool("InvertZoom", near), programs.again())))

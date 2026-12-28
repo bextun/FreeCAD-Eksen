@@ -46,7 +46,7 @@ FreeCADではほとんど何でもできます。Eksenを使えば、必要な�
 
 ## 別のプログラムから移行する場合
 
-初回起動時か、あとで設定から選べます。マウス、ホイール、ショートカットをまとめて **Fusion、SolidWorks、Inventor、Onshape、Blender、SketchUp、Tinkercad、Bambu Studio、PrusaSlicer** の操作に合わせられます。FreeCAD標準の操作も選べます。キーはどれでも変更できます。
+初回起動時か、あとで設定から選べます。マウス、ホイール、ショートカットをまとめて **Fusion、SolidWorks、Inventor、Onshape、Blender、SketchUp、Tinkercad、Bambu Studio、PrusaSlicer** の操作に合わせられます。FreeCAD標準の操作も選べます。キーはどれでも変更できます。マウスも自分好みに設定できます。ジェスチャーを行い、必要ならサイドボタンやキーを押したままにして、その動作を選びます。
 
 ## よくある質問
 

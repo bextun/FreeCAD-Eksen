@@ -46,7 +46,7 @@ Não precisa de conta nem de senha de administrador. Para remover, abra *Configu
 
 ## Vindo de outro programa
 
-Escolha na primeira inicialização ou depois, nas configurações. O mouse, a roda e os atalhos acompanham juntos o estilo do **Fusion, SolidWorks, Inventor, Onshape, Blender, SketchUp, Tinkercad, Bambu Studio e PrusaSlicer**, ou o do próprio FreeCAD. Você pode alterar qualquer tecla.
+Escolha na primeira inicialização ou depois, nas configurações. O mouse, a roda e os atalhos acompanham juntos o estilo do **Fusion, SolidWorks, Inventor, Onshape, Blender, SketchUp, Tinkercad, Bambu Studio e PrusaSlicer**, ou o do próprio FreeCAD. Você pode alterar qualquer tecla. Você também pode configurar o mouse do seu jeito: faça um gesto, mantendo um botão lateral ou uma tecla pressionada se quiser, e escolha a ação correspondente.
 
 ## Dúvidas
 

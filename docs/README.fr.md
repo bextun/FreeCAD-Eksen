@@ -46,7 +46,7 @@ Pas de compte ni de mot de passe administrateur. Pour le supprimer, ouvrez *Para
 
 ## Vous venez d’un autre logiciel
 
-Choisissez-le au premier démarrage ou plus tard dans les réglages. La souris, la molette et les raccourcis adoptent ensemble les habitudes de **Fusion, SolidWorks, Inventor, Onshape, Blender, SketchUp, Tinkercad, Bambu Studio et PrusaSlicer**, ou celles de FreeCAD. Vous pouvez modifier chaque touche.
+Choisissez-le au premier démarrage ou plus tard dans les réglages. La souris, la molette et les raccourcis adoptent ensemble les habitudes de **Fusion, SolidWorks, Inventor, Onshape, Blender, SketchUp, Tinkercad, Bambu Studio et PrusaSlicer**, ou celles de FreeCAD. Vous pouvez modifier chaque touche. Vous pouvez aussi configurer la souris comme vous le souhaitez : effectuez un geste, en maintenant une touche ou un bouton latéral enfoncé si vous le souhaitez, puis choisissez l’action correspondante.
 
 ## Questions
 

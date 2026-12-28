@@ -11,11 +11,13 @@ from . import commands, layouts, state
 from .camera import V, camera, dpr
 from .core import Later, complain, guard, params, pref, soon
 from .events import bus
+from .gestures import CLICK, DRAG, WHEEL
+from .widgets import NumberField
 
 E, B, M, K = QEvent.Type, Qt.MouseButton, Qt.KeyboardModifier, Qt.Key
 WHILE_DRAWING = "LCDTX"     # the other letters belong to the tool that is drawing (M changes its way of working, …)
 DOWN = (E.MouseButtonPress, E.MouseButtonDblClick)
-OURS = DOWN + (E.MouseButtonRelease, E.MouseMove, E.Wheel, E.NativeGesture, E.ShortcutOverride, E.KeyPress)
+OURS = DOWN + (E.MouseButtonRelease, E.MouseMove, E.Wheel, E.NativeGesture, E.ShortcutOverride, E.KeyPress, E.KeyRelease)
 STILL, WAIT = 4, 220        # pixels a hand may shake; ms until a button held still means the ring
 
 
@@ -47,9 +49,9 @@ class SheetKeys(QtCore.QObject):
 class Hold:
     """A mouse button that is down and belongs to us until it is let go."""
 
-    def __init__(self, button, what, pos, held, twice):
-        self.button, self.what, self.start, self.last, self.held, self.twice = button, what, QtCore.QPointF(pos), QtCore.QPointF(pos), held, twice
-        self.moved, self.around = False, None
+    def __init__(self, button, what, pos, held, twice, key=""):
+        self.button, self.what, self.start, self.last, self.held, self.twice, self.key = button, what, QtCore.QPointF(pos), QtCore.QPointF(pos), held, twice, key
+        self.moved, self.wheeled, self.around = False, False, None
         self.free, self.shown, self.far, self.need = None, None, QtCore.QPointF(), 45     # a turn that keeps to the straight views: where the hand is, what is shown
 
 
@@ -58,6 +60,8 @@ class Hands(QtCore.QObject):
         super().__init__(shell)
         self.shell, self.viewer, self.gl, self.press, self.right, self.hold = shell, None, None, None, None, None
         self.passing, self.bare, self.rolling = False, None, None
+        self.key, self.used, self.late, self.handing = "", False, None, False       # a key that one's own mouse uses: is it down, did the mouse use it, what it does alone
+        NumberField.keeper = guard(self._number_key)
         self.sheet = SheetKeys(self)
         self.wait = QtCore.QTimer(self)
         self.wait.setSingleShot(True)
@@ -122,6 +126,8 @@ class Hands(QtCore.QObject):
         try:
             if t in OURS and w is not self.shell.tree.rows and not (self.gl is not None and shiboken6.isValid(self.gl) and shiboken6.isValid(self.viewer)):
                 self.attach()       # nobody may ever notice that the entry of the view was dropped
+            if self.handing:
+                return False
             if self.passing and (t in DOWN or t == E.MouseButtonRelease):
                 self.passing = t in DOWN
                 return False
@@ -132,9 +138,15 @@ class Hands(QtCore.QObject):
             if t == E.NativeGesture:
                 return self._pinch(e)
             if t == E.ShortcutOverride:
-                if self._digit(e) or self._command(e) is not None:
+                if self._digit(e) or self._command(e) is not None or layouts.holds(e):
                     e.accept()
                     return True
+            elif t == E.FocusOut:
+                self.key = ""       # who knows when it is let go
+            elif t == E.KeyRelease:
+                return self._key_up(e)
+            elif t == E.KeyPress and w is not self.shell.tree.rows and self._key_down(e):
+                return True
             elif t == E.KeyPress:
                 return self._start(e) if w is self.shell.tree.rows else self._key(e)
         except Exception:
@@ -148,7 +160,7 @@ class Hands(QtCore.QObject):
             self.hint.again()
         if self.hold is not None:
             return self._going(t, e)
-        if sh.place.active and self._placed(t, e):
+        if sh.place.active and not self.key and self._placed(t, e):
             return True
         if t in DOWN:
             sh.ring.close()
@@ -187,20 +199,31 @@ class Hands(QtCore.QObject):
     def _begin(self, t, e):
         """Does this button move the view? Then it is ours until it is let go."""
         sh, b, mods = self.shell, e.button(), e.modifiers()
-        what = layouts.action(e.buttons(), mods) or layouts.action(b, mods)
+        for key in (self.key, ""):      # with the key that is held at the moment, or if the table says nothing about that, without it
+            what, click = layouts.action(e.buttons(), mods, key) or layouts.action(b, mods, key), layouts.action(b, mods, key, CLICK)
+            if key and (what or click):
+                self.used = True
+                break
         if b == B.LeftButton:
-            if sh.nav.active and not mods and not self.on_handle(e.position()):      # the buttons under the model; an arrow under the pointer is still pulled
+            if sh.nav.active and not mods and not key and not self.on_handle(e.position()):      # the buttons under the model; an arrow under the pointer is still pulled
                 what = sh.nav.active
-            elif what in (None, "box") or sh.flows.tool_active() or not mods and not sh.planes.active and not self._empty(e.position()):
+            elif what in (None, "box") and not click or sh.flows.tool_active() and not key or not mods and not key and not sh.planes.active and not self._empty(e.position()):
                 return False
-            elif what == "orbit" and not mods and state.in_sketch():
+            elif what == "orbit" and not mods and not key and state.in_sketch():
                 what = "pan"        # a sketch stays flat
-        elif what in (None, "ring"):
-            return False
-        self.hold = Hold(b, what, e.position(), mods, t == E.MouseButtonDblClick)
-        if b == B.RightButton and not mods:
+        elif what in (None, "ring") and not click and (b == B.RightButton or layouts.current().id != layouts.OWN):
+            return False            # in one's own mouse a button without a job does nothing, FreeCAD's included
+        self.hold = Hold(b, "none" if what in (None, "ring", "box") else what, e.position(), mods, t == E.MouseButtonDblClick, key)
+        if b == B.RightButton and not mods and not key:
             self.wait.start()
         return True
+
+    def _means(self, buttons, mods, kind=DRAG):
+        what = layouts.action(buttons, mods, self.key, kind) if self.key else None
+        if what is None:
+            return layouts.action(buttons, mods, "", kind)
+        self.used = True
+        return what
 
     def _going(self, t, e):
         h, pos = self.hold, e.position()
@@ -217,13 +240,13 @@ class Hands(QtCore.QObject):
             d, h.last = pos - h.last, QtCore.QPointF(pos)
             self._turn(h, h.what, d, e.modifiers())
         elif t in DOWN:             # a second button: together they may mean something else
-            h.what = layouts.action(e.buttons(), e.modifiers()) or h.what
+            h.what = self._means(e.buttons(), e.modifiers()) or h.what
             self.wait.stop()
         elif e.buttons():
-            h.what = layouts.action(e.buttons(), e.modifiers()) or h.what
+            h.what = self._means(e.buttons(), e.modifiers()) or h.what
         else:
             self._let_go()
-            if not h.moved:
+            if not h.moved and not h.wheeled:
                 self._clicked(h, e)
         return True
 
@@ -270,7 +293,10 @@ class Hands(QtCore.QObject):
     def _clicked(self, h, e):
         """Pressed and let go in place: a click after all."""
         sh = self.shell
-        if h.button == B.MiddleButton:
+        own = layouts.action(h.button, h.held, h.key, CLICK)
+        if own is not None:
+            self._run(own)
+        elif h.button == B.MiddleButton:
             if h.twice:
                 commands.trigger("Std_ViewFitAll")
         elif sh.planes.active:
@@ -392,6 +418,8 @@ class Hands(QtCore.QObject):
     # ---- wheel and touch pad
     def _wheel(self, e):
         """Two fingers on a touch pad move the picture, with Shift they turn it; a mouse wheel zooms as always."""
+        if e.phase() == Qt.ScrollPhase.NoScrollPhase and self._own_wheel(e):
+            return True
         if e.phase() == Qt.ScrollPhase.NoScrollPhase and self._rolled(e):
             return True
         if e.phase() == Qt.ScrollPhase.NoScrollPhase or e.pixelDelta().isNull() or not pref("TouchPad", True):
@@ -403,6 +431,24 @@ class Hands(QtCore.QObject):
             camera.orbit((d.x() or 0) * .5, d.y() * .5)
         else:
             camera.pan(d.x(), d.y())
+        return True
+
+    def _own_wheel(self, e):
+        """The wheel while a key or a button is held, if that is to do something else."""
+        if self.hold is not None:
+            self.hold.wheeled = True        # letting go is no click any more
+        what = self._means(e.buttons(), e.modifiers(), WHEEL)
+        if what is None:
+            return False
+        n = (e.angleDelta().y() or e.angleDelta().x()) / 120        # with Alt, Qt makes a sideways wheel of it
+        if what == "zoom":
+            camera.zoom(1.2 ** (-n if params("View").GetBool("InvertZoom", True) else n), e.position())
+        elif what in ("updown", "sideways"):
+            camera.pan(*((0, n * 60) if what == "updown" else (n * 60, 0)))
+        elif what == "spin":
+            camera.turn(n * 15, 0)
+        elif what == "roll":
+            camera.roll(n * 5)
         return True
 
     def _rolled(self, e):
@@ -451,20 +497,62 @@ class Hands(QtCore.QObject):
         id = self._command(e)
         if id is None:
             return False
+        if not e.isAutoRepeat() or id.startswith(("turn:", "zoom:")):
+            self._run(id)
+        return True
+
+    def _run(self, id):
         kind, _, rest = id.partition(":")
         if kind == "turn":
             camera.turn(*map(float, rest.split(":")))
-            return True
-        if kind == "zoom":
+            return
+        if kind == "zoom" and rest:
             camera.zoom(float(rest))
-            return True
-        if e.isAutoRepeat():
-            return True
+            return
         self._drop_ring()
         if id == "search":
             self.shell.search_here()
-        else:
+        elif id != "none":
             soon(lambda: commands.trigger(id))
+
+    # ---- a key that is held while the mouse works
+    def _key_down(self, e, field=None):
+        """Such a key does nothing yet: whether it stands for itself shows when it is let go."""
+        if self.key:
+            return layouts.key_name(e) == self.key
+        if e.isAutoRepeat() or self._digit(e) or not layouts.holds(e):
+            return False
+        self.key, self.used = layouts.holds(e), False
+        self.late = None if field is not None else self._command(e) or next((c for c, k in layouts.NATIVE.items() if k == layouts.pressed(e)), None)
+        if self.late is None:       # not ours: the number that is being typed or the tool that is drawing gets it afterwards
+            self.late = field or self.viewer, e.key(), e.modifiers(), e.nativeScanCode(), e.nativeVirtualKey(), e.nativeModifiers(), e.text()
+        return True
+
+    def _number_key(self, field, e):
+        """The keyboard is with the number of a step while the hand goes to the model."""
+        if self.handing or e.type() == E.KeyPress and e.text() and e.text() in "0123456789.,-+*/()":
+            return False
+        return self._key_up(e) if e.type() == E.KeyRelease else self._key_down(e, field)
+
+    def _key_up(self, e):
+        if not self.key or layouts.key_name(e) != self.key:
+            return False
+        if e.isAutoRepeat():
+            return True
+        self.key = ""
+        if self.used:
+            return True
+        if isinstance(self.late, str):
+            self._run(self.late)
+        else:
+            w, *what = self.late
+            self.handing = True
+            try:
+                for t in (E.KeyPress, E.KeyRelease):
+                    if w is not None and shiboken6.isValid(w):
+                        QtWidgets.QApplication.sendEvent(w, QtGui.QKeyEvent(t, *what))
+            finally:
+                self.handing = False
         return True
 
     # ---- keys that reach the view

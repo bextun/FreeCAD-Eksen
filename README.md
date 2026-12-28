@@ -46,7 +46,7 @@ No account, no administrator password. To take it out again: *Settings, Apps* on
 
 ## Coming from another program
 
-Choose it at the first start or later in the settings. Mouse, wheel and shortcuts follow together: **Fusion, SolidWorks, Inventor, Onshape, Blender, SketchUp, Tinkercad, Bambu Studio and PrusaSlicer**, or FreeCAD's own. Every key can be changed.
+Choose it at the first start or later in the settings. Mouse, wheel and shortcuts follow together: **Fusion, SolidWorks, Inventor, Onshape, Blender, SketchUp, Tinkercad, Bambu Studio and PrusaSlicer**, or FreeCAD's own. Every key can be changed. You can also build your own mouse: show a gesture, with a side button or a key held down if you like, and choose what it does.
 
 ## Questions
 

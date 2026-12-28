@@ -1019,7 +1019,7 @@ class Move(Panel):
                 n.click()       # and the arrows point the same way
         for axis in "xyz":
             self.number(f"{axis}PositionSpinBox", axis.upper())
-        self.box.addWidget(Label(tr("Döndür"), "mu", 12, 600))
+        self.box.addWidget(Label(tr("Döndür|parça"), "mu", 12, 600))
         for axis in "xyz":
             self.number(f"{axis}RotationSpinBox", axis.upper(), unit="°", step=5.0)
         for key, r in self.rows.items():        # in the colours of the arrows

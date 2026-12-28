@@ -46,7 +46,7 @@ Non servono un account o la password di amministratore. Per rimuoverlo, apri *Im
 
 ## Se usi un altro programma
 
-Sceglilo al primo avvio o più avanti nelle impostazioni. Mouse, rotella e scorciatoie seguono insieme lo stile di **Fusion, SolidWorks, Inventor, Onshape, Blender, SketchUp, Tinkercad, Bambu Studio e PrusaSlicer**, oppure quello di FreeCAD. Puoi modificare ogni tasto.
+Sceglilo al primo avvio o più avanti nelle impostazioni. Mouse, rotella e scorciatoie seguono insieme lo stile di **Fusion, SolidWorks, Inventor, Onshape, Blender, SketchUp, Tinkercad, Bambu Studio e PrusaSlicer**, oppure quello di FreeCAD. Puoi modificare ogni tasto. Puoi anche configurare il mouse come preferisci: esegui un gesto, tenendo premuto un pulsante laterale o un tasto se vuoi, e scegli cosa deve fare.
 
 ## Domande
 

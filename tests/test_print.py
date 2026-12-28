@@ -212,7 +212,9 @@ def job():
     s.find.clear(); yield 50
     purpose.choose("print"); yield 150
     check("back to printing: the plate is back", len(plate()) == 1 and rows())
+    was = state.doc().Name
     s.shut(); yield 50
+    check("the same design is in front after the settings", state.doc().Name == was and state.view().getSceneGraph() == root, state.doc().Name, was)
     printing.show_bed(False); purpose.choose("metal"); purpose.choose("print"); yield 100
     yield from until(lambda: not plate())
     check("a plate that was put away stays away", not plate(), core.pref("BedOn", False), core.pref("BedBack", False), purpose.current().id, state.view() is None, printing.shell().plate.key)

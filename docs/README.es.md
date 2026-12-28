@@ -46,7 +46,7 @@ No hace falta una cuenta ni una contraseña de administrador. Para quitarlo, abr
 
 ## Si vienes de otro programa
 
-Elígelo al iniciar por primera vez o más adelante en ajustes. El ratón, la rueda y los atajos se adaptan a la vez a **Fusion, SolidWorks, Inventor, Onshape, Blender, SketchUp, Tinkercad, Bambu Studio y PrusaSlicer**, o a los de FreeCAD. Puedes cambiar cualquier tecla.
+Elígelo al iniciar por primera vez o más adelante en ajustes. El ratón, la rueda y los atajos se adaptan a la vez a **Fusion, SolidWorks, Inventor, Onshape, Blender, SketchUp, Tinkercad, Bambu Studio y PrusaSlicer**, o a los de FreeCAD. Puedes cambiar cualquier tecla. También puedes configurar el ratón a tu gusto: haz un gesto, con un botón lateral o una tecla pulsados si quieres, y elige qué hace.
 
 ## Preguntas
 

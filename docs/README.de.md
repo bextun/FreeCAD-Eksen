@@ -46,7 +46,7 @@ Kein Konto, kein Administratorkennwort. Zum Entfernen öffnest du unter Windows 
 
 ## Wechsel von einem anderen Programm
 
-Wähle das Programm beim ersten Start oder später in den Einstellungen aus. Maus, Rad und Tastenkürzel passen sich gemeinsam an: **Fusion, SolidWorks, Inventor, Onshape, Blender, SketchUp, Tinkercad, Bambu Studio und PrusaSlicer** oder FreeCADs eigene Bedienung. Jede Taste lässt sich ändern.
+Wähle das Programm beim ersten Start oder später in den Einstellungen aus. Maus, Rad und Tastenkürzel passen sich gemeinsam an: **Fusion, SolidWorks, Inventor, Onshape, Blender, SketchUp, Tinkercad, Bambu Studio und PrusaSlicer** oder FreeCADs eigene Bedienung. Jede Taste lässt sich ändern. Auch die Maus lässt sich individuell einrichten: Führe eine Geste aus, bei Bedarf mit gedrückter Seitentaste oder Taste, und wähle, was sie bewirken soll.
 
 ## Fragen
 

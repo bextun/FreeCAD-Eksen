@@ -5,6 +5,7 @@ from PySide6.QtCore import QEvent, QPoint, QRectF, QSize, Qt, Signal
 from . import commands, layouts, mice
 from .core import Later, fold, guard, keys, paints, pref, set_pref, tr
 from .events import bus
+from .record import Recorder
 from .theme import T, elide, text_width
 from .widgets import Button, Card, Combo, Hinted, Label, Paragraph, Switch, draw_icon, draw_keycap, draw_text, keycap_width, rounded
 
@@ -40,6 +41,7 @@ class Page(QtWidgets.QWidget):
             Page.front.remove(self)
         if shell.toast.parentWidget() is self:      # what it says still holds, and it must not go down with the page
             shell.toast.over(shell.stage)
+        shell.hands.keyboard(self)      # or another open design would get it, and on macOS come to the front with it
         self.hide()
         self.gone()
         self.deleteLater()
@@ -367,23 +369,45 @@ class KeyStrip(QtWidgets.QWidget):
 class Programs(QtWidgets.QWidget):
     """Choose the program one comes from; beside it stands what the hand does then, and a cube to try it."""
 
-    def __init__(self):
+    def __init__(self, room=0):
+        """`room`: how many lines there is room for, where the page around it cannot grow."""
         super().__init__()
-        self.names, self.ways, self.cube, self.strip = Names(), mice.Ways(), mice.TryIt(), KeyStrip()
+        self.names, self.ways, self.cube, self.strip, self.recorder, self.room = Names(), mice.Ways(), mice.TryIt(), KeyStrip(), Recorder(), room
         self.names.setFixedWidth(196)
         self.cube.setFixedWidth(216)
         top = QtWidgets.QHBoxLayout()
         top.setSpacing(16)
         top.addWidget(self.names, 0, Qt.AlignmentFlag.AlignTop)
-        middle = QtWidgets.QVBoxLayout()
+        self.list = QtWidgets.QWidget()
+        middle = QtWidgets.QVBoxLayout(self.list)
+        middle.setContentsMargins(0, 0, 0, 0)
         middle.setSpacing(0)
-        middle.addWidget(self.ways)
+        if room:
+            self.scroll = Scroll(self.ways)
+            middle.addWidget(self.scroll)
+        else:
+            middle.addWidget(self.ways)
         middle.addSpacing(8)
-        self.how = Paragraph(tr("Bir satıra tıkla, o tuşun işini değiştir. Gerisi olduğu gibi kalır."), 12)
+        self.how = Paragraph("", 12)
+        self.add = Button(tr("Hareket ekle"), "arti", "plain", 32, 14, radius=9, name="gestureAdd", clicked=lambda: self.record())
+        self.reset = Button(tr("Sıfırla"), "geriyukle", "ghost", 32, 14, radius=9, name="gestureReset", clicked=layouts.begin_again)
+        if self.add.sizeHint().width() + self.reset.sizeHint().width() > 262:      # long words: the picture alone, its name comes with the pointer
+            self.reset.setText("")
+        row = QtWidgets.QHBoxLayout()
+        row.setSpacing(6)
+        row.addWidget(self.add)
+        row.addWidget(self.reset)
+        row.addStretch(1)
         middle.addWidget(self.how)
+        middle.addSpacing(8)
+        middle.addLayout(row)
         middle.addStretch(1)
-        top.addLayout(middle, 1)
+        top.addWidget(self.list, 1)
         top.addWidget(self.cube)
+        top.addWidget(self.recorder, 1)
+        self.recorder.hide()
+        self.recorder.finished.connect(guard(lambda: self.record(None)))
+        self.ways.wanted.connect(guard(self.record))
         box = QtWidgets.QVBoxLayout(self)
         box.setContentsMargins(0, 0, 0, 0)
         box.setSpacing(12)
@@ -396,13 +420,29 @@ class Programs(QtWidgets.QWidget):
         self._show()
 
     def _pick(self, id):
+        self.record(None)
         if id != layouts.current().id:
             layouts.choose(id)
             self._show()
 
+    def record(self, way=""):
+        """Instead of the list and the cube: the pad for a new gesture. None: back to them."""
+        on = way is not None
+        for w in (self.list, self.cube):
+            w.setVisible(not on)
+        self.recorder.setVisible(on)
+        if on:
+            self.recorder.start(way)
+
     def _show(self):
         self.ways.show_layout()
-        self.how.setVisible(layouts.current().id != layouts.OWN)
+        if self.room:
+            self.scroll.setFixedHeight(min(len(self.ways.lines), self.room) * self.ways.ROW)
+        own = layouts.current().id == layouts.OWN
+        turns = any(w == "orbit" for w in layouts.mouse().values())
+        self.how.setText(tr("Bir satıra tıkla, işini değiştir.") if turns else tr("Şimdi hiçbir tuş görünümü döndürmüyor. Modelin altındaki çubuktan yine döndürebilirsin."))
+        self.reset.setVisible(own)
+        self.reset.set_tip(tr("Sıfırla"), tr("Farenin ayarı yine {} gibi olur.").format(tr(layouts.LAYOUTS[layouts.current().base].name)))
         self.cube.show_layout()
         self.names.update()
 

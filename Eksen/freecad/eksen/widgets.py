@@ -483,6 +483,7 @@ class NumberField(QtWidgets.QLineEdit):
     formula = Signal(str)       # something that is not a number: perhaps an expression
     accepted = Signal()
     rejected = Signal()
+    keeper = None       # asked first about every key: one's own mouse may use it while it is held (hands.py)
 
     def __init__(self, unit="mm", value=0.0, parent=None, big=False, minimum=None, step=1.0, digits=2, name=None):
         super().__init__(parent)
@@ -563,6 +564,8 @@ class NumberField(QtWidgets.QLineEdit):
         self.edited.emit(v)
 
     def event(self, e):
+        if e.type() in (QEvent.Type.KeyPress, QEvent.Type.KeyRelease) and NumberField.keeper is not None and NumberField.keeper(self, e):
+            return True
         # Letters typed here are text, never one-key commands.
         if e.type() == QEvent.Type.ShortcutOverride and not e.modifiers() & (Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.AltModifier):
             e.accept()
