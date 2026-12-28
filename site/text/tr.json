@@ -339,5 +339,6 @@
  "support_address": "Adres",
  "support_warning": "Göndermeden önce ağı kontrol et. Başka bir ağdan gönderilen para kaybolur.",
  "support_gift": "Bu bir hediyedir: karşılığında hiçbir özellik açılmaz, göndermeyen de hiçbir şeyden eksik kalmaz.",
- "support_qr": "Adresin QR kodu"
+ "support_qr": "Adresin QR kodu",
+ "support_show": "Adresler ve QR kodları"
 }

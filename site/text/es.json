@@ -339,5 +339,6 @@
  "support_address": "Dirección",
  "support_warning": "Comprueba la red antes de enviar. Las monedas enviadas por otra red se pierden.",
  "support_gift": "Es un regalo: no desbloquea nada ni te pierdes nada si no lo haces.",
- "support_qr": "Código QR de la dirección"
+ "support_qr": "Código QR de la dirección",
+ "support_show": "Direcciones y códigos QR"
 }

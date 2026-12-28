@@ -6,9 +6,18 @@
 
 **Eine klare, moderne UI für FreeCAD unter Windows, macOS und Linux. Werkzeuge mit Namen, eine Zeitleiste, ein Ringmenü sowie dunkles und helles Design.**
 
-[**Website und Live-Demo**](https://bextun.github.io/FreeCAD-Eksen/) · [Installation](#installation) · [Was ändert sich?](#was-ändert-sich) · [Fragen](#fragen)
+<a href="https://github.com/bextun/FreeCAD-Eksen/releases/latest/download/FreeCAD-Eksen-Setup.exe"><img src="../site/img/support/get-windows.svg" alt="Windows" height="46"></a>
+<a href="#installation"><img src="../site/img/support/get-macos.svg" alt="macOS" height="46"></a>
+<a href="#installation"><img src="../site/img/support/get-linux.svg" alt="Linux" height="46"></a>
 
-[English](../README.md) · [Türkçe](README.tr.md) · **Deutsch** · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
+[![Tests](https://github.com/bextun/FreeCAD-Eksen/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/bextun/FreeCAD-Eksen/actions/workflows/test.yml)
+[![Release](https://img.shields.io/github/v/release/bextun/FreeCAD-Eksen?label=Eksen&color=1f6feb)](https://github.com/bextun/FreeCAD-Eksen/releases/latest)
+[![FreeCAD 26.3](https://img.shields.io/badge/FreeCAD-26.3-1f6feb)](https://github.com/FreeCAD/FreeCAD/releases/tag/26.3)
+
+[**Website und Live-Demo**](https://bextun.github.io/FreeCAD-Eksen/) · [Installation](#installation) · [Was ändert sich?](#was-ändert-sich) · [Fragen](#fragen) · [Unterstützen](#support)
+
+<img src="flags/en.svg" alt="" width="20">&nbsp;[English](../README.md) &nbsp; <img src="flags/tr.svg" alt="" width="20">&nbsp;[Türkçe](README.tr.md) &nbsp; <img src="flags/de.svg" alt="" width="20">&nbsp;**Deutsch** &nbsp; <img src="flags/fr.svg" alt="" width="20">&nbsp;[Français](README.fr.md) &nbsp; <img src="flags/es.svg" alt="" width="20">&nbsp;[Español](README.es.md) &nbsp; <img src="flags/pt-BR.svg" alt="" width="20">&nbsp;[Português](README.pt-BR.md)<br>
+<img src="flags/it.svg" alt="" width="20">&nbsp;[Italiano](README.it.md) &nbsp; <img src="flags/pl.svg" alt="" width="20">&nbsp;[Polski](README.pl.md) &nbsp; <img src="flags/ru.svg" alt="" width="20">&nbsp;[Русский](README.ru.md) &nbsp; <img src="flags/zh-CN.svg" alt="" width="20">&nbsp;[简体中文](README.zh-CN.md) &nbsp; <img src="flags/ja.svg" alt="" width="20">&nbsp;[日本語](README.ja.md)
 
 </div>
 
@@ -25,6 +34,18 @@ Das Installationsprogramm lädt FreeCAD 26.3 von der eigenen FreeCAD-Seite herun
 | **Linux** x86-64, ARM64 | `curl -fsSL https://bextun.github.io/FreeCAD-Eksen/linux.sh \| bash` |
 
 Kein Konto, kein Administratorkennwort. Zum Entfernen öffnest du unter Windows *Einstellungen, Apps* oder hängst an dieselbe Befehlszeile `bash -s -- remove` an.
+
+## Worauf du dich verlassen kannst
+
+<table>
+<tr><td><b>FreeCAD bleibt FreeCAD</b></td><td>Darunter läuft unverändert die offizielle FreeCAD-Version 26.3. Deine Entwürfe sind gewöhnliche <code>.FCStd</code>-Dateien und lassen sich auch im normalen FreeCAD öffnen.</td></tr>
+<tr><td><b>Deine vorhandene FreeCAD-Installation bleibt unberührt</b></td><td>Eksen hat einen eigenen Ordner und eigene Einstellungen.</td></tr>
+<tr><td><b>Jeder Download wird geprüft</b></td><td>FreeCAD wird von der offiziellen FreeCAD-Versionsseite geladen. Das Installationsprogramm vergleicht den Download vor der Verwendung mit seiner SHA-256-Prüfsumme.</td></tr>
+<tr><td><b>Vor der Veröffentlichung getestet</b></td><td>Eine Version wird erst veröffentlicht, wenn automatische Tests mit dem echten Programm unter Windows, macOS und Linux erfolgreich waren.</td></tr>
+<tr><td><b>Es werden keine Daten über dich gesendet</b></td><td>Kein Konto, keine Statistiken. Einmal täglich fragt Eksen bei GitHub die Nummer der neuesten Version ab; du kannst diese Prüfung ausschalten.</td></tr>
+<tr><td><b>Leicht zu entfernen</b></td><td>Eksen lässt sich in einem Schritt entfernen, und deine Entwürfe bleiben dort, wo du sie gespeichert hast.</td></tr>
+<tr><td><b>Alles ist einsehbar</b></td><td>Der gesamte Quellcode ist hier, ebenso jede Änderung daran.</td></tr>
+</table>
 
 ## Was ändert sich?
 
@@ -58,9 +79,91 @@ Wähle das Programm beim ersten Start oder später in den Einstellungen aus. Mau
 
 **Macht es FreeCAD langsamer?** Es startet etwa eine Zehntelsekunde später. Ein Modell lässt sich genauso flüssig drehen wie zuvor. Gemessen wurde das mit einem Bauteil auf einem Linux-Rechner.
 
-**Welche Daten sendet es?** Einmal täglich fragt es bei GitHub nach der Nummer der neuesten Version. Du kannst das abschalten. Sonst verlässt nichts den Rechner.
-
 **Was passiert, wenn eine neue FreeCAD-Version erscheint?** Eksen wird jeweils mit einer FreeCAD-Version getestet. Sobald die nächste Version mit Eksen bereit ist, bringt das Update beide mit.
+
+<!-- support: made by tools/support.py -->
+<a id="support"></a>
+
+## Eksen unterstützen
+
+Eksen ist kostenlos und bleibt kostenlos. Wenn es dir hilft, hilft mir ein Kaffee oder ein bisschen Kryptowährung, weiterzumachen. Es ist ein Geschenk: Dafür wird nichts freigeschaltet, und ohne es fehlt dir nichts.
+
+<a href="https://buymeacoffee.com/bextun"><img src="../site/img/support/coffee.svg" alt="Spendier mir einen Kaffee" height="52"></a>
+
+<a href="https://bextun.github.io/FreeCAD-Eksen/de/#btc"><img src="../site/img/support/button-btc.svg" alt="Bitcoin (BTC)" height="40"></a>
+<a href="https://bextun.github.io/FreeCAD-Eksen/de/#eth"><img src="../site/img/support/button-eth.svg" alt="Ethereum (ETH, BNB)" height="40"></a>
+<a href="https://bextun.github.io/FreeCAD-Eksen/de/#sol"><img src="../site/img/support/button-sol.svg" alt="Solana (SOL)" height="40"></a>
+<a href="https://bextun.github.io/FreeCAD-Eksen/de/#trx"><img src="../site/img/support/button-trx.svg" alt="TRON (TRX)" height="40"></a><br>
+<a href="https://bextun.github.io/FreeCAD-Eksen/de/#ton"><img src="../site/img/support/button-ton.svg" alt="TON" height="40"></a>
+<a href="https://bextun.github.io/FreeCAD-Eksen/de/#ltc"><img src="../site/img/support/button-ltc.svg" alt="Litecoin (LTC)" height="40"></a>
+<a href="https://bextun.github.io/FreeCAD-Eksen/de/#doge"><img src="../site/img/support/button-doge.svg" alt="Dogecoin (DOGE)" height="40"></a>
+<a href="https://bextun.github.io/FreeCAD-Eksen/de/#bch"><img src="../site/img/support/button-bch.svg" alt="Bitcoin Cash (BCH)" height="40"></a>
+
+<details><summary><b>Adressen und QR-Codes</b></summary>
+
+Prüfe vor dem Senden das Netzwerk. Kryptowährungen, die über ein anderes Netzwerk gesendet werden, sind verloren.
+
+<table>
+<tr><td align="center"><img src="../site/img/support/coin-btc.svg" alt="" width="32"></td><td><b>Bitcoin (BTC)</b><br>Netzwerk: Bitcoin
+
+```
+bc1qp8eyyqvz2ztq9xmcv6mgguwcywmk3p9l4s47wj
+```
+
+</td><td><img src="../site/img/support/qr-btc.svg" alt="QR-Code der Adresse" width="120"></td></tr>
+<tr><td align="center"><img src="../site/img/support/coin-eth.svg" alt="" width="32"></td><td><b>Ethereum (ETH, BNB)</b><br>Netzwerk: Ethereum · BNB Smart Chain · EVM
+
+```
+0xf72959aFF3a745D304a7F899A9792dc97226832D
+```
+
+</td><td><img src="../site/img/support/qr-eth.svg" alt="QR-Code der Adresse" width="120"></td></tr>
+<tr><td align="center"><img src="../site/img/support/coin-sol.svg" alt="" width="32"></td><td><b>Solana (SOL)</b><br>Netzwerk: Solana
+
+```
+4KvJxd75rkLjtACWfwcwtQCQdDyEfSEv3JJQtAnHt8F4
+```
+
+</td><td><img src="../site/img/support/qr-sol.svg" alt="QR-Code der Adresse" width="120"></td></tr>
+<tr><td align="center"><img src="../site/img/support/coin-trx.svg" alt="" width="32"></td><td><b>TRON (TRX)</b><br>Netzwerk: TRON
+
+```
+TB5gMxjxFiKQHwqz7Au5MPMawXLuRY44Cw
+```
+
+</td><td><img src="../site/img/support/qr-trx.svg" alt="QR-Code der Adresse" width="120"></td></tr>
+<tr><td align="center"><img src="../site/img/support/coin-ton.svg" alt="" width="32"></td><td><b>TON</b><br>Netzwerk: TON
+
+```
+UQBjlRRtr6wUV6EzSgbYB1FcBguMpZzkkk6WAkjcNb7amkPF
+```
+
+</td><td><img src="../site/img/support/qr-ton.svg" alt="QR-Code der Adresse" width="120"></td></tr>
+<tr><td align="center"><img src="../site/img/support/coin-ltc.svg" alt="" width="32"></td><td><b>Litecoin (LTC)</b><br>Netzwerk: Litecoin
+
+```
+ltc1qy3gn7sjkumszwlxeyzveu97zzqh4zckqfphu8d
+```
+
+</td><td><img src="../site/img/support/qr-ltc.svg" alt="QR-Code der Adresse" width="120"></td></tr>
+<tr><td align="center"><img src="../site/img/support/coin-doge.svg" alt="" width="32"></td><td><b>Dogecoin (DOGE)</b><br>Netzwerk: Dogecoin
+
+```
+DQ93tyE9kuHDcWzNkeQXr28NLD26cwomHi
+```
+
+</td><td><img src="../site/img/support/qr-doge.svg" alt="QR-Code der Adresse" width="120"></td></tr>
+<tr><td align="center"><img src="../site/img/support/coin-bch.svg" alt="" width="32"></td><td><b>Bitcoin Cash (BCH)</b><br>Netzwerk: Bitcoin Cash
+
+```
+bitcoincash:qzep7arzz0jjjkjwujsh5u3emxeqmgk25uamwms62x
+```
+
+</td><td><img src="../site/img/support/qr-bch.svg" alt="QR-Code der Adresse" width="120"></td></tr>
+</table>
+</details>
+
+<!-- /support -->
 
 ## Mitmachen
 

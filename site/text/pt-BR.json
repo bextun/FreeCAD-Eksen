@@ -339,5 +339,6 @@
  "support_address": "Endereço",
  "support_warning": "Confira a rede antes de enviar. As criptomoedas enviadas por outra rede serão perdidas.",
  "support_gift": "É um presente: não libera nenhum recurso, e nada faz falta se você não contribuir.",
- "support_qr": "Código QR do endereço"
+ "support_qr": "Código QR do endereço",
+ "support_show": "Endereços e códigos QR"
 }

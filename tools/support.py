@@ -1,9 +1,10 @@
 """Puts the ways to support the project from site/support.json into every README and into GitHub's own button.   support.py [--check]
 
-    {"coffee": "https://buymeacoffee.com/…", "coins": [{"name": "Bitcoin (BTC)", "network": "Bitcoin", "address": "…", "qr": "btc"}, …]}
+    {"coffee": "https://buymeacoffee.com/…", "coins": [{"id": "btc", "name": "Bitcoin (BTC)", "button": "Bitcoin", "network": "Bitcoin", "address": "…"}, …]}
 
 An address with a wrong letter costs somebody money, so every address is checked by the sum that it carries in itself.
-"qr" is the name of a picture in site/img/support/. Without anything in the file there is no such part at all."""
+The pictures in site/img/support come from tools/support_pictures.py. Without anything in the file there is no such part at all."""
+import base64
 import glob
 import hashlib
 import json
@@ -13,6 +14,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "site", "support.json")
+SITE = "https://bextun.github.io/FreeCAD-Eksen/"
 BEGIN, END = "<!-- support: made by tools/support.py -->", "<!-- /support -->"
 B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
 B32 = "qpzry9x8gf2tvdw0s3jn54khce6mua7l"
@@ -43,6 +45,27 @@ def bech32(text):
         for i, g in enumerate((0x3b6a57b2, 0x26508e6d, 0x1ea119fa, 0x3d4233dd, 0x2a1462b3)):
             sum_ ^= g if top >> i & 1 else 0
     return sum_ == (1 if data[0] == "q" else 0x2bc830a3)
+
+
+def cash(text):
+    """Bitcoin Cash (bitcoincash:q…)."""
+    head, _, data = text.partition(":")
+    sum_ = 1
+    for v in [ord(c) & 31 for c in head] + [0] + [B32.index(c) for c in data]:
+        top, sum_ = sum_ >> 35, (sum_ & 0x07ffffffff) << 5 ^ v
+        for i, g in enumerate((0x98f2bc8e61, 0x79b76d99e2, 0xf33e5fb3c4, 0xae2eabe2a8, 0x1e4f43e470)):
+            sum_ ^= g if top >> i & 1 else 0
+    return sum_ == 1
+
+
+def ton(text):
+    """TON (UQ…, EQ…): the last two bytes are a sum (CRC-16) of the others."""
+    raw, sum_ = base64.urlsafe_b64decode(text), 0
+    for b in raw[:-2]:
+        sum_ ^= b << 8
+        for _ in range(8):
+            sum_ = (sum_ << 1 ^ (0x1021 if sum_ & 0x8000 else 0)) & 0xffff
+    return len(raw) == 36 and raw[0] in (0x11, 0x51) and sum_ == int.from_bytes(raw[-2:], "big")
 
 
 def keccak(data):
@@ -84,6 +107,10 @@ def sure(address):
             return None if address[2:] in (address[2:].lower(), address[2:].upper()) else ethereum(address)
         if re.match(r"(bc|ltc)1", address, re.I):
             return bech32(address)
+        if re.fullmatch(r"bitcoincash:[a-z0-9]{42}", address):
+            return cash(address)
+        if re.fullmatch(r"[UE]Q[\w-]{46}", address):
+            return ton(address)
         if re.fullmatch(r"[13TLMD][%s]{25,34}" % B58, address):
             return summed(address)
         if re.fullmatch(r"[%s]{32,44}" % B58, address):
@@ -94,17 +121,19 @@ def sure(address):
 
 
 # ---------------------------------------------------------------- the texts
-def part(t, data, up):
-    """The part of one README."""
+def part(t, data, up, page):
+    """The part of one README. The address stands in a block of its own, because GitHub puts a button for copying beside it."""
+    pic = up + "site/img/support/"
     out = [BEGIN, '<a id="support"></a>', "", f"## {t['support_title']}", "", f"{t['support_text']} {t['support_gift']}", ""]
     if data["coffee"]:
-        out += [f'<a href="{data["coffee"]}"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="{t["support_coffee"]}" height="48"></a>', ""]
+        out += [f'<a href="{data["coffee"]}"><img src="{pic}coffee.svg" alt="{t["support_coffee"]}" height="52"></a>', ""]
     if data["coins"]:
-        out += [f"| {t['support_coin']} | {t['support_network']} | {t['support_address']} | |", "| --- | --- | --- | --- |"]
+        out += ["\n".join(f'<a href="{page}#{c["id"]}"><img src="{pic}button-{c["id"]}.svg" alt="{c["name"]}" height="40"></a>' + ("<br>" if i == 3 else "") for i, c in enumerate(data["coins"])), "",
+                f"<details><summary><b>{t['support_show']}</b></summary>", "", t["support_warning"], "", "<table>"]
         for c in data["coins"]:
-            picture = f'<img src="{up}site/img/support/{c["qr"]}.svg" alt="{t["support_qr"]}" width="110">' if c.get("qr") else ""
-            out.append(f"| **{c['name']}** | {c['network']} | `{c['address']}` | {picture} |")
-        out += ["", t["support_warning"], ""]
+            out += [f'<tr><td align="center"><img src="{pic}coin-{c["id"]}.svg" alt="" width="32"></td><td><b>{c["name"]}</b><br>{t["support_network"]}: {c["network"]}', "", "```", c["address"], "```", "",
+                    f'</td><td><img src="{pic}qr-{c["id"]}.svg" alt="{t["support_qr"]}" width="120"></td></tr>']
+        out += ["</table>", "</details>", ""]
     return "\n".join(out + [END])
 
 
@@ -116,8 +145,9 @@ def main():
             sys.exit(f"{c['name']}: {c['address']} is no right address")
         if good is None:
             print(f"{c['name']}: {c['address']} has no sum in itself, compare it with the eye")
-        if c.get("qr") and not os.path.exists(os.path.join(ROOT, "site", "img", "support", c["qr"] + ".svg")):
-            sys.exit(f"{c['name']}: the picture site/img/support/{c['qr']}.svg is missing")
+        for kind in ("coin", "button", "qr"):
+            if not os.path.exists(os.path.join(ROOT, "site", "img", "support", f"{kind}-{c['id']}.svg")):
+                sys.exit(f"{c['name']}: the picture site/img/support/{kind}-{c['id']}.svg is missing")
     if data["coffee"] and not re.fullmatch(r"https://(www\.)?buymeacoffee\.com/[\w.-]+", data["coffee"]):
         sys.exit(f"{data['coffee']} is no page of Buy Me a Coffee")
     want, some = {}, bool(data["coffee"] or data["coins"])
@@ -129,13 +159,13 @@ def main():
         s = re.sub(r" · \[[^\]\n]*\]\(#support\)", "", s)
         if some:
             heads = [m.start() for m in re.finditer("^## ", s, re.M)]      # before "Taking part", which is the last but one
-            s = s[:heads[-2]] + part(t, data, "" if lang == "en" else "../") + "\n\n" + s[heads[-2]:]
-            nav = re.search(r"^\[\*\*[^\n]*", s, re.M)
+            s = s[:heads[-2]] + part(t, data, *(("", SITE) if lang == "en" else ("../", f"{SITE}{lang}/"))) + "\n\n" + s[heads[-2]:]
+            nav = re.search(r"^\[\*\*[^\n]*", s, re.M)              # the line of links under the title
             s = s[:nav.end()] + f" · [{t['nav_support']}](#support)" + s[nav.end():]
         want[f] = s
     button = os.path.join(ROOT, ".github", "FUNDING.yml")
     want[button] = "".join([f"buy_me_a_coffee: {data['coffee'].rstrip('/').rpartition('/')[2]}\n" if data["coffee"] else "",
-                            'custom: ["https://bextun.github.io/FreeCAD-Eksen/#support"]\n' if data["coins"] else ""])
+                            'custom: ["' + SITE + '#support"]\n' if data["coins"] else ""])
     for f, s in want.items():
         now = open(f, encoding="utf-8").read() if os.path.exists(f) else ""
         if now == s:

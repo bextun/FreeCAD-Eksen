@@ -6,9 +6,18 @@
 
 **Windows, macOS ve Linux için açık ve modern FreeCAD arayüzü. Adı olan araçlar, zaman çizelgesi, halka menü, açık ve koyu tema.**
 
-[**Web sitesi ve canlı demo**](https://bextun.github.io/FreeCAD-Eksen/) · [Kurulum](#kurulum) · [Neler değişiyor](#neler-değişiyor) · [Sorular](#sorular)
+<a href="https://github.com/bextun/FreeCAD-Eksen/releases/latest/download/FreeCAD-Eksen-Setup.exe"><img src="../site/img/support/get-windows.svg" alt="Windows" height="46"></a>
+<a href="#kurulum"><img src="../site/img/support/get-macos.svg" alt="macOS" height="46"></a>
+<a href="#kurulum"><img src="../site/img/support/get-linux.svg" alt="Linux" height="46"></a>
 
-[English](../README.md) · **Türkçe** · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
+[![Tests](https://github.com/bextun/FreeCAD-Eksen/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/bextun/FreeCAD-Eksen/actions/workflows/test.yml)
+[![Release](https://img.shields.io/github/v/release/bextun/FreeCAD-Eksen?label=Eksen&color=1f6feb)](https://github.com/bextun/FreeCAD-Eksen/releases/latest)
+[![FreeCAD 26.3](https://img.shields.io/badge/FreeCAD-26.3-1f6feb)](https://github.com/FreeCAD/FreeCAD/releases/tag/26.3)
+
+[**Web sitesi ve canlı demo**](https://bextun.github.io/FreeCAD-Eksen/) · [Kurulum](#kurulum) · [Neler değişiyor](#neler-değişiyor) · [Sorular](#sorular) · [Destek ol](#support)
+
+<img src="flags/en.svg" alt="" width="20">&nbsp;[English](../README.md) &nbsp; <img src="flags/tr.svg" alt="" width="20">&nbsp;**Türkçe** &nbsp; <img src="flags/de.svg" alt="" width="20">&nbsp;[Deutsch](README.de.md) &nbsp; <img src="flags/fr.svg" alt="" width="20">&nbsp;[Français](README.fr.md) &nbsp; <img src="flags/es.svg" alt="" width="20">&nbsp;[Español](README.es.md) &nbsp; <img src="flags/pt-BR.svg" alt="" width="20">&nbsp;[Português](README.pt-BR.md)<br>
+<img src="flags/it.svg" alt="" width="20">&nbsp;[Italiano](README.it.md) &nbsp; <img src="flags/pl.svg" alt="" width="20">&nbsp;[Polski](README.pl.md) &nbsp; <img src="flags/ru.svg" alt="" width="20">&nbsp;[Русский](README.ru.md) &nbsp; <img src="flags/zh-CN.svg" alt="" width="20">&nbsp;[简体中文](README.zh-CN.md) &nbsp; <img src="flags/ja.svg" alt="" width="20">&nbsp;[日本語](README.ja.md)
 
 </div>
 
@@ -25,6 +34,18 @@ Kurucu, FreeCAD 26.3'ü kendi sayfasından indirir (yaklaşık 600 MB) ve varsa 
 | **Linux** x86-64, ARM64 | `curl -fsSL https://bextun.github.io/FreeCAD-Eksen/linux.sh \| bash` |
 
 Hesap gerekmez, yönetici parolası gerekmez. Kaldırmak için Windows'ta *Ayarlar, Uygulamalar* bölümünü aç ya da aynı satırın sonunu `bash -s -- remove` yap.
+
+## Neye güvenebilirsin
+
+<table>
+<tr><td><b>FreeCAD, FreeCAD olarak kalır</b></td><td>Altta resmî 26.3 sürümü değiştirilmeden çalışır. Tasarımların sıradan <code>.FCStd</code> dosyalarıdır; Eksen olmadan, düz FreeCAD'de de açılır.</td></tr>
+<tr><td><b>Kendi FreeCAD'ine dokunulmaz</b></td><td>Eksen'in kendi klasörü ve kendi ayarları var.</td></tr>
+<tr><td><b>Her indirme denetlenir</b></td><td>FreeCAD kendi yayın sayfasından gelir. Kurucu, kullanmadan önce dosyayı SHA-256 toplamıyla karşılaştırır.</td></tr>
+<tr><td><b>Denenmeden yayımlanmaz</b></td><td>Bir sürüm ancak testler gerçek programı Windows, macOS ve Linux'ta kullandıktan sonra yayımlanır.</td></tr>
+<tr><td><b>Seninle ilgili hiçbir şey gönderilmez</b></td><td>Hesap yok, istatistik yok. Günde bir kez GitHub'a en yeni sürümün numarasını sorar; bunu kapatabilirsin.</td></tr>
+<tr><td><b>Vazgeçmek kolay</b></td><td>Tek adımda kaldırılır, tasarımların kaydettiğin yerde kalır.</td></tr>
+<tr><td><b>Her şey okunabilir</b></td><td>Kaynak kodun tamamı ve yapılan her değişiklik burada.</td></tr>
+</table>
 
 ## Neler değişiyor
 
@@ -58,9 +79,91 @@ Hesap gerekmez, yönetici parolası gerekmez. Kaldırmak için Windows'ta *Ayarl
 
 **FreeCAD'i yavaşlatır mı?** Yaklaşık saniyenin onda biri kadar geç açılır. Modeli döndürmek eskisi kadar akıcıdır. Ölçüm, tek bir Linux bilgisayarda tek bir parçayla yapıldı.
 
-**Ne gönderiyor?** Günde bir kez GitHub'a en yeni sürümün numarasını sorar. Bunu kapatabilirsin. Bilgisayarından başka hiçbir şey çıkmaz.
-
 **Yeni bir FreeCAD sürümü çıkınca ne olur?** Eksen aynı anda yalnızca bir FreeCAD sürümüyle sınanır. Sonraki sürüm Eksen'e hazır olduğunda güncelleme ikisini birlikte getirir.
+
+<!-- support: made by tools/support.py -->
+<a id="support"></a>
+
+## Eksen'e destek ol
+
+Eksen ücretsiz ve öyle kalacak. İşine yarıyorsa, bir kahve ya da biraz kripto devam etmeme yardımcı olur. Bu bir hediyedir: karşılığında hiçbir özellik açılmaz, göndermeyen de hiçbir şeyden eksik kalmaz.
+
+<a href="https://buymeacoffee.com/bextun"><img src="../site/img/support/coffee.svg" alt="Bana bir kahve ısmarla" height="52"></a>
+
+<a href="https://bextun.github.io/FreeCAD-Eksen/tr/#btc"><img src="../site/img/support/button-btc.svg" alt="Bitcoin (BTC)" height="40"></a>
+<a href="https://bextun.github.io/FreeCAD-Eksen/tr/#eth"><img src="../site/img/support/button-eth.svg" alt="Ethereum (ETH, BNB)" height="40"></a>
+<a href="https://bextun.github.io/FreeCAD-Eksen/tr/#sol"><img src="../site/img/support/button-sol.svg" alt="Solana (SOL)" height="40"></a>
+<a href="https://bextun.github.io/FreeCAD-Eksen/tr/#trx"><img src="../site/img/support/button-trx.svg" alt="TRON (TRX)" height="40"></a><br>
+<a href="https://bextun.github.io/FreeCAD-Eksen/tr/#ton"><img src="../site/img/support/button-ton.svg" alt="TON" height="40"></a>
+<a href="https://bextun.github.io/FreeCAD-Eksen/tr/#ltc"><img src="../site/img/support/button-ltc.svg" alt="Litecoin (LTC)" height="40"></a>
+<a href="https://bextun.github.io/FreeCAD-Eksen/tr/#doge"><img src="../site/img/support/button-doge.svg" alt="Dogecoin (DOGE)" height="40"></a>
+<a href="https://bextun.github.io/FreeCAD-Eksen/tr/#bch"><img src="../site/img/support/button-bch.svg" alt="Bitcoin Cash (BCH)" height="40"></a>
+
+<details><summary><b>Adresler ve QR kodları</b></summary>
+
+Göndermeden önce ağı kontrol et. Başka bir ağdan gönderilen para kaybolur.
+
+<table>
+<tr><td align="center"><img src="../site/img/support/coin-btc.svg" alt="" width="32"></td><td><b>Bitcoin (BTC)</b><br>Ağ: Bitcoin
+
+```
+bc1qp8eyyqvz2ztq9xmcv6mgguwcywmk3p9l4s47wj
+```
+
+</td><td><img src="../site/img/support/qr-btc.svg" alt="Adresin QR kodu" width="120"></td></tr>
+<tr><td align="center"><img src="../site/img/support/coin-eth.svg" alt="" width="32"></td><td><b>Ethereum (ETH, BNB)</b><br>Ağ: Ethereum · BNB Smart Chain · EVM
+
+```
+0xf72959aFF3a745D304a7F899A9792dc97226832D
+```
+
+</td><td><img src="../site/img/support/qr-eth.svg" alt="Adresin QR kodu" width="120"></td></tr>
+<tr><td align="center"><img src="../site/img/support/coin-sol.svg" alt="" width="32"></td><td><b>Solana (SOL)</b><br>Ağ: Solana
+
+```
+4KvJxd75rkLjtACWfwcwtQCQdDyEfSEv3JJQtAnHt8F4
+```
+
+</td><td><img src="../site/img/support/qr-sol.svg" alt="Adresin QR kodu" width="120"></td></tr>
+<tr><td align="center"><img src="../site/img/support/coin-trx.svg" alt="" width="32"></td><td><b>TRON (TRX)</b><br>Ağ: TRON
+
+```
+TB5gMxjxFiKQHwqz7Au5MPMawXLuRY44Cw
+```
+
+</td><td><img src="../site/img/support/qr-trx.svg" alt="Adresin QR kodu" width="120"></td></tr>
+<tr><td align="center"><img src="../site/img/support/coin-ton.svg" alt="" width="32"></td><td><b>TON</b><br>Ağ: TON
+
+```
+UQBjlRRtr6wUV6EzSgbYB1FcBguMpZzkkk6WAkjcNb7amkPF
+```
+
+</td><td><img src="../site/img/support/qr-ton.svg" alt="Adresin QR kodu" width="120"></td></tr>
+<tr><td align="center"><img src="../site/img/support/coin-ltc.svg" alt="" width="32"></td><td><b>Litecoin (LTC)</b><br>Ağ: Litecoin
+
+```
+ltc1qy3gn7sjkumszwlxeyzveu97zzqh4zckqfphu8d
+```
+
+</td><td><img src="../site/img/support/qr-ltc.svg" alt="Adresin QR kodu" width="120"></td></tr>
+<tr><td align="center"><img src="../site/img/support/coin-doge.svg" alt="" width="32"></td><td><b>Dogecoin (DOGE)</b><br>Ağ: Dogecoin
+
+```
+DQ93tyE9kuHDcWzNkeQXr28NLD26cwomHi
+```
+
+</td><td><img src="../site/img/support/qr-doge.svg" alt="Adresin QR kodu" width="120"></td></tr>
+<tr><td align="center"><img src="../site/img/support/coin-bch.svg" alt="" width="32"></td><td><b>Bitcoin Cash (BCH)</b><br>Ağ: Bitcoin Cash
+
+```
+bitcoincash:qzep7arzz0jjjkjwujsh5u3emxeqmgk25uamwms62x
+```
+
+</td><td><img src="../site/img/support/qr-bch.svg" alt="Adresin QR kodu" width="120"></td></tr>
+</table>
+</details>
+
+<!-- /support -->
 
 ## Katkıda bulunma
 

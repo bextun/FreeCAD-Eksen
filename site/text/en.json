@@ -124,5 +124,6 @@
  "support_address": "Address",
  "support_warning": "Check the network before you send. Coins sent over another network are lost.",
  "support_gift": "It is a gift: nothing is unlocked by it, and nothing is missing without it.",
- "support_qr": "QR code of the address"
+ "support_qr": "QR code of the address",
+ "support_show": "Addresses and QR codes"
 }

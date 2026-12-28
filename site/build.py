@@ -95,9 +95,9 @@ def support(t, up):
     if not (SUPPORT["coffee"] or SUPPORT["coins"]):
         return ""
     coffee = f'<p><a class="btn coffee" href="{e(SUPPORT["coffee"])}" rel="noopener">{line("kahve", 21)}{e(t["support_coffee"])}</a></p>' if SUPPORT["coffee"] else ""
-    coins = "".join(f'<article><div><h3>{e(c["name"])}</h3><small>{e(t["support_network"])}: {e(c["network"])}</small></div>'
-                    + (f'<img src="{up}img/support/{c["qr"]}.svg" alt="{e(t["support_qr"])}" width="132" height="132" loading="lazy">' if c.get("qr") else "")
-                    + f'<div class="term"><code>{e(c["address"])}</code><button class="copy" type="button">{line("kopya", 17)}<span>{e(t["copy"])}</span></button></div></article>' for c in SUPPORT["coins"])
+    coins = "".join(f'<article id="{c["id"]}"><div class="coin"><img src="{up}img/support/coin-{c["id"]}.svg" alt="" width="34" height="34" loading="lazy"><div><h3>{e(c["name"])}</h3><small>{e(t["support_network"])}: {e(c["network"])}</small></div></div>'
+                    f'<img class="qr" src="{up}img/support/qr-{c["id"]}.svg" alt="{e(t["support_qr"])}" width="148" height="148" loading="lazy">'
+                    f'<div class="term"><code>{e(c["address"])}</code><button class="copy" type="button">{line("kopya", 17)}<span>{e(t["copy"])}</span></button></div></article>' for c in SUPPORT["coins"])
     return (f'<section class="wide" id="support"><h2>{e(t["support_title"])}</h2><p class="lead">{e(t["support_text"])}</p>{coffee}'
             + (f'<h3 class="sub">{e(t["support_crypto"])}</h3><div class="coins">{coins}</div><p class="small">{e(t["support_warning"])}</p>' if coins else "") + f'<p class="small">{e(t["support_gift"])}</p></section>')
 

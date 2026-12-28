@@ -339,5 +339,6 @@
  "support_address": "Adresse",
  "support_warning": "Prüfe vor dem Senden das Netzwerk. Kryptowährungen, die über ein anderes Netzwerk gesendet werden, sind verloren.",
  "support_gift": "Es ist ein Geschenk: Dafür wird nichts freigeschaltet, und ohne es fehlt dir nichts.",
- "support_qr": "QR-Code der Adresse"
+ "support_qr": "QR-Code der Adresse",
+ "support_show": "Adressen und QR-Codes"
 }

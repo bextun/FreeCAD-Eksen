@@ -339,5 +339,6 @@
  "support_address": "Adres",
  "support_warning": "Przed wysłaniem sprawdź sieć. Kryptowaluty wysłane przez inną sieć przepadną.",
  "support_gift": "To prezent: niczego nie odblokowuje, a bez niego niczego Ci nie brakuje.",
- "support_qr": "Kod QR adresu"
+ "support_qr": "Kod QR adresu",
+ "support_show": "Adresy i kody QR"
 }

@@ -339,5 +339,6 @@
  "support_address": "Indirizzo",
  "support_warning": "Controlla la rete prima di inviare. Le criptovalute inviate tramite un’altra rete andranno perse.",
  "support_gift": "È un regalo: non sblocca nulla e non ti perdi niente se non lo fai.",
- "support_qr": "Codice QR dell’indirizzo"
+ "support_qr": "Codice QR dell’indirizzo",
+ "support_show": "Indirizzi e codici QR"
 }

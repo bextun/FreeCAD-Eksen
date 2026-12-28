@@ -1,4 +1,13 @@
 {
- "coffee": "",
- "coins": []
+ "coffee": "https://buymeacoffee.com/bextun",
+ "coins": [
+  {"id": "btc", "name": "Bitcoin (BTC)", "button": "Bitcoin", "network": "Bitcoin", "address": "bc1qp8eyyqvz2ztq9xmcv6mgguwcywmk3p9l4s47wj"},
+  {"id": "eth", "name": "Ethereum (ETH, BNB)", "button": "Ethereum", "network": "Ethereum · BNB Smart Chain · EVM", "address": "0xf72959aFF3a745D304a7F899A9792dc97226832D"},
+  {"id": "sol", "name": "Solana (SOL)", "button": "Solana", "network": "Solana", "address": "4KvJxd75rkLjtACWfwcwtQCQdDyEfSEv3JJQtAnHt8F4"},
+  {"id": "trx", "name": "TRON (TRX)", "button": "TRON", "network": "TRON", "address": "TB5gMxjxFiKQHwqz7Au5MPMawXLuRY44Cw"},
+  {"id": "ton", "name": "TON", "button": "TON", "network": "TON", "address": "UQBjlRRtr6wUV6EzSgbYB1FcBguMpZzkkk6WAkjcNb7amkPF"},
+  {"id": "ltc", "name": "Litecoin (LTC)", "button": "Litecoin", "network": "Litecoin", "address": "ltc1qy3gn7sjkumszwlxeyzveu97zzqh4zckqfphu8d"},
+  {"id": "doge", "name": "Dogecoin (DOGE)", "button": "Dogecoin", "network": "Dogecoin", "address": "DQ93tyE9kuHDcWzNkeQXr28NLD26cwomHi"},
+  {"id": "bch", "name": "Bitcoin Cash (BCH)", "button": "Bitcoin Cash", "network": "Bitcoin Cash", "address": "bitcoincash:qzep7arzz0jjjkjwujsh5u3emxeqmgk25uamwms62x"}
+ ]
 }
