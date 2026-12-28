@@ -18,6 +18,10 @@ class Classic(QtCore.QObject):
         super().__init__(shell)
         self.shell, self.mw, self.wide = shell, shell.mw, False
         self.again = Later(self.hide, 0, self)
+        self.gliding, self.twice = QtCore.QTimer(self), False
+        self.gliding.setSingleShot(True)
+        self.gliding.setInterval(1800)
+        self.gliding.timeout.connect(guard(self._arrived))
         # Where FreeCAD's panels were when it was closed. It would put its task panel back there, out of our card, to the edge of the window.
         params("MainWindow").RemString("MainWindowState")
         self.mw.installEventFilter(self)
@@ -78,15 +82,25 @@ class Classic(QtCore.QObject):
             if self.mw.dockWidgetArea(d) == Qt.DockWidgetArea.BottomDockWidgetArea:
                 d.setProperty(KEEP, not d.isHidden())
 
+    def _arrived(self):
+        if self.twice:
+            self.large()
+
     def large(self):
         """The whole window on the whole screen, and back to what it was."""
         W, now = Qt.WindowState, self.mw.windowState()
         if sys.platform != "darwin":
             self.mw.setWindowState(now ^ W.WindowFullScreen)
-        elif now & W.WindowFullScreen:      # macOS forgets that the window was maximized, and takes its time for the way back
+            return
+        if self.gliding.isActive():     # macOS does not listen while the window is on its way: then once it has arrived
+            self.twice = True
+            return
+        self.twice = False
+        self.gliding.start()
+        if now & W.WindowFullScreen:      # macOS forgets that the window was maximized, and takes its time for the way back
             self.mw.setWindowState(W.WindowNoState)
             if self.wide:
-                QtCore.QTimer.singleShot(1200, self.mw, lambda: self.mw.windowState() & W.WindowFullScreen or self.mw.setWindowState(W.WindowMaximized))
+                QtCore.QTimer.singleShot(1400, self.mw, lambda: self.mw.windowState() & W.WindowFullScreen or self.mw.setWindowState(W.WindowMaximized))
         else:
             self.wide = bool(now & W.WindowMaximized)
             self.mw.setWindowState(W.WindowFullScreen)

@@ -66,6 +66,7 @@ def job():
     check("the question about new versions", core.pref("UpdateCheck", True) is False)
     click(sw); yield 40
     click(find("welcomeSample")); yield 900
+    yield from until(lambda: App.ActiveDocument is not None and App.ActiveDocument.getObject("Ayak") is not None and len(App.ActiveDocument.getObject("Ayak").Group) == 13, 9000)
     d = App.ActiveDocument
     check("the sample part is open", d is not None and d.Label == core.tr("Bağlantı ayağı") and not welcome._open and core.pref("Welcomed", False), d and d.Label)
     check("sound, in thirteen steps", d.getObject("Ayak").Shape.isValid() and len(d.getObject("Ayak").Group) == 13, len(d.getObject("Ayak").Group))

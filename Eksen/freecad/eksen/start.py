@@ -5,16 +5,59 @@ import zipfile
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QRectF, Qt
 
-from . import layouts
+from . import layouts, purpose
 from .commands import trigger
-from .core import Later, complain, keys, paints, soon, tr
+from .core import Later, complain, guard, keys, paints, soon, tr
 from .events import bus
-from .theme import T, elide
-from .widgets import draw_icon, draw_text, rounded
+from .theme import T, elide, text_width
+from .widgets import Menu, draw_icon, draw_text, rounded
 
 WAYS = (("y.sketch", "eskiz", "Yeni tasarım", "Bir düzlem seç ve çizmeye başla."), ("Std_Open", "klasor", "Dosya aç", "FreeCAD tasarımı aç."),
         ("Std_Import", "step", "İçe al", "STEP, STL, DXF, SVG …"))
 TILE_W, TILE_H, GAP = 208, 160, 16
+
+
+class Work(QtWidgets.QAbstractButton):
+    """What one makes, at the right of the heading: the same choice as in the settings, one click away. Nobody is asked anything."""
+
+    def __init__(self, page):
+        super().__init__(page)
+        self.setObjectName("startWork")
+        self.setFixedHeight(34)
+        self.setAttribute(Qt.WidgetAttribute.WA_Hover)
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.setFocusPolicy(Qt.FocusPolicy.TabFocus)
+        self.clicked.connect(guard(lambda *_: self.choices()))
+        self.ring = False       # around it only for those who came with the Tab key; a window that opens puts its focus somewhere, too
+
+    def focusInEvent(self, e):
+        self.ring = e.reason() in (Qt.FocusReason.TabFocusReason, Qt.FocusReason.BacktabFocusReason)
+        super().focusInEvent(e)
+
+    def focusOutEvent(self, e):
+        self.ring = False
+        super().focusOutEvent(e)
+
+    def wish(self):
+        """As wide as its text wants to be."""
+        self.setText(tr(purpose.current().name))
+        self.setAccessibleName(f"{tr('Ne için')}: {self.text()}")
+        return round(text_width(self.text(), 13, 500)) + 74
+
+    def choices(self):
+        m = Menu(self)
+        m.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        for p in purpose.PURPOSES.values():
+            m.add(tr(p.name), p.icon, lambda p=p: purpose.choose(p.id), checked=p is purpose.current())
+        m.open_under(self, right=True)
+
+    @paints
+    def paintEvent(self, _):
+        p, w = QtGui.QPainter(self), self.width()
+        rounded(p, self.rect(), 10, T.hov if self.underMouse() or self.isDown() else T.bar, T.focus if self.ring else T.ln, 2 if self.ring else 1)
+        draw_icon(p, purpose.current().icon, 10, 7, 20, self)
+        draw_text(p, QRectF(38, 0, w - 64, 34), elide(self.text(), w - 66, 13, 500), T.tx, 13, 500)
+        draw_icon(p, "asagi", w - 24, 10, 14, self, T.mu)
 
 
 class Start(QtWidgets.QWidget):
@@ -23,12 +66,14 @@ class Start(QtWidgets.QWidget):
         self.setObjectName("eksenStart")
         self.mdi, self.files, self.pictures, self.over, self.spots = mdi, [], {}, None, []
         self.setMouseTracking(True)
+        self.work = Work(self)
         self.check = Later(self._check, 0, self)
         for s in (bus.document, bus.view):
             s.connect(self.check)
         mdi.subWindowActivated.connect(self.check)
         bus.theme.connect(self.update)
         bus.keys.connect(self.update)
+        bus.purpose.connect(self.place)
         self.load = Later(self._load, 30, self)
         self.hide()
         self.check()
@@ -79,6 +124,11 @@ class Start(QtWidgets.QWidget):
         total = 86 + 112 + 56 + (rows * (TILE_H + GAP) if rows else 112)
         top = max(24, (h - total) // 2)
         self.left, self.top, self.wide, self.below = left, top, wide, top + 86 + 112
+        free = wide - text_width(tr("Ne tasarlıyoruz?"), 28, 700) - 24
+        w = round(min(self.work.wish(), free))
+        self.work.setGeometry(left + wide - w, top + 4, w, 34)
+        self.named = text_width(tr("Ne için"), 13) + 12 <= free - w     # its name beside it, where there is room
+        self.update()
         self.spots = []
         n = len(WAYS)
         ww = (wide - (n - 1) * GAP) / n
@@ -128,6 +178,8 @@ class Start(QtWidgets.QWidget):
         p.setRenderHint(QtGui.QPainter.RenderHint.SmoothPixmapTransform)
         draw_text(p, QRectF(self.left, self.top, self.wide, 40), tr("Ne tasarlıyoruz?"), T.tx, 28, 700)
         draw_text(p, QRectF(self.left, self.top + 42, self.wide, 22), tr("Çiz, uzat, köşeleri yuvarla. Aradığını bulamazsan {} tuşuna bas.").format(keys(layouts.search_key())), T.mu, 14)
+        if self.named:
+            draw_text(p, QRectF(self.work.x() - 212, self.work.y(), 200, 34), tr("Ne için"), T.mu, 13, 400, Qt.AlignmentFlag.AlignRight)
         draw_text(p, QRectF(self.left, self.below + 8, self.wide, 24), tr("Son kullanılan dosyalar"), T.tx, 14, 600)
         for s in self.spots:
             r, kind, i = s

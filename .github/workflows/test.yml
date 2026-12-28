@@ -72,9 +72,8 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends xvfb openbox xauth libgl1-mesa-dri libegl1 libopengl0 libgl1 libglx-mesa0 desktop-file-utils
-          Xvfb :9 -screen 0 1600x900x24 > /dev/null 2>&1 &
-          sleep 1; DISPLAY=:9 openbox > /dev/null 2>&1 &
-          echo DISPLAY=:9 >> "$GITHUB_ENV"
+          for d in :9 :10; do (Xvfb $d -screen 0 1600x900x24 > /dev/null 2>&1 & sleep 1; DISPLAY=$d openbox > /dev/null 2>&1 &); done
+          echo DISPLAY=:9 >> "$GITHUB_ENV"; echo EKSEN_SCREENS=:9 :10 >> "$GITHUB_ENV"
 
       # as a person does it, only that the files come from this run and FreeCAD from the cache
       - name: Install on Linux
@@ -144,6 +143,9 @@ jobs:
       - name: Tests
         if: ${{ !cancelled() && env.FREECAD != '' && inputs.names != 'none' }}
         run: python tests/run.py "$FREECAD" out --jobs ${{ runner.os == 'Linux' && 2 || 1 }} ${{ inputs.names }}
+      - name: What macOS says about a crash
+        if: ${{ failure() && runner.os == 'macOS' }}
+        run: sleep 15; python tools/crash.py ~/Library/Logs/DiagnosticReports
       - name: Remove it again
         timeout-minutes: 4
         if: ${{ !cancelled() && env.PROGRAM != '' }}

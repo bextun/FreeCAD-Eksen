@@ -28,9 +28,12 @@ def reach(v=None):
 
 
 class SheetKeys(QtCore.QObject):
-    """On a drawing sheet only the search and the full screen are ours."""
+    """On a drawing sheet and on the start page only the search and the full screen are ours."""
 
     def eventFilter(self, w, e):
+        s = self.parent().shell
+        if w is s.mw and not s.start.isVisible():       # the whole window counts only while no design is open
+            return False
         if e.type() in (E.ShortcutOverride, E.KeyPress) and pref("Letters", True):
             id = layouts.table(False).get(layouts.pressed(e))
             if id in ("search", "y.fullscreen"):
@@ -65,6 +68,7 @@ class Hands(QtCore.QObject):
         bus.editing.connect(self.hint)
         bus.view.connect(self.attach)
         bus.document.connect(self.attach)
+        shell.mw.installEventFilter(self.sheet)
         self.settle, self.settled = Later(self.attach, 25, self), Later(self.attach, 400, self)
         self.attach()
 

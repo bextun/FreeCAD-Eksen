@@ -4,6 +4,7 @@ FREECAD is the folder of FreeCAD (Windows), FreeCAD.app (macOS), or AppRun or th
 import argparse
 import glob
 import os
+import queue
 import subprocess
 import sys
 import time
@@ -22,12 +23,14 @@ def programs(place):
     return [place], [place, "python"]
 
 
-def run(name, freecad, python, out, light, seconds):
+def run(name, freecad, python, out, light, seconds, screen=None):
     folder = os.path.join(out, name)
     home = os.path.join(folder, "home")
     os.makedirs(folder, exist_ok=True)
     env = {**os.environ, "OUTDIR": folder, "STARTED": repr(time.time()), "FREECAD_USER_HOME": home, "EKSEN_SCRIPT": os.path.join(ROOT, "tests", f"test_{name}.py"),
            "EKSEN_PATHS": os.pathsep.join(os.path.join(ROOT, p) for p in ("tools", "tests"))}
+    if screen:
+        env["DISPLAY"] = screen
     env.pop("LD_LIBRARY_PATH", None)        # on GitHub's machines it points to another Python, whose parts do not fit FreeCAD's
     with open(os.path.join(folder, "out.txt"), "w", encoding="utf-8") as f:
         subprocess.run([*python, "-I", os.path.join(ROOT, "Eksen", "freecad", "eksen", "profile.py"), home, "--light" if light else "--dark", "--known"], stdout=f, stderr=f, env=env, check=True)
@@ -70,8 +73,18 @@ def main():
     freecad, python = programs(os.path.abspath(a.freecad))
     names = a.names or sorted(os.path.basename(f)[5:-3] for f in glob.glob(os.path.join(ROOT, "tests", "test_*.py")))
     ok = True
+    screens = queue.SimpleQueue()       # two programs on one screen take the keyboard from each other
+    for s in os.environ.get("EKSEN_SCREENS", "").split() or [None] * a.jobs:
+        screens.put(s)
+
+    def one(n):
+        s = screens.get()
+        try:
+            return run(n, freecad, python, os.path.abspath(a.out), a.light, a.seconds, s)
+        finally:
+            screens.put(s)
     with ThreadPoolExecutor(a.jobs) as pool:
-        for good, text in pool.map(lambda n: run(n, freecad, python, os.path.abspath(a.out), a.light, a.seconds), names):
+        for good, text in pool.map(one, names):
             print(text, flush=True)
             ok = ok and good
     sys.exit(not ok)
