@@ -5,6 +5,7 @@ The case "manager" runs only when it is named: it takes the add-on from GitHub, 
 import argparse
 import base64
 import os
+import re
 import shlex
 import shutil
 import subprocess
@@ -59,9 +60,21 @@ def flat(file):
     return {k: v for k, v in out.items() if k[0] != OURS and not k[0].startswith(OURS + "/") and k[1] != "WindowStateRestored"}      # FreeCAD turns this one over at every start
 
 
+def inside(a, b):
+    """MainWindowState is Qt's own record of the window: which numbers in it differ, and after which name."""
+    try:
+        a, b = base64.b64decode(a), base64.b64decode(b)
+    except (TypeError, ValueError):
+        return "not there"
+    names = [(m.end(), m[0].decode("utf-16-be")) for m in re.finditer(rb"(?:\x00[ -~]){4,}", a)]
+    other = [i for i in range(min(len(a), len(b))) if a[i] != b[i]]
+    return f"{len(a)} and {len(b)} bytes; " + ", ".join(f"{next((n for p, n in reversed(names) if p <= i), 'the window')} +{i}: {a[i]} -> {b[i]}" for i in other[:12])
+
+
 def unlike(a, b):
     """What is not the same in two settings files."""
-    return [f"{'/'.join(k[:2])}: {a.get(k, 'nothing')!r:.70} -> {b.get(k, 'nothing')!r:.70}" for k in sorted(a.keys() | b.keys()) if a.get(k) != b.get(k)]
+    return [f"{'/'.join(k[:2])}: " + (inside(a.get(k), b.get(k)) if k[1] == "MainWindowState" else f"{a.get(k, 'nothing')!r:.70} -> {b.get(k, 'nothing')!r:.70}")
+            for k in sorted(a.keys() | b.keys()) if a.get(k) != b.get(k)]
 
 
 class Trouble(Exception):
@@ -174,7 +187,7 @@ class Case:
             raise Trouble(f"{steps}: no use going on")
 
     def same(self, what, but=(), measured=False):
-        """measured: FreeCAD made its window while Eksen's look was still in its settings. The panels it then measures may be some pixels off, until the next start."""
+        """measured: FreeCAD measured its panels anew, or while Eksen's look was still in its settings. They may be some pixels off, until the next start."""
         now = flat(self.cfg)
         if measured:
             self.lines += [f"NOTE {what}, some pixels off: {x}" for x in unlike(self.before, now)]
@@ -204,9 +217,11 @@ def fresh(c):
     os.remove(c.cfg)
     c.install()
     c.start("first")
+    left = [f"{'/'.join(k[:2])}: {v}" for k, v in flat(c.cfg).items() if c.before.get(k) != v]
+    c.say(not left, "nothing in the file that FreeCAD would not write itself", *left)
     shutil.rmtree(c.addon)
     c.start("plain")
-    c.same("add-on taken away")
+    c.same("add-on taken away", measured=True)      # two new windows: nothing was there to give back
 
 
 def killed(c):

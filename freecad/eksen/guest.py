@@ -73,6 +73,8 @@ def _columns(theirs):
     try:
         with open(App.ConfigGet("UserParameter"), encoding="utf-8") as f:
             was = re.findall(r'<FCInt Name="(ColumnSize\d)" Value="(-?\d+)"', f.read())
+    except FileNotFoundError:       # a FreeCAD that was never opened: they had none
+        was = []
     except (OSError, UnicodeDecodeError):
         return
     theirs[group] = [r for r in theirs.get(group, ()) if not r[0].startswith("ColumnSize")] + [[name, "Int", int(value)] for name, value in was]
