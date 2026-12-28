@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:freecad="https://www.freecad.org/wiki/index.php?title=Svg_Namespace" width="420mm" height="297mm" viewBox="0 0 420 297">
+<rect x="20" y="10" width="390" height="277" fill="none" stroke="#000" stroke-width=".7"/>
+<path d="M215.0 10L215.0 5" stroke="#000" stroke-width="0.5" fill="none"/>
+<path d="M215.0 287L215.0 292" stroke="#000" stroke-width="0.5" fill="none"/>
+<path d="M20 148.5L15 148.5" stroke="#000" stroke-width="0.5" fill="none"/>
+<path d="M410 148.5L415 148.5" stroke="#000" stroke-width="0.5" fill="none"/>
+<rect x="260" y="257" width="150" height="30" fill="none" stroke="#000" stroke-width=".7"/>
+<path d="M260 273L410 273" stroke="#000" stroke-width="0.25" fill="none"/>
+<path d="M340 257L340 273" stroke="#000" stroke-width="0.25" fill="none"/>
+<path d="M340 265L388 265" stroke="#000" stroke-width="0.25" fill="none"/>
+<path d="M388 257L388 273" stroke="#000" stroke-width="0.25" fill="none"/>
+<path d="M290 273L290 287" stroke="#000" stroke-width="0.25" fill="none"/>
+<path d="M326 273L326 287" stroke="#000" stroke-width="0.25" fill="none"/>
+<path d="M360 273L360 287" stroke="#000" stroke-width="0.25" fill="none"/>
+<path d="M388 273L388 287" stroke="#000" stroke-width="0.25" fill="none"/>
+<text x="262" y="260.8" font-family="osifont" font-size="2.4" text-anchor="start" fill="#000">Parça</text>
+<text x="262" y="268.4" font-family="osifont" font-size="6" text-anchor="start" fill="#000" freecad:editable="title" freecad:autofill="title"><tspan>Ad</tspan></text>
+<text x="342" y="262.2" font-family="osifont" font-size="2.4" text-anchor="start" fill="#000">Çizen</text>
+<text x="355" y="262.4" font-family="osifont" font-size="3.2" text-anchor="start" fill="#000" freecad:editable="creator" freecad:autofill="author"><tspan>-</tspan></text>
+<text x="342" y="270.2" font-family="osifont" font-size="2.4" text-anchor="start" fill="#000">Onay</text>
+<text x="355" y="270.4" font-family="osifont" font-size="3.2" text-anchor="start" fill="#000" freecad:editable="approval_person"><tspan>-</tspan></text>
+<text x="262" y="276.8" font-family="osifont" font-size="2.4" text-anchor="start" fill="#000">Ölçek</text>
+<text x="262" y="283" font-family="osifont" font-size="3.4" text-anchor="start" fill="#000" freecad:editable="scale" freecad:autofill="scale"><tspan>1 : 1</tspan></text>
+<text x="292" y="276.8" font-family="osifont" font-size="2.4" text-anchor="start" fill="#000">Malzeme</text>
+<text x="292" y="283" font-family="osifont" font-size="3.4" text-anchor="start" fill="#000" freecad:editable="part_material"><tspan>-</tspan></text>
+<text x="328" y="276.8" font-family="osifont" font-size="2.4" text-anchor="start" fill="#000">Çizim no</text>
+<text x="328" y="283" font-family="osifont" font-size="3.4" text-anchor="start" fill="#000" freecad:editable="drawing_number"><tspan>-</tspan></text>
+<text x="362" y="276.8" font-family="osifont" font-size="2.4" text-anchor="start" fill="#000">Tarih</text>
+<text x="362" y="283" font-family="osifont" font-size="3.4" text-anchor="start" fill="#000" freecad:editable="date_of_issue" freecad:autofill="date"><tspan>-</tspan></text>
+<text x="390" y="276.8" font-family="osifont" font-size="2.4" text-anchor="start" fill="#000">Sayfa</text>
+<text x="390" y="283" font-family="osifont" font-size="3.4" text-anchor="start" fill="#000" freecad:editable="sheet_number" freecad:autofill="sheet"><tspan>1 / 1</tspan></text>
+<path d="M391 263.3L397.4 261.8V268.2L391 266.7Z" fill="none" stroke="#000" stroke-width=".35"/>
+<circle cx="403.6" cy="265" r="3.2" fill="none" stroke="#000" stroke-width=".35"/><circle cx="403.6" cy="265" r="1.7" fill="none" stroke="#000" stroke-width=".35"/>
+<text x="409" y="291.6" font-family="osifont" font-size="2.6" text-anchor="end" fill="#000">A3</text>
+<text x="20" y="291.6" font-family="osifont" font-size="2.2" text-anchor="start" fill="#000">Ölçüler mm</text>
+</svg>

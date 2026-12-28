@@ -1,0 +1,101 @@
+#!/bin/bash
+# FreeCAD Eksen for Linux. Install, or bring up to date:
+#   curl -fsSL https://bextun.github.io/FreeCAD-Eksen/linux.sh | bash
+# Take out again (your designs and settings stay; add --all to delete the settings as well):
+#   curl -fsSL https://bextun.github.io/FreeCAD-Eksen/linux.sh | bash -s -- remove
+# Everything goes into your home folder. No root, and a FreeCAD you already use stays as it is.
+set -euo pipefail
+
+FREECAD=26.3
+SUM_x86_64=e2028091b1e4168ce75f62f49e9a6694932f7865911a712efed1368ee96c39b2
+SUM_aarch64=6615a77b55c613bb5b9faeff87c37ef74cd6c67458b3c2af619fa1ebdfe8c181
+RELEASE=${EKSEN_RELEASE:-https://github.com/bextun/FreeCAD-Eksen/releases/latest/download}
+ID=io.github.bextun.FreeCADEksen
+
+case ${LC_ALL:-${LC_MESSAGES:-${LANG:-}}} in tr*) TR=1;; *) TR=;; esac
+say() { [ -n "$TR" ] && printf '%s\n' "$2" || printf '%s\n' "$1"; }
+stop() { say "$@" >&2; exit 1; }
+get() {     # URL FILE
+  if command -v curl >/dev/null; then curl -fL --retry 3 --progress-bar -o "$2" "$1"
+  elif command -v wget >/dev/null; then wget -q --show-progress -O "$2" "$1"
+  else stop "curl or wget is needed." "curl ya da wget gerekli."; fi
+}
+same() { [ "$(sha256sum "$1" | cut -d' ' -f1)" = "$2" ]; }
+
+main() {
+  local arch sum data program menu icon bin work here free image=
+  data=${XDG_DATA_HOME:-$HOME/.local/share}; program=$data/FreeCAD-Eksen/program
+  menu=$data/applications/$ID.desktop; icon=$data/icons/hicolor/scalable/apps/$ID.svg; bin=$HOME/.local/bin/freecad-eksen
+
+  if [ "${1:-}" = remove ]; then
+    rm -rf "$program" "$menu" "$icon"
+    [ -L "$bin" ] && rm "$bin"
+    [ "${2:-}" = --all ] && rm -rf "$data/FreeCAD-Eksen"
+    update-desktop-database "$data/applications" 2>/dev/null || true
+    say "FreeCAD Eksen is gone. Your designs are where you saved them." "FreeCAD Eksen kaldırıldı. Tasarımların kaydettiğin yerde duruyor."
+    return
+  fi
+
+  [ "$(uname -s)" = Linux ] || stop "This is the installer for Linux." "Bu, Linux kurucusu."
+  arch=$(uname -m); sum=SUM_$arch; sum=${!sum:-}
+  [ -n "$sum" ] || stop "FreeCAD $FREECAD is made for x86_64 and aarch64, this computer is $arch." "FreeCAD $FREECAD x86_64 ve aarch64 için var, bu bilgisayar $arch."
+  mkdir -p "$program"; work=$(mktemp -d "$data/FreeCAD-Eksen/install.XXXXXX"); trap 'rm -rf "'"$work"'"' EXIT
+
+  # Eksen itself: from the folder this script lies in, else the newest release
+  here=$(cd "$(dirname "${BASH_SOURCE[0]:-/}")" 2>/dev/null && pwd || true)
+  if [ -f "$here/linux/eksen" ] && [ -d "$here/../Eksen" ]; then
+    mkdir "$work/eksen"; "$here/../tools/pack.sh" "$work/eksen"
+  else
+    say "Getting FreeCAD Eksen …" "FreeCAD Eksen indiriliyor …"
+    get "$RELEASE/eksen.tar.gz" "$work/eksen.tar.gz"; get "$RELEASE/SHA256SUMS" "$work/SHA256SUMS"
+    same "$work/eksen.tar.gz" "$(awk '$2 == "eksen.tar.gz" {print $1}' "$work/SHA256SUMS")" || stop "The download is damaged. Please try again." "İnen dosya bozuk. Yeniden dener misin?"
+    mkdir "$work/eksen"; tar -xzf "$work/eksen.tar.gz" -C "$work/eksen"
+  fi
+
+  # FreeCAD, exactly as its makers publish it
+  if [ -n "${EKSEN_FREECAD:-}" ]; then
+    rm -rf "$program/freecad"; ln -s "$(dirname "$(readlink -f "$EKSEN_FREECAD")")" "$program/freecad"
+  elif [ "$(cat "$program/freecad.version" 2>/dev/null)" != "$sum" ] || [ ! -x "$program/freecad/AppRun" ]; then
+    free=$(df -Pk "$program" | awk 'NR == 2 {print int($4 / 1048576)}')
+    [ "$free" -ge 5 ] || stop "5 GB of free space is needed, there is $free GB." "5 GB boş yer gerekli, $free GB var."
+    for f in "$HOME"/{Applications,Downloads,AppImages,.local/bin,bin,Desktop}/*.AppImage "$(command -v xdg-user-dir >/dev/null && xdg-user-dir DOWNLOAD || true)"/*.AppImage; do
+      case $f in *[Ff]ree[Cc][Aa][Dd]*) [ -f "$f" ] && same "$f" "$sum" && { image=$f; break; };; esac
+    done
+    if [ -n "$image" ]; then say "FreeCAD $FREECAD is here already: $image" "FreeCAD $FREECAD zaten var: $image"
+    else
+      say "Getting FreeCAD $FREECAD from its own page (about 750 MB) …" "FreeCAD $FREECAD kendi sayfasından indiriliyor (750 MB kadar) …"
+      image=$work/FreeCAD.AppImage; get "https://github.com/FreeCAD/FreeCAD/releases/download/$FREECAD/FreeCAD_$FREECAD-Linux-$arch.AppImage" "$image"
+      same "$image" "$sum" || stop "The download is damaged. Please try again." "İnen dosya bozuk. Yeniden dener misin?"
+    fi
+    say "Unpacking …" "Açılıyor …"
+    [ -x "$image" ] || { cp "$image" "$work/FreeCAD.AppImage"; image=$work/FreeCAD.AppImage; chmod +x "$image"; }
+    (cd "$work" && "$image" --appimage-extract >/dev/null)
+    rm -rf "$program/freecad"; mv "$work/squashfs-root" "$program/freecad"; echo "$sum" > "$program/freecad.version"
+  fi
+
+  rm -rf "$program/Eksen"; cp -R "$work/eksen/." "$program/"
+  mkdir -p "$(dirname "$menu")" "$(dirname "$icon")" "$(dirname "$bin")"
+  cp "$program/eksen.svg" "$icon"
+  [ ! -e "$bin" ] || [ -L "$bin" ] && ln -sfn "$program/eksen" "$bin"
+  cat > "$menu" <<END
+[Desktop Entry]
+Type=Application
+Name=FreeCAD Eksen
+GenericName=3D design
+GenericName[tr]=3B tasarım
+Comment=FreeCAD with a clear, modern interface
+Comment[tr]=Sade ve modern arayüzlü FreeCAD
+Exec="$program/eksen" %F
+Icon=$ID
+Terminal=false
+StartupNotify=true
+StartupWMClass=$ID
+Categories=Graphics;Engineering;
+Keywords=cad;freecad;eksen;3d;design;tasarım;çizim;
+MimeType=application/x-extension-fcstd;model/step;model/iges;model/stl;
+END
+  update-desktop-database "$data/applications" 2>/dev/null || true
+  gtk-update-icon-cache -q "$data/icons/hicolor" 2>/dev/null || true
+  say "Done. FreeCAD Eksen is in your menu now." "Bitti. FreeCAD Eksen artık menünde."
+}
+main "$@"

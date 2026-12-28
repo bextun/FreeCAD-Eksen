@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:freecad="https://www.freecad.org/wiki/index.php?title=Svg_Namespace" width="297mm" height="210mm" viewBox="0 0 297 210">
+<rect x="20" y="10" width="267" height="190" fill="none" stroke="#000" stroke-width=".7"/>
+<path d="M153.5 10L153.5 5" stroke="#000" stroke-width="0.5" fill="none"/>
+<path d="M153.5 200L153.5 205" stroke="#000" stroke-width="0.5" fill="none"/>
+<path d="M20 105.0L15 105.0" stroke="#000" stroke-width="0.5" fill="none"/>
+<path d="M287 105.0L292 105.0" stroke="#000" stroke-width="0.5" fill="none"/>
+<rect x="137" y="170" width="150" height="30" fill="none" stroke="#000" stroke-width=".7"/>
+<path d="M137 186L287 186" stroke="#000" stroke-width="0.25" fill="none"/>
+<path d="M217 170L217 186" stroke="#000" stroke-width="0.25" fill="none"/>
+<path d="M217 178L265 178" stroke="#000" stroke-width="0.25" fill="none"/>
+<path d="M265 170L265 186" stroke="#000" stroke-width="0.25" fill="none"/>
+<path d="M167 186L167 200" stroke="#000" stroke-width="0.25" fill="none"/>
+<path d="M203 186L203 200" stroke="#000" stroke-width="0.25" fill="none"/>
+<path d="M237 186L237 200" stroke="#000" stroke-width="0.25" fill="none"/>
+<path d="M265 186L265 200" stroke="#000" stroke-width="0.25" fill="none"/>
+<text x="139" y="173.8" font-family="osifont" font-size="2.4" text-anchor="start" fill="#000">Part</text>
+<text x="139" y="181.4" font-family="osifont" font-size="6" text-anchor="start" fill="#000" freecad:editable="title" freecad:autofill="title"><tspan>Name</tspan></text>
+<text x="219" y="175.2" font-family="osifont" font-size="2.4" text-anchor="start" fill="#000">Drawn by</text>
+<text x="232" y="175.4" font-family="osifont" font-size="3.2" text-anchor="start" fill="#000" freecad:editable="creator" freecad:autofill="author"><tspan>-</tspan></text>
+<text x="219" y="183.2" font-family="osifont" font-size="2.4" text-anchor="start" fill="#000">Approved</text>
+<text x="232" y="183.4" font-family="osifont" font-size="3.2" text-anchor="start" fill="#000" freecad:editable="approval_person"><tspan>-</tspan></text>
+<text x="139" y="189.8" font-family="osifont" font-size="2.4" text-anchor="start" fill="#000">Scale</text>
+<text x="139" y="196" font-family="osifont" font-size="3.4" text-anchor="start" fill="#000" freecad:editable="scale" freecad:autofill="scale"><tspan>1 : 1</tspan></text>
+<text x="169" y="189.8" font-family="osifont" font-size="2.4" text-anchor="start" fill="#000">Material</text>
+<text x="169" y="196" font-family="osifont" font-size="3.4" text-anchor="start" fill="#000" freecad:editable="part_material"><tspan>-</tspan></text>
+<text x="205" y="189.8" font-family="osifont" font-size="2.4" text-anchor="start" fill="#000">Drawing no.</text>
+<text x="205" y="196" font-family="osifont" font-size="3.4" text-anchor="start" fill="#000" freecad:editable="drawing_number"><tspan>-</tspan></text>
+<text x="239" y="189.8" font-family="osifont" font-size="2.4" text-anchor="start" fill="#000">Date</text>
+<text x="239" y="196" font-family="osifont" font-size="3.4" text-anchor="start" fill="#000" freecad:editable="date_of_issue" freecad:autofill="date"><tspan>-</tspan></text>
+<text x="267" y="189.8" font-family="osifont" font-size="2.4" text-anchor="start" fill="#000">Sheet</text>
+<text x="267" y="196" font-family="osifont" font-size="3.4" text-anchor="start" fill="#000" freecad:editable="sheet_number" freecad:autofill="sheet"><tspan>1 / 1</tspan></text>
+<path d="M268 176.3L274.4 174.8V181.2L268 179.7Z" fill="none" stroke="#000" stroke-width=".35"/>
+<circle cx="280.6" cy="178" r="3.2" fill="none" stroke="#000" stroke-width=".35"/><circle cx="280.6" cy="178" r="1.7" fill="none" stroke="#000" stroke-width=".35"/>
+<text x="286" y="204.6" font-family="osifont" font-size="2.6" text-anchor="end" fill="#000">A4</text>
+<text x="20" y="204.6" font-family="osifont" font-size="2.2" text-anchor="start" fill="#000">Dimensions in mm</text>
+</svg>

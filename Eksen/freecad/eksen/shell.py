@@ -1,0 +1,253 @@
+"""The window around FreeCAD's model area: header, ribbon, tree, time line, and the stage with everything that floats."""
+import re
+import sys
+
+import FreeCADGui as Gui
+from PySide6 import QtCore, QtGui, QtWidgets
+from PySide6.QtCore import QEvent, Qt
+
+from . import state, theme, words
+from .core import Later, complain, guard, path, soon, tr
+from .events import bus
+from .theme import T
+from .widgets import TipCard, Toast
+
+shell = None    # the one shell of this program
+ID = "io.github.bextun.FreeCADEksen"
+
+
+class Stage(QtWidgets.QWidget):
+    """FreeCAD's windows (3D view, drawing, table) and, above them, our cards."""
+
+    def __init__(self, mdi):
+        super().__init__()
+        self.mdi = mdi
+        mdi.setParent(self)
+        self.setObjectName("eksenStage")
+        self.setMinimumSize(320, 240)
+        self.floating = []      # objects with place(): called whenever the room changes
+
+    def add(self, part):
+        self.floating.append(part)
+        return part
+
+    def resizeEvent(self, _):
+        self.mdi.setGeometry(self.rect())
+        self.place()
+
+    def place(self):
+        for part in self.floating:
+            try:
+                part.place()
+            except Exception:
+                complain(f"placing {type(part).__name__}")
+
+
+class Shell(QtCore.QObject):
+    def __init__(self, mw):
+        super().__init__(mw)
+        self.mw, self.box, self.ready = mw, None, False
+        self._hide = Later(self.hide_classic, 0, self)
+        self.last_command, self._hint, self._tool = None, None, None
+
+    # ---- building
+    def build(self):
+        from .header import Header
+        from .ribbon import Ribbon
+        from .timeline import Timeline
+        from .tree import Tree
+        mw = self.mw
+        mdi = self.mdi = mw.takeCentralWidget()
+        self.stage = Stage(mdi)
+        self.header, self.ribbon, self.tree, self.timeline = Header(mdi), Ribbon(), Tree(), Timeline()
+        self.box = QtWidgets.QWidget()
+        self.box.setObjectName("eksenShell")
+        grid = QtWidgets.QGridLayout(self.box)
+        grid.setContentsMargins(0, 0, 0, 0)
+        grid.setSpacing(0)
+        grid.addWidget(self.header, 0, 0, 1, 2)
+        grid.addWidget(self.ribbon, 1, 0, 1, 2)
+        grid.addWidget(self.tree, 2, 0)
+        grid.addWidget(self.stage, 2, 1)
+        grid.addWidget(self.timeline, 3, 0, 1, 2)
+        grid.setColumnStretch(1, 1)
+        grid.setRowStretch(2, 1)
+        mw.setCentralWidget(self.box)
+        self.box.show()     # without this FreeCAD's area does not notice which of its windows is active
+        mdi.show()
+        self._thin_tabs()
+        self.toast = self.stage.add(Toast(self.stage))
+        self.parts()
+        mw.workbenchActivated.connect(guard(self._workbench))
+        mdi.subWindowActivated.connect(guard(lambda *_: bus.view.emit()))
+        mdi.subWindowActivated.connect(lambda sub: self.flows.jobs.fit_page(sub))
+        bus.theme.connect(self._thin_tabs)
+        bus.listen()
+        self.ready = True
+
+    def parts(self):
+        """Everything that floats over the model."""
+        from . import cards, chooser, flows, hands, palette, ring, sheets, start, valuebox, viewport
+        self.flows = flows
+        self.cube, self.nav = viewport.begin(self.stage)
+        self.prompt = self.stage.add(chooser.Prompt(self.stage))
+        self.planes, self.faces = chooser.PlaneChooser(self.stage), chooser.FaceChooser(self.stage)
+        self.card = self.stage.add(cards.TaskCard(self.stage))
+        self.value = self.stage.add(valuebox.ValueBox(self.stage, self.card))
+        self.ring, self.palette = ring.Ring(self.stage), self.stage.add(palette.Palette(self.stage))
+        self.hints = self.stage.add(chooser.Hint(self.stage))
+        self.start = self.stage.add(start.Start(self.stage, self.mdi))
+        self.sheets = {}
+        self.hands = hands.Hands(self)
+        self.header.menu_wanted.connect(guard(sheets.main_menu))
+        self.header.search_wanted.connect(guard(self.search_top))
+        bus.editing.connect(guard(self._editing))
+        bus.task.connect(guard(self._task))
+
+    def _thin_tabs(self):
+        """The tabs of the open designs are in our header; FreeCAD's own row of tabs shrinks to nothing."""
+        bar = self.mdi.findChild(QtWidgets.QTabBar, "mdiAreaTabBar") or self.mdi.findChild(QtWidgets.QTabBar)
+        if bar is not None:
+            bar.setStyleSheet("QTabBar{max-height:0;min-height:0;border:0} QTabBar::tab{max-height:0;min-height:0;height:0;padding:0;margin:0;border:0}")
+            self.mdi.setTabPosition(QtWidgets.QTabWidget.TabPosition.North)     # makes the area lay itself out anew
+            self.mdi.setTabPosition(QtWidgets.QTabWidget.TabPosition.South)
+
+    # ---- keeping the classic window out of sight
+    def hide_classic(self):
+        mw = self.mw
+        self.card.attach(mw)
+        mw.menuBar().setFixedHeight(0)      # still there, so that every shortcut keeps working
+        mw.statusBar().hide()
+        for bar in mw.findChildren(QtWidgets.QToolBar, options=Qt.FindChildOption.FindDirectChildrenOnly):
+            if bar.isVisibleTo(mw):
+                bar.hide()
+        for dock in mw.findChildren(QtWidgets.QDockWidget, options=Qt.FindChildOption.FindDirectChildrenOnly):
+            if dock.isVisibleTo(mw) and not dock.property("eksenKeep"):
+                dock.hide()
+
+    def _workbench(self, name):
+        self.hide_classic()
+        self._hide()    # once more when FreeCAD is done: some bars come late
+        bus.workbench.emit(name)
+
+    # ---- small services for the commands
+    def recent(self, command):
+        """Remembers what is used: for the ring, the search and the highlight in the ribbon."""
+        if command.id == "Std_Measure" or not command.id.startswith("Std_") and command.id not in (
+                "y.finish", "y.home", "y.visible", "y.settings", "y.keys", "y.theme", "y.params", "y.classictree"):       # worth doing once more
+            self.last_command = command
+        if not command.id.startswith(("Std_View", "Std_Undo", "Std_Redo")):
+            self.palette.used(command.id)
+
+    def then_in_sketch(self, id):
+        """The tool to start as soon as the sketch is open."""
+        self._tool = id
+
+    def sketch_left(self, sketch):
+        """A sketch was closed: what comes next is one click away."""
+        if sketch.GeometryCount and not state.users(sketch):
+            Gui.Selection.addSelection(sketch)
+            if self.flows.closed(sketch):
+                self.say(tr("Eskiz hazır."), "tamam", action=tr("Uzat (E)"), run=lambda: self.flows.run("y.extrude"), ms=6000)
+
+    def _task(self):
+        self.flows.card_opened(self.card.panel)
+        if not state.in_sketch():
+            d = self.card.dialog
+            self.ribbon.mark("" if d is None else d.command.id if d.command is not None else self.card.icon)
+        if self.card.dialog is not None:
+            self.toast.hide()
+        else:
+            soon(self.flows.card_closed)
+
+    def _editing(self, vp):
+        if state.in_sketch():
+            soon(self.flows.show_modes)
+        if vp is None:
+            self._tool = None
+        elif self._tool and state.in_sketch():
+            id, self._tool = self._tool, None
+            soon(lambda: self.flows.run(id), 60)
+
+    def hint(self):
+        """FreeCAD's hints for the tool that is drawing; empty when no tool is active."""
+        if self._hint is None:
+            self._hint = self.mw.statusBar().findChild(QtWidgets.QLabel, "hintLabel")
+        return self._hint.text() if self._hint is not None else ""
+
+    def show_hint(self):
+        text = self.hint() if state.in_sketch() else ""
+        self.hints.show_text(text)
+        if state.in_sketch():
+            self.ribbon.mark(self.last_command.id if text and self.last_command is not None else "")
+
+    def search_here(self):
+        p = self.stage.mapFromGlobal(QtGui.QCursor.pos())
+        self.palette.open(p if self.stage.rect().contains(p) else None)
+
+    def search_top(self, box):
+        p = box.mapTo(self.box, QtCore.QPoint(box.width(), 0)).x() - self.stage.x()
+        self.palette.open(QtCore.QPoint(p - 420, 36))
+
+    def window(self, name):
+        from . import sheets
+        if name == "classictree":
+            sheets.dock("Model")
+            return
+        if name not in self.sheets:
+            self.sheets[name] = self.stage.add(sheets.SHEETS[name](self.stage))
+        self.sheets[name].toggle()
+
+    def say(self, *a, **k):
+        self.toast.say(*a, **k)
+
+
+class _FirstShow(QtCore.QObject):
+    """Waits for the main window to appear, so that nothing of the classic window is ever seen."""
+
+    def eventFilter(self, w, e):
+        if e.type() == QEvent.Type.Show and not e.spontaneous():
+            w.removeEventFilter(self)
+            shell.hide_classic()
+            QtCore.QTimer.singleShot(0, shell.hide_classic)
+            self.deleteLater()
+        return False
+
+
+class _Title(QtCore.QObject):
+    """FreeCAD writes its own name behind the name of the design; the window should carry ours."""
+
+    def eventFilter(self, w, e):
+        if e.type() == QtCore.QEvent.Type.WindowTitleChange:
+            self.put(w)
+        return False
+
+    @staticmethod
+    def put(w):
+        title = re.sub(r"FreeCAD(?! Eksen)( \d[\w.]*)?", "FreeCAD Eksen", w.windowTitle())
+        if title != w.windowTitle():
+            w.setWindowTitle(title)
+
+
+def begin():
+    """Called once by init_gui.py, before the main window is shown."""
+    global shell
+    mw = Gui.getMainWindow()
+    QtGui.QGuiApplication.setDesktopFileName(ID)     # so that the task bar shows our icon
+    if sys.platform == "win32":
+        import ctypes
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(ID)
+    QtWidgets.QApplication.setWindowIcon(QtGui.QIcon(path("brand", "eksen.ico" if sys.platform == "win32" else "eksen.svg")))
+    theme.apply_app(T.dark)
+    words.Words(mw)
+    shell = Shell(mw)
+    try:
+        shell.build()
+    except Exception:
+        complain("building the window")
+        raise
+    shell.first = _FirstShow(mw)
+    mw.installEventFilter(shell.first)
+    shell.title = _Title(mw)
+    mw.installEventFilter(shell.title)
+    shell.title.put(mw)

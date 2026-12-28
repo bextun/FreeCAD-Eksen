@@ -1,0 +1,169 @@
+"""Small things every module needs."""
+import functools
+import json
+import os
+import shutil
+import sys
+import traceback
+
+import FreeCAD as App
+import shiboken6
+from PySide6 import QtCore, QtGui
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PREFS = "User parameter:BaseApp/Preferences/"
+MAC = sys.platform == "darwin"
+
+
+def path(*parts):
+    return os.path.join(HERE, *parts).replace("\\", "/")
+
+
+def params(group="Mod/Eksen"):
+    return App.ParamGet(PREFS + group)
+
+
+def pref(name, default):
+    """One of our own settings; the type of the default decides how it is read."""
+    p = params()
+    if isinstance(default, bool):
+        return p.GetBool(name, default)
+    if isinstance(default, int):
+        return p.GetInt(name, default)
+    if isinstance(default, float):
+        return p.GetFloat(name, default)
+    return p.GetString(name, default)
+
+
+def set_pref(name, value):
+    p = params()
+    if isinstance(value, bool):
+        p.SetBool(name, value)
+    elif isinstance(value, int):
+        p.SetInt(name, value)
+    elif isinstance(value, float):
+        p.SetFloat(name, value)
+    else:
+        p.SetString(name, value)
+
+
+def start_picture(folder, dark):
+    """The picture that FreeCAD shows while it loads."""
+    place = os.path.join(folder, "Gui", "images")
+    os.makedirs(place, exist_ok=True)
+    shutil.copyfile(path("brand", "splash_dark.png" if dark else "splash_light.png"), os.path.join(place, "splash_image.png"))
+
+
+_said = set()
+
+
+def complain(where):
+    """Logs the current exception once per place, so a fault in a paint or an observer cannot flood the log."""
+    text = traceback.format_exc()
+    if (where, text) not in _said:
+        _said.add((where, text))
+        App.Console.PrintError(f"FreeCAD Eksen, {where}:\n{text}\n")
+
+
+def guard(fn):
+    """For callbacks from Qt, Coin and FreeCAD: an error must never reach the C++ side."""
+    @functools.wraps(fn)
+    def inner(*a, **k):
+        try:
+            return fn(*a, **k)
+        except Exception:
+            complain(fn.__qualname__)
+    return inner
+
+
+def paints(fn):
+    """For paintEvent: a fault costs one picture of one widget. A painter left open would spoil the whole window from then on."""
+    @functools.wraps(fn)
+    def inner(*a):
+        try:
+            return fn(*a)
+        except Exception as fault:
+            step = fault.__traceback__
+            while step is not None:
+                for v in list(step.tb_frame.f_locals.values()):
+                    if isinstance(v, QtGui.QPainter) and v.isActive():
+                        v.end()
+                step = step.tb_next
+            complain(fn.__qualname__)
+    return inner
+
+
+class Later(QtCore.QTimer):
+    """Runs a function once, soon, however often it is asked for."""
+
+    def __init__(self, fn, ms=0, parent=None):
+        super().__init__(parent)
+        self.setSingleShot(True)
+        self.setInterval(ms)
+        self.timeout.connect(guard(fn))
+
+    def __call__(self, *_):
+        if shiboken6.isValid(self) and not self.isActive():     # signals may outlive the widget that waits
+            self.start()
+
+    def again(self, *_):
+        """Like a call, but starts counting anew: for things that wait until the user pauses."""
+        if shiboken6.isValid(self):
+            self.start()
+
+
+def soon(fn, ms=0):
+    QtCore.QTimer.singleShot(ms, guard(fn))
+
+
+# ---- texts: the source is Turkish; other languages come from data/en.json
+_table = None
+
+
+def turkish():
+    _load_table()
+    return _table is _TURKISH
+
+
+def tr(text):
+    """The text in the user's language: Turkish as it is written here, English for everyone else."""
+    _load_table()
+    text = _table["texts"].get(text, text)
+    return text.replace("Ctrl", "⌘") if MAC else text
+
+
+def command_text(id, name, help):
+    """The same for commands; by id, because "Uzat" is Extrude in one place and Extend in another."""
+    _load_table()
+    return _table["commands"].get(id, (name, help))
+
+
+def keys(text):
+    """A shortcut the way the system writes it: Ctrl+Shift+S is ⇧⌘S on a Mac."""
+    if not MAC:
+        return text
+    *held, last = text.split("+") if len(text) > 1 else [text]
+    return "".join(s for k, s in (("Alt", "⌥"), ("Shift", "⇧"), ("Ctrl", "⌘")) if k in held) + {"Del": "⌫", "Esc": "esc", "Enter": "↩"}.get(last, last)
+
+
+_TURKISH = {"texts": {}, "commands": {}}
+
+
+def _load_table():
+    global _table
+    if _table is None:
+        _table = _TURKISH
+        lang = App.ParamGet(PREFS + "General").GetString("Language", "")
+        ours = lang == "Turkish" or (not lang and QtCore.QLocale.system().language() == QtCore.QLocale.Language.Turkish)
+        file = path("data", "en.json")
+        if not ours and os.path.exists(file):
+            with open(file, encoding="utf-8") as f:
+                _table = json.load(f)
+
+
+_FOLD = str.maketrans("ıİşŞğĞüÜöÖçÇâÂîÎûÛ", "iissgguuooccaaiiuu")
+
+
+def fold(text):
+    """Lower case without Turkish marks, so that 'yarıçap', 'yaricap' and 'YARIÇAP' are the same word."""
+    return text.translate(_FOLD).lower()

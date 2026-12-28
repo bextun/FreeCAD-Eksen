@@ -1,0 +1,19 @@
+#!/bin/bash
+# Starts FreeCAD with the Eksen interface and its own settings. A FreeCAD you already use is not touched.
+#   EKSEN_HOME     folder for the settings (default: ~/.local/share/FreeCAD-Eksen/profile)
+#   EKSEN_FREECAD  another FreeCAD 26.3 to start: its AppRun or AppImage
+set -eu
+HERE=$(dirname "$(readlink -f "$0")"); ADDON=$HERE/Eksen; LINK=
+[ -d "$ADDON" ] || { ADDON=$(cd "$HERE/../.." && pwd)/Eksen; LINK=--link; }       # started from the source
+DATA=${XDG_DATA_HOME:-$HOME/.local/share}/FreeCAD-Eksen
+PROFILE=${EKSEN_HOME:-$DATA/profile}; FC=${EKSEN_FREECAD:-$HERE/freecad/AppRun}
+[ -x "$FC" ] || FC=$DATA/program/freecad/AppRun
+[ -x "$FC" ] || { echo "FreeCAD 26.3 is not here. Run the installer again, or tell me where it is: EKSEN_FREECAD=/path/to/FreeCAD.AppImage" >&2; exit 1; }
+STAMP=$PROFILE/eksen.stamp
+if [ -n "$LINK" ] || [ ! -f "$PROFILE/user.cfg" ] || ! cmp -s "$ADDON/build" "$STAMP"; then
+  mkdir -p "$PROFILE"
+  if command -v python3 >/dev/null; then python3 -I "$ADDON/freecad/eksen/profile.py" "$PROFILE" $LINK
+  else "$FC" python -I "$ADDON/freecad/eksen/profile.py" "$PROFILE"; fi
+fi
+export FREECAD_USER_HOME=$PROFILE
+exec "$FC" "$@"

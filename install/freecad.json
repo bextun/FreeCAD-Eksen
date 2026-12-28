@@ -1,0 +1,11 @@
+{
+ "version": "26.3",
+ "page": "https://github.com/FreeCAD/FreeCAD/releases/download/26.3/",
+ "files": {
+  "linux-x86_64": ["FreeCAD_26.3-Linux-x86_64.AppImage", "e2028091b1e4168ce75f62f49e9a6694932f7865911a712efed1368ee96c39b2"],
+  "linux-aarch64": ["FreeCAD_26.3-Linux-aarch64.AppImage", "6615a77b55c613bb5b9faeff87c37ef74cd6c67458b3c2af619fa1ebdfe8c181"],
+  "windows-x86_64": ["FreeCAD_26.3-Windows-x86_64.7z", "097f7bb05e43770583599ed9f079ae3a70649be23a776fa7c426cb33c3413a5a"],
+  "macos-arm64": ["FreeCAD_26.3-macOS11-arm64.dmg", "3b296b443528135074378be6fea5ed7c69d507e9bb6f3605eeeae6163b550ce8"],
+  "macos-x86_64": ["FreeCAD_26.3-macOS10-x86_64.dmg", "77a6b4b424a71227ed71fc09c05acb9f7becdd08df55fee8d2792cadb667d00b"]
+ }
+}

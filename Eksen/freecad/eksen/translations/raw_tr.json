@@ -1,0 +1,46 @@
+{
+"btnAlignDragger": {
+"Select a part": "Parça seç"
+},
+"coolantController": {
+"None": "Yok",
+"Flood": "Bol sıvı",
+"Mist": "Sis"
+},
+"jointType": {
+"Dönel": "Döner",
+"Kaydırıcı": "Kayar",
+"Top": "Küresel",
+"Uzaklık": "Mesafe",
+"Kremayer-Pinyon": "Kremayer",
+"Kemer": "Kayış"
+},
+"opDefaultOp": {
+"Op Adaptive": "Uyarlamalı",
+"Op Custom": "Özel işlem",
+"Op Deburr": "Çapak al",
+"Op Drilling": "Delme",
+"Op Engrave": "Kazıma",
+"Op Flute": "Oluk",
+"Op Helix": "Sarmal delik",
+"Op MillFace": "Yüzey (eski)",
+"Op MillFacing": "Yüzey",
+"Op Pocket Shape": "Cep",
+"Op Pocket3D": "3B cep",
+"Op Probe": "Prob",
+"Op Profile": "Kontur",
+"Op Slot": "Kanal",
+"Op Tapping": "Kılavuz",
+"Op ThreadMilling": "Diş frezeleme",
+"Op Vcarve": "V kazıma"
+},
+"rampLengthType": {
+"Length": "Uzunluk",
+"Percent": "Yüzde"
+},
+"setupCoolantMode": {
+"None": "Yok",
+"Flood": "Bol sıvı",
+"Mist": "Sis"
+}
+}

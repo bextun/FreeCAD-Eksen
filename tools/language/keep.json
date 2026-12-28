@@ -1,0 +1,617 @@
+[
+{
+"context": "Gui::Dialog::DlgSettingsPath",
+"source": "Open file dialog",
+"why": "cboOutputPolicy in CAM/Path/Main/Gui/PreferencesJob.py"
+},
+{
+"context": "Gui::Dialog::DlgSettingsPath",
+"source": "Open file dialog on conflict",
+"why": "cboOutputPolicy in CAM/Path/Main/Gui/PreferencesJob.py"
+},
+{
+"context": "Gui::Dialog::DlgSettingsPath",
+"source": "Overwrite existing file",
+"why": "cboOutputPolicy in CAM/Path/Main/Gui/PreferencesJob.py"
+},
+{
+"context": "Gui::Dialog::DlgSettingsPath",
+"source": "Append Unique ID on conflict",
+"why": "cboOutputPolicy in CAM/Path/Main/Gui/PreferencesJob.py"
+},
+{
+"context": "Gui::Dialog::DlgSettingsPath",
+"source": "Create box",
+"why": "stock in CAM/Path/Dressup/Gui/Boundary.py, CAM/Path/Main/Gui/Job.py"
+},
+{
+"context": "Gui::Dialog::DlgSettingsPath",
+"source": "Create cylinder",
+"why": "stock in CAM/Path/Dressup/Gui/Boundary.py, CAM/Path/Main/Gui/Job.py"
+},
+{
+"context": "Gui::Dialog::DlgSettingsPath",
+"source": "Extend model's bounding box",
+"why": "stock in CAM/Path/Dressup/Gui/Boundary.py, CAM/Path/Main/Gui/Job.py"
+},
+{
+"context": "pathEdit",
+"source": "Create box",
+"why": "stock in CAM/Path/Dressup/Gui/Boundary.py, CAM/Path/Main/Gui/Job.py"
+},
+{
+"context": "pathEdit",
+"source": "Create cylinder",
+"why": "stock in CAM/Path/Dressup/Gui/Boundary.py, CAM/Path/Main/Gui/Job.py"
+},
+{
+"context": "pathEdit",
+"source": "Extend model's bounding box",
+"why": "stock in CAM/Path/Dressup/Gui/Boundary.py, CAM/Path/Main/Gui/Job.py"
+},
+{
+"context": "pathEdit",
+"source": "Use existing solid",
+"why": "stock in CAM/Path/Dressup/Gui/Boundary.py, CAM/Path/Main/Gui/Job.py"
+},
+{
+"context": "Form",
+"source": "Create box",
+"why": "stock in CAM/Path/Dressup/Gui/Boundary.py, CAM/Path/Main/Gui/Job.py"
+},
+{
+"context": "Form",
+"source": "Create cylinder",
+"why": "stock in CAM/Path/Dressup/Gui/Boundary.py, CAM/Path/Main/Gui/Job.py"
+},
+{
+"context": "Form",
+"source": "Extend model's bounding box",
+"why": "stock in CAM/Path/Dressup/Gui/Boundary.py, CAM/Path/Main/Gui/Job.py"
+},
+{
+"context": "Form",
+"source": "Use existing solid",
+"why": "stock in CAM/Path/Dressup/Gui/Boundary.py, CAM/Path/Main/Gui/Job.py"
+},
+{
+"context": "Form",
+"source": "Automatic",
+"why": "sortMode in CAM/Path/Op/Gui/CircularHoleBase.py"
+},
+{
+"context": "Form",
+"source": "Manual",
+"why": "sortMode in CAM/Path/Op/Gui/CircularHoleBase.py"
+},
+{
+"context": "TaskPanel",
+"source": "Dogbone",
+"why": "styleCombo in CAM/Path/Dressup/Gui/DogboneII.py"
+},
+{
+"context": "TaskPanel",
+"source": "T-bone horizontal",
+"why": "styleCombo in CAM/Path/Dressup/Gui/DogboneII.py"
+},
+{
+"context": "TaskPanel",
+"source": "T-bone vertical",
+"why": "styleCombo in CAM/Path/Dressup/Gui/DogboneII.py"
+},
+{
+"context": "TaskPanel",
+"source": "T-bone long edge",
+"why": "styleCombo in CAM/Path/Dressup/Gui/DogboneII.py"
+},
+{
+"context": "TaskPanel",
+"source": "T-bone short edge",
+"why": "styleCombo in CAM/Path/Dressup/Gui/DogboneII.py"
+},
+{
+"context": "TaskPanel",
+"source": "Left",
+"why": "sideCombo in CAM/Path/Dressup/Gui/DogboneII.py"
+},
+{
+"context": "TaskPanel",
+"source": "Right",
+"why": "sideCombo in CAM/Path/Dressup/Gui/DogboneII.py"
+},
+{
+"context": "TaskPanel",
+"source": "Adaptive",
+"why": "incisionCombo in CAM/Path/Dressup/Gui/DogboneII.py"
+},
+{
+"context": "TaskPanel",
+"source": "Custom",
+"why": "incisionCombo in CAM/Path/Dressup/Gui/DogboneII.py"
+},
+{
+"context": "TaskPanel",
+"source": "Fixed",
+"why": "incisionCombo in CAM/Path/Dressup/Gui/DogboneII.py"
+},
+{
+"context": "Gui::Dialog::DlgSettingsDraft",
+"source": "Automatic",
+"why": "comboBox in AddonManager/addonmanager_installer_gui.py"
+},
+{
+"context": "Gui::Dialog::DlgSettingsDraft",
+"source": "LibreDWG",
+"why": "comboBox in AddonManager/addonmanager_installer_gui.py"
+},
+{
+"context": "Gui::Dialog::DlgSettingsDraft",
+"source": "ODA Converter",
+"why": "comboBox in AddonManager/addonmanager_installer_gui.py"
+},
+{
+"context": "Gui::Dialog::DlgSettingsDraft",
+"source": "QCAD pro",
+"why": "comboBox in AddonManager/addonmanager_installer_gui.py"
+},
+{
+"context": "Gui::Dialog::DlgSettingsArch",
+"source": "Builtin",
+"why": "comboBox in AddonManager/addonmanager_installer_gui.py"
+},
+{
+"context": "Gui::Dialog::DlgSettingsArch",
+"source": "Mefisto",
+"why": "comboBox in AddonManager/addonmanager_installer_gui.py"
+},
+{
+"context": "Gui::Dialog::DlgSettingsArch",
+"source": "Netgen",
+"why": "comboBox in AddonManager/addonmanager_installer_gui.py"
+},
+{
+"context": "Gui::Dialog::DlgSettingsArch",
+"source": "Parametric BIM objects",
+"why": "comboBox in AddonManager/addonmanager_installer_gui.py"
+},
+{
+"context": "Gui::Dialog::DlgSettingsArch",
+"source": "Non-parametric BIM objects",
+"why": "comboBox in AddonManager/addonmanager_installer_gui.py"
+},
+{
+"context": "Gui::Dialog::DlgSettingsArch",
+"source": "Simple Part shapes",
+"why": "comboBox in AddonManager/addonmanager_installer_gui.py"
+},
+{
+"context": "Gui::Dialog::DlgSettingsArch",
+"source": "One compound per floor",
+"why": "comboBox in AddonManager/addonmanager_installer_gui.py"
+},
+{
+"context": "Gui::Dialog::DlgSettingsArch",
+"source": "Do not import BIM objects",
+"why": "comboBox in AddonManager/addonmanager_installer_gui.py"
+},
+{
+"context": "Form",
+"source": "Only root object (default)",
+"why": "comboBox in AddonManager/addonmanager_installer_gui.py"
+},
+{
+"context": "Form",
+"source": "Project structure (levels)",
+"why": "comboBox in AddonManager/addonmanager_installer_gui.py"
+},
+{
+"context": "Form",
+"source": "All individual IFC objects",
+"why": "comboBox in AddonManager/addonmanager_installer_gui.py"
+},
+{
+"context": "Gui::Dialog::DlgSettingsArch",
+"source": "Standard model",
+"why": "comboBox in AddonManager/addonmanager_installer_gui.py"
+},
+{
+"context": "Gui::Dialog::DlgSettingsArch",
+"source": "Structural analysis",
+"why": "comboBox in AddonManager/addonmanager_installer_gui.py"
+},
+{
+"context": "Gui::Dialog::DlgSettingsArch",
+"source": "Standard + structural",
+"why": "comboBox in AddonManager/addonmanager_installer_gui.py"
+},
+{
+"context": "Form",
+"source": "Load preset",
+"why": "comboPresets in Draft/draftguitools/gui_setstyle.py"
+},
+{
+"context": "BIMSetupDialog",
+"source": "Choose the preferred working unit",
+"why": "comboPresets in Draft/draftguitools/gui_setstyle.py"
+},
+{
+"context": "BIMSetupDialog",
+"source": "Centimeters",
+"why": "comboPresets in Draft/draftguitools/gui_setstyle.py"
+},
+{
+"context": "BIMSetupDialog",
+"source": "Meters",
+"why": "comboPresets in Draft/draftguitools/gui_setstyle.py"
+},
+{
+"context": "BIMSetupDialog",
+"source": "US/Imperial",
+"why": "comboPresets in Draft/draftguitools/gui_setstyle.py"
+},
+{
+"context": "Dialog",
+"source": "Add new…",
+"why": "comboBoxStyles in Draft/draftguitools/gui_annotationstyleeditor.py"
+},
+{
+"context": "ArchMaterial",
+"source": "Choose preset",
+"why": "comboBox_MaterialsInDir in BIM/ArchMaterial.py"
+},
+{
+"context": "Dialog",
+"source": "Use preset",
+"why": "presets in BIM/bimcommands/BimProjectManager.py"
+},
+{
+"context": "Form",
+"source": "AttractorAnisoCurve",
+"why": "Type in Fem/femtaskpanels/task_mesh_advanced.py, Fem/femtaskpanels/task_mesh_manipulate.py"
+},
+{
+"context": "Form",
+"source": "MathEval",
+"why": "Type in Fem/femtaskpanels/task_mesh_advanced.py, Fem/femtaskpanels/task_mesh_manipulate.py"
+},
+{
+"context": "Form",
+"source": "MathEvalAniso",
+"why": "Type in Fem/femtaskpanels/task_mesh_advanced.py, Fem/femtaskpanels/task_mesh_manipulate.py"
+},
+{
+"context": "Form",
+"source": "Distance",
+"why": "Type in Fem/femtaskpanels/task_mesh_advanced.py, Fem/femtaskpanels/task_mesh_manipulate.py"
+},
+{
+"context": "Form",
+"source": "Result",
+"why": "Type in Fem/femtaskpanels/task_mesh_advanced.py, Fem/femtaskpanels/task_mesh_manipulate.py"
+},
+{
+"context": "Form",
+"source": "Restrict",
+"why": "Type in Fem/femtaskpanels/task_mesh_advanced.py, Fem/femtaskpanels/task_mesh_manipulate.py"
+},
+{
+"context": "Form",
+"source": "Threshold",
+"why": "Type in Fem/femtaskpanels/task_mesh_advanced.py, Fem/femtaskpanels/task_mesh_manipulate.py"
+},
+{
+"context": "Form",
+"source": "Mean",
+"why": "Type in Fem/femtaskpanels/task_mesh_advanced.py, Fem/femtaskpanels/task_mesh_manipulate.py"
+},
+{
+"context": "Form",
+"source": "Gradient",
+"why": "Type in Fem/femtaskpanels/task_mesh_advanced.py, Fem/femtaskpanels/task_mesh_manipulate.py"
+},
+{
+"context": "Form",
+"source": "Curvature",
+"why": "Type in Fem/femtaskpanels/task_mesh_advanced.py, Fem/femtaskpanels/task_mesh_manipulate.py"
+},
+{
+"context": "Form",
+"source": "Laplacian",
+"why": "Type in Fem/femtaskpanels/task_mesh_advanced.py, Fem/femtaskpanels/task_mesh_manipulate.py"
+},
+{
+"context": "TaskPostGlyph",
+"source": "None",
+"why": "Type in Fem/femtaskpanels/task_mesh_advanced.py, Fem/femtaskpanels/task_mesh_manipulate.py"
+},
+{
+"context": "Form",
+"source": "X",
+"why": "Gradient_Kind in Fem/femtaskpanels/task_mesh_manipulate.py"
+},
+{
+"context": "Form",
+"source": "Y",
+"why": "Gradient_Kind in Fem/femtaskpanels/task_mesh_manipulate.py"
+},
+{
+"context": "Form",
+"source": "Z",
+"why": "Gradient_Kind in Fem/femtaskpanels/task_mesh_manipulate.py"
+},
+{
+"context": "Form",
+"source": "Mean",
+"why": "Gradient_Kind in Fem/femtaskpanels/task_mesh_manipulate.py"
+},
+{
+"context": "Form",
+"source": "Box",
+"why": "Shape in Fem/femtaskpanels/task_mesh_shape.py"
+},
+{
+"context": "Form",
+"source": "Sphere",
+"why": "Shape in Fem/femtaskpanels/task_mesh_shape.py"
+},
+{
+"context": "Form",
+"source": "Cylinder",
+"why": "Shape in Fem/femtaskpanels/task_mesh_shape.py"
+},
+{
+"context": "TaskPostGlyph",
+"source": "Arrow",
+"why": "FormComboBox in Fem/femtaskpanels/task_post_glyphfilter.py"
+},
+{
+"context": "TaskPostGlyph",
+"source": "Cone",
+"why": "FormComboBox in Fem/femtaskpanels/task_post_glyphfilter.py"
+},
+{
+"context": "TaskPostGlyph",
+"source": "Cube",
+"why": "FormComboBox in Fem/femtaskpanels/task_post_glyphfilter.py"
+},
+{
+"context": "TaskPostGlyph",
+"source": "Cylinder",
+"why": "FormComboBox in Fem/femtaskpanels/task_post_glyphfilter.py"
+},
+{
+"context": "TaskPostGlyph",
+"source": "Line",
+"why": "FormComboBox in Fem/femtaskpanels/task_post_glyphfilter.py"
+},
+{
+"context": "TaskPostGlyph",
+"source": "Sphere",
+"why": "FormComboBox in Fem/femtaskpanels/task_post_glyphfilter.py"
+},
+{
+"context": "TaskPostGlyph",
+"source": "None",
+"why": "OrientationComboBox in Fem/femtaskpanels/task_post_glyphfilter.py"
+},
+{
+"context": "TaskPostGlyph",
+"source": "None",
+"why": "ScaleComboBox in Fem/femtaskpanels/task_post_glyphfilter.py"
+},
+{
+"context": "TaskPostGlyph",
+"source": "Not a vector",
+"why": "VectorModeComboBox in Fem/femtaskpanels/task_post_glyphfilter.py"
+},
+{
+"context": "TaskPostGlyph",
+"source": "By magnitude",
+"why": "VectorModeComboBox in Fem/femtaskpanels/task_post_glyphfilter.py"
+},
+{
+"context": "TaskPostGlyph",
+"source": "By components",
+"why": "VectorModeComboBox in Fem/femtaskpanels/task_post_glyphfilter.py"
+},
+{
+"context": "TaskPostGlyph",
+"source": "All",
+"why": "MaskModeComboBox in Fem/femtaskpanels/task_post_glyphfilter.py"
+},
+{
+"context": "TaskPostGlyph",
+"source": "Every Nth",
+"why": "MaskModeComboBox in Fem/femtaskpanels/task_post_glyphfilter.py"
+},
+{
+"context": "TaskPostGlyph",
+"source": "Uniform Sampling",
+"why": "MaskModeComboBox in Fem/femtaskpanels/task_post_glyphfilter.py"
+},
+{
+"context": "SprocketParameter",
+"source": "ANSI 25",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "ANSI 35",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "ANSI 41",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "ANSI 40",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "ANSI 50",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "ANSI 60",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "ANSI 80",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "ANSI 100",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "ANSI 120",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "ANSI 140",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "ANSI 160",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "ANSI 180",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "ANSI 200",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "ANSI 240",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "Bicycle with derailleur",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "Bicycle without derailleur",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "ISO 606 06B",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "ISO 606 08B",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "ISO 606 10B",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "ISO 606 12B",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "ISO 606 16B",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "ISO 606 20B",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "ISO 606 24B",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "Motorcycle 420",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "Motorcycle 425",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "Motorcycle 428",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "Motorcycle 520",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "Motorcycle 525",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "Motorcycle 530",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "SprocketParameter",
+"source": "Motorcycle 630",
+"why": "comboBox_SprocketReference in PartDesign/SprocketFeature.py"
+},
+{
+"context": "",
+"source": "Application",
+"why": "compared in code"
+},
+{
+"context": "",
+"source": "Failed",
+"why": "compared in code"
+},
+{
+"context": "",
+"source": "Percent",
+"why": "compared in code"
+},
+{
+"context": "",
+"source": "Planar",
+"why": "compared in code"
+},
+{
+"context": "",
+"source": "Rotational",
+"why": "compared in code"
+},
+{
+"context": "",
+"source": "User defined",
+"why": "compared in code"
+},
+{
+"context": "",
+"source": "true",
+"why": "compared in code"
+}
+]

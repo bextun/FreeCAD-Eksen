@@ -1,0 +1,73 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+    paths: ["Eksen/**", "tests/**", "tools/**", "install/**", ".github/workflows/test.yml"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      systems:
+        description: 'Which systems, for example ["windows-2025"]'
+        default: '["ubuntu-24.04", "windows-2025", "macos-15"]'
+      names:
+        description: Which tests (all if empty)
+        default: ""
+concurrency:
+  group: test-${{ github.ref }}-${{ inputs.systems }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.systems || '["ubuntu-24.04", "windows-2025", "macos-15"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      PYTHONDONTWRITEBYTECODE: 1
+      PYTHONUTF8: 1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/cache@v6
+        with:
+          path: fc/download
+          key: freecad-${{ matrix.os }}-${{ hashFiles('install/freecad.json') }}
+      - name: A screen for Linux
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends xvfb openbox xauth libgl1-mesa-dri libegl1 libopengl0 libgl1 libglx-mesa0
+      - name: The official FreeCAD
+        shell: bash
+        run: python tools/get_freecad.py fc | tee where.txt
+      - name: OpenGL for Windows without a graphics card
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          curl -fsSL -o mesa.7z https://github.com/pal1000/mesa-dist-win/releases/download/26.3.3/mesa3d-26.3.3-release-msvc.7z
+          echo "13e1eac06eae95235d9fc539479e76249aae620073db2a9f3724c25a4d92f48c  mesa.7z" | sha256sum -c
+          7z x -y -bd -omesa mesa.7z x64 > /dev/null && cp mesa/x64/*.dll "$(cygpath "$(cat where.txt)")/bin/"
+      - name: Texts
+        run: python tests/check_texts.py
+      - name: Tests
+        shell: bash
+        env:
+          GALLIUM_DRIVER: llvmpipe
+        run: |
+          where=$(cat where.txt)
+          if [ "$RUNNER_OS" = Linux ]; then
+            xvfb-run -a -s "-screen 0 1600x900x24" bash -c 'openbox & sleep 1; python tests/run.py "$0" out --jobs 2 "$@"' "$where" ${{ inputs.names }}
+          else
+            python tests/run.py "$where" out --jobs 2 ${{ inputs.names }}
+          fi
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: pictures-${{ matrix.os }}
+          path: |
+            out/*/*.png
+            out/*/*.txt
+          retention-days: 7

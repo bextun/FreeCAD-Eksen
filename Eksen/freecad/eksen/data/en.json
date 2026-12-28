@@ -1,0 +1,1507 @@
+{
+"commands": {
+"Assembly_CreateAssembly": [
+"New assembly",
+"Create an assembly to connect parts together."
+],
+"Assembly_CreateBom": [
+"Parts list",
+"Create a parts list with quantities."
+],
+"Assembly_CreateJointAngle": [
+"Angle joint",
+"Keep a set angle between two faces."
+],
+"Assembly_CreateJointBall": [
+"Ball joint",
+"Let one part rotate in any direction."
+],
+"Assembly_CreateJointBelt": [
+"Belt joint",
+"Rotate two pulleys together."
+],
+"Assembly_CreateJointCylindrical": [
+"Cylindrical joint",
+"Let one part rotate and slide."
+],
+"Assembly_CreateJointDistance": [
+"Distance joint",
+"Keep a set distance between two faces."
+],
+"Assembly_CreateJointFixed": [
+"Fixed joint",
+"Connect two parts so they cannot move."
+],
+"Assembly_CreateJointGears": [
+"Gear joint",
+"Rotate two parts together at a set ratio."
+],
+"Assembly_CreateJointParallel": [
+"Parallel joint",
+"Keep two faces parallel."
+],
+"Assembly_CreateJointPerpendicular": [
+"Perpendicular joint",
+"Keep two faces perpendicular."
+],
+"Assembly_CreateJointRackPinion": [
+"Rack/pinion",
+"Convert rotation into straight-line motion."
+],
+"Assembly_CreateJointRevolute": [
+"Revolute joint",
+"Let one part rotate around a single axis, like a hinge."
+],
+"Assembly_CreateJointRigidGroup": [
+"Rigid group",
+"Keep the selected parts together as one part."
+],
+"Assembly_CreateJointScrew": [
+"Screw joint",
+"Move forward by one pitch as it rotates."
+],
+"Assembly_CreateJointSlider": [
+"Slider joint",
+"Let one part slide in a single direction, like a drawer."
+],
+"Assembly_CreateSimulation": [
+"Motion simulation",
+"Play the motion created by the joints."
+],
+"Assembly_CreateSnapshot": [
+"Save position",
+"Save the current positions of the parts."
+],
+"Assembly_CreateView": [
+"Exploded view",
+"Show the parts pulled apart."
+],
+"Assembly_Insert": [
+"Insert part",
+"Bring in a part from an open document or a file."
+],
+"Assembly_InsertNewPart": [
+"New part",
+"Start an empty part inside the assembly."
+],
+"Assembly_SolveAssembly": [
+"Solve assembly",
+"Recalculate all assembly joints."
+],
+"Assembly_ToggleGrounded": [
+"Ground",
+"Lock the part in place or free it."
+],
+"CAM_Adaptive": [
+"Adaptive",
+"Clear material quickly without overloading the tool."
+],
+"CAM_Deburr": [
+"Deburr",
+"Add a small chamfer to remove burrs."
+],
+"CAM_DressupDogbone": [
+"Dogbone",
+"Clear material from an inside corner the tool cannot reach."
+],
+"CAM_DressupLeadInOut": [
+"Lead in/out",
+"Approach the edge along an arc."
+],
+"CAM_DressupRampEntry": [
+"Ramp entry",
+"Enter the material at an angle."
+],
+"CAM_DressupTag": [
+"Tabs",
+"Leave bridges so the part stays attached."
+],
+"CAM_Drilling": [
+"Drill",
+"Drill the holes."
+],
+"CAM_Engrave": [
+"Engrave",
+"Engrave a line or text."
+],
+"CAM_Helix": [
+"Helical bore",
+"Mill a large hole with a helical path."
+],
+"CAM_Inspect": [
+"Inspect path",
+"Show the toolpath line by line."
+],
+"CAM_Job": [
+"New job",
+"Start a job by choosing the model, stock, and tools."
+],
+"CAM_MillFacing": [
+"Face",
+"Flatten the top face."
+],
+"CAM_OperationCopy": [
+"Copy operation",
+"Duplicate the selected operation."
+],
+"CAM_Pocket3D": [
+"3D pocket",
+"Machine a pocket with a curved bottom."
+],
+"CAM_Pocket_Shape": [
+"Pocket",
+"Clear material from a closed area."
+],
+"CAM_Post": [
+"Post process",
+"Generate G-code for the machine."
+],
+"CAM_Profile": [
+"Contour",
+"Cut around the part's perimeter."
+],
+"CAM_SimulatorGL": [
+"Simulate",
+"Play the cutting process on screen."
+],
+"CAM_Slot": [
+"Slot",
+"Cut a straight slot."
+],
+"CAM_Tapping": [
+"Tap",
+"Cut threads into a hole."
+],
+"CAM_ThreadMilling": [
+"Thread mill",
+"Cut threads with a milling tool."
+],
+"CAM_ToolBitDock": [
+"Tool library",
+"Show milling and drilling tools."
+],
+"PartDesign_Body": [
+"New body",
+"Start a separate body."
+],
+"PartDesign_Chamfer": [
+"Chamfer",
+"Cut a flat bevel along the selected edges."
+],
+"PartDesign_CircularPattern": [
+"Concentric pattern",
+"Repeat the selected feature in concentric rings."
+],
+"PartDesign_Clone": [
+"Clone",
+"Create a copy of the body that changes with the original."
+],
+"PartDesign_CompPrimitiveAdditive:0": [
+"Box",
+"Add a box by entering its dimensions."
+],
+"PartDesign_CompPrimitiveAdditive:1": [
+"Cylinder",
+"Add a cylinder by entering its radius and height."
+],
+"PartDesign_CompPrimitiveAdditive:2": [
+"Sphere",
+"Add a sphere by entering its radius."
+],
+"PartDesign_CompPrimitiveAdditive:3": [
+"Cone",
+"Add a cone by entering two radii and a height."
+],
+"PartDesign_CompPrimitiveAdditive:4": [
+"Ellipsoid",
+"Add an ellipsoid by entering three radii."
+],
+"PartDesign_CompPrimitiveAdditive:5": [
+"Torus",
+"Add a torus."
+],
+"PartDesign_CompPrimitiveAdditive:6": [
+"Prism",
+"Add a polygon-based prism, such as a hexagonal prism."
+],
+"PartDesign_CompPrimitiveAdditive:7": [
+"Wedge",
+"Add a block with a sloped face."
+],
+"PartDesign_CoordinateSystem": [
+"Coordinate system",
+"Add a local coordinate system."
+],
+"PartDesign_Defeaturing": [
+"Defeature",
+"Remove selected holes or fillets and close the faces."
+],
+"PartDesign_Draft": [
+"Draft",
+"Tilt faces so the part can come out of a mold."
+],
+"PartDesign_Fillet": [
+"Fillet",
+"Round the selected edges."
+],
+"PartDesign_Hole": [
+"Hole",
+"Make plain, counterbored, countersunk, or threaded holes at sketch points."
+],
+"PartDesign_InvoluteGear": [
+"Gear",
+"Create a gear profile from the tooth count and module."
+],
+"PartDesign_Line": [
+"Datum axis",
+"Add a reference axis for revolutions and patterns."
+],
+"PartDesign_LinearPattern": [
+"Linear pattern",
+"Repeat the selected feature in a straight row."
+],
+"PartDesign_Mirrored": [
+"Mirror",
+"Copy the selected feature to the other side of a plane."
+],
+"PartDesign_MultiTransform": [
+"Multi-transform",
+"Apply a mirror and patterns in sequence."
+],
+"PartDesign_PathPattern": [
+"Path pattern",
+"Repeat the selected feature along a path."
+],
+"PartDesign_Plane": [
+"Datum plane",
+"Add a reference plane for new sketches."
+],
+"PartDesign_Point": [
+"Datum point",
+"Add a reference point."
+],
+"PartDesign_PointPattern": [
+"Point pattern",
+"Repeat the selected feature at sketch points."
+],
+"PartDesign_PolarPattern": [
+"Circular pattern",
+"Repeat the selected feature around an axis."
+],
+"PartDesign_Sprocket": [
+"Sprocket",
+"Create a sprocket profile to fit a chain."
+],
+"PartDesign_SubShapeBinder": [
+"Shape binder",
+"Link an edge or face from another body to this one."
+],
+"PartDesign_Thickness": [
+"Shell",
+"Hollow out the body and leave a wall, with the selected face open."
+],
+"PartDesign_WizardShaft": [
+"Shaft",
+"Create a stepped shaft by filling in a table."
+],
+"Part_CheckGeometry": [
+"Check geometry",
+"Check the body for invalid geometry."
+],
+"Part_Common": [
+"Common",
+"Keep only the shared volume of the objects."
+],
+"Part_Cut": [
+"Cut",
+"Subtract the second selection from the first."
+],
+"Part_Extrude": [
+"Surface extrude",
+"Extrude a line or sketch as a surface."
+],
+"Part_Fuse": [
+"Join",
+"Join the selected objects into one."
+],
+"Part_Loft": [
+"Surface loft",
+"Stretch a surface between lines."
+],
+"Part_MakeFace": [
+"Make face",
+"Turn a closed wire into a flat face."
+],
+"Part_MakeSolid": [
+"Make solid",
+"Create a solid from closed surfaces."
+],
+"Part_Offset": [
+"Offset surface",
+"Copy a surface at a set distance."
+],
+"Part_ProjectionOnSurface": [
+"Surface projection",
+"Wrap text or a line onto a curved face."
+],
+"Part_Revolve": [
+"Surface revolve",
+"Revolve a line around an axis to create a surface."
+],
+"Part_RuledSurface": [
+"Ruled surface",
+"Connect two edges with straight lines."
+],
+"Part_Scale": [
+"Scale",
+"Scale the body up or down."
+],
+"Part_Section": [
+"Section curve",
+"Create a curve where two objects intersect."
+],
+"Part_SliceApart": [
+"Slice apart",
+"Split an object into pieces with another object."
+],
+"Part_Sweep": [
+"Surface sweep",
+"Sweep a line along a path."
+],
+"Part_Thickness": [
+"Thicken",
+"Turn a solid into an open shell."
+],
+"Sketcher_CarbonCopy": [
+"Carbon copy",
+"Bring in lines from another sketch as linked geometry."
+],
+"Sketcher_ConstrainAngle": [
+"Angle",
+"Set the angle between two lines."
+],
+"Sketcher_ConstrainBlock": [
+"Fix",
+"Lock the selection in place."
+],
+"Sketcher_ConstrainCoincidentUnified": [
+"Coincident",
+"Join points or place a point on a line."
+],
+"Sketcher_ConstrainDiameter": [
+"Diameter",
+"Set the diameter of a circle."
+],
+"Sketcher_ConstrainDistanceX": [
+"Horizontal distance",
+"Set the horizontal distance between two points."
+],
+"Sketcher_ConstrainDistanceY": [
+"Vertical distance",
+"Set the vertical distance between two points."
+],
+"Sketcher_ConstrainEqual": [
+"Equal",
+"Keep the selected items the same size."
+],
+"Sketcher_ConstrainHorVer": [
+"Horizontal / vertical",
+"Make a line horizontal or vertical, whichever is closer."
+],
+"Sketcher_ConstrainHorizontal": [
+"Horizontal",
+"Keep a line horizontal."
+],
+"Sketcher_ConstrainParallel": [
+"Parallel",
+"Keep two lines parallel."
+],
+"Sketcher_ConstrainPerpendicular": [
+"Perpendicular",
+"Keep two lines perpendicular."
+],
+"Sketcher_ConstrainRadius": [
+"Radius",
+"Set the radius of an arc or circle."
+],
+"Sketcher_ConstrainSymmetric": [
+"Symmetric",
+"Keep two points equally far from a line."
+],
+"Sketcher_ConstrainTangent": [
+"Tangent",
+"Join an arc and a line smoothly."
+],
+"Sketcher_ConstrainVertical": [
+"Vertical",
+"Keep a line vertical."
+],
+"Sketcher_Create3PointArc": [
+"3-point arc",
+"Draw an arc from two ends and a point between them."
+],
+"Sketcher_Create3PointCircle": [
+"3-point circle",
+"Draw a circle through three points."
+],
+"Sketcher_CreateArc": [
+"Center arc",
+"Draw an arc from its center and two ends."
+],
+"Sketcher_CreateArcSlot": [
+"Arc slot",
+"Draw a long slot along an arc."
+],
+"Sketcher_CreateBSpline": [
+"Spline",
+"Draw a freeform curve with control points."
+],
+"Sketcher_CreateBSplineByInterpolation": [
+"Fit spline",
+"Draw a curve through the points you place."
+],
+"Sketcher_CreateChamfer": [
+"Sketch chamfer",
+"Cut a flat bevel into a sketch corner."
+],
+"Sketcher_CreateCircle": [
+"Circle",
+"Draw a circle from its center."
+],
+"Sketcher_CreateEllipseByCenter": [
+"Ellipse",
+"Draw an ellipse from its center."
+],
+"Sketcher_CreateFillet": [
+"Sketch fillet",
+"Round a corner between two sketch lines."
+],
+"Sketcher_CreateHexagon": [
+"Hexagon",
+"Draw a hexagon from its center."
+],
+"Sketcher_CreateLine": [
+"Line",
+"Draw a single line between two points."
+],
+"Sketcher_CreateOblong": [
+"Rounded rectangle",
+"Draw a rectangle with rounded corners."
+],
+"Sketcher_CreatePoint": [
+"Point",
+"Add a point, for example to place a hole."
+],
+"Sketcher_CreateRectangle": [
+"Rectangle",
+"Draw a rectangle from two corners."
+],
+"Sketcher_CreateRectangle_Center": [
+"Center rectangle",
+"Draw a rectangle from its center."
+],
+"Sketcher_CreateRegularPolygon": [
+"Polygon",
+"Choose the number of sides."
+],
+"Sketcher_CreateSlot": [
+"Slot",
+"Draw a long slot with rounded ends."
+],
+"Sketcher_CreateSquare": [
+"Square",
+"Draw a square from its center."
+],
+"Sketcher_CreateText": [
+"Text",
+"Add text to the sketch."
+],
+"Sketcher_CreateTriangle": [
+"Triangle",
+"Draw an equilateral triangle."
+],
+"Sketcher_Dimension": [
+"Dimension",
+"Add a length, diameter, or angle dimension based on the selection."
+],
+"Sketcher_EditSketch": [
+"Edit sketch",
+"Open the selected sketch for editing."
+],
+"Sketcher_Extend": [
+"Extend",
+"Extend a line to the next line."
+],
+"Sketcher_Intersection": [
+"Intersect",
+"Add the intersection of the model and sketch plane."
+],
+"Sketcher_MapSketch": [
+"Reattach sketch",
+"Attach the sketch to another face or plane."
+],
+"Sketcher_MergeSketches": [
+"Merge sketches",
+"Combine the selected sketches into one."
+],
+"Sketcher_MirrorSketch": [
+"Mirror sketch",
+"Create a mirrored copy of the sketch."
+],
+"Sketcher_Offset": [
+"Offset",
+"Copy lines at a set distance."
+],
+"Sketcher_Projection": [
+"Project geometry",
+"Add a model edge to the sketch as a reference."
+],
+"Sketcher_Rotate": [
+"Rotate",
+"Rotate the selection or repeat it around a circle."
+],
+"Sketcher_Scale": [
+"Scale",
+"Scale the selection up or down."
+],
+"Sketcher_Split": [
+"Split",
+"Split a line where you click."
+],
+"Sketcher_Symmetry": [
+"Mirror",
+"Copy the selection to the other side of a line."
+],
+"Sketcher_ToggleConstruction": [
+"Construction geometry",
+"Make the selected line construction geometry so it will not become a solid."
+],
+"Sketcher_ToggleDrivingConstraint": [
+"Reference dimension",
+"Make the dimension a reference instead of driving the sketch."
+],
+"Sketcher_Translate": [
+"Move / copy",
+"Move the selection or repeat it in a row."
+],
+"Sketcher_Trimming": [
+"Trim",
+"Delete the part of a line you click."
+],
+"Sketcher_ValidateSketch": [
+"Validate sketch",
+"Find open ends and missing constraints."
+],
+"Sketcher_ViewSection": [
+"Slice",
+"Hide material in front of the sketch plane."
+],
+"Spreadsheet_CreateSheet": [
+"Spreadsheet",
+"Open a sheet for dimensions and formulas."
+],
+"Std_AddonMgr": [
+"Add-ons",
+"Install or remove add-ons."
+],
+"Std_AlignToSelection": [
+"Align to face",
+"Look straight at the selected face."
+],
+"Std_Copy": [
+"Copy",
+"Copy the selection."
+],
+"Std_Cut": [
+"Cut",
+"Cut the selection to the clipboard."
+],
+"Std_Delete": [
+"Delete",
+"Delete the selection."
+],
+"Std_DlgCustomize": [
+"Customize shortcuts",
+"Change keys and toolbars."
+],
+"Std_DlgMacroExecute": [
+"Macros",
+"Open saved macros."
+],
+"Std_DlgPreferences": [
+"FreeCAD settings",
+"Open all FreeCAD settings."
+],
+"Std_Export": [
+"Export",
+"Save the selected body as STEP, STL, or 3MF."
+],
+"Std_Group": [
+"Group",
+"Create a folder to group items in the tree."
+],
+"Std_Import": [
+"Import",
+"Bring another file into this design."
+],
+"Std_MassProperties": [
+"Mass properties",
+"Show volume, weight, and center of mass."
+],
+"Std_Measure": [
+"Measure",
+"Measure distance, diameter, angle, or area."
+],
+"Std_New": [
+"New design",
+"Open a blank design."
+],
+"Std_Open": [
+"Open",
+"Open a design or a file such as STEP or STL."
+],
+"Std_OrthographicCamera": [
+"Orthographic",
+"Show dimensions without perspective distortion."
+],
+"Std_Part": [
+"New part",
+"Create a part to hold bodies together."
+],
+"Std_Paste": [
+"Paste",
+"Add the contents of the clipboard."
+],
+"Std_PerspectiveCamera": [
+"Perspective",
+"Make distant objects look smaller."
+],
+"Std_Print": [
+"Print",
+"Print the view."
+],
+"Std_ProjectInfo": [
+"Design info",
+"Show the name, notes, and author."
+],
+"Std_Redo": [
+"Redo",
+"Redo the last undone action."
+],
+"Std_Refresh": [
+"Recompute",
+"Recompute changed features."
+],
+"Std_Save": [
+"Save",
+"Save the design."
+],
+"Std_SaveAs": [
+"Save as",
+"Save the design with a new name."
+],
+"Std_SelectAll": [
+"Select all",
+"Select everything."
+],
+"Std_SetAppearance": [
+"Appearance",
+"Change the body's color and gloss."
+],
+"Std_SetMaterial": [
+"Material",
+"Assign a material to the body to calculate its weight."
+],
+"Std_Undo": [
+"Undo",
+"Undo the last action."
+],
+"Std_ViewBottom": [
+"Bottom",
+"View the model from below."
+],
+"Std_ViewFitAll": [
+"Fit all",
+"Fit the whole model on screen."
+],
+"Std_ViewFitSelection": [
+"Fit selection",
+"Fit the selection on screen."
+],
+"Std_ViewFront": [
+"Front",
+"View the model from the front."
+],
+"Std_ViewFullscreen": [
+"Full screen",
+"Make the window fill the screen."
+],
+"Std_ViewLeft": [
+"Left",
+"View the model from the left."
+],
+"Std_ViewRear": [
+"Rear",
+"View the model from the back."
+],
+"Std_ViewRight": [
+"Right",
+"View the model from the right."
+],
+"Std_ViewScreenShot": [
+"Save image",
+"Save the view as an image."
+],
+"Std_ViewTop": [
+"Top",
+"View the model from above."
+],
+"Surface_BlendCurve": [
+"Blend curve",
+"Create a smooth curve between two edges."
+],
+"Surface_CurveOnMesh": [
+"Mesh curve",
+"Draw a curve on a mesh."
+],
+"Surface_ExtendFace": [
+"Extend face",
+"Grow a surface outward from its edge."
+],
+"Surface_Filling": [
+"Fill",
+"Fill the space inside closed edges with a smooth surface."
+],
+"Surface_GeomFillSurface": [
+"Boundary surface",
+"Create a surface between two, three, or four edges."
+],
+"Surface_Sections": [
+"Sections",
+"Create a surface through a sequence of curves."
+],
+"TechDraw_ActiveView": [
+"Active view",
+"Place the current 3D view on the page."
+],
+"TechDraw_AngleDimension": [
+"Angle",
+"Add the angle between two lines."
+],
+"TechDraw_Annotation": [
+"Annotation",
+"Add a note to the page."
+],
+"TechDraw_Balloon": [
+"Balloon",
+"Add a number to a part."
+],
+"TechDraw_BrokenView": [
+"Broken view",
+"Shorten a long part in the drawing."
+],
+"TechDraw_CenterLineGroup": [
+"Centerline",
+"Add a centerline."
+],
+"TechDraw_DetailView": [
+"Detail view",
+"Enlarge a small area."
+],
+"TechDraw_DiameterDimension": [
+"Diameter",
+"Add the diameter of a circle."
+],
+"TechDraw_Dimension": [
+"Dimension",
+"Add a dimension that matches the selected geometry."
+],
+"TechDraw_ExportPageDXF": [
+"Export DXF",
+"Save the page as a DXF."
+],
+"TechDraw_ExportPagePDF": [
+"Export PDF",
+"Save the page as a PDF."
+],
+"TechDraw_ExportPageSVG": [
+"Export SVG",
+"Save the page as an SVG."
+],
+"TechDraw_ExtensionCircleCenterLines": [
+"Center mark",
+"Add cross-shaped center marks to circles."
+],
+"TechDraw_Hatch": [
+"Hatch",
+"Fill a face with a hatch pattern."
+],
+"TechDraw_HoleShaftFit": [
+"Fit tolerance",
+"Add a shaft and hole fit tolerance."
+],
+"TechDraw_LeaderLine": [
+"Leader line",
+"Draw an arrow that points to a location."
+],
+"TechDraw_LengthDimension": [
+"Length",
+"Dimension the distance between two points or along an edge."
+],
+"TechDraw_PageDefault": [
+"New page",
+"Open a drawing page."
+],
+"TechDraw_PageTemplate": [
+"Page template",
+"Open a page with a selected sheet and title block."
+],
+"TechDraw_PrintAll": [
+"Print all",
+"Print all pages."
+],
+"TechDraw_ProjectionGroup": [
+"Three views",
+"Place aligned front, top, and side views."
+],
+"TechDraw_RadiusDimension": [
+"Radius",
+"Add the radius of an arc."
+],
+"TechDraw_SectionView": [
+"Section view",
+"Create a section from a view."
+],
+"TechDraw_SurfaceFinishSymbols": [
+"Surface finish",
+"Add a surface finish symbol."
+],
+"TechDraw_View": [
+"View",
+"Place a view of the selected body on the page."
+],
+"TechDraw_WeldSymbol": [
+"Weld symbol",
+"Add a weld symbol."
+],
+"y.classictree": [
+"Classic tree",
+"Open FreeCAD's own tree and property list."
+],
+"y.combine": [
+"Combine",
+"Join bodies, subtract one from another, or keep their shared volume."
+],
+"y.cut": [
+"Extrude cut",
+"Remove material in the shape of the sketch."
+],
+"y.extrude": [
+"Extrude",
+"Add material, cut it away, or create a new body from a sketch."
+],
+"y.finish": [
+"Finish sketch",
+"Close the sketch and return to the model."
+],
+"y.groove": [
+"Revolve cut",
+"Revolve a sketch around an axis to remove material."
+],
+"y.helix": [
+"Coil",
+"Coil a sketch to create a spring-like shape."
+],
+"y.helixcut": [
+"Coil cut",
+"Cut a helical groove, such as a thread."
+],
+"y.home": [
+"Home view",
+"Show the model from a corner, fitted on screen."
+],
+"y.keys": [
+"Shortcuts",
+"Show all single-key shortcuts."
+],
+"y.line": [
+"Polyline",
+"Draw connected lines. Double-click or press Esc to finish."
+],
+"y.loft": [
+"Loft",
+"Blend two or more sketches smoothly."
+],
+"y.loftcut": [
+"Loft cut",
+"Remove the volume between sketches."
+],
+"y.move": [
+"Move",
+"Move or rotate the body with the arrows and rings."
+],
+"y.params": [
+"Variables",
+"Manage dimensions by name so the model updates when values change."
+],
+"y.revolve": [
+"Revolve",
+"Revolve a sketch around an axis to make a solid."
+],
+"y.section": [
+"Section",
+"Slice the on-screen model to see inside without changing it."
+],
+"y.settings": [
+"Settings",
+"Theme, mouse, grid, and shortcuts."
+],
+"y.sketch": [
+"Sketch",
+"Start a sketch on a plane or flat face."
+],
+"y.sweep": [
+"Sweep",
+"Sweep a sketch along a path."
+],
+"y.sweepcut": [
+"Sweep cut",
+"Sweep a sketch along a path to remove material."
+],
+"y.theme": [
+"Theme",
+"Change the theme."
+],
+"y.visible": [
+"Visibility",
+"Change the visibility of the selection."
+]
+},
+"texts": {
+"1 bölge seçili": "1 region selected",
+"1 gövde": "1 body",
+"1 kenar": "1 edge",
+"1 yüz": "1 face",
+"ALT": "BOTTOM",
+"ARKA": "BACK",
+"Ad": "Name",
+"Ad harfle başlamalı; boşluk, işaret ve birim adı olmaz.": "A name must start with a letter and cannot contain spaces, symbols, or unit names.",
+"Adet": "Count",
+"Adsız": "Untitled",
+"Adım": "Pitch",
+"Adım seç": "Select pitch",
+"Adım ve boy": "Pitch and height",
+"Adım ve tur": "Pitch and turns",
+"Alt yarıçap": "Bottom radius",
+"Ana görünüm": "Home view",
+"Analiz": "Analysis",
+"Antet": "Title block",
+"Ara ve başlat": "Search and run",
+"Aralık": "Range",
+"Araç gövde": "Tool body",
+"Ayarlar": "Settings",
+"Ayna": "Mirror",
+"Ayna düzlemi": "Mirror plane",
+"Açı": "Angle",
+"Açık": "Light",
+"Açık kalacak yüze tıkla": "Click the face to keep open",
+"Açık ya da koyu tema": "Light or dark theme",
+"Açık yüzler": "Open faces",
+"Ağ": "Mesh",
+"Ağaçta ara": "Search tree",
+"Balonu koymak istediğin yere tıkla.": "Click where the balloon goes.",
+"Bağlamak için montajda en az iki parça gerekir.": "The assembly needs at least two parts to add a joint.",
+"Bağlantı": "Joint",
+"Bağlantılar": "Joints",
+"Baş derinliği": "Head depth",
+"Baş çapı": "Head diameter",
+"Başa dön": "Go to start",
+"Başa dönsün": "Close the loop",
+"Başka yüze taşı": "Reattach sketch",
+"Başlangıç düzlemleri": "Origin planes",
+"Başlangıç düzlemlerini göster": "Show origin planes",
+"Başlangıç noktası": "Origin",
+"Başvuru": "Reference",
+"Başı": "Head",
+"Bir daireye tıkla, sonra yeniden bas.": "Click a circle, then press again.",
+"Bir düzlem seç ve çizmeye başla.": "Select a plane and start sketching.",
+"Bir kılavuz çizgisine tıkla, sonra yeniden bas.": "Click a leader line, then press again.",
+"Bir ya da birkaç daireye tıkla, sonra yeniden bas.": "Click one or more circles, then press again.",
+"Bir yaya tıkla, sonra yeniden bas.": "Click an arc, then press again.",
+"Bir yüze ya da iki çizgiye tıkla, sonra yeniden bas.": "Click a face or two lines, then press again.",
+"Bir yüze, kenara ya da köşeye tıkla: oradan bakar. Sürükle: model döner.": "Click a face, edge, or vertex: look from it. Drag: rotate the model.",
+"Bir çap ölçüsüne tıkla, sonra yeniden bas.": "Click a diameter dimension, then press again.",
+"Birbirini tutmayan ölçü ya da kısıt var. Son ekleneni sil.": "Conflicting dimensions or constraints. Delete the last one.",
+"Birleşik dizi": "Multi-transform",
+"Birleştir": "Combine",
+"Birleştirilecek gövdeye tıkla": "Click a body to combine",
+"Birleştirmek için en az iki gövde gerekir. “Uzat” kartında “Yeni gövde” ile ikinciyi yapabilirsin.": "You need at least two bodies to combine. On the “Extrude” card, choose “New body” to create a second one.",
+"Birlikte kalacak parçaları Ctrl ile seç, sonra yeniden bas.": "Hold Ctrl and select the parts that stay together, then press again.",
+"Bitir": "Finish",
+"Biçim": "Style",
+"Blender gibi": "Blender",
+"Boy": "Height",
+"Boy ve tur": "Height and turns",
+"Boy, tur, büyüme": "Height, turns, and growth",
+"Boş bir tasarım açar.": "Opens a blank design.",
+"Boş eskiz. Bir çizim aracı seçip düzleme tıkla.": "Empty sketch. Choose a drawing tool and click a plane.",
+"Boşluk": "Gap",
+"Bu adım bir yüzden yapıldı; bölge seçilemez.": "This feature was made from a face, so you cannot select a region.",
+"Bu adım hesaplanamadı. Çift tıkla, düzelt.": "This feature could not be computed. Double-click it to fix it.",
+"Bu adıma dön": "Roll back to here",
+"Bu araç için önce uygun bir şey seç.": "Select something for this tool first.",
+"Bu araç seçtiğin şeyle çalışmıyor.": "This tool does not work with your selection.",
+"Bu dosya açılamadı.": "Could not open this file.",
+"Bu duvar kalınlığı parçaya sığmıyor. İncelt ya da başka yüz seç.": "This wall thickness does not fit the part. Make it thinner or choose another face.",
+"Bu eksenle döndürülemedi. Eksen, eskizin içinden geçmemeli.": "Cannot revolve around this axis. The axis must not pass through the sketch.",
+"Bu gövdeler birleştirilemedi. Birbirine değiyorlar mı, bak.": "Could not combine these bodies. Check that they touch.",
+"Bu komut bulunamadı.": "Command not found.",
+"Bu komut şu an yüklenemedi.": "This command could not be loaded.",
+"Bu yarıçap seçilen kenarlara sığmıyor. Küçült ya da bir kenarı çıkar.": "This radius does not fit the selected edges. Reduce it or remove an edge.",
+"Bu yol boyunca süpürülemedi. Yol, kesitin düzleminden başlamalı; keskin dönüşler sorun çıkarabilir.": "Could not sweep along this path. The path must start on the section plane; sharp turns can cause problems.",
+"Bu ölçüyle hesaplanamadı. Değeri küçültmeyi ya da seçimi değiştirmeyi dene.": "Could not compute with these dimensions. Try smaller values or change the selection.",
+"Bu ölçüyle uzatılamadı.": "Could not extrude with these dimensions.",
+"Bundan sonra normal çizgi çizilir.": "New lines are now normal lines.",
+"Bundan sonra yardımcı çizgi çizilir.": "New lines are now construction lines.",
+"Bundan sonra ölçüler yalnız gösterir, çizimi değiştirmez.": "New dimensions now only show a value and do not drive the sketch.",
+"Bundan sonra ölçüler çizimi belirler.": "New dimensions now drive the sketch.",
+"Bunu anlayamadım: {}": "I could not understand this: {}",
+"Bunun için önce bir gövde gerekir.": "Create a body first.",
+"Buradan sonrası beklemede": "Features after this are pending",
+"Bölgelere tıkla: seçilir ya da bırakılır": "Click regions: select or deselect them",
+"Bütün adımları gösterir.": "Shows all features.",
+"Bütün eskizleri gizle": "Hide all sketches",
+"Bütün gövde": "Whole body",
+"Bütün gövdeleri göster": "Show all bodies",
+"Bütün kenarlar": "All edges",
+"Bütün modeli ekrana sığdırır.": "Fits the whole model on screen.",
+"Büyüme": "Growth",
+"Büyütülecek görünümü seç, sonra yeniden bas.": "Select the view to enlarge, then press again.",
+"Ctrl ile iki gövdeye tıkla, sonra yeniden bas.": "Hold Ctrl and click two bodies, then press again.",
+"Ctrl ile iki kenara tıkla, sonra yeniden bas.": "Hold Ctrl and click two edges, then press again.",
+"Ctrl ile iki çizgi seç, sonra yeniden bas.": "Hold Ctrl and select two lines, then press again.",
+"Daire": "Circle",
+"Dairesel dizi": "Circular pattern",
+"Dar": "Narrow",
+"Delik": "Hole",
+"Delik açmak için önce bir gövde gerekir.": "Create a body first to make a hole.",
+"Delik açılamadı. Eskizde daire ya da nokta var mı, parçanın üstüne geliyor mu, bak.": "Could not make the hole. Check that the sketch contains a circle or point and that it lies on the part.",
+"Delik yeri": "Hole position",
+"Deliğin yerine tıkla: düz bir yüzün üstünde": "Click where you want the hole: on a flat face",
+"Denetlenecek gövdeye tıkla, sonra yeniden bas.": "Click the body to check, then press again.",
+"Derinlik": "Depth",
+"Devre dışı bırak": "Disable",
+"Değer": "Value",
+"Değişken": "Variable",
+"Değişkeni sil": "Delete variable",
+"Değişkenler": "Variables",
+"Değiştir": "Modify",
+"Dizi": "Pattern",
+"Diğer": "Other",
+"Diğer seçenekler": "More options",
+"Dişli olsun": "Threaded",
+"Dokunmatik yüzey": "Touchpad",
+"Doldurulacak yüze tıkla, sonra yeniden bas.": "Click the face to fill, then press again.",
+"Dosya": "File",
+"Dosya aç": "Open file",
+"Dosya işleri ve FreeCAD'in bütün menüleri.": "File tools and all FreeCAD menus.",
+"Durulacak yüze tıkla": "Click the face to stop at",
+"Duvar": "Wall",
+"Döndür": "Revolve",
+"Döndürerek kes": "Revolve cut",
+"Düz": "Flat",
+"Düz bir yüz seç.": "Select a flat face.",
+"Düz yüzeylerle": "With flat faces",
+"Düzenle": "Edit",
+"Düzlem": "Plane",
+"Düzleme dik bak": "Look normal to plane",
+"Dışa aktar": "Export",
+"Dışa doğru": "Outward",
+"Ekle": "Add",
+"Eksen": "Axis",
+"Elipsoid": "Ellipsoid",
+"En": "Width",
+"Eskiz": "Sketch",
+"Eskiz hazır.": "Sketch ready.",
+"Eskiz içinde": "In sketch",
+"Eskiz seç": "Select sketch",
+"Eskiz yalnız düz bir yüze çizilir. Başka bir yüz seç.": "Sketches can only be drawn on a flat face. Select another face.",
+"Eskiz çiz": "Draw sketch",
+"Eskizde kapalı bir alan bulunamadı. Çizgilerin uçları birleşiyor mu, bak.": "No closed region found in the sketch. Check that the line ends meet.",
+"Eskize dik": "Perpendicular to sketch",
+"Eskizi aç": "Open sketch",
+"Eskizi bitir": "Finish sketch",
+"Eskizin düzlemini seç: renkli bir düzleme ya da modelin düz bir yüzüne tıkla": "Select the sketch plane: click a colored plane or a flat face on the model",
+"Eskizler": "Sketches",
+"Eskizleri göster ya da gizle": "Show or hide sketches",
+"Etkin gövde yap": "Make active body",
+"Eğilecek yüzlere tıkla": "Click faces to draft",
+"Eğim": "Draft",
+"Eğim açısı": "Draft angle",
+"Eğimin başlayacağı düzleme tıkla": "Click the plane where the draft starts",
+"Eşit": "Equal",
+"Fare": "Mouse",
+"Fare düzeni": "Mouse controls",
+"Fare ve dokunmatik yüzey": "Mouse and touchpad",
+"FreeCAD menüleri": "FreeCAD menus",
+"FreeCAD tasarımı aç.": "Open a FreeCAD design.",
+"FreeCAD'in bütün ayarları": "All FreeCAD settings",
+"Fusion gibi": "Fusion",
+"Genel": "General",
+"Geniş": "Wide",
+"Geri al": "Undo",
+"Geçiş": "Loft",
+"Geçiş için farklı düzlemlerde en az iki kapalı eskiz gerekir.": "A loft needs at least two closed sketches on different planes.",
+"Geçiş kurulamadı. Eskizler birbirine paralel ve sıralı mı, bak.": "Could not create the loft. Check that the sketches are parallel and in order.",
+"Geçişin gideceği eskizlere sırayla tıkla": "Click the sketches in loft order",
+"Geçişle kes": "Loft cut",
+"Gizle": "Hide",
+"Gizli kenarlar silinmiş": "Hidden edges removed",
+"Grup": "Group",
+"Görünüm": "View",
+"Görünüm biçimi": "Display style",
+"Görünüm küpü": "View cube",
+"Görünüşler": "Views",
+"Görünüşler hazır, ölçek {}. Ölçü için bir çizgiye tıkla, D'ye bas.": "Views ready at scale {}. Click a line to dimension it, then press D.",
+"Göster": "Show",
+"Gövde": "Body",
+"Gövde seç": "Select body",
+"Gövde ve kenarlar": "Body and edges",
+"Gövdeler": "Bodies",
+"Gövdeye çevir": "Turn into body",
+"Halka": "Torus",
+"Halka menü": "Ring menu",
+"Halka yarıçapı": "Ring radius",
+"Ham parça": "Stock",
+"Hareket için montajda önce en az bir bağlantı kurulur.": "Motion needs at least one joint in the assembly.",
+"Havşa açısı": "Countersink angle",
+"Havşa başlı": "Countersink",
+"Hazır değerler": "Setup sheet",
+"Hazırlık": "Setup",
+"Hepsini gizle": "Hide all",
+"Hepsini göster": "Show all",
+"ISO lastik supabı": "ISO tire valve",
+"Izgaraya yapış": "Snap to grid",
+"Izgarayı göster": "Show grid",
+"Kabuk": "Shell",
+"Kademeli": "Stepped",
+"Kalıbın açılacağı yöndeki kenara tıkla": "Click the edge in the direction the mold opens",
+"Kalınlık yarıçapı": "Tube radius",
+"Kama": "Wedge",
+"Kapalı bir eskize tıkla, sonra yeniden bas.": "Click a closed sketch, then press again.",
+"Kapalı bir yüzeye tıkla, sonra yeniden bas.": "Click a closed surface, then press again.",
+"Kapat": "Close",
+"Katı": "Solid",
+"Kaydet": "Save",
+"Kaydır": "Pan",
+"Kenar": "Edge",
+"Kenar sayısı": "Number of sides",
+"Kenar seç": "Select edge",
+"Kenarlar": "Edges",
+"Kenarlar, tel kafes, perspektif, göster ve gizle.": "Edges, wireframe, perspective, show, and hide.",
+"Kendiliğinden": "Automatic",
+"Kes": "Cut",
+"Kesilecek görünümü seç, sonra yeniden bas.": "Select the view to cut, then press again.",
+"Kesit": "Section",
+"Kesiti kaldır": "Remove section",
+"Kesitin yeri": "Section position",
+"Keskin": "Sharp",
+"Kesmek için önce bir gövde gerekir.": "Create a body first to cut.",
+"Klasik ağaç ve özellikler": "Classic tree",
+"Klasik pencereler": "Classic panels",
+"Komut ya da parça ara": "Search commands or parts",
+"Komut, parça ya da değişken yaz": "Type a command, part, or variable",
+"Koni": "Cone",
+"Koni açısı": "Cone angle",
+"Koordinat takımı": "Coordinate system",
+"Kopyalanacak gövdeye tıkla, sonra yeniden bas.": "Click the body to copy, then press again.",
+"Koyu": "Dark",
+"Kutu": "Box",
+"Köşeler": "Vertices",
+"Küre": "Sphere",
+"Kütle": "Mass",
+"Kılavuz çekilecek": "Tapped",
+"Kırılacak görünüme tıkla, sonra yeniden bas.": "Click the view to break, then press again.",
+"Kısa görünüm": "Fewer options",
+"Kısayollar": "Shortcuts",
+"Kısıtla": "Constrain",
+"Malzeme": "Material",
+"Malzemesi seçilecek gövdeye tıkla, sonra yeniden bas.": "Click the body that gets the material, then press again.",
+"Mavi çizgiler hâlâ serbest: sürükleyebilir ya da ölçü (D) verebilirsin.": "Blue lines are still free: drag them or add a dimension (D).",
+"Menü": "Menu",
+"Mesafe": "Distance",
+"Mesh": "Mesh",
+"Metrik (M)": "Metric (M)",
+"Metrik ince": "Fine metric",
+"Mevcut parçayla": "With existing part",
+"Mimari": "Architecture",
+"Model": "Model",
+"Modelden seç…": "Select from model…",
+"Modeli köşeden, ekrana sığmış gösterir.": "Shows the model from a corner, fitted on screen.",
+"Modelin yanında ölçü kutusu": "Dimension box beside model",
+"Montaj": "Assembly",
+"Montaj hazır. Şimdi parçaları getir.": "Assembly ready. Add parts now.",
+"Montajda henüz parça yok.": "The assembly has no parts yet.",
+"Ne": "What",
+"Ne için": "What for",
+"Ne tasarlıyoruz?": "What are we designing?",
+"Nereye kadar": "Up to",
+"Nokta": "Point",
+"Normal": "Normal",
+"Not": "Note",
+"Numara verilecek görünümü seç, sonra yeniden bas.": "Select the view to label, then press again.",
+"Offset": "Offset",
+"Ofset verilecek gövdeye ya da yüzeye tıkla, sonra yeniden bas.": "Click the body or surface to offset, then press again.",
+"Olduğu gibi": "As is",
+"Oluştur": "Create",
+"Orta tuş": "Middle mouse button",
+"Orta tuş döndürür, Ctrl ile kaydırır.": "Middle-click to rotate, or Ctrl+middle-click to pan.",
+"Orta tuş döndürür, Shift ile kaydırır.": "Middle-click to rotate, or Shift+middle-click to pan.",
+"Orta tuş kaydırır, Shift ile döndürür.": "Middle-click to pan, or Shift+middle-click to rotate.",
+"Orta tuş kaydırır; orta ve sol tuş birlikte döndürür.": "Pan with the middle button, or rotate with the middle and left buttons together.",
+"Ortak": "Common",
+"Pah": "Chamfer",
+"Pah kırılacak kenarlara tıkla": "Click edges to chamfer",
+"Paralel": "Parallel",
+"Parça": "Part",
+"Parça ağacı": "Model tree",
+"Parça ekle": "Insert part",
+"Parçalar": "Parts",
+"Parçalar bağlantılara göre yerine oturtuldu.": "The parts were moved to fit their joints.",
+"Parçanın adım adım oluşmasını oynatır.": "Plays the part's step-by-step construction.",
+"Perspektif": "Perspective",
+"Prizma": "Prism",
+"Python konsolu": "Python console",
+"Rapor": "Report",
+"Rengi değişecek gövdeye tıkla, sonra yeniden bas.": "Click the body to color, then press again.",
+"Renk": "Color",
+"Resim kaydet": "Save image",
+"SAĞ": "RIGHT",
+"SOL": "LEFT",
+"Sabit düzlem": "Fixed plane",
+"Sarmal": "Coil",
+"Sarmal kurulamadı: kesit kendine değiyor olabilir. Adımı büyüt.": "Could not create the coil: the section may be touching itself. Increase the pitch.",
+"Sayfa": "Page",
+"Sayfada henüz görünüm yok.": "No views on the page yet.",
+"Sayfaya koyacak bir parça yok. Önce bir gövde yap ya da göster.": "There is no part to place on the page. Create or show a body first.",
+"Sağ düzlem": "Right plane",
+"Sağ düzlem (YZ)": "Right plane (YZ)",
+"Sağ tuş": "Right mouse button",
+"Sağdaki kartı açar ya da kapatır.": "Opens or closes the card on the right.",
+"Seçilen gövdeye kadar": "Up to body",
+"Seçilen yüze kadar": "Up to face",
+"Seçilmedi": "Nothing selected",
+"Seçim listesi": "Selection list",
+"Shift ile kaydırır, Alt ile döndürür.": "Shift pans, Alt rotates.",
+"Sil": "Delete",
+"Seçime yaklaş": "Zoom to selection",
+"Seçime dik bak": "Look straight at it",
+"Saydam yap": "See-through",
+"Saydamlığı kapat": "Make solid again",
+"FreeCAD menüsü": "FreeCAD menu",
+"Silindir": "Cylinder",
+"Silindir başlı": "Counterbore",
+"Silindir yüz": "Cylindrical face",
+"Simetrik": "Even",
+"Simetrik uzat": "Symmetric extrude",
+"Sol": "Left",
+"Sol tuşla sürükleyerek döndür. Kısa yol: Shift ile orta tuş.": "Drag with the left button to rotate. Shortcut: Shift and middle button.",
+"Sol tuşla sürükleyerek kaydır. Kısa yol: orta tuş.": "Drag with the left button to pan. Shortcut: middle button.",
+"Sola saran": "Left-handed",
+"SolidWorks gibi": "SolidWorks",
+"Son dosyalar": "Recent files",
+"Son yüze kadar": "Up to last face",
+"Son çalıştıkların": "Recent work",
+"Sona git": "Go to end",
+"Sonuna kadar": "Through all",
+"Süpür": "Sweep",
+"Süpürerek kes": "Sweep cut",
+"Sığdır": "Fit",
+"Tablo": "Spreadsheet",
+"Takımlar": "Tools",
+"Tam belirli: hiçbir çizgi kendiliğinden kaymaz.": "Fully constrained: no line can move on its own.",
+"Tamam": "Done",
+"Taslak": "Draft",
+"Taşınacak gövdeyi seç, sonra yeniden dene.": "Select a body to move, then try again.",
+"Tek": "One",
+"Tekerlek": "Wheel",
+"Tekerlek yönünü çevir": "Reverse wheel direction",
+"Teknik resim": "Drawing",
+"Teknik resimler": "Drawings",
+"Tel kafes": "Wireframe",
+"Tema": "Theme",
+"Tema, fare, ızgara ve kısayollar.": "Theme, mouse, grid, and shortcuts.",
+"Ters yöne": "Reverse direction",
+"Topla": "Join",
+"Toplam açı": "Total angle",
+"Toplam boy": "Total length",
+"Tur": "Turns",
+"Tüm seçenekler": "All options",
+"Bir yüzden": "From a face",
+"Ortadan": "Midway",
+"3 köşeden": "3 corners",
+"Düzlemin başlayacağı yüze tıkla. Kenara tıklarsan ona dik durur.": "Click the face where the plane starts. Click an edge and it stands square to it.",
+"Karşılıklı iki yüze tıkla, düzlem tam ortasına gelir": "Click two opposite faces, the plane goes halfway between them",
+"Üç köşeye tıkla, düzlem üçünden de geçer": "Click three corners, the plane goes through all of them",
+"Boş bir çizim yüzeyi: parçada düz yüz olmayan bir yere eskiz çizmek için.": "An empty surface to draw on, for places where the part has no flat face.",
+"Nereden": "From",
+"Önce düzlemin nereden başlayacağını seç.": "First select where the plane starts.",
+"Uzaklık": "Distance",
+"Öne eğim": "Tilt forward",
+"Yana eğim": "Tilt sideways",
+"Bu yüz düz değil. Düz bir yüze ya da bir kenara tıkla.": "This face is not flat. Click a flat face or an edge.",
+"Ortası bulunamadı. İki düz yüze tıkla.": "No middle found. Click two flat faces.",
+"Bu üç noktadan düzlem geçmiyor. Aynı çizgide olmayan üç köşeye tıkla.": "No plane goes through these three. Click three corners that are not in one line.",
+"Köşe seç": "Select corner",
+"seçim": "selected",
+"köşe": "corner",
+"Düzlem hazır. Şimdi üstüne çizebilirsin.": "The plane is ready. Now you can draw on it.",
+"Bu seçimle düzlem kurulamadı. Başka bir yüz seç.": "No plane can be made from this. Select another face.",
+"Üstüne gelince açılsın": "Opens when pointed at",
+"Hep açık dursun": "Always open",
+"Tıklayınca açılsın": "Opens with a click",
+"Sağ tık menüsü": "Right-click menu",
+"UTS ince": "UTS fine",
+"UTS kaba": "UTS coarse",
+"UTS çok ince": "UTS very fine",
+"Uzat": "Extrude",
+"Uzat (E)": "Extrude (E)",
+"Uzatılacak bölgeye tıkla": "Click a region to extrude",
+"Uzatılacak yüze tıkla, sonra yeniden bas.": "Click the face to extend, then press again.",
+"Uzaydan": "3D view",
+"Vazgeç": "Cancel",
+"Vida geçsin": "Clearance",
+"Vida ölçüsü": "Thread size",
+"X ekseni": "X axis",
+"X yarıçapı": "X radius",
+"Y ekseni": "Y axis",
+"Y yarıçapı": "Y radius",
+"Yakınlaş": "Zoom in",
+"Yalnız bunu göster": "Show only this",
+"Yalnız gövde": "Body only",
+"Yandan": "Side view",
+"Yapılışını izle": "Play the build",
+"Yapım sırasında gez": "Move in the timeline",
+"Yardımcı": "Reference",
+"Yardımcılar": "Reference geometry",
+"Yarıçap": "Radius",
+"Yay": "Arc",
+"Yeni gövde": "New body",
+"Yeni iş": "New job",
+"Yeni parça": "New part",
+"Yeni sayfa": "New page",
+"Yeni tasarım": "New design",
+"Yeniden adlandır": "Rename",
+"Yeniden kat": "Enable",
+"Yer": "Position",
+"Yer ızgarası": "Ground grid",
+"Yerinde kalacak parçaya tıkla, sonra yeniden bas.": "Click the part that stays in place, then press again.",
+"Yinele": "Redo",
+"Yok, çapı ben yazarım": "Custom",
+"Yol": "Path",
+"Yol seç": "Select path",
+"Yolu düzelt": "Adjust path",
+"Yolu gösteren eskize tıkla": "Click the sketch that defines the path",
+"Yuvarla": "Fillet",
+"Yuvarlak": "Rounded",
+"Yuvarlanacak kenarlara tıkla": "Click edges to fillet",
+"Yön": "Direction",
+"Yönü çevir": "Reverse direction",
+"Yükseklik": "Height",
+"Yüz": "Face",
+"Yüz seç": "Select face",
+"Yüze dik": "Perpendicular to face",
+"Yüzey": "Surface",
+"Yüzler": "Faces",
+"Z ekseni": "Z axis",
+"Z yarıçapı": "Z radius",
+"adet": "count",
+"adım": "pitch",
+"aldır": "remove",
+"bölge": "region",
+"bölge seçili": "region selected",
+"değişken": "variable",
+"gövde": "body",
+"kenar": "edge",
+"nokta": "point",
+"sayı": "number",
+"sonuna kadar": "through all",
+"toplam": "total",
+"uzunluk": "length",
+"vazgeç": "cancel",
+"yarıçap": "radius",
+"yüz": "face",
+"{} (kaynak)": "{} (source)",
+"{} için önce kapalı bir eskiz gerekir.": "{} needs a closed sketch first.",
+"{}: önce düzlemi seç, renkli bir düzleme ya da düz bir yüze tıkla": "{}: Select a plane first by clicking a colored plane or a flat face",
+"Çalıştır": "Run",
+"Çap": "Diameter",
+"Çekme yönü": "Pull direction",
+"Çiz": "Draw",
+"Çiz, uzat, köşeleri yuvarla. Aradığını bulamazsan S tuşuna bas.": "Draw, extrude, and fillet corners. Press S if you cannot find a tool.",
+"Çizginin bağlanacağı görünüme tıkla, sonra yeniden bas.": "Click the view the line belongs to, then press again.",
+"Çizim sayfası": "Drawing page",
+"Çoğalt": "Pattern",
+"Çoğaltmak için önce bir gövde gerekir.": "Create a body first to pattern it.",
+"Çoğaltılacak adıma tıkla: ağaçta, yapım sırasında ya da modelde": "Click the feature to pattern: in the tree, the timeline, or the model",
+"Çoğaltılan parçalar gövdeye değmiyor ya da hesaplanamadı. Aralığı ya da yönü değiştir.": "Patterned parts do not touch the body or could not be computed. Change the spacing or direction.",
+"Çubuğu sürükle: yeni adım, çubuğun olduğu yere girer.": "Drag the bar: the new feature goes where the bar is.",
+"Çık": "Exit",
+"Çıkar": "Cut",
+"Çıktı": "Output",
+"ÖN": "FRONT",
+"Öbür açı": "Other angle",
+"Öbür eskizler": "Other sketches",
+"Öbür yarıyı göster": "Show other half",
+"Öbür yön": "Other direction",
+"Ölçü": "Dimension",
+"Ölçü ve açı": "Dimension and angle",
+"Ölçülecek kenara tıkla, sonra yeniden bas.": "Click an edge to dimension, then press again.",
+"Ölçüler": "Dimensions",
+"Ölçülere ad ver, sonra herhangi bir kutuya adını yaz: genişlik / 2 gibi. Burada değiştirince bütün parça uyar.": "Name dimensions, then enter a name in any field, such as width / 2: changing it here updates the whole part.",
+"Ölçüyü eskizin iki yanına eşit böler.": "Splits the distance equally to both sides of the sketch.",
+"Ön": "Front",
+"Ön düzlem": "Front plane",
+"Ön düzlem (XZ)": "Front plane (XZ)",
+"Önce bir ağ (mesh) modeline tıkla, sonra yeniden bas.": "Click a mesh first, then press again.",
+"Önce bir iş kurulur: parça, ham malzeme ve takım.": "First set up a job: choose a part, stock, and tool.",
+"Önce bir çizim sayfası gerekir.": "Create a drawing page first.",
+"Önce gizlenecek ya da gösterilecek öğeyi seç.": "Select an item to hide or show first.",
+"Önce modelin olduğu sekmeye geç.": "Switch to the model tab first.",
+"Önden": "Front",
+"Özel yön": "Custom orientation",
+"ÜST": "TOP",
+"Üretim": "Manufacturing",
+"Üst": "Top",
+"Üst düzlem": "Top plane",
+"Üst düzlem (XY)": "Top plane (XY)",
+"Üst yarıçap": "Top radius",
+"Üstten": "Top",
+"Üç görünüş": "Three views",
+"Üç görünüş yap": "Make three views",
+"çap": "diameter",
+"çizgi": "line",
+"öğe seçili": "item selected",
+"İki parmakla kaydır, sıkıştırarak yakınlaş": "Pan with two fingers and pinch to zoom in.",
+"İki yön": "Two",
+"İki ölçü": "Two dimensions",
+"İkinci yön": "Second direction",
+"İkinci ölçü": "Second dimension",
+"İlk adımdan sonraki hâli gösterir.": "Shows the result after the first feature.",
+"İlk yüze kadar": "Up to first face",
+"İncele": "Inspect",
+"İçe al": "Import",
+"İçe alınan katı": "Imported solid",
+"İçe doğru": "Inward",
+"İçi boşaltılacak gövdeye tıkla, sonra yeniden bas.": "Click the body to hollow out, then press again.",
+"İş": "Job",
+"İşle": "Machine",
+"İşlem": "Operation",
+"İşlem açıkken": "While the operation is active",
+"İşlemler": "Operations",
+"İşlenecek bir parça yok. Önce bir gövde yap ya da göster.": "There is no part to machine. Create or show a body first.",
+"“{}” kapalı bir alan içermiyor. Çizgilerin uçları birleşmeli.": "“{}” does not contain a closed region. The line ends must meet.",
+"“{}” kullanılıyor: {}. Önce orada değiştir.": "“{}” is in use: {}. Change it there first.",
+"“{}” zaten var.": "“{}” already exists."
+}
+}
