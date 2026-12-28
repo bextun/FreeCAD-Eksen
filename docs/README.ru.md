@@ -6,9 +6,7 @@
 
 **Понятный современный интерфейс FreeCAD для Windows, macOS и Linux. Инструменты с названиями, временная шкала, кольцевое меню, светлая и тёмная темы.**
 
-<a href="https://github.com/bextun/FreeCAD-Eksen/releases/latest/download/FreeCAD-Eksen-Setup.exe"><img src="../site/img/support/get-windows.svg" alt="Windows" height="46"></a>
-<a href="#установка"><img src="../site/img/support/get-macos.svg" alt="macOS" height="46"></a>
-<a href="#установка"><img src="../site/img/support/get-linux.svg" alt="Linux" height="46"></a>
+<a href="https://github.com/bextun/FreeCAD-Eksen/releases/latest/download/FreeCAD-Eksen-Setup.exe"><img src="../site/img/support/get-windows.svg" alt="Windows" height="56"></a> <a href="#установка"><img src="../site/img/support/get-mac.svg" alt="macOS" height="56"></a> <a href="#установка"><img src="../site/img/support/get-linux.svg" alt="Linux" height="56"></a>
 
 [![Tests](https://github.com/bextun/FreeCAD-Eksen/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/bextun/FreeCAD-Eksen/actions/workflows/test.yml)
 [![Release](https://img.shields.io/github/v/release/bextun/FreeCAD-Eksen?label=Eksen&color=1f6feb)](https://github.com/bextun/FreeCAD-Eksen/releases/latest)
@@ -88,79 +86,33 @@
 
 Eksen бесплатный и останется бесплатным. Если он вам полезен, чашка кофе или немного криптовалюты помогут мне продолжать. Это подарок: за него не открываются новые функции, а без него вы ничего не теряете.
 
-<a href="https://buymeacoffee.com/bextun"><img src="../site/img/support/coffee.svg" alt="Угостить меня кофе" height="52"></a>
+<table><tr><td align="center"><br>
+<a href="https://buymeacoffee.com/bextun"><img src="../site/img/support/coffee.svg" alt="Угостить меня кофе" height="52"></a><br><br>
+<a href="https://bextun.github.io/FreeCAD-Eksen/ru/#btc"><img src="../site/img/support/button-btc.svg" alt="Bitcoin (BTC)" height="36"></a>
+<a href="https://bextun.github.io/FreeCAD-Eksen/ru/#eth"><img src="../site/img/support/button-eth.svg" alt="Ethereum (ETH, BNB)" height="36"></a>
+<a href="https://bextun.github.io/FreeCAD-Eksen/ru/#sol"><img src="../site/img/support/button-sol.svg" alt="Solana (SOL)" height="36"></a>
+<a href="https://bextun.github.io/FreeCAD-Eksen/ru/#trx"><img src="../site/img/support/button-trx.svg" alt="TRON (TRX)" height="36"></a><br>
+<a href="https://bextun.github.io/FreeCAD-Eksen/ru/#ton"><img src="../site/img/support/button-ton.svg" alt="TON" height="36"></a>
+<a href="https://bextun.github.io/FreeCAD-Eksen/ru/#ltc"><img src="../site/img/support/button-ltc.svg" alt="Litecoin (LTC)" height="36"></a>
+<a href="https://bextun.github.io/FreeCAD-Eksen/ru/#doge"><img src="../site/img/support/button-doge.svg" alt="Dogecoin (DOGE)" height="36"></a>
+<a href="https://bextun.github.io/FreeCAD-Eksen/ru/#bch"><img src="../site/img/support/button-bch.svg" alt="Bitcoin Cash (BCH)" height="36"></a>
+<br><br></td></tr></table>
 
-<a href="https://bextun.github.io/FreeCAD-Eksen/ru/#btc"><img src="../site/img/support/button-btc.svg" alt="Bitcoin (BTC)" height="40"></a>
-<a href="https://bextun.github.io/FreeCAD-Eksen/ru/#eth"><img src="../site/img/support/button-eth.svg" alt="Ethereum (ETH, BNB)" height="40"></a>
-<a href="https://bextun.github.io/FreeCAD-Eksen/ru/#sol"><img src="../site/img/support/button-sol.svg" alt="Solana (SOL)" height="40"></a>
-<a href="https://bextun.github.io/FreeCAD-Eksen/ru/#trx"><img src="../site/img/support/button-trx.svg" alt="TRON (TRX)" height="40"></a><br>
-<a href="https://bextun.github.io/FreeCAD-Eksen/ru/#ton"><img src="../site/img/support/button-ton.svg" alt="TON" height="40"></a>
-<a href="https://bextun.github.io/FreeCAD-Eksen/ru/#ltc"><img src="../site/img/support/button-ltc.svg" alt="Litecoin (LTC)" height="40"></a>
-<a href="https://bextun.github.io/FreeCAD-Eksen/ru/#doge"><img src="../site/img/support/button-doge.svg" alt="Dogecoin (DOGE)" height="40"></a>
-<a href="https://bextun.github.io/FreeCAD-Eksen/ru/#bch"><img src="../site/img/support/button-bch.svg" alt="Bitcoin Cash (BCH)" height="40"></a>
-
-<details><summary><b>Адреса и QR-коды</b></summary>
+<details><summary>Адреса и QR-коды</summary>
 
 Перед отправкой проверьте сеть. Криптовалюта, отправленная через другую сеть, будет потеряна.
 
-<table>
-<tr><td align="center"><img src="../site/img/support/coin-btc.svg" alt="" width="32"></td><td><b>Bitcoin (BTC)</b><br>Сеть: Bitcoin
+| Монета | Сеть | Адрес | |
+| --- | --- | --- | --- |
+| Bitcoin (BTC) | Bitcoin | `bc1qp8eyyqvz2ztq9xmcv6mgguwcywmk3p9l4s47wj` | [QR](https://bextun.github.io/FreeCAD-Eksen/ru/#btc) |
+| Ethereum (ETH, BNB) | Ethereum · BNB Smart Chain · EVM | `0xf72959aFF3a745D304a7F899A9792dc97226832D` | [QR](https://bextun.github.io/FreeCAD-Eksen/ru/#eth) |
+| Solana (SOL) | Solana | `4KvJxd75rkLjtACWfwcwtQCQdDyEfSEv3JJQtAnHt8F4` | [QR](https://bextun.github.io/FreeCAD-Eksen/ru/#sol) |
+| TRON (TRX) | TRON | `TB5gMxjxFiKQHwqz7Au5MPMawXLuRY44Cw` | [QR](https://bextun.github.io/FreeCAD-Eksen/ru/#trx) |
+| TON | TON | `UQBjlRRtr6wUV6EzSgbYB1FcBguMpZzkkk6WAkjcNb7amkPF` | [QR](https://bextun.github.io/FreeCAD-Eksen/ru/#ton) |
+| Litecoin (LTC) | Litecoin | `ltc1qy3gn7sjkumszwlxeyzveu97zzqh4zckqfphu8d` | [QR](https://bextun.github.io/FreeCAD-Eksen/ru/#ltc) |
+| Dogecoin (DOGE) | Dogecoin | `DQ93tyE9kuHDcWzNkeQXr28NLD26cwomHi` | [QR](https://bextun.github.io/FreeCAD-Eksen/ru/#doge) |
+| Bitcoin Cash (BCH) | Bitcoin Cash | `bitcoincash:qzep7arzz0jjjkjwujsh5u3emxeqmgk25uamwms62x` | [QR](https://bextun.github.io/FreeCAD-Eksen/ru/#bch) |
 
-```
-bc1qp8eyyqvz2ztq9xmcv6mgguwcywmk3p9l4s47wj
-```
-
-</td><td><img src="../site/img/support/qr-btc.svg" alt="QR-код адреса" width="120"></td></tr>
-<tr><td align="center"><img src="../site/img/support/coin-eth.svg" alt="" width="32"></td><td><b>Ethereum (ETH, BNB)</b><br>Сеть: Ethereum · BNB Smart Chain · EVM
-
-```
-0xf72959aFF3a745D304a7F899A9792dc97226832D
-```
-
-</td><td><img src="../site/img/support/qr-eth.svg" alt="QR-код адреса" width="120"></td></tr>
-<tr><td align="center"><img src="../site/img/support/coin-sol.svg" alt="" width="32"></td><td><b>Solana (SOL)</b><br>Сеть: Solana
-
-```
-4KvJxd75rkLjtACWfwcwtQCQdDyEfSEv3JJQtAnHt8F4
-```
-
-</td><td><img src="../site/img/support/qr-sol.svg" alt="QR-код адреса" width="120"></td></tr>
-<tr><td align="center"><img src="../site/img/support/coin-trx.svg" alt="" width="32"></td><td><b>TRON (TRX)</b><br>Сеть: TRON
-
-```
-TB5gMxjxFiKQHwqz7Au5MPMawXLuRY44Cw
-```
-
-</td><td><img src="../site/img/support/qr-trx.svg" alt="QR-код адреса" width="120"></td></tr>
-<tr><td align="center"><img src="../site/img/support/coin-ton.svg" alt="" width="32"></td><td><b>TON</b><br>Сеть: TON
-
-```
-UQBjlRRtr6wUV6EzSgbYB1FcBguMpZzkkk6WAkjcNb7amkPF
-```
-
-</td><td><img src="../site/img/support/qr-ton.svg" alt="QR-код адреса" width="120"></td></tr>
-<tr><td align="center"><img src="../site/img/support/coin-ltc.svg" alt="" width="32"></td><td><b>Litecoin (LTC)</b><br>Сеть: Litecoin
-
-```
-ltc1qy3gn7sjkumszwlxeyzveu97zzqh4zckqfphu8d
-```
-
-</td><td><img src="../site/img/support/qr-ltc.svg" alt="QR-код адреса" width="120"></td></tr>
-<tr><td align="center"><img src="../site/img/support/coin-doge.svg" alt="" width="32"></td><td><b>Dogecoin (DOGE)</b><br>Сеть: Dogecoin
-
-```
-DQ93tyE9kuHDcWzNkeQXr28NLD26cwomHi
-```
-
-</td><td><img src="../site/img/support/qr-doge.svg" alt="QR-код адреса" width="120"></td></tr>
-<tr><td align="center"><img src="../site/img/support/coin-bch.svg" alt="" width="32"></td><td><b>Bitcoin Cash (BCH)</b><br>Сеть: Bitcoin Cash
-
-```
-bitcoincash:qzep7arzz0jjjkjwujsh5u3emxeqmgk25uamwms62x
-```
-
-</td><td><img src="../site/img/support/qr-bch.svg" alt="QR-код адреса" width="120"></td></tr>
-</table>
 </details>
 
 <!-- /support -->

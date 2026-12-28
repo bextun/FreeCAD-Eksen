@@ -6,9 +6,7 @@
 
 **适用于 Windows、macOS 和 Linux 的清晰、现代 FreeCAD 界面。工具带名称、时间轴、环形菜单，以及深色和浅色主题。**
 
-<a href="https://github.com/bextun/FreeCAD-Eksen/releases/latest/download/FreeCAD-Eksen-Setup.exe"><img src="../site/img/support/get-windows.svg" alt="Windows" height="46"></a>
-<a href="#安装"><img src="../site/img/support/get-macos.svg" alt="macOS" height="46"></a>
-<a href="#安装"><img src="../site/img/support/get-linux.svg" alt="Linux" height="46"></a>
+<a href="https://github.com/bextun/FreeCAD-Eksen/releases/latest/download/FreeCAD-Eksen-Setup.exe"><img src="../site/img/support/get-windows.svg" alt="Windows" height="56"></a> <a href="#安装"><img src="../site/img/support/get-mac.svg" alt="macOS" height="56"></a> <a href="#安装"><img src="../site/img/support/get-linux.svg" alt="Linux" height="56"></a>
 
 [![Tests](https://github.com/bextun/FreeCAD-Eksen/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/bextun/FreeCAD-Eksen/actions/workflows/test.yml)
 [![Release](https://img.shields.io/github/v/release/bextun/FreeCAD-Eksen?label=Eksen&color=1f6feb)](https://github.com/bextun/FreeCAD-Eksen/releases/latest)
@@ -88,79 +86,33 @@ FreeCAD 几乎什么都能做。Eksen 让你更容易找到需要的工具。它
 
 Eksen 免费，而且会一直免费。如果它对你有帮助，买杯咖啡或捐一点加密货币就能支持我继续做下去。 这是一份心意：不会因此解锁任何功能，不支持也不会少任何东西。
 
-<a href="https://buymeacoffee.com/bextun"><img src="../site/img/support/coffee.svg" alt="请我喝杯咖啡" height="52"></a>
+<table><tr><td align="center"><br>
+<a href="https://buymeacoffee.com/bextun"><img src="../site/img/support/coffee.svg" alt="请我喝杯咖啡" height="52"></a><br><br>
+<a href="https://bextun.github.io/FreeCAD-Eksen/zh-CN/#btc"><img src="../site/img/support/button-btc.svg" alt="Bitcoin (BTC)" height="36"></a>
+<a href="https://bextun.github.io/FreeCAD-Eksen/zh-CN/#eth"><img src="../site/img/support/button-eth.svg" alt="Ethereum (ETH, BNB)" height="36"></a>
+<a href="https://bextun.github.io/FreeCAD-Eksen/zh-CN/#sol"><img src="../site/img/support/button-sol.svg" alt="Solana (SOL)" height="36"></a>
+<a href="https://bextun.github.io/FreeCAD-Eksen/zh-CN/#trx"><img src="../site/img/support/button-trx.svg" alt="TRON (TRX)" height="36"></a><br>
+<a href="https://bextun.github.io/FreeCAD-Eksen/zh-CN/#ton"><img src="../site/img/support/button-ton.svg" alt="TON" height="36"></a>
+<a href="https://bextun.github.io/FreeCAD-Eksen/zh-CN/#ltc"><img src="../site/img/support/button-ltc.svg" alt="Litecoin (LTC)" height="36"></a>
+<a href="https://bextun.github.io/FreeCAD-Eksen/zh-CN/#doge"><img src="../site/img/support/button-doge.svg" alt="Dogecoin (DOGE)" height="36"></a>
+<a href="https://bextun.github.io/FreeCAD-Eksen/zh-CN/#bch"><img src="../site/img/support/button-bch.svg" alt="Bitcoin Cash (BCH)" height="36"></a>
+<br><br></td></tr></table>
 
-<a href="https://bextun.github.io/FreeCAD-Eksen/zh-CN/#btc"><img src="../site/img/support/button-btc.svg" alt="Bitcoin (BTC)" height="40"></a>
-<a href="https://bextun.github.io/FreeCAD-Eksen/zh-CN/#eth"><img src="../site/img/support/button-eth.svg" alt="Ethereum (ETH, BNB)" height="40"></a>
-<a href="https://bextun.github.io/FreeCAD-Eksen/zh-CN/#sol"><img src="../site/img/support/button-sol.svg" alt="Solana (SOL)" height="40"></a>
-<a href="https://bextun.github.io/FreeCAD-Eksen/zh-CN/#trx"><img src="../site/img/support/button-trx.svg" alt="TRON (TRX)" height="40"></a><br>
-<a href="https://bextun.github.io/FreeCAD-Eksen/zh-CN/#ton"><img src="../site/img/support/button-ton.svg" alt="TON" height="40"></a>
-<a href="https://bextun.github.io/FreeCAD-Eksen/zh-CN/#ltc"><img src="../site/img/support/button-ltc.svg" alt="Litecoin (LTC)" height="40"></a>
-<a href="https://bextun.github.io/FreeCAD-Eksen/zh-CN/#doge"><img src="../site/img/support/button-doge.svg" alt="Dogecoin (DOGE)" height="40"></a>
-<a href="https://bextun.github.io/FreeCAD-Eksen/zh-CN/#bch"><img src="../site/img/support/button-bch.svg" alt="Bitcoin Cash (BCH)" height="40"></a>
-
-<details><summary><b>地址和二维码</b></summary>
+<details><summary>地址和二维码</summary>
 
 发送前请确认网络。通过其他网络发送的加密货币将会丢失。
 
-<table>
-<tr><td align="center"><img src="../site/img/support/coin-btc.svg" alt="" width="32"></td><td><b>Bitcoin (BTC)</b><br>网络: Bitcoin
+| 币种 | 网络 | 地址 | |
+| --- | --- | --- | --- |
+| Bitcoin (BTC) | Bitcoin | `bc1qp8eyyqvz2ztq9xmcv6mgguwcywmk3p9l4s47wj` | [QR](https://bextun.github.io/FreeCAD-Eksen/zh-CN/#btc) |
+| Ethereum (ETH, BNB) | Ethereum · BNB Smart Chain · EVM | `0xf72959aFF3a745D304a7F899A9792dc97226832D` | [QR](https://bextun.github.io/FreeCAD-Eksen/zh-CN/#eth) |
+| Solana (SOL) | Solana | `4KvJxd75rkLjtACWfwcwtQCQdDyEfSEv3JJQtAnHt8F4` | [QR](https://bextun.github.io/FreeCAD-Eksen/zh-CN/#sol) |
+| TRON (TRX) | TRON | `TB5gMxjxFiKQHwqz7Au5MPMawXLuRY44Cw` | [QR](https://bextun.github.io/FreeCAD-Eksen/zh-CN/#trx) |
+| TON | TON | `UQBjlRRtr6wUV6EzSgbYB1FcBguMpZzkkk6WAkjcNb7amkPF` | [QR](https://bextun.github.io/FreeCAD-Eksen/zh-CN/#ton) |
+| Litecoin (LTC) | Litecoin | `ltc1qy3gn7sjkumszwlxeyzveu97zzqh4zckqfphu8d` | [QR](https://bextun.github.io/FreeCAD-Eksen/zh-CN/#ltc) |
+| Dogecoin (DOGE) | Dogecoin | `DQ93tyE9kuHDcWzNkeQXr28NLD26cwomHi` | [QR](https://bextun.github.io/FreeCAD-Eksen/zh-CN/#doge) |
+| Bitcoin Cash (BCH) | Bitcoin Cash | `bitcoincash:qzep7arzz0jjjkjwujsh5u3emxeqmgk25uamwms62x` | [QR](https://bextun.github.io/FreeCAD-Eksen/zh-CN/#bch) |
 
-```
-bc1qp8eyyqvz2ztq9xmcv6mgguwcywmk3p9l4s47wj
-```
-
-</td><td><img src="../site/img/support/qr-btc.svg" alt="地址二维码" width="120"></td></tr>
-<tr><td align="center"><img src="../site/img/support/coin-eth.svg" alt="" width="32"></td><td><b>Ethereum (ETH, BNB)</b><br>网络: Ethereum · BNB Smart Chain · EVM
-
-```
-0xf72959aFF3a745D304a7F899A9792dc97226832D
-```
-
-</td><td><img src="../site/img/support/qr-eth.svg" alt="地址二维码" width="120"></td></tr>
-<tr><td align="center"><img src="../site/img/support/coin-sol.svg" alt="" width="32"></td><td><b>Solana (SOL)</b><br>网络: Solana
-
-```
-4KvJxd75rkLjtACWfwcwtQCQdDyEfSEv3JJQtAnHt8F4
-```
-
-</td><td><img src="../site/img/support/qr-sol.svg" alt="地址二维码" width="120"></td></tr>
-<tr><td align="center"><img src="../site/img/support/coin-trx.svg" alt="" width="32"></td><td><b>TRON (TRX)</b><br>网络: TRON
-
-```
-TB5gMxjxFiKQHwqz7Au5MPMawXLuRY44Cw
-```
-
-</td><td><img src="../site/img/support/qr-trx.svg" alt="地址二维码" width="120"></td></tr>
-<tr><td align="center"><img src="../site/img/support/coin-ton.svg" alt="" width="32"></td><td><b>TON</b><br>网络: TON
-
-```
-UQBjlRRtr6wUV6EzSgbYB1FcBguMpZzkkk6WAkjcNb7amkPF
-```
-
-</td><td><img src="../site/img/support/qr-ton.svg" alt="地址二维码" width="120"></td></tr>
-<tr><td align="center"><img src="../site/img/support/coin-ltc.svg" alt="" width="32"></td><td><b>Litecoin (LTC)</b><br>网络: Litecoin
-
-```
-ltc1qy3gn7sjkumszwlxeyzveu97zzqh4zckqfphu8d
-```
-
-</td><td><img src="../site/img/support/qr-ltc.svg" alt="地址二维码" width="120"></td></tr>
-<tr><td align="center"><img src="../site/img/support/coin-doge.svg" alt="" width="32"></td><td><b>Dogecoin (DOGE)</b><br>网络: Dogecoin
-
-```
-DQ93tyE9kuHDcWzNkeQXr28NLD26cwomHi
-```
-
-</td><td><img src="../site/img/support/qr-doge.svg" alt="地址二维码" width="120"></td></tr>
-<tr><td align="center"><img src="../site/img/support/coin-bch.svg" alt="" width="32"></td><td><b>Bitcoin Cash (BCH)</b><br>网络: Bitcoin Cash
-
-```
-bitcoincash:qzep7arzz0jjjkjwujsh5u3emxeqmgk25uamwms62x
-```
-
-</td><td><img src="../site/img/support/qr-bch.svg" alt="地址二维码" width="120"></td></tr>
-</table>
 </details>
 
 <!-- /support -->

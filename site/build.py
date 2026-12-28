@@ -61,7 +61,7 @@ def symbols(names, lines):
         return re.sub(r"<(\w+)[^>]*>", colours, text)
     return ('<svg hidden><defs>' + "".join(f'<symbol id="t-{n}" viewBox="0 0 24 24">{tool(ICONS["tools"][n])}</symbol>' for n in names)
             + "".join(f'<symbol id="l-{n}" viewBox="0 0 24 24"><path d="{ICONS["lines"][n]}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>' for n in lines)
-            + "</defs></svg>")
+            + "".join(f'<symbol id="o-{n}" viewBox="0 0 24 24"><path d="{d}" fill="currentColor"/></symbol>' for n, d in LOGOS.items()) + "</defs></svg>")
 
 
 def tool(n, size=24, more=""):
@@ -70,6 +70,10 @@ def tool(n, size=24, more=""):
 
 def line(n, size=20):
     return f'<svg class="i" width="{size}" height="{size}" aria-hidden="true"><use href="#l-{n}"/></svg>'
+
+
+def system(n, size=20):
+    return f'<svg class="i" width="{size}" height="{size}" aria-hidden="true"><use href="#o-{n}"/></svg>'
 
 
 def colours():
@@ -109,8 +113,8 @@ def page(lang, texts):
     names = ", ".join(texts[x]["language"] for x in ORDER if x in texts)
     faq = [(q, a.replace("LANGUAGES", names)) for q, a in t["faq"]]
     ways = {k: v["mouse"] for k, v in LAY.items()}
-    data = {k: t[k] for k in ("steps", "ring", "ring_help", "cube", "search", "search_none", "mm", "height", "layouts", "ways", "does", "buttons", "commands", "copied", "copy", "get_windows", "get_mac", "get_linux", "get", "keys_of")}
-    data |= {"lay": LAY, "up": up, "sections": [["features", t["nav_features"]], ["compare", t["nav_compare"]], ["switch", t["nav_switch"]], ["install", t["nav_install"]], ["faq", t["nav_faq"]]], "setup": SETUP}
+    data = {k: t[k] for k in ("steps", "ring", "ring_help", "cube", "search", "search_none", "mm", "height", "layouts", "ways", "does", "buttons", "commands", "copied", "copy", "keys_of")}
+    data |= {"lay": LAY, "up": up, "sections": [["features", t["nav_features"]], ["compare", t["nav_compare"]], ["switch", t["nav_switch"]], ["install", t["nav_install"]], ["faq", t["nav_faq"]]]}
     ld = [{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "FreeCAD Eksen", "description": t["description"], "url": here, "applicationCategory": "DesignApplication",
            "applicationSubCategory": "CAD", "operatingSystem": "Windows 10, Windows 11, macOS 11 or newer, Linux", "softwareVersion": VERSION, "inLanguage": [x for x in ORDER if x in texts],
            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": CODE + "/releases/latest", "screenshot": URL + "img/extrude-dark-1600.webp", "license": CODE + "/blob/main/LICENSE"},
@@ -128,6 +132,7 @@ def page(lang, texts):
     panes = "".join(f'<div role="tabpanel" id="pane-{m["id"]}" aria-labelledby="tab-{m["id"]}"{" hidden" if i else ""}><p>{e(m["text"])}</p><div class="shot">{picture(t, m["id"], up, alt=m["name"] + ", FreeCAD Eksen")}</div></div>' for i, m in enumerate(t["more"]))
     term = lambda s: f'<div class="term"><code>curl -fsSL {URL}{s}.sh | bash</code><button class="copy" type="button">{line("kopya", 17)}<span>{e(t["copy"])}</span></button></div>'
     gone = lambda s: f'<details><summary>{e(t["remove"])}</summary><div class="term"><code>curl -fsSL {URL}{s}.sh | bash -s -- remove</code><button class="copy" type="button">{line("kopya", 17)}<span>{e(t["copy"])}</span></button></div></details>'
+    gets = "".join(f'<a class="btn os quiet" data-get="{n}" href="{SETUP if n == "windows" else "#install"}" aria-label="{e(t["get_" + n])}" title="{e(t["get_" + n])}">{system(n)}{e(t[n])}</a>' for n in ("windows", "mac", "linux"))
     questions = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faq)
     script = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return f"""<!DOCTYPE html>
@@ -167,7 +172,7 @@ def page(lang, texts):
  </div>
  <div class="over">
   <section class="scene hero" data-scene="0"><div><h1>{e(t["hero_title"])}</h1><p>{e(t["hero_text"])}</p>
-   <div class="go"><a class="btn" id="get" href="#install">{e(t["get"])}</a><a class="btn quiet" href="#install">{e(t["get_other"])}</a></div><p class="small">{e(t["hero_small"])}</p>
+   <div class="go">{gets}</div><p class="small">{e(t["hero_small"])}</p>
    <p class="hint mouse">{e(t["hint_mouse"])}</p><p class="hint touch">{e(t["hint_touch"])}</p></div></section>
   <div id="features"></div>{scenes}
  </div>
@@ -187,9 +192,9 @@ def page(lang, texts):
 
 <section class="wide" id="install"><h2>{e(t["install_title"])}</h2><p class="lead">{e(t["install_text"])}</p>
 <div class="systems">
-<article data-os="windows"><h3>{e(t["windows"])}</h3><small>{e(t["windows_for"])}</small><a class="btn" href="{SETUP}">{line("indir", 18)}{e(t["windows_button"])}</a><p>{e(t["windows_text"])}</p><details><summary>{e(t["remove"])}</summary><p>{e(t["remove_windows"])}</p></details></article>
-<article data-os="mac"><h3>{e(t["mac"])}</h3><small>{e(t["mac_for"])}</small>{term("mac")}<p>{e(t["terminal_text"])}</p>{gone("mac")}</article>
-<article data-os="linux"><h3>{e(t["linux"])}</h3><small>{e(t["linux_for"])}</small>{term("linux")}<p>{e(t["terminal_text"])}</p>{gone("linux")}</article>
+<article data-os="windows"><h3>{system("windows", 22)}{e(t["windows"])}</h3><small>{e(t["windows_for"])}</small><a class="btn" href="{SETUP}">{line("indir", 18)}{e(t["windows_button"])}</a><p>{e(t["windows_text"])}</p><details><summary>{e(t["remove"])}</summary><p>{e(t["remove_windows"])}</p></details></article>
+<article data-os="mac"><h3>{system("mac", 22)}{e(t["mac"])}</h3><small>{e(t["mac_for"])}</small>{term("mac")}<p>{e(t["terminal_text"])}</p>{gone("mac")}</article>
+<article data-os="linux"><h3>{system("linux", 22)}{e(t["linux"])}</h3><small>{e(t["linux_for"])}</small>{term("linux")}<p>{e(t["terminal_text"])}</p>{gone("linux")}</article>
 </div><p class="small">{e(t["update_text"])}</p></section>
 
 <section class="wide faq" id="faq"><h2>{e(t["faq_title"])}</h2>{questions}</section>
@@ -256,6 +261,7 @@ WANTED = ["eskiz", "uzat", "yuvarla", "ayna", "delik", "kesit", "olc", "tabla", 
 LINES = {"ara", "gunes", "ay", "tamam", "sag", "sol", "geri", "ev", "basa", "sona", "oynat", "dur", "uyari", "bilgi"}
 EXTRA = {"kopya": "M9 9h11v11H9zM5 15H4V4h11v1", "indir": "M12 4v11M7 11l5 5 5-5M5 20h14", "kahve": "M5 10h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 11h1.500a2.500 2.500 0 0 1 0 5H17M9 3v3M13 3v3"}
 ICONS["lines"].update(EXTRA)
+LOGOS = json.loads(read(HERE, "logos.json"))
 ICONS["tools"]["cep"] = ICONS["tools"]["kes"]
 SYMBOLS = symbols(WANTED, sorted(LINES | set(EXTRA)))
 if __name__ == "__main__":

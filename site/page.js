@@ -18,8 +18,8 @@ const os = /Win/i.test(navigator.userAgentData?.platform || navigator.platform) 
 if (os) {
   const mine = $(`[data-os=${os}]`)
   mine.classList.add('yours'); mine.parentNode.prepend(mine)
-  $('#get').textContent = T['get_' + os]
-  if (os === 'windows') $('#get').href = T.setup
+  const get = $(`[data-get=${os}]`)
+  get.classList.remove('quiet'); get.parentNode.prepend(get)
 }
 $$('.copy').forEach(b => b.onclick = async () => {
   const text = b.previousElementSibling.textContent, say = $('span', b)

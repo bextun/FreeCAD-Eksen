@@ -3,7 +3,7 @@
     {"coffee": "https://buymeacoffee.com/…", "coins": [{"id": "btc", "name": "Bitcoin (BTC)", "button": "Bitcoin", "network": "Bitcoin", "address": "…"}, …]}
 
 An address with a wrong letter costs somebody money, so every address is checked by the sum that it carries in itself.
-The pictures in site/img/support come from tools/support_pictures.py. Without anything in the file there is no such part at all."""
+The pictures in site/img/support come from tools/buttons.py. Without anything in the file there is no such part at all."""
 import base64
 import glob
 import hashlib
@@ -122,18 +122,16 @@ def sure(address):
 
 # ---------------------------------------------------------------- the texts
 def part(t, data, up, page):
-    """The part of one README. The address stands in a block of its own, because GitHub puts a button for copying beside it."""
+    """The part of one README: one small box with the buttons; the addresses are folded away, the QR codes are on the web page."""
     pic = up + "site/img/support/"
-    out = [BEGIN, '<a id="support"></a>', "", f"## {t['support_title']}", "", f"{t['support_text']} {t['support_gift']}", ""]
+    out = [BEGIN, '<a id="support"></a>', "", f"## {t['support_title']}", "", f"{t['support_text']} {t['support_gift']}", "", '<table><tr><td align="center"><br>']
     if data["coffee"]:
-        out += [f'<a href="{data["coffee"]}"><img src="{pic}coffee.svg" alt="{t["support_coffee"]}" height="52"></a>', ""]
+        out.append(f'<a href="{data["coffee"]}"><img src="{pic}coffee.svg" alt="{t["support_coffee"]}" height="52"></a><br><br>')
+    out += [f'<a href="{page}#{c["id"]}"><img src="{pic}button-{c["id"]}.svg" alt="{c["name"]}" height="36"></a>' + ("<br>" if i == 3 else "") for i, c in enumerate(data["coins"])]
+    out += ["<br><br></td></tr></table>", ""]
     if data["coins"]:
-        out += ["\n".join(f'<a href="{page}#{c["id"]}"><img src="{pic}button-{c["id"]}.svg" alt="{c["name"]}" height="40"></a>' + ("<br>" if i == 3 else "") for i, c in enumerate(data["coins"])), "",
-                f"<details><summary><b>{t['support_show']}</b></summary>", "", t["support_warning"], "", "<table>"]
-        for c in data["coins"]:
-            out += [f'<tr><td align="center"><img src="{pic}coin-{c["id"]}.svg" alt="" width="32"></td><td><b>{c["name"]}</b><br>{t["support_network"]}: {c["network"]}', "", "```", c["address"], "```", "",
-                    f'</td><td><img src="{pic}qr-{c["id"]}.svg" alt="{t["support_qr"]}" width="120"></td></tr>']
-        out += ["</table>", "</details>", ""]
+        out += [f"<details><summary>{t['support_show']}</summary>", "", t["support_warning"], "", f"| {t['support_coin']} | {t['support_network']} | {t['support_address']} | |", "| --- | --- | --- | --- |",
+                *(f"| {c['name']} | {c['network']} | `{c['address']}` | [QR]({page}#{c['id']}) |" for c in data["coins"]), "", "</details>", ""]
     return "\n".join(out + [END])
 
 

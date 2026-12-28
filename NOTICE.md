@@ -21,4 +21,5 @@ FreeCAD next to their Turkish translation. These files are under LGPL-2.1-or-lat
 
 **The symbols of the coins** in `site/img/support` come from [cryptocurrency-icons](https://github.com/spothq/cryptocurrency-icons)
 and [Simple Icons](https://simpleicons.org), both CC0 1.0; some colours are changed. They belong to their projects and only
-say which address is which.
+say which address is which. The signs of Apple and Linux in `site/logos.json` are from Simple Icons as well. Windows, macOS,
+Linux and their signs belong to their owners; here they say which system a download is for.
