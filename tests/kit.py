@@ -45,6 +45,30 @@ def drag(w, x0, y0, x1, y1, button=LB, mods=NO, n=6):
     T.mouseRelease(w, button, mods, pt(x1, y1))
 
 
+class _Still(QtCore.QObject):
+    """While a test holds a button down, the real mouse of the computer has no say: Windows reports it again and again, with no button down."""
+    def eventFilter(self, w, e):
+        return w.isWindowType() and e.type() in (QtCore.QEvent.Type.MouseMove, QtCore.QEvent.Type.Leave, QtCore.QEvent.Type.Enter)
+
+
+_still = _Still()
+
+
+def pull(w, a, z, button=LB, mods=NO, n=12):
+    """yield from pull(…): like a hand, with time for the program between the moves."""
+    T.mouseMove(w, pt(*a)); yield 30
+    own = w.window().windowHandle()
+    own.installEventFilter(_still)
+    try:
+        T.mousePress(w, button, mods, pt(*a)); yield 20
+        for i in range(1, n + 1):
+            move(w, a[0] + (z[0] - a[0]) * i / n, a[1] + (z[1] - a[1]) * i / n, button); yield 20
+        T.mouseRelease(w, button, mods, pt(*z))
+    finally:
+        own.removeEventFilter(_still)
+    yield 250
+
+
 def key(w, k, mods=NO):
     w.setFocus()
     T.keyClick(w, k, mods)

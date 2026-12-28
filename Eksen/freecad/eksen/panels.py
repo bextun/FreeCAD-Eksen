@@ -166,6 +166,9 @@ class Panel(QtWidgets.QWidget):
     def accepted(self):
         """OK was pressed."""
 
+    def ended(self, kept):
+        """FreeCAD has closed its panel: with OK or with Cancel."""
+
     def trouble(self, status):
         return tr("Bu ölçüyle hesaplanamadı. Değeri küçültmeyi ya da seçimi değiştirmeyi dene.")
 
@@ -1006,6 +1009,8 @@ class Move(Panel):
 
     def build(self):
         self.title = tr("Taşı")
+        doc = self.o.Document
+        self.before = len(doc.UndoNames) - bool(doc.HasPendingTransaction)
         n = self.d.find("positionModeComboBox")
         if n.count() > 1:
             n.setCurrentIndex(1)        # X, Y, Z of the design, not U, V, W of the part
@@ -1019,7 +1024,8 @@ class Move(Panel):
             self.number(f"{axis}RotationSpinBox", axis.upper(), unit="°", step=5.0)
         for key, r in self.rows.items():        # in the colours of the arrows
             r.findChild(Label).color = {"x": "bad", "y": "good", "z": "focus"}[key[0]]
-        self.row("Reset", "", Button(tr("Hepsini sıfırla"), "geriyukle", "plain", 32, 15, radius=9, name="moveReset", clicked=self._zero))
+        self.row("Reset", "", Button(tr("Hepsini sıfırla"), "geriyukle", "plain", 32, 15, radius=9, name="moveReset", clicked=self._back))
+        self.first = {name: k.get() for name, k in self.links.items()}
         self.watch = QtCore.QTimer(self)        # FreeCAD does not tell while an arrow is pulled
         self.watch.setInterval(60)
         self.watch.timeout.connect(guard(self._read))
@@ -1030,9 +1036,27 @@ class Move(Panel):
             if shiboken6.isValid(k.native):
                 k._from_native()
 
-    def _zero(self):
-        for k in self.links.values():
-            k.put(0.0)
+    def _back(self):
+        """As it was when the card opened: X, Y and Z say where the part is, the angles how far it was turned since then."""
+        for name, k in self.links.items():
+            k.put(self.first[name])
+            for f in k.fields:
+                f.set_value(self.first[name], force=True)
+
+    def ended(self, kept):
+        """The first arrow that is pulled after the start of the program makes FreeCAD finish a step of its own (TaskTransform::dragStartCallback).
+        Cancel would leave what was done until then, and OK two steps to undo. Here it is always one step or none."""
+        doc, o = self.o.Document, self.o
+        names = doc.UndoNames[:max(0, len(doc.UndoNames) - self.before)]
+        if len(names) <= (1 if kept else 0) or set(names) != {"Transform"} or doc.HasPendingTransaction:
+            return
+        end = o.Placement
+        for _ in names:
+            doc.undo()
+        doc.openTransaction("Transform")
+        o.Placement = end
+        doc.commitTransaction() if kept else doc.abortTransaction()     # either way there is nothing left to redo
+        doc.recompute()
 
     def ready(self):
         from .shell import shell

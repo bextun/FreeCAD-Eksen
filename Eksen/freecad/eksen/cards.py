@@ -358,6 +358,8 @@ class TaskCard(Card):
             p, w = self.panel, self._let_keys_go()
             b.click()
             if p is not None:
+                if not Gui.Control.activeDialog():
+                    p.ended(True)
                 soon(p.accepted)
 
             def after():
@@ -383,9 +385,11 @@ class TaskCard(Card):
         if d.placed():
             self._give_up(d)
             return
-        b = d.button(False) or d.button(True)
+        b, p = d.button(False) or d.button(True), self.panel
         if b is not None and b.isEnabled():
             b.click()
+            if p is not None:
+                p.ended(False)
 
     @staticmethod
     def _give_up(d):

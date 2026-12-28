@@ -56,10 +56,11 @@ def job():
 
     # ---- the names below the icons
     mw, r = Gui.getMainWindow(), shell.ribbon
-    tall, wide = r.height(), sum(g.width() for g in r.page.groups)
+    room = lambda: sum(x.width() for x in r.page.tools()[:4])       # noqa: E731
+    tall, wide = r.height(), room()
     click(find("setToolNames")); yield 200
     t = r.page.tools()[0]
-    check("without the names the ribbon is lower and narrower", r.height() <= tall - 16 and sum(g.width() for g in r.page.groups) < wide and not core.pref("ToolNames", True), r.height(), tall)
+    check("without the names the ribbon is lower and narrower", r.height() <= tall - 16 and room() < wide and not core.pref("ToolNames", True), r.height(), tall)
     check("nothing sticks out", all(g.geometry().bottom() < r.page.height() and x.geometry().bottom() <= g.name.y() and x.geometry().right() < g.width() for g in r.page.groups for x in [*g.tools, g.fold] if x.isVisible()))
     QtWidgets.QApplication.sendEvent(t, QtGui.QHelpEvent(QtCore.QEvent.Type.ToolTip, t.rect().center(), t.mapToGlobal(t.rect().center()))); yield 200
     tips = [w for w in QtWidgets.QApplication.topLevelWidgets() + mw.findChildren(QtWidgets.QWidget) if type(w).__name__ == "TipCard" and w.isVisible()]
@@ -73,7 +74,7 @@ def job():
     mw.resize(1000, 800); yield 250
     grab("no_names_narrow"); mw.resize(size); yield 200
     click(find("setToolNames")); yield 200
-    check("and back", r.height() == tall and sum(g.width() for g in r.page.groups) == wide)
+    check("and back", r.height() == tall and room() == wide)
 
     # ---- mouse: a program is chosen with a click, the list beside it and the cube follow
     page().show_part("mouse"); yield 60

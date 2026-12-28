@@ -490,7 +490,7 @@ class NumberField(QtWidgets.QLineEdit):
         self.unit, self.sign, self.each = unit, u.name if u else unit, u.mm if u else 1.0
         self.big, self.minimum, self.step, self.digits, self.bad, self.bound = big, minimum, step, digits, False, ""
         self.hop, self.places = step * (u.step if u else 1), digits + (u.more if u else 0)
-        self._value = value
+        self._value, self.fresh = value, False      # fresh: something was typed that is not applied yet
         h = 40 if big else 32
         self.setFixedHeight(h)
         self.setFont(font(20 if big else 13, 700 if big else 500))
@@ -499,10 +499,14 @@ class NumberField(QtWidgets.QLineEdit):
         self.setTextMargins(11, 0, round(text_width(self.sign, 13)) + 16 if unit else 8, 0)
         self.setText(self.text_of(value))
         self._apply = Later(self._read, 140, self)
-        self.textEdited.connect(self._apply.again)
+        self.textEdited.connect(self._typed)
         self.setAccessibleName(name or "")
         if name:
             self.setObjectName(name)
+
+    def _typed(self, *_):
+        self.fresh = True
+        self._apply.again()
 
     def value(self):
         return self._value
@@ -517,6 +521,7 @@ class NumberField(QtWidgets.QLineEdit):
         if self.bound:
             self.bound = ""
         if (force or not self.hasFocus() or not self.isModified()) and not (same and read_number(self.text(), self.unit) is not None and not force):
+            self.fresh = False
             self.setText(self.text_of(v))
             if self.hasFocus():
                 self.selectAll()
@@ -527,9 +532,11 @@ class NumberField(QtWidgets.QLineEdit):
             self.setText(text)
 
     def _read(self):
+        """Once for everything typed: said again when the field is left, it would bring back what a button or an arrow has changed since."""
         self._apply.stop()
-        if not self.isModified():
+        if not self.fresh:
             return
+        self.fresh = False
         n = read_number(self.text(), self.unit)
         self.bad = n is None or (self.minimum is not None and n < self.minimum)
         if n is None and self.text().strip():
@@ -550,7 +557,7 @@ class NumberField(QtWidgets.QLineEdit):
         if self.minimum is not None:
             v = max(self.minimum, v)
         v = round(v / self.each, 6) * self.each
-        self._value = v
+        self._value, self.fresh = v, False
         self.setText(self.text_of(v))
         self.selectAll()
         self.edited.emit(v)

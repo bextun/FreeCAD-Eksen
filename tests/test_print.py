@@ -214,7 +214,8 @@ def job():
     check("back to printing: the plate is back", len(plate()) == 1 and rows())
     s.shut(); yield 50
     printing.show_bed(False); purpose.choose("metal"); purpose.choose("print"); yield 100
-    check("a plate that was put away stays away", not plate())
+    yield from until(lambda: not plate())
+    check("a plate that was put away stays away", not plate(), core.pref("BedOn", False), core.pref("BedBack", False), purpose.current().id, state.view() is None, printing.shell().plate.key)
     purpose.choose("metal"); printing.choose_bed("Prusa MINI"); yield 100
     check("who wants the plate all the same gets it", len(plate()) == 1)
     core.set_pref("Stuff", "Bakır"); purpose.choose("all")
