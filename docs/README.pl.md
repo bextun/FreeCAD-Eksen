@@ -66,6 +66,8 @@ Wybierz go przy pierwszym uruchomieniu albo później w ustawieniach. Mysz, kó�
 
 Coś jest niejasne, za małe albo w złym miejscu? [Daj nam znać](https://github.com/bextun/FreeCAD-Eksen/issues); przyda się zrzut ekranu. Jak uruchomić program z kodu źródłowego i jak działają testy, opisano w [CONTRIBUTING.md](../CONTRIBUTING.md).
 
+Pytania, opinie i zdjęcia Twoich projektów są mile widziane w [dyskusjach](https://github.com/bextun/FreeCAD-Eksen/discussions).
+
 ## Licencja
 
 MIT z [Commons Clause](https://commonsclause.com/): każdy może bezpłatnie używać, czytać, zmieniać i przekazywać program dalej, ale samego Eksen nie wolno sprzedawać. Zobacz [LICENSE](../LICENSE) i [NOTICE.md](../NOTICE.md).

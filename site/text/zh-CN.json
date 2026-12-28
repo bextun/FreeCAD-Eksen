@@ -328,5 +328,16 @@
  "foot_licence": "许可证",
  "foot_freecad": "关于 FreeCAD",
  "foot_issue": "报告问题",
- "foot_version": "适用于 FreeCAD 26.3 的版本 {}"
+ "foot_version": "适用于 FreeCAD 26.3 的版本 {}",
+ "nav_support": "支持",
+ "support_title": "支持 Eksen",
+ "support_text": "Eksen 免费，而且会一直免费。如果它对你有帮助，买杯咖啡或捐一点加密货币就能支持我继续做下去。",
+ "support_coffee": "请我喝杯咖啡",
+ "support_crypto": "加密货币",
+ "support_coin": "币种",
+ "support_network": "网络",
+ "support_address": "地址",
+ "support_warning": "发送前请确认网络。通过其他网络发送的加密货币将会丢失。",
+ "support_gift": "这是一份心意：不会因此解锁任何功能，不支持也不会少任何东西。",
+ "support_qr": "地址二维码"
 }

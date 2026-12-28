@@ -66,6 +66,8 @@
 
 Что-то непонятно, слишком мелко или не на месте? [Напишите нам](https://github.com/bextun/FreeCAD-Eksen/issues), скриншот поможет. О запуске из исходного кода и работе тестов читайте в [CONTRIBUTING.md](../CONTRIBUTING.md).
 
+Вопросы, мнения и фотографии ваших работ приветствуются в [обсуждениях](https://github.com/bextun/FreeCAD-Eksen/discussions).
+
 ## Лицензия
 
 MIT с [Commons Clause](https://commonsclause.com/): пользоваться программой, читать, изменять и передавать её можно бесплатно, но сам Eksen продавать нельзя. См. [LICENSE](../LICENSE) и [NOTICE.md](../NOTICE.md).

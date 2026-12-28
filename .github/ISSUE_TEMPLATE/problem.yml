@@ -1,28 +1,52 @@
 name: Something is not right
 description: A fault, or something that is hard to find, to see or to grab
+labels: [bug]
 body:
+  - type: markdown
+    attributes:
+      value: Thank you for telling us. Write in the language you like best.
   - type: textarea
     id: what
     attributes:
       label: What did you want to do, and what happened?
-      description: A picture says a lot. You can drop it here.
+      description: Step by step, if you can. A picture or a short video says a lot; drop it here.
+      placeholder: |
+        1. I chose an edge and pressed F
+        2. I typed 3
+        3. …
     validations:
       required: true
   - type: dropdown
     id: system
     attributes:
       label: System
-      options: [Windows, macOS, Linux]
+      options: [Windows 11, Windows 10, macOS on Apple silicon, macOS on Intel, Linux]
     validations:
       required: true
   - type: input
     id: version
     attributes:
       label: Version of Eksen
-      description: Settings, Update
+      description: You find it under Settings, Update.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: plain
+    attributes:
+      label: Is it the same in plain FreeCAD?
+      description: Eksen is only the interface. A fault in the geometry itself is best told to FreeCAD.
+      options: [I have not tried, "No, only with Eksen", "Yes, there as well"]
+    validations:
+      required: true
   - type: textarea
     id: report
     attributes:
       label: The report, if there is one
-      description: Menu, Report. Take out what is private, such as folder names.
+      description: Menu, Report. Take out what is private, such as the names of folders.
       render: text
+  - type: textarea
+    id: file
+    attributes:
+      label: The design, if it helps
+      description: Put the .FCStd file into a .zip and drop it here. Everybody can see it, so only send what you want to share.

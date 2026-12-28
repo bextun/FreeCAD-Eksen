@@ -33,7 +33,7 @@ jobs:
     timeout-minutes: 25     # the servers of Ubuntu are slow at times
     steps:
       - uses: actions/checkout@v7
-      - run: python3 tests/check_texts.py && python3 tests/check_names.py && python3 tests/check_languages.py && python3 tests/check_install.py
+      - run: python3 tests/check_texts.py && python3 tests/check_names.py && python3 tests/check_languages.py && python3 tests/check_install.py && python3 tools/support.py --check
       - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends g++-mingw-w64-x86-64-posix 7zip
       - run: install/build.sh out
       - uses: actions/upload-artifact@v7

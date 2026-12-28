@@ -66,6 +66,8 @@ Escolha na primeira inicialização ou depois, nas configurações. O mouse, a r
 
 Algo não está claro, ficou pequeno demais ou está no lugar errado? [Conte pra gente](https://github.com/bextun/FreeCAD-Eksen/issues); uma imagem ajuda. O [CONTRIBUTING.md](../CONTRIBUTING.md) explica como executar a partir do código-fonte e como funcionam os testes.
 
+Perguntas, opiniões e fotos do que você criou são bem-vindas nas [discussões](https://github.com/bextun/FreeCAD-Eksen/discussions).
+
 ## Licença
 
 MIT com a [Commons Clause](https://commonsclause.com/): qualquer pessoa pode usar, ler, modificar e compartilhar, mas o Eksen não pode ser vendido. Consulte [LICENSE](../LICENSE) e [NOTICE.md](../NOTICE.md).

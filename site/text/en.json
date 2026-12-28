@@ -113,5 +113,16 @@
  "foot_licence": "Licence",
  "foot_freecad": "About FreeCAD",
  "foot_issue": "Report a problem",
- "foot_version": "Version {} for FreeCAD 26.3"
+ "foot_version": "Version {} for FreeCAD 26.3",
+ "nav_support": "Support",
+ "support_title": "Support Eksen",
+ "support_text": "Eksen is free and stays free. If it helps you, a coffee or a little crypto helps me to keep going.",
+ "support_coffee": "Buy me a coffee",
+ "support_crypto": "Crypto",
+ "support_coin": "Coin",
+ "support_network": "Network",
+ "support_address": "Address",
+ "support_warning": "Check the network before you send. Coins sent over another network are lost.",
+ "support_gift": "It is a gift: nothing is unlocked by it, and nothing is missing without it.",
+ "support_qr": "QR code of the address"
 }

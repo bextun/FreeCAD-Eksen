@@ -1,0 +1,12 @@
+body:
+  - type: textarea
+    id: made
+    attributes:
+      label: What did you make?
+      description: Drop a picture here. Write in the language you like best.
+    validations:
+      required: true
+  - type: textarea
+    id: think
+    attributes:
+      label: What went well, and what was in the way?

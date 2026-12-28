@@ -66,6 +66,8 @@ Choose it at the first start or later in the settings. Mouse, wheel and shortcut
 
 Something is unclear, too small or in the wrong place? [Tell us](https://github.com/bextun/FreeCAD-Eksen/issues), a picture helps. How to run it from the source and how the tests work is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
+Questions, opinions and pictures of what you made are welcome in the [discussions](https://github.com/bextun/FreeCAD-Eksen/discussions).
+
 ## Licence
 
 MIT with the [Commons Clause](https://commonsclause.com/): free for everyone to use, read, change and pass on, but Eksen itself may not be sold. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).

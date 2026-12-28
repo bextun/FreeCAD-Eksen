@@ -328,5 +328,16 @@
  "foot_licence": "Lizenz",
  "foot_freecad": "Über FreeCAD",
  "foot_issue": "Problem melden",
- "foot_version": "Version {} für FreeCAD 26.3"
+ "foot_version": "Version {} für FreeCAD 26.3",
+ "nav_support": "Unterstützen",
+ "support_title": "Eksen unterstützen",
+ "support_text": "Eksen ist kostenlos und bleibt kostenlos. Wenn es dir hilft, hilft mir ein Kaffee oder ein bisschen Kryptowährung, weiterzumachen.",
+ "support_coffee": "Spendier mir einen Kaffee",
+ "support_crypto": "Kryptowährung",
+ "support_coin": "Währung",
+ "support_network": "Netzwerk",
+ "support_address": "Adresse",
+ "support_warning": "Prüfe vor dem Senden das Netzwerk. Kryptowährungen, die über ein anderes Netzwerk gesendet werden, sind verloren.",
+ "support_gift": "Es ist ein Geschenk: Dafür wird nichts freigeschaltet, und ohne es fehlt dir nichts.",
+ "support_qr": "QR-Code der Adresse"
 }

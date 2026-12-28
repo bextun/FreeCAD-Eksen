@@ -66,6 +66,8 @@ FreeCAD 几乎什么都能做。Eksen 让你更容易找到需要的工具。它
 
 哪里看不懂、太小或位置不合适？[告诉我们](https://github.com/bextun/FreeCAD-Eksen/issues)，附张截图会更容易说明。[CONTRIBUTING.md](../CONTRIBUTING.md) 介绍如何从源代码运行程序以及测试如何进行。
 
+欢迎在[讨论](https://github.com/bextun/FreeCAD-Eksen/discussions)中提出问题、分享看法和展示你的作品照片。
+
 ## 许可
 
 MIT 加 [Commons Clause](https://commonsclause.com/)：任何人都可以免费使用、阅读、修改和分享，但不能出售 Eksen 本身。参见 [LICENSE](../LICENSE) 和 [NOTICE.md](../NOTICE.md)。

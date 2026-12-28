@@ -66,6 +66,8 @@ Wähle das Programm beim ersten Start oder später in den Einstellungen aus. Mau
 
 Ist etwas unklar, zu klein oder an der falschen Stelle? [Melde es uns](https://github.com/bextun/FreeCAD-Eksen/issues); ein Bild hilft. Wie du es aus dem Quellcode startest und wie die Tests laufen, steht in [CONTRIBUTING.md](../CONTRIBUTING.md).
 
+Fragen, Meinungen und Bilder deiner Arbeit sind in den [Diskussionen](https://github.com/bextun/FreeCAD-Eksen/discussions) willkommen.
+
 ## Lizenz
 
 MIT mit der [Commons Clause](https://commonsclause.com/): Alle dürfen Eksen kostenlos nutzen, lesen, ändern und weitergeben, aber Eksen selbst darf nicht verkauft werden. Siehe [LICENSE](../LICENSE) und [NOTICE.md](../NOTICE.md).

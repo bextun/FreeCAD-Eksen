@@ -24,6 +24,7 @@ LOCALE = {"en": "en_US", "tr": "tr_TR", "de": "de_DE", "fr": "fr_FR", "es": "es_
 PICTURES = ("extrude", "sketch", "fillet", "search", "drawing", "print", "purposes")
 e = html.escape
 read = lambda *p: open(os.path.join(*p), encoding="utf-8").read()
+SUPPORT = json.loads(read(HERE, "support.json"))       # tools/support.py puts the same into the READMEs
 VERSION = re.search(r'__version__ = "([^"]+)"', read(EKSEN, "__init__.py"))[1]
 
 
@@ -87,6 +88,18 @@ def picture(t, name, up, cls="", first=False, sizes="(min-width:1100px) 1040px, 
     one = lambda look: (f'<img class="{look} {cls}" src="{up}img/{name}-{look}-1600.webp" srcset="{up}img/{name}-{look}-1000.webp 1000w,{up}img/{name}-{look}-1600.webp 1600w,{up}img/{name}-{look}-3200.webp 3200w" '
                         f'sizes="{sizes}" width="1600" height="888" alt="{e(alt)}" loading="{"eager" if first else "lazy"}" decoding="async">')
     return one("dark") + one("light")
+
+
+def support(t, up):
+    """How to give something to the project; nothing at all as long as site/support.json is empty."""
+    if not (SUPPORT["coffee"] or SUPPORT["coins"]):
+        return ""
+    coffee = f'<p><a class="btn coffee" href="{e(SUPPORT["coffee"])}" rel="noopener">{line("kahve", 21)}{e(t["support_coffee"])}</a></p>' if SUPPORT["coffee"] else ""
+    coins = "".join(f'<article><div><h3>{e(c["name"])}</h3><small>{e(t["support_network"])}: {e(c["network"])}</small></div>'
+                    + (f'<img src="{up}img/support/{c["qr"]}.svg" alt="{e(t["support_qr"])}" width="132" height="132" loading="lazy">' if c.get("qr") else "")
+                    + f'<div class="term"><code>{e(c["address"])}</code><button class="copy" type="button">{line("kopya", 17)}<span>{e(t["copy"])}</span></button></div></article>' for c in SUPPORT["coins"])
+    return (f'<section class="wide" id="support"><h2>{e(t["support_title"])}</h2><p class="lead">{e(t["support_text"])}</p>{coffee}'
+            + (f'<h3 class="sub">{e(t["support_crypto"])}</h3><div class="coins">{coins}</div><p class="small">{e(t["support_warning"])}</p>' if coins else "") + f'<p class="small">{e(t["support_gift"])}</p></section>')
 
 
 def page(lang, texts):
@@ -180,8 +193,10 @@ def page(lang, texts):
 </div><p class="small">{e(t["update_text"])}</p></section>
 
 <section class="wide faq" id="faq"><h2>{e(t["faq_title"])}</h2>{questions}</section>
+
+{support(t, up)}
 </main>
-<footer><div class="links"><a href="{CODE}">{e(t["foot_code"])}</a><a href="{CODE}/blob/main/LICENSE">{e(t["foot_licence"])}</a><a href="{CODE}/issues">{e(t["foot_issue"])}</a><a href="https://www.freecad.org/">{e(t["foot_freecad"])}</a><span>{e(t["foot_version"].format(VERSION))}</span></div><p>{e(t["foot_text"])}</p></footer>
+<footer><div class="links"><a href="{CODE}">{e(t["foot_code"])}</a><a href="{CODE}/blob/main/LICENSE">{e(t["foot_licence"])}</a><a href="{CODE}/issues">{e(t["foot_issue"])}</a>{f'<a href="#support">{e(t["support_title"])}</a>' if support(t, up) else ""}<a href="https://www.freecad.org/">{e(t["foot_freecad"])}</a><span>{e(t["foot_version"].format(VERSION))}</span></div><p>{e(t["foot_text"])}</p></footer>
 <dialog id="palette"><form method="dialog"><label>{line("ara", 19)}<input id="query" placeholder="{e(t["search"])}" aria-label="{e(t["search"])}" autocomplete="off"></label><ul id="hits"></ul></form></dialog>
 <script type="application/json" id="data">{script}</script>
 <script type="module" src="{up}page.js?{STAMP}"></script>
@@ -239,7 +254,7 @@ STAMP = hashlib.sha256(b"".join(open(os.path.join(HERE, f), "rb").read() for f i
 MARK = logo.mark(id="mc").replace("<svg ", '<svg class="mark" aria-hidden="true" ', 1).strip()
 WANTED = ["eskiz", "uzat", "yuvarla", "ayna", "delik", "kesit", "olc", "tabla", "dondur", "supur", "gecis", "kaburga", "cep", "kes_supur", "kes_gecis", "pah", "kabuk", "egim", "olcekle_kati", "duzlem", "eksen", "degisken"]
 LINES = {"ara", "gunes", "ay", "tamam", "sag", "sol", "geri", "ev", "basa", "sona", "oynat", "dur", "uyari", "bilgi"}
-EXTRA = {"kopya": "M9 9h11v11H9zM5 15H4V4h11v1", "indir": "M12 4v11M7 11l5 5 5-5M5 20h14"}
+EXTRA = {"kopya": "M9 9h11v11H9zM5 15H4V4h11v1", "indir": "M12 4v11M7 11l5 5 5-5M5 20h14", "kahve": "M5 10h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 11h1.500a2.500 2.500 0 0 1 0 5H17M9 3v3M13 3v3"}
 ICONS["lines"].update(EXTRA)
 ICONS["tools"]["cep"] = ICONS["tools"]["kes"]
 SYMBOLS = symbols(WANTED, sorted(LINES | set(EXTRA)))

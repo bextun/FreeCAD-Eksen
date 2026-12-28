@@ -66,6 +66,8 @@ Hesap gerekmez, yönetici parolası gerekmez. Kaldırmak için Windows'ta *Ayarl
 
 Bir şey anlaşılmıyor, çok küçük ya da yanlış yerde mi? [Bize bildir](https://github.com/bextun/FreeCAD-Eksen/issues); bir ekran görüntüsü yardımcı olur. Kaynak koddan nasıl çalıştırılacağı ve testlerin nasıl işlediği [CONTRIBUTING.md](../CONTRIBUTING.md) dosyasında.
 
+Sorularını, düşüncelerini ve yaptıklarının resimlerini [tartışmalar](https://github.com/bextun/FreeCAD-Eksen/discussions) bölümüne bekliyoruz.
+
 ## Lisans
 
 [Commons Clause](https://commonsclause.com/) içeren MIT: herkes kullanabilir, okuyabilir, değiştirebilir ve paylaşabilir; Eksen'in kendisi satılamaz. [LICENSE](../LICENSE) ve [NOTICE.md](../NOTICE.md) dosyalarına bak.

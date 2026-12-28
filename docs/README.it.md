@@ -66,6 +66,8 @@ Sceglilo al primo avvio o più avanti nelle impostazioni. Mouse, rotella e scorc
 
 C’è qualcosa di poco chiaro, troppo piccolo o nel posto sbagliato? [Faccelo sapere](https://github.com/bextun/FreeCAD-Eksen/issues); un’immagine aiuta. In [CONTRIBUTING.md](../CONTRIBUTING.md) trovi come avviarlo dai sorgenti e come funzionano i test.
 
+Domande, opinioni e foto di ciò che hai creato sono benvenute nelle [discussioni](https://github.com/bextun/FreeCAD-Eksen/discussions).
+
 ## Licenza
 
 MIT con la [Commons Clause](https://commonsclause.com/): tutti possono usare, leggere, modificare e condividere il programma gratuitamente, ma Eksen non può essere venduto. Vedi [LICENSE](../LICENSE) e [NOTICE.md](../NOTICE.md).

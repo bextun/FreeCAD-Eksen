@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A question
+    url: https://github.com/bextun/FreeCAD-Eksen/discussions/categories/q-a
+    about: How do I …? Ask here, others may want to know it, too.
+  - name: Show what you made, or say what you think
+    url: https://github.com/bextun/FreeCAD-Eksen/discussions
+    about: Pictures of your parts, praise and criticism are all welcome.
+  - name: A fault in FreeCAD itself
+    url: https://github.com/FreeCAD/FreeCAD/issues
+    about: If it happens in plain FreeCAD as well, the people of FreeCAD can mend it.

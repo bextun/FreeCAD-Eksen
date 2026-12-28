@@ -66,6 +66,8 @@ FreeCADではほとんど何でもできます。Eksenを使えば、必要な�
 
 わかりにくい、表示が小さい、位置がおかしいところがあれば、[お知らせください](https://github.com/bextun/FreeCAD-Eksen/issues)。画像があると伝わりやすくなります。ソースからの起動方法とテストの実行方法は[CONTRIBUTING.md](../CONTRIBUTING.md)にあります。
 
+質問や感想、作ったものの写真は[ディスカッション](https://github.com/bextun/FreeCAD-Eksen/discussions)にぜひ投稿してください。
+
 ## ライセンス
 
 [Commons Clause](https://commonsclause.com/)付きのMITです。誰でも無料で利用、閲覧、変更、再配布できますが、Eksen自体は販売できません。[LICENSE](../LICENSE)と[NOTICE.md](../NOTICE.md)を参照してください。

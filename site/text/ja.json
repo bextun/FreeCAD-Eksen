@@ -328,5 +328,16 @@
  "foot_licence": "ライセンス",
  "foot_freecad": "FreeCAD について",
  "foot_issue": "問題を報告",
- "foot_version": "FreeCAD 26.3 用バージョン {}"
+ "foot_version": "FreeCAD 26.3 用バージョン {}",
+ "nav_support": "支援",
+ "support_title": "Eksenを支援",
+ "support_text": "Eksen は無料で、これからも無料です。役に立ったら、コーヒー1杯分や少しの暗号資産で応援してもらえると、続ける励みになります。",
+ "support_coffee": "コーヒーを1杯おごる",
+ "support_crypto": "暗号資産",
+ "support_coin": "通貨",
+ "support_network": "ネットワーク",
+ "support_address": "アドレス",
+ "support_warning": "送金前にネットワークを確認してください。別のネットワーク経由で送った暗号資産は失われます。",
+ "support_gift": "これは贈り物です。支援しても機能は増えませんし、支援しなくても何も失いません。",
+ "support_qr": "アドレスのQRコード"
 }

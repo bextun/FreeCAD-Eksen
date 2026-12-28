@@ -1,6 +1,6 @@
 # Taking part
 
-**An idea or a fault?** Open an [issue](https://github.com/bextun/FreeCAD-Eksen/issues). Say what you wanted to do, what happened instead, and add a picture if you can. The report of the program (menu, *Report*) helps as well.
+**An idea or a fault?** Open an [issue](https://github.com/bextun/FreeCAD-Eksen/issues). For a question or a picture of what you made there are the [discussions](https://github.com/bextun/FreeCAD-Eksen/discussions). Say what you wanted to do, what happened instead, and add a picture if you can. The report of the program (menu, *Report*) helps as well.
 
 **A better word in your language?** The texts are in `Eksen/freecad/eksen/data/`: `en.json`, and one file for every other language in `languages/`. The key is the Turkish original.
 

@@ -66,6 +66,8 @@ Choisissez-le au premier démarrage ou plus tard dans les réglages. La souris, 
 
 Quelque chose n’est pas clair, est trop petit ou mal placé ? [Dites-le-nous](https://github.com/bextun/FreeCAD-Eksen/issues), une capture d’écran aide. Pour lancer le programme depuis les sources et connaître le fonctionnement des tests, consultez [CONTRIBUTING.md](../CONTRIBUTING.md).
 
+Vos questions, avis et photos de vos créations sont les bienvenus dans les [discussions](https://github.com/bextun/FreeCAD-Eksen/discussions).
+
 ## Licence
 
 MIT avec la [Commons Clause](https://commonsclause.com/) : tout le monde peut utiliser, lire, modifier et transmettre le logiciel gratuitement, mais Eksen lui-même ne peut pas être vendu. Voir [LICENSE](../LICENSE) et [NOTICE.md](../NOTICE.md).

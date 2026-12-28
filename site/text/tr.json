@@ -328,5 +328,16 @@
  "foot_licence": "Lisans",
  "foot_freecad": "FreeCAD hakkında",
  "foot_issue": "Sorun bildir",
- "foot_version": "FreeCAD 26.3 için {} sürümü"
+ "foot_version": "FreeCAD 26.3 için {} sürümü",
+ "nav_support": "Destek ol",
+ "support_title": "Eksen'e destek ol",
+ "support_text": "Eksen ücretsiz ve öyle kalacak. İşine yarıyorsa, bir kahve ya da biraz kripto devam etmeme yardımcı olur.",
+ "support_coffee": "Bana bir kahve ısmarla",
+ "support_crypto": "Kripto",
+ "support_coin": "Para birimi",
+ "support_network": "Ağ",
+ "support_address": "Adres",
+ "support_warning": "Göndermeden önce ağı kontrol et. Başka bir ağdan gönderilen para kaybolur.",
+ "support_gift": "Bu bir hediyedir: karşılığında hiçbir özellik açılmaz, göndermeyen de hiçbir şeyden eksik kalmaz.",
+ "support_qr": "Adresin QR kodu"
 }

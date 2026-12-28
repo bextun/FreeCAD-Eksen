@@ -66,6 +66,8 @@ Elígelo al iniciar por primera vez o más adelante en ajustes. El ratón, la ru
 
 ¿Hay algo que no se entiende, es demasiado pequeño o está mal colocado? [Cuéntanoslo](https://github.com/bextun/FreeCAD-Eksen/issues); una imagen ayuda. En [CONTRIBUTING.md](../CONTRIBUTING.md) se explica cómo ejecutarlo desde el código fuente y cómo funcionan las pruebas.
 
+En los [debates](https://github.com/bextun/FreeCAD-Eksen/discussions) son bienvenidas tus preguntas, opiniones y fotos de lo que has hecho.
+
 ## Licencia
 
 MIT con la [Commons Clause](https://commonsclause.com/): todo el mundo puede usar, leer, modificar y compartir el programa gratis, pero no se puede vender Eksen. Consulta [LICENSE](../LICENSE) y [NOTICE.md](../NOTICE.md).

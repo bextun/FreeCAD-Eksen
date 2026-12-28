@@ -1,10 +1,16 @@
 name: An idea
 description: What would make it easier?
+labels: [enhancement]
 body:
   - type: textarea
     id: idea
     attributes:
       label: What would you like to do more easily?
-      description: How do you do it now, and how do other programs do it?
+      description: How do you do it now? Write in the language you like best.
     validations:
       required: true
+  - type: textarea
+    id: others
+    attributes:
+      label: How do other programs do it?
+      description: A picture or a link helps, if you know one that does it well.
