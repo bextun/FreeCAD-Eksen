@@ -123,6 +123,23 @@ def alive(get):
     return None
 
 
+def outside():
+    """The surroundings for another program: without what FreeCAD's start has put there for itself."""
+    root = os.path.realpath(App.getHomePath()).rstrip("/\\")
+    if os.path.basename(root) == "usr":     # an AppImage, or one that is unpacked
+        root = os.path.dirname(root)
+    out = {}
+    for k, v in os.environ.items():
+        if k in ("PYTHONHOME", "PYTHONPATH", "FREECAD_USER_HOME", "QT_QPA_PLATFORM", "APPDIR", "APPIMAGE", "ARGV0", "OWD"):
+            continue
+        if root and root in v:
+            v = os.pathsep.join(x for x in v.split(os.pathsep) if root not in x)
+            if not v:
+                continue
+        out[k] = v
+    return out
+
+
 def soon(fn, ms=0):
     QtCore.QTimer.singleShot(ms, guard(fn))
 

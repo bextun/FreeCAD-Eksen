@@ -1,6 +1,7 @@
 """Makes or repairs a profile for FreeCAD Eksen: its own folder with the add-on, the style files and good first settings.
 Runs with plain Python, before FreeCAD:   python3 profile.py FOLDER [--light | --dark] [--link]
-The settings of a normal FreeCAD are never touched. --link is for those who work on Eksen: it uses the add-on where it lies."""
+The settings of a normal FreeCAD are never touched. --link is for those who work on Eksen: it uses the add-on where it lies.
+--known leaves out the welcome page: the tests need the window at once."""
 import json
 import os
 import re
@@ -110,7 +111,7 @@ def native_icons(folder):
             f.write(f'<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24">{body}</svg>')
 
 
-def make(folder, dark=None, linked=False):
+def make(folder, dark=None, linked=False, known=False):
     os.makedirs(folder, exist_ok=True)
     source, addon, images = os.path.dirname(os.path.dirname(HERE)), os.path.join(folder, "Mod", "Eksen"), os.path.join(folder, "Gui", "Stylesheets", "eksen")
     home = os.path.join(addon, "freecad", "eksen")
@@ -152,6 +153,8 @@ def make(folder, dark=None, linked=False):
                 put(root, P + g, name, presets.packed(value), unsigned=True)
         put(root, P + "MainWindow", "Theme", "Eksen Dark" if dark else "Eksen Light")
         put(root, P + "MainWindow", "ThemeStyleParametersFile", style(home, "dark.yaml" if dark else "light.yaml"))
+    if known:
+        put(root, P + "Mod/Eksen", "Welcomed", True)
     put(root, P + "MainWindow", "StyleSheet", style(home, "eksen.qss"))
     ET.indent(doc)
     ET.ElementTree(doc).write(file + ".new", encoding="UTF-8", xml_declaration=True)
@@ -171,4 +174,4 @@ def style(home, name):
 
 
 if __name__ == "__main__":
-    make(os.path.abspath(sys.argv[1]), True if "--dark" in sys.argv else False if "--light" in sys.argv else None, "--link" in sys.argv)
+    make(os.path.abspath(sys.argv[1]), True if "--dark" in sys.argv else False if "--light" in sys.argv else None, "--link" in sys.argv, "--known" in sys.argv)

@@ -5,6 +5,12 @@ on:
     branches: [main]
     paths: ["Eksen/**", "tests/**", "tools/**", "install/**", ".github/workflows/test.yml"]
   pull_request:
+  workflow_call:
+    inputs:
+      systems:
+        type: string
+      names:
+        type: string
   workflow_dispatch:
     inputs:
       systems:
@@ -14,7 +20,7 @@ on:
         description: Which tests (all if empty, only the installation if "none")
         default: ""
 concurrency:
-  group: test-${{ github.ref }}-${{ inputs.systems }}
+  group: test-${{ github.workflow }}-${{ github.ref }}-${{ inputs.systems }}
   cancel-in-progress: true
 permissions:
   contents: read

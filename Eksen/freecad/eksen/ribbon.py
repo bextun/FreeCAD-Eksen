@@ -1,9 +1,9 @@
-"""The ribbon: six tabs in the order of the work, tools with their names, groups that open to more."""
+"""The ribbon: tabs in the order of the work, tools with their names, groups that open to more."""
 import FreeCADGui as Gui
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QRectF, QSize, Qt
 
-from . import commands
+from . import commands, purpose
 from .commands import trigger
 from .core import complain, guard, paints, soon, tr
 from .events import bus
@@ -51,10 +51,16 @@ TABS = [
         ("Hazırlık", "CAM_Job CAM_ToolBitDock", ""),
         ("İşle", "CAM_MillFacing CAM_Adaptive CAM_Pocket_Shape CAM_Profile CAM_Drilling CAM_Engrave", "CAM_Slot CAM_Helix CAM_Pocket3D CAM_Tapping CAM_ThreadMilling CAM_Deburr"),
         ("Yolu düzelt", "CAM_DressupTag CAM_DressupRampEntry CAM_DressupLeadInOut", "CAM_DressupDogbone CAM_OperationCopy"),
-        ("Çıktı", "CAM_SimulatorGL CAM_Post", "CAM_Inspect")]),
+        ("Çıktı", "CAM_SimulatorGL CAM_Post", "CAM_Inspect"),
+        ("Lazer", "y.facedxf y.facesvg", "")]),
+    ("print", "3B baskı", "PartDesignWorkbench", [
+        ("Tabla", "y.bed y.laydown y.seat", ""),
+        ("Denetle", "y.printcheck Std_Measure y.section", "Std_MassProperties Part_CheckGeometry"),
+        ("Hazırla", "PartDesign_Chamfer PartDesign_Fillet PartDesign_Thickness", "PartDesign_Draft y.combine y.move"),
+        ("Gönder", "y.slicer y.3mf y.stl", "Std_Export")]),
 ]
 # Workbenches that share a tab with another one.
-SAME = {"PartWorkbench": "surface", **{wb: id for id, _, wb, _ in TABS}}
+SAME = {"PartWorkbench": "surface", **{wb: id for id, _, wb, _ in reversed(TABS)}}
 
 
 class Tool(Hinted, QtWidgets.QAbstractButton):
@@ -188,7 +194,8 @@ class TabRow(QtWidgets.QWidget):
         super().__init__(parent)
         self.setFixedHeight(TABS_H)
         self.setMouseTracking(True)
-        self.items, self.current, self.over, self.slide = [(i, tr(n)) for i, n, _, _ in TABS], "solid", None, None
+        self.items, self.current, self.over, self.slide = [(i, tr(n)) for i, n, _, _ in purpose.order(TABS)], "solid", None, None
+        self.extra = (None, None)
         self.move_line = QtCore.QVariantAnimation(self)
         self.move_line.setDuration(130)
         self.move_line.setEasingCurve(QtCore.QEasingCurve.Type.OutCubic)
@@ -203,7 +210,8 @@ class TabRow(QtWidgets.QWidget):
             x += w
 
     def set_extra(self, id, name):
-        self.items = [(i, tr(n)) for i, n, _, _ in TABS] + ([(id, name)] if id else [])
+        self.extra = (id, name)
+        self.items = [(i, tr(n)) for i, n, _, _ in purpose.order(TABS)] + ([(id, name)] if id else [])
         self.place()
         self.update()
 
@@ -285,12 +293,23 @@ class Ribbon(QtWidgets.QWidget):
         bus.workbench.connect(self._workbench)
         bus.editing.connect(self._editing)
         bus.keys.connect(self._keys)
+        bus.purpose.connect(self._purpose)
         self.show_page("solid")
 
     def _keys(self):
         for page in self.pages.values():
             for t in page.tools():
                 t.key()
+
+    def _purpose(self):
+        """Another kind of work: the tabs change places and the pages are made anew."""
+        now = self.current
+        for page in self.pages.values():
+            page.hide()
+            page.deleteLater()
+        self.pages, self.page, self.current = {}, None, ""
+        self.row.set_extra(*self.row.extra)
+        self.show_page(now)
 
     def _theme(self):
         for w in self.findChildren(QtWidgets.QWidget):
@@ -314,7 +333,7 @@ class Ribbon(QtWidgets.QWidget):
         for i, _, _, groups in TABS:
             if i == id:
                 out = []
-                for title, seen, more in groups:
+                for title, seen, more in purpose.groups(id, groups):
                     out.append((tr(title), [c for c in map(commands.get, seen.split()) if c],
                                 [c if c == "-" else commands.get(c) for c in more.split() if c == "-" or commands.get(c)]))
                 return Page(out, self)
@@ -376,6 +395,8 @@ class Ribbon(QtWidgets.QWidget):
         if self.quiet:
             return
         id = SAME.get(name)
+        if any(i == self.current and wb == name for i, _, wb, _ in TABS):       # two tabs may share a workbench
+            id = self.current
         if id is None and name not in ("NoneWorkbench", "StartWorkbench", ""):
             try:
                 text = Gui.getWorkbench(name).MenuText

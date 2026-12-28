@@ -3,10 +3,10 @@ from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QEvent, QPoint, QRectF, QSize, Qt, Signal
 
 from . import commands, layouts, mice
-from .core import Later, fold, guard, keys, paints, tr
+from .core import Later, fold, guard, keys, paints, pref, set_pref, tr
 from .events import bus
 from .theme import T, elide, text_width
-from .widgets import Button, Card, Hinted, Label, Paragraph, Switch, draw_icon, draw_keycap, draw_text, keycap_width, rounded
+from .widgets import Button, Card, Combo, Hinted, Label, Paragraph, Switch, draw_icon, draw_keycap, draw_text, keycap_width, rounded
 
 
 class Page(QtWidgets.QWidget):
@@ -422,7 +422,8 @@ class Choice(Hinted, QtWidgets.QAbstractButton):
         if self.draw is not None:
             self.draw(p, QRectF(12, 12, w - 24, h - text_h - 28))
         elif self.icon:
-            draw_icon(p, self.icon, 16, 14, 30, self, T.tx)
+            size = 30 if h < 130 else 64
+            draw_icon(p, self.icon, 16, 14 if size == 30 else 18, size, self, T.tx)
         draw_text(p, QRectF(16, h - text_h - 10, w - 32, 20), elide(self.name, w - 32, 13.5, 600), T.tx, 13.5, 600)
         if self.text_:
             from .theme import font
@@ -431,8 +432,56 @@ class Choice(Hinted, QtWidgets.QAbstractButton):
             p.drawText(QRectF(16, h - 42, w - 30, 36), int(Qt.TextFlag.TextWordWrap | Qt.AlignmentFlag.AlignTop), self.text_)
 
 
+class Purposes(QtWidgets.QWidget):
+    """What one makes, as cards. The choice works at once: tabs and tools of the ribbon change places behind the page."""
+
+    def __init__(self, columns=3, height=104):
+        super().__init__()
+        from . import purpose
+        grid = QtWidgets.QGridLayout(self)
+        grid.setContentsMargins(0, 0, 0, 0)
+        grid.setSpacing(10)
+        self.cards = {}
+        for i, p in enumerate(purpose.PURPOSES.values()):
+            c = self.cards[p.id] = Choice(tr(p.name), tr(p.text), p.icon, height=height, objectname="purpose_" + p.id)
+            c.setChecked(p is purpose.current())
+            c.clicked.connect(guard(lambda *_, id=p.id: purpose.choose(id)))
+            grid.addWidget(c, i // columns, i % columns)
+        for i in range(columns):
+            grid.setColumnStretch(i, 1)
+
+
+def printer_combo():
+    """All printers by name, one's own size, or none."""
+    from . import printing
+    c = Combo(name="setPrinter")
+    ids = ["", *printing.BEDS, printing.OWN]
+    c.addItems([tr("Seçilmedi"), *printing.BEDS, tr("Kendi ölçüm")])
+    c.setMaxVisibleItems(16)
+    now = pref("Bed", "")
+    c.setCurrentIndex(ids.index(now) if now in ids else 0)
+    c.activated.connect(guard(lambda i: printing.choose_bed(ids[i])))
+    return c
+
+
+def stuff_combo():
+    from . import purpose
+    c = Combo(name="setStuff")
+    ids = ["", *(n for n, _ in purpose.STUFF)]
+    c.addItems([tr("Gösterme"), *(tr(n) for n, _ in purpose.STUFF)])
+    c.setMaxVisibleItems(16)
+
+    def show():
+        now = pref("Stuff", "")
+        c.setCurrentIndex(ids.index(now) if now in ids else 0)
+    c.activated.connect(guard(lambda i: (set_pref("Stuff", ids[i]), bus.selection.emit())))
+    bus.purpose.connect(Later(show, 0, c))
+    show()
+    return c
+
+
 def link_button(text, run, icon=None, name=None):
     return Button(text, icon, "plain", 32, 15, radius=9, clicked=run, name=name)
 
 
-__all__ = ["Bare", "Choice", "Frame", "Group", "KeyStrip", "Label", "Names", "Nav", "Page", "Programs", "Row", "Scroll", "keys", "link_button"]
+__all__ = ["Bare", "Choice", "Frame", "Group", "KeyStrip", "Label", "Names", "Nav", "Page", "Programs", "Purposes", "Row", "Scroll", "keys", "link_button", "printer_combo", "stuff_combo"]

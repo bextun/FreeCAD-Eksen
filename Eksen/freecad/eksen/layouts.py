@@ -78,7 +78,7 @@ LAYOUTS = {x.id: x for x in (
            both="F=Std_ViewFitAll R=Std_Measure",
            solid="D=y.laydown W=PartDesign_Plane M=PartDesign_Mirrored A=y.shapes E=y.extrude H=PartDesign_Hole K=y.sketch V=y.visible Ctrl+D=PartDesign_Clone",
            sketch=f"{DRAW} R=Sketcher_CreateRectangle", native="Gui::TinkerCADNavigationStyle"),
-    Layout("slicer", "Bambu Studio, PrusaSlicer", "Boşlukta sol tuş döndürür, sağ tuş kaydırır.", {"R": "pan", "M": "pan"}, left="orbit",
+    Layout("slicer", "Bambu, PrusaSlicer", "Boşlukta sol tuş döndürür, sağ tuş kaydırır.", {"R": "pan", "M": "pan"}, left="orbit",
            both="0=y.home", solid=f"{SOLID} Shift+A=y.shapes", native="Gui::GestureNavigationStyle"),
     Layout("freecad", "FreeCAD", "Fare ve tuşlar FreeCAD'deki gibi.", {}, both="F6= Space=y.visible Ctrl+D=Std_SetAppearance F5=Std_Refresh Home=y.home Left= Right= Up= Down=",
            solid="E=y.extrude H=PartDesign_Hole F=PartDesign_Fillet C=PartDesign_Chamfer M=y.move K=y.sketch I=Std_Measure", sketch="S= Space=", native="Gui::CADNavigationStyle"),

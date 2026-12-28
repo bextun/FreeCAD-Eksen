@@ -15,5 +15,5 @@ if [ -n "$LINK" ] || [ ! -f "$PROFILE/user.cfg" ] || ! cmp -s "$ADDON/build" "$S
   if command -v python3 >/dev/null; then python3 -I "$ADDON/freecad/eksen/profile.py" "$PROFILE" $LINK
   else "$FC" python -I "$ADDON/freecad/eksen/profile.py" "$PROFILE"; fi
 fi
-export FREECAD_USER_HOME=$PROFILE
+export FREECAD_USER_HOME=$PROFILE EKSEN_START=$HERE/freecad-eksen       # the program can close itself and start this again
 exec "$FC" "$@"

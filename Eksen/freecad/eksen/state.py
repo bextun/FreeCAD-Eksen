@@ -224,7 +224,8 @@ def describe():
             n = o.GeometryCount
             return f"{name} · {n} {tr('çizgi')}"
         if s is not None and not s.isNull() and 1e-6 < s.Volume < 1e30:      # a plane has no end
-            return f"{name} · {volume(s.Volume)}"
+            from .purpose import weight
+            return " · ".join(x for x in (name, volume(s.Volume), weight(s.Volume)) if x)
         return name
     if not parts:
         parts.append(f"{len(p.objects)} {tr('öğe seçili')}")

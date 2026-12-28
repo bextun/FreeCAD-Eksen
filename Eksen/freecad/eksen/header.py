@@ -6,7 +6,7 @@ import FreeCADGui as Gui
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QRectF, QSize, Qt
 
-from . import layouts, state
+from . import layouts, state, updates
 from .commands import trigger
 from .core import Later, guard, paints, tr
 from .events import bus
@@ -178,6 +178,28 @@ class SaveButton(Button):
             p.drawEllipse(QRectF(self.width() - 14, 6, 9, 9))
 
 
+class NewsButton(Button):
+    """There only while a new version waits."""
+
+    def __init__(self):
+        super().__init__(icon="yenile", tip=tr("Yeni sürüm var"), body=tr("Ne geldiğini gör, tek tıkla geç."), name="eksenUpdate", clicked=lambda: trigger("y.update"))
+        self.updates = updates.updates
+        self.updates.changed.connect(Later(self.tell, 0, self))
+        self.tell()
+
+    def tell(self):
+        self.setVisible(self.updates.state in ("new", "fetching", "ready"))
+
+    @paints
+    def paintEvent(self, e):
+        super().paintEvent(e)
+        p = QtGui.QPainter(self)
+        p.setRenderHint(QtGui.QPainter.RenderHint.Antialiasing)
+        p.setPen(QtGui.QPen(T.bg, 2))
+        p.setBrush(T.focus)
+        p.drawEllipse(QRectF(self.width() - 14, 6, 9, 9))
+
+
 class Header(QtWidgets.QWidget):
     menu_wanted = QtCore.Signal(object)
     search_wanted = QtCore.Signal(object)
@@ -203,7 +225,8 @@ class Header(QtWidgets.QWidget):
         row.addSpacing(12)
         row.addWidget(self.tabs, 1)
         row.addSpacing(8)
-        for w in (self.search, self.theme, self.settings):
+        self.news = NewsButton()
+        for w in (self.search, self.news, self.theme, self.settings):
             row.addWidget(w)
         self._state = Later(self._undo_state, 40, self)
         for s in (bus.title, bus.document, bus.recomputed, bus.structure, bus.editing):

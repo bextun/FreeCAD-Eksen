@@ -4,7 +4,8 @@
    Next to it lie  Eksen\        the add-on
                    freecad\      FreeCAD 26.3, or
                    freecad.txt   where another FreeCAD 26.3 is (UTF-8, one line)
-   EKSEN_HOME can name another folder for the settings (default: %APPDATA%\FreeCAD Eksen). */
+   EKSEN_HOME can name another folder for the settings (default: %APPDATA%\FreeCAD Eksen).
+   /wait=NUMBER as the first word: that program (the one that wants to start again) has to end first. */
 #include <windows.h>
 #include <shlobj.h>
 #include <stdio.h>
@@ -63,12 +64,25 @@ static const wchar_t *rest(const wchar_t *c) {
     return c;
 }
 
+/* Waits for a program to end, a minute and a half at most. */
+static const wchar_t *after(const wchar_t *words) {
+    if (!wcsncmp(words, L"/wait=", 6)) {
+        HANDLE h = OpenProcess(SYNCHRONIZE, FALSE, (DWORD)wcstoul(words + 6, NULL, 10));
+        if (h) WaitForSingleObject(h, 90000), CloseHandle(h);
+        while (*words && *words != L' ') words++;
+        while (*words == L' ') words++;
+    }
+    return words;
+}
+
 int WINAPI wWinMain(HINSTANCE me, HINSTANCE before, PWSTR args, int show) {
     wchar_t path[LONG_PATH], other[LONG_PATH];
     char ours[256], theirs[256], place[LONG_PATH];
+    const wchar_t *words = after(rest(GetCommandLineW()));
     (void)me; (void)before; (void)args; (void)show;
 
     GetModuleFileNameW(NULL, here, LONG_PATH);
+    SetEnvironmentVariableW(L"EKSEN_START", here);      /* the program can close itself and start this again */
     *wcsrchr(here, L'\\') = 0;
     _snwprintf(freecad, LONG_PATH, L"%ls\\freecad", here);
     _snwprintf(path, LONG_PATH, L"%ls\\freecad.txt", here);
@@ -103,6 +117,6 @@ int WINAPI wWinMain(HINSTANCE me, HINSTANCE before, PWSTR args, int show) {
     }
 
     SetEnvironmentVariableW(L"FREECAD_USER_HOME", profile);
-    _snwprintf(line, 32768, L"\"%ls\\bin\\freecad.exe\" %ls", freecad, rest(GetCommandLineW()));
+    _snwprintf(line, 32768, L"\"%ls\\bin\\freecad.exe\" %ls", freecad, words);
     return start(line, 0, 0) == 0 ? 0 : stop(L"FreeCAD did not start.", L"FreeCAD açılmadı.");
 }

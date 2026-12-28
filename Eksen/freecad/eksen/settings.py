@@ -8,11 +8,12 @@ from PySide6.QtCore import QRectF, Qt, Signal
 
 from . import commands, layouts, measures, state, theme
 from .commands import trigger
-from .core import Later, fold, guard, keys, paints, params, pref, set_pref, soon, tr
+from .core import Later, fold, guard, keys, paints, params, pref, set_pref, soon, tr, turkish
 from .events import bus
-from .pages import Bare, Group, Nav, Page, Programs, Row, Scroll, link_button
+from .pages import Bare, Group, Nav, Page, Programs, Purposes, Row, Scroll, link_button, printer_combo, stuff_combo
 from .theme import T, elide
-from .widgets import Button, Combo, Label, Paragraph, Segment, TextField, draw_icon, draw_keycap, draw_text, keycap_width, rounded
+from .updates import PAGE
+from .widgets import Button, Combo, Label, NumberField, Paragraph, Segment, TextField, draw_icon, draw_keycap, draw_text, keycap_width, rounded
 
 
 # ---------------------------------------------------------------- small controls
@@ -53,7 +54,7 @@ def look():
     from . import viewport
     s = Segment([("dark", tr("Koyu"), "ay"), ("light", tr("Açık"), "gunes"), ("system", tr("Sistem"), "ekran")], theme.choice(), name="setTheme")
     s.changed.connect(guard(theme.choose))
-    bus.theme.connect(lambda: s.set_value(theme.choice()))
+    bus.theme.connect(Later(lambda: s.set_value(theme.choice()), 0, s))
     lang = combo(languages(), params("General").GetString("Language", ""), choose_language, "setLanguage")
     view = params("View")
     flat = Segment([(False, tr("Paralel"), "paralelbak"), (True, tr("Perspektif"), "perspektif")], view.GetBool("Perspective", False), name="setProjection")
@@ -212,8 +213,98 @@ def modelling():
     ]
 
 
+class Version(QtWidgets.QWidget):
+    """This version, the next one, and the one button that leads there."""
+
+    def __init__(self):
+        super().__init__()
+        from .updates import updates
+        from .welcome import Mark
+        self.updates = updates
+        self.name, self.line = Label("", "tx", 17, 700), Label("", "mu", 12.5)
+        self.button = Button("", None, "primary", 36, radius=10, weight=600, clicked=self._press, name="updateButton")
+        text = QtWidgets.QVBoxLayout()
+        text.setSpacing(2)
+        text.addWidget(self.name)
+        text.addWidget(self.line)
+        head = QtWidgets.QHBoxLayout()
+        head.setSpacing(16)
+        head.addWidget(Mark(52))
+        head.addLayout(text, 1)
+        head.addWidget(self.button)
+        self.title = Label("", "tx", 13, 600)
+        self.notes = Paragraph("", 13)
+        self.page = link_button(tr("GitHub'da oku"), lambda: QtGui.QDesktopServices.openUrl(QtCore.QUrl(PAGE)), "disari", "updatePage")
+        box = QtWidgets.QVBoxLayout(self)
+        box.setContentsMargins(20, 18, 20, 16)
+        box.setSpacing(8)
+        box.addLayout(head)
+        box.addSpacing(26)
+        box.addWidget(self.title)
+        box.addWidget(self.notes)
+        box.addSpacing(4)
+        box.addWidget(self.page, 0, Qt.AlignmentFlag.AlignLeft)
+        updates.changed.connect(Later(self.tell, 0, self))
+        self.tell()
+
+    def tell(self):
+        from .updates import freecad, notes, own
+        u, version = self.updates, own()[0]
+        new = u.state in ("new", "fetching", "ready") or u.state == "trouble" and u.found
+        self.name.setText(f"FreeCAD Eksen {version}")
+        self.line.setText({"": tr("FreeCAD {} ile çalışıyor.").format(freecad()), "asking": tr("GitHub'a soruluyor …"), "newest": tr("En yeni sürüm sende."), "trouble": u.trouble,
+                           "new": tr("{} çıktı.").format(u.found.get("version", "")), "fetching": tr("Hazırlanıyor … %{}. Bu sırada çalışmaya devam edebilirsin.").format(round(u.part * 100)),
+                           "ready": tr("{} hazır. Açık tasarımların yeniden açılacak.").format(u.found.get("version", ""))}[u.state])
+        self.button.setText({"": tr("Şimdi bak"), "newest": tr("Şimdi bak"), "asking": tr("Bakılıyor …"), "new": tr("Güncelle") if u.possible() else tr("İndir"), "fetching": tr("Hazırlanıyor …"),
+                             "ready": tr("Yeniden başlat"), "trouble": tr("Yeniden dene")}[u.state])
+        self.button.setEnabled(u.state not in ("asking", "fetching"))
+        self.button.updateGeometry()
+        lines = (u.found.get("notes") or {}).get("tr" if turkish() else "en", []) if new else notes()
+        self.title.setText(tr("{} ile gelenler").format(u.found["version"]) if new else tr("Bu sürümde"))
+        self.title.setVisible(bool(lines))
+        self.notes.setText("\n".join("•  " + str(x)[:300] for x in lines[:12]))
+        self.notes.setVisible(bool(lines))
+        self.update()
+
+    def _press(self):
+        u = self.updates
+        if u.state == "ready":
+            u.install()
+        elif u.state == "new" and not u.possible():
+            QtGui.QDesktopServices.openUrl(QtCore.QUrl(PAGE))
+        elif u.state == "new" or u.state == "trouble" and u.found:
+            u.fetch()
+        else:
+            u.ask()
+
+    @paints
+    def paintEvent(self, _):
+        p = QtGui.QPainter(self)
+        rounded(p, self.rect(), 12, T.soft("fld", .55), T.ln)
+        if self.updates.state == "fetching":
+            r = QRectF(20, 84, self.width() - 40, 4)
+            rounded(p, r, 2, T.ln)
+            rounded(p, QRectF(r.x(), r.y(), max(4.0, r.width() * self.updates.part), 4), 2, T.focus)
+
+
+def renewal():
+    from .updates import updates
+    news = Row(tr("Yeni FreeCAD"), None, "", "freecad new version")
+
+    def tell():
+        news.help.setText(tr("FreeCAD {} çıktı. Eksen ile denenip hazır olunca buradan birlikte gelecek.").format(updates.freecad))
+        news.off = not updates.freecad
+        news.setVisible(not news.off)
+    news.help = Paragraph("", 12)
+    news.layout().itemAt(0).layout().addWidget(news.help)
+    updates.changed.connect(Later(tell, 0, news))
+    tell()
+    return [Free("", Version(), "", "version update release güncelleme yenilik"),
+            Group("", [Row(tr("Yeni sürüm çıkınca haber ver"), own_switch("UpdateCheck", True), tr("Günde bir kez GitHub'a sorar. Senden ya da tasarımlarından hiçbir şey göndermez."), "update check privacy"), news])]
+
+
 def more():
-    from . import sheets
+    from . import sheets, welcome
 
     def b(text, run, name=None):
         return link_button(text, lambda: (close(), soon(run)), name=name)
@@ -228,13 +319,48 @@ def more():
         Group(tr("Klasik pencereler"), [
             Row(tr(text), b(tr("Aç"), lambda n=name: sheets.dock(n, True))) for name, text, _ in sheets.DOCKS]),
         Group(tr("Eksen"), [
+            Row(tr("Karşılama ekranı"), b(tr("Aç"), welcome.show, "setWelcome"), tr("Görünüm, alışkanlık ve amaç: üç kısa seçim."), "welcome first start"),
             Row(tr("Ayar klasörü"), b(tr("Göster"), folder, "setFolder"), App.getUserAppDataDir(), "profile folder"),
             Row(tr("Eksen'in ayarları"), b(tr("İlk hâline getir"), reset, "setReset"), tr("Tema, fare, kısayollar ve bu sayfadakiler. Tasarımlarına dokunmaz."), "reset sıfırla")]),
     ]
 
 
-PAGES = (("look", "Görünüm", "palet", look), ("mouse", "Fare", "fare", mouse), ("keys", "Kısayollar", "klavye", shortcuts), ("units", "Ölçü ve birim", "birimler", units),
-         ("model", "Modelleme", "kup", modelling), ("files", "Dosya", "kaydet", files), ("more", "Gelişmiş", "ayar", more))
+def work():
+    from . import printing
+    fields = []
+    size = QtWidgets.QWidget()
+    line = QtWidgets.QHBoxLayout(size)
+    line.setContentsMargins(0, 0, 0, 0)
+    line.setSpacing(6)
+    for n, first in (("BedX", 220.0), ("BedY", 220.0), ("BedZ", 250.0)):
+        f = NumberField("mm", pref(n, first), minimum=10, step=10, digits=0, name="set" + n)
+        f.setFixedWidth(84)
+        f.edited.connect(guard(lambda v, n=n: (set_pref(n, float(v)), printing.show_bed(True))))
+        fields.append(f)
+        line.addWidget(f)
+    own = Row(tr("Tablanın ölçüsü"), size, tr("Genişlik, derinlik, yükseklik."), "build volume size")
+    printer = printer_combo()
+
+    def show(*_):
+        own.off = pref("Bed", "") != printing.OWN
+        own.setVisible(not own.off)
+    printer.activated.connect(guard(show))
+    show()
+    found = printing.slicers()
+    slicer = combo([("", tr("Birden çoksa sor"))] + [(n, n) for n in found], pref("Slicer", "") if pref("Slicer", "") in found else "", lambda n: set_pref("Slicer", n), "setSlicer")
+    return [
+        Free(tr("Ne yapıyorsun?"), Purposes(), tr("İlgili sekmeler ve araçlar öne gelir; hiçbiri kaybolmaz."), "purpose 3d print metal lathe laser baskı torna freze lazer amaç"),
+        Group(tr("3B baskı"), [
+            Row(tr("Yazıcı"), printer, tr("Tablası yerde görünür; tasarım büyük gelirse kırmızı olur."), "printer bed bambu prusa creality ender", 230),
+            own,
+            Row(tr("Dilimleyici"), slicer, tr("Bu bilgisayarda bulunanlar.") if found else tr("Bu bilgisayarda dilimleyici bulamadım."), "slicer orca cura bambu prusa", 210)]),
+        Group(tr("Ağırlık"), [
+            Row(tr("Malzeme"), stuff_combo(), tr("Bir gövde seçince altta ağırlığı da yazar."), "weight material density kütle yoğunluk", 210)]),
+    ]
+
+
+PAGES = (("look", "Görünüm", "palet", look), ("purpose", "Ne için", "durbun", work), ("mouse", "Fare", "fare", mouse), ("keys", "Kısayollar", "klavye", shortcuts), ("units", "Ölçü ve birim", "birimler", units),
+         ("model", "Modelleme", "kup", modelling), ("files", "Dosya", "kaydet", files), ("update", "Güncelleme", "yenile", renewal), ("more", "Gelişmiş", "ayar", more))
 
 
 # ---------------------------------------------------------------- what the choices do
@@ -254,16 +380,19 @@ def show_cube():
 def languages():
     out = []
     for name, code in Gui.supportedLocales().items():
-        own = QtCore.QLocale(code).nativeLanguageName()
+        own = name if name == "English" else QtCore.QLocale(code).nativeLanguageName()      # Qt says "American English"
         out.append((name, own[:1].upper() + own[1:] if own else name))
     first = [x for n in ("English", "Turkish") for x in out if x[0] == n]
     return [("", tr("Sistemin dili"))] + first + sorted((x for x in out if x not in first), key=lambda x: fold(x[1]))
 
 
-def choose_language(name):
+def choose_language(name, quiet=False):
+    from . import updates
     from .shell import shell
     params("General").SetString("Language", name)
-    shell.say(tr("Dil, programı kapatıp açınca değişir."), "bilgi")
+    if not quiet:
+        again = updates.starter()
+        shell.say(tr("Dil, programı kapatıp açınca değişir."), "bilgi", action=tr("Yeniden başlat") if again else None, run=lambda: (close(), updates.restart()), ms=9000)
 
 
 def reset():
@@ -293,10 +422,12 @@ class Free(QtWidgets.QWidget):
         box = QtWidgets.QVBoxLayout(self)
         box.setContentsMargins(0, 0, 0, 0)
         box.setSpacing(4)
-        box.addWidget(Label(title, "tx", 15, 600))
+        if title:
+            box.addWidget(Label(title, "tx", 15, 600))
         if help:
             box.addWidget(Paragraph(help, 12.5))
-        box.addSpacing(8)
+        if title or help:
+            box.addSpacing(8)
         box.addWidget(inside)
 
     def look(self, words):
@@ -335,7 +466,7 @@ class KeyRows(QtWidgets.QWidget):
                     out.append(c)
             return out
         blocks.append((tr("Dosya ve görünüm"), some([i for i in commands.BY_ID if i.startswith(("Std_", "y.")) and not any(i in f"{a} {b}".split() for t in TABS for _, a, b in t[3])])))
-        for id in ("solid", "sketch", "surface", "assembly", "drawing", "make"):
+        for id in ("solid", "sketch", "surface", "assembly", "drawing", "make", "print"):
             t = next(t for t in TABS if t[0] == id)
             blocks.append((tr(t[1]), some([i for _, a, b in t[3] for i in f"{a} {b}".split()])))
         self.lines, y = [], 0
@@ -541,7 +672,7 @@ def close():
 
 class Settings(Page):
     def __init__(self, host):
-        super().__init__(host, "eksenSettings")
+        super().__init__(host, "eksenSettingsPage")
         self.find = TextField(hint=tr("Ayarlarda ara"), icon="ara", height=36, name="settingsFind")
         self.find.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
         self.nav = Nav([(i, tr(t), icon) for i, t, icon, _ in PAGES])

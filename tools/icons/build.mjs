@@ -10,10 +10,17 @@ const tools = {...T, ...MORE}, out = {tools: {}, lines: {...U, ...LINES}};
 // line icons that would hide behind a tool icon of the same name
 for (const [a, b] of Object.entries({nokta: 'uc_nokta', kes: 'makas', bag: 'zincir', liste: 'satirlar', kesit: 'kesit_ince', halka: 'cember'})) { out.lines[b] = out.lines[a]; delete out.lines[a]; }
 for (const n in out.lines) if (n in tools) throw Error('name used twice: ' + n);
+// drawings that reach over their square: [left, top, right, bottom] as measured; they are moved, and made smaller where moving is not enough
+const WIDE = {kaburga: [1.8, -.7, 22.3, 22.2], coklu: [1.6, -.5, 22.4, 19.5], montaj: [1.3, 2.7, 22.7, 25.3], patlat: [3.9, 1.1, 20.1, 24.7], c_kontur: [-1.9, .6, 25.9, 23.9], c_yuzey: [1.3, -1, 22.7, 23.9],
+  c_tutucu: [-1.6, 6.7, 25.6, 23.9]};
+const fit = (svg, [a, b, c, d]) => {
+  const k = Math.min(1, 23.2 / (c - a), 23.2 / (d - b)), r = v => +v.toFixed(3);
+  return `<g transform="matrix(${r(k)} 0 0 ${r(k)} ${r(12 - k * (a + c) / 2)} ${r(12 - k * (b + d) / 2)})">${svg}</g>`;
+};
 for (const [n, f] of Object.entries(tools)) {
   const svg = f(sym).replace(/(\d+\.\d*?)0+(?=\D)/g, '$1').replace(/\.(?=\D)/g, m => m).replace(/(\d)\.(?=[^\d])/g, '$1');
   if (/undefined|NaN/.test(svg)) throw Error('broken icon: ' + n);
-  out.tools[n] = svg;
+  out.tools[n] = n in WIDE ? fit(svg, WIDE[n]) : svg;
 }
 writeFileSync(fileURLToPath(new URL('../../Eksen/freecad/eksen/data/icons.json', import.meta.url)), JSON.stringify(out));
 console.log(Object.keys(out.tools).length, 'tool icons,', Object.keys(out.lines).length, 'line icons');

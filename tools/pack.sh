@@ -8,5 +8,5 @@ rm -rf "$OUT/Eksen"; cp -R "$ROOT/Eksen" "$OUT/Eksen"
 find "$OUT/Eksen" -name __pycache__ -type d -prune -exec rm -rf {} +
 # the version and a short sum of the files: a start script sees by it that there is something new
 echo "$VERSION $(cd "$OUT/Eksen" && find . -type f ! -name build | LC_ALL=C sort | xargs -d '\n' sha256sum | sha256sum | cut -c1-12)" > "$OUT/Eksen/build"
-cp -R "$ROOT/install/linux" "$ROOT/install/mac" "$OUT/"
+cp -R "$ROOT/install/linux" "$ROOT/install/mac" "$ROOT/install/linux.sh" "$ROOT/install/mac.sh" "$OUT/"
 for f in LICENSE NOTICE.md; do [ ! -f "$ROOT/$f" ] || cp "$ROOT/$f" "$OUT/"; done

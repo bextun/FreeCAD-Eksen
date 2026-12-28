@@ -6,7 +6,7 @@ import FreeCADGui as Gui
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QEvent, Qt
 
-from . import commands, layouts, preferences, state, theme, words
+from . import commands, layouts, preferences, state, theme, updates, words
 from .core import Later, complain, guard, keys, path, soon, tr
 from .events import bus
 from .theme import T
@@ -57,6 +57,7 @@ class Shell(QtCore.QObject):
         from .timeline import Timeline
         from .tree import Tree
         layouts.start()
+        self.updates = updates.begin(self)
         mw = self.mw
         mdi = self.mdi = mw.takeCentralWidget()
         self.stage = Stage(mdi)
@@ -88,9 +89,10 @@ class Shell(QtCore.QObject):
 
     def parts(self):
         """Everything that floats over the model."""
-        from . import cards, chooser, flows, hands, palette, ring, sheets, start, valuebox, viewport, voice
+        from . import cards, chooser, flows, hands, palette, printing, ring, sheets, start, valuebox, viewport, voice
         self.flows = flows
         self.cube, self.nav = viewport.begin(self.stage)
+        self.plate = printing.Plate()
         self.prompt = self.stage.add(chooser.Prompt(self.stage))
         self.planes, self.faces = chooser.PlaneChooser(self.stage), chooser.FaceChooser(self.stage)
         self.card = self.stage.add(cards.TaskCard(self.stage))
@@ -112,6 +114,13 @@ class Shell(QtCore.QObject):
             bar.setStyleSheet("QTabBar{max-height:0;min-height:0;border:0} QTabBar::tab{max-height:0;min-height:0;height:0;padding:0;margin:0;border:0}")
             self.mdi.setTabPosition(QtWidgets.QTabWidget.TabPosition.North)     # makes the area lay itself out anew
             self.mdi.setTabPosition(QtWidgets.QTabWidget.TabPosition.South)
+
+    def greet(self):
+        """The window is there: the first time a welcome, after a restart of our own the designs that were open."""
+        from . import welcome
+        updates.reopen()
+        welcome.first()
+        soon(self.updates.begin, 4000)
 
     # ---- keeping the classic window out of sight
     def hide_classic(self):
@@ -136,7 +145,7 @@ class Shell(QtCore.QObject):
         """Remembers what is used: for the ring, the search and the highlight in the ribbon."""
         if command.id == "Std_Measure" or not command.id.startswith("Std_") and command.id not in (
                 "y.finish", "y.home", "y.visible", "y.settings", "y.keys", "y.theme", "y.params", "y.classictree", "y.views", "y.orbit", "y.pan", "y.projection", "y.origin", "y.sketches",
-                "y.edit", "y.repeat", "y.shapes"):       # worth doing once more
+                "y.edit", "y.repeat", "y.shapes", "y.bed", "y.printcheck", "y.slicer", "y.stl", "y.3mf", "y.facedxf", "y.facesvg", "y.welcome", "y.update"):       # worth doing once more
             self.last_command = command
         if not command.id.startswith(("Std_View", "Std_Undo", "Std_Redo")):
             self.palette.used(command.id)
@@ -216,6 +225,7 @@ class _FirstShow(QtCore.QObject):
             w.removeEventFilter(self)
             shell.hide_classic()
             QtCore.QTimer.singleShot(0, shell.hide_classic)
+            soon(shell.greet, 60)
             self.deleteLater()
         return False
 

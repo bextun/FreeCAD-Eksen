@@ -2,6 +2,7 @@
 //   /S              no window (the exit code tells: 0 is good; the log is in %TEMP%\FreeCAD-Eksen-setup.log)
 //   /remove         takes the program out; the settings and the designs stay
 //   /from=FOLDER    takes FreeCAD's archive from there if it is there, instead of fetching it
+//   /update=NUMBER  the program itself asks for this: waits until that process has ended, installs without a click, and starts the program again
 // What it does: 1. a FreeCAD 26.3 that is installed already is used as it is; else the official archive is fetched from
 // FreeCAD's own release page and checked. 2. Eksen, the start program and the shortcuts are put next to it.
 #ifndef UNICODE
@@ -46,6 +47,7 @@ static volatile State state = READY;
 static volatile bool cancelled;
 static HWND window, button;
 static bool silent;
+static DWORD updating;             // the process that has to end first
 static wchar_t from[PATHS], self[PATHS], folder[PATHS];
 static HANDLE logfile = INVALID_HANDLE_VALUE;
 
@@ -445,6 +447,10 @@ static DWORD WINAPI work(void *) {
     bool removing = state == REMOVE;
     state = WORKING;
     say(removing ? 1 : 0, t(L"One moment …", L"Bir saniye …"));
+    if (HANDLE h = updating ? OpenProcess(SYNCHRONIZE, FALSE, updating) : NULL) {
+        note(L"%ls closes: %lu", NAME, WaitForSingleObject(h, 90000));
+        CloseHandle(h);
+    }
     bool ok = removing ? remove_all() : install();
     if (!ok) {
         wchar_t p[PATHS];
@@ -637,6 +643,7 @@ static LRESULT CALLBACK proc(HWND w, UINT m, WPARAM a, LPARAM b) {
             bar->SetProgressState(w, state == FAILED ? TBPF_ERROR : part < 0 ? TBPF_NOPROGRESS : TBPF_NORMAL);
             if (part >= 0) bar->SetProgressValue(w, (ULONGLONG)(part * 1000), 1000);
         }
+        if (updating && state == DONE) updating = 0, press();
         return 0;
     }
     case WM_DPICHANGED: fit(w, (RECT *)b); return 0;
@@ -687,6 +694,7 @@ static int run_window(HINSTANCE me) {
     CoCreateInstance(CLSID_TaskbarList, NULL, CLSCTX_INPROC_SERVER, IID_ITaskbarList3, (void **)&bar);
     SetFocus(button);
     ShowWindow(window, SW_SHOW);
+    if (updating) press();
     MSG m;
     while (GetMessageW(&m, NULL, 0, 0) > 0)
         if (!IsDialogMessageW(window, &m)) TranslateMessage(&m), DispatchMessageW(&m);
@@ -705,6 +713,7 @@ int WINAPI wWinMain(HINSTANCE me, HINSTANCE, PWSTR line, int) {
         if (!_wcsicmp(words[i], L"/S")) silent = true;
         else if (!_wcsicmp(words[i], L"/remove")) state = REMOVE;
         else if (!_wcsnicmp(words[i], L"/from=", 6)) wcsncpy(from, words[i] + 6, PATHS - 1);
+        else if (!_wcsnicmp(words[i], L"/update=", 8)) updating = wcstoul(words[i] + 8, NULL, 10);
     }
     (void)line;
     if (!known(FOLDERID_LocalAppData, p)) return 2;

@@ -332,7 +332,12 @@ class Section(Sheet):
         self.view = None
 
 
-SHEETS = {"params": Variables, "section": Section}
+def print_check(stage):
+    from .printing import Check
+    return Check(stage)
+
+
+SHEETS = {"params": Variables, "section": Section, "printcheck": print_check}
 
 
 # ---------------------------------------------------------------- the menu behind the three lines
@@ -390,7 +395,7 @@ def main_menu(button):
             if c is None:
                 m.addSeparator()
             else:
-                m.add(c.name, c.icon, lambda i=i: trigger(i), c.key, enabled=has or i in ("Std_New", "Std_Open", "y.settings", "y.keys"))
+                m.add(c.name, c.icon, lambda i=i: trigger(i), c.key, enabled=has or i in ("Std_New", "Std_Open", "y.settings", "y.keys", "y.update"))
     add("Std_New", "Std_Open")
     files = recent_files()
     if files:
@@ -399,7 +404,7 @@ def main_menu(button):
             r.add(QtCore.QFileInfo(f).completeBaseName(), "parca", lambda f=f: soon(lambda: open_file(f)))
         r.menuAction().setIcon(commands.icons.icon("saat", T.mu, (18,)))
         m.addMenu(r)
-    add("Std_Save", "Std_SaveAs", "-", "Std_Import", "Std_Export", "Std_Print", "-", "y.settings", "y.keys", "-")
+    add("Std_Save", "Std_SaveAs", "-", "Std_Import", "Std_Export", "Std_Print", "-", "y.settings", "y.keys", "y.update", "-")
     w = Menu(m, tr("Klasik pencereler"))
     for name, text, icon in DOCKS:
         d = Gui.getMainWindow().findChild(QtWidgets.QDockWidget, name)

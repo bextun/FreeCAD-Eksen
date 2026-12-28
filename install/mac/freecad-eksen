@@ -16,5 +16,5 @@ if [ ! -f "$PROFILE/user.cfg" ] || ! cmp -s "$HERE/Eksen/build" "$PROFILE/eksen.
   mkdir -p "$PROFILE"
   "$FC/Contents/Resources/bin/python" -I -X utf8 "$HERE/Eksen/freecad/eksen/profile.py" "$PROFILE" || stop "The settings folder could not be prepared." "Ayar klasörü hazırlanamadı."
 fi
-export FREECAD_USER_HOME=$PROFILE
+export FREECAD_USER_HOME=$PROFILE EKSEN_START="${HERE%/Contents/Resources}"       # the program can close itself and open this again
 exec "$FC/Contents/MacOS/FreeCAD" "$@"

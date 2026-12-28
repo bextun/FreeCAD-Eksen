@@ -1,0 +1,31 @@
+name: New FreeCAD
+# Looks once a day whether FreeCAD has a new release. If so, a pull request brings its files into the installers, and the tests run with it on every system.
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+jobs:
+  look:
+    if: github.event_name != 'schedule' || !github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          new=$(python3 tools/new_freecad.py --check)
+          [ -n "$new" ] || { echo "Nothing new."; exit 0; }
+          branch=freecad-$new
+          if git ls-remote --exit-code origin "refs/heads/$branch" > /dev/null; then echo "FreeCAD $new is being tried already."; exit 0; fi
+          python3 tools/new_freecad.py && python3 tests/check_install.py
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"; git commit -aqm "FreeCAD $new"; git push -q origin "$branch"
+          gh workflow run test.yml --ref "$branch"
+          gh pr create --head "$branch" --title "FreeCAD $new" --body "FreeCAD $new is out: https://github.com/FreeCAD/FreeCAD/releases/tag/$new
+
+          The installers on this branch bring it along. The tests with it run on Linux, Windows and macOS under Actions."

@@ -6,7 +6,7 @@ import FreeCADGui as Gui
 import Part
 from PySide6 import QtCore, QtGui
 
-from . import commands, jobs, objects, preferences, state, viewport
+from . import commands, flat, jobs, objects, preferences, printing, state, updates, viewport, welcome
 from .camera import camera
 from .core import guard, soon, tr
 from .events import bus
@@ -916,6 +916,9 @@ OWN = {
     **{n: repeat(n) for n in ("PartDesign_Mirrored", "PartDesign_LinearPattern", "PartDesign_PolarPattern", "PartDesign_CircularPattern", "PartDesign_PathPattern", "PartDesign_PointPattern", "PartDesign_MultiTransform")},
     **{f"y.{n}": window(n) for n in ("settings", "params", "section", "keys", "classictree")},
     "Std_DlgPreferences": lambda: preferences.show(),
+    "y.welcome": welcome.show, "y.update": updates.show,
+    "y.bed": printing.bed_menu, "y.laydown": printing.lay_down, "y.seat": printing.seat, "y.printcheck": window("printcheck"), "y.slicer": printing.to_slicer,
+    "y.stl": lambda: printing.save("stl"), "y.3mf": lambda: printing.save("3mf"), "y.facedxf": lambda: flat.save("dxf"), "y.facesvg": lambda: flat.save("svg"),
 }
 OWN |= jobs.table()
 commands.set_hook(run)

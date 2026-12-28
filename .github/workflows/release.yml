@@ -1,0 +1,31 @@
+name: Release
+# A tag like v0.1.0 is tested on every system; only then its installers are published.
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+    with:
+      systems: '["ubuntu-24.04", "windows-2025", "macos-15"]'
+  publish:
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: installers
+          path: out
+      - run: |
+          version=$(python3 -c 'import json; print(json.load(open("out/latest.json"))["version"])')
+          [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "the tag is $GITHUB_REF_NAME, the files are $version"; exit 1; }
+          (cd out && sha256sum -c SHA256SUMS)
+          gh release create "$GITHUB_REF_NAME" out/FreeCAD-Eksen-Setup.exe out/eksen.tar.gz out/SHA256SUMS out/latest.json --title "FreeCAD Eksen $version" --notes-file out/notes.md

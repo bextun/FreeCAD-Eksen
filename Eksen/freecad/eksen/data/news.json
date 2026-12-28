@@ -1,0 +1,17 @@
+{
+ "0.1.0": {
+  "date": "2026-12-28",
+  "en": [
+   "The first release: ribbon, time line, ring menu, search and cards on top of FreeCAD 26.3.",
+   "Mouse and shortcuts the way your last program had them.",
+   "A plate, a check and one click to the slicer for 3D printing.",
+   "Dark and light, English and Turkish."
+  ],
+  "tr": [
+   "İlk sürüm: FreeCAD 26.3 üzerinde şerit, zaman çizgisi, halka menü, arama ve kartlar.",
+   "Fare ve kısayollar alıştığın programdaki gibi.",
+   "3B baskı için tabla, denetim ve tek tıkla dilimleyici.",
+   "Koyu ve açık tema, Türkçe ve İngilizce."
+  ]
+ }
+}

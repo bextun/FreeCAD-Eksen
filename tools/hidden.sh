@@ -9,7 +9,7 @@ FC=${FC:-$HOME/.local/opt/freecad-26.3/squashfs-root/AppRun}
 if [ -z "$INSIDE" ]; then
   [ "${CLEAN:-1}" = 1 ] && rm -rf "$C/home"; mkdir -p "$C/home/cfg" "$C/home/data"
   rm -f "$C"/*.png "$C/log.txt"
-  if [ "${ADDON:-0}" = 1 ]; then python3 -I "$ROOT/Eksen/freecad/eksen/profile.py" "$C/home" ${PROFILE_ARGS:---dark} ${LINK---link} || exit 1; fi
+  if [ "${ADDON:-0}" = 1 ]; then python3 -I "$ROOT/Eksen/freecad/eksen/profile.py" "$C/home" ${PROFILE_ARGS:---dark} ${LINK---link} ${KNOWN---known} || exit 1; fi
   export INSIDE=1 HIDDEN_RUN=$NAME-$$-$RANDOM
   timeout -k 3 $((SECS+12)) dbus-run-session --config-file="$ROOT/tools/bus.conf" -- bash "$0" "$NAME" "$SCRIPT" "$SECS" "$SIZE" >"$C/outer.txt" 2>&1 </dev/null; R=$?
   for p in $(pgrep -u "$UID"); do      # whatever this run started and did not end (known by its mark)

@@ -275,6 +275,17 @@ Std_AddonMgr | arti | | Eklentiler | Eklenti kurar ve kaldırır. | addons exten
 Std_DlgMacroExecute | oynat | | Makrolar | Kayıtlı makroları açar. | macros scripts
 Std_DlgCustomize | klavye | | Kısayolları özelleştir | Tuşları ve araç çubuklarını değiştirir. | customize shortcuts
 Spreadsheet_CreateSheet | tablo | | Tablo | Ölçü ve formüller için tablo açar. | spreadsheet
+y.bed | tabla | | Tabla | Yazıcının tablasını yerde gösterir; yazıcını buradan seçersin. | print bed build plate printer yazıcı tablası
+y.laydown | tabla_yatir | | Yüzü yere yatır | Seçtiğin düz yüz tablaya basacak biçimde parçayı çevirir. | lay flat place on face orient baskı yönü
+y.seat | tabla_oturt | | Tablaya oturt | Parçayı çevirmeden tablanın ortasına ve yere indirir. | drop center bed ortala
+y.printcheck | baski_denet | | Baskı denetimi | Sığıyor mu, destek ister mi, ince yeri var mı, kaç gram: hepsine bakar. | printability check overhang support thin wall weight
+y.slicer | dilimleyici | | Dilimleyicide aç | Parçayı Bambu Studio, OrcaSlicer, PrusaSlicer ya da Cura ile açar. | slicer orca bambu prusa cura print yazdır
+y.stl | stl | | STL | Baskı için STL dosyası yazar. | stl mesh export
+y.3mf | ucmf | | 3MF | Baskı için 3MF dosyası yazar; parçalar ayrı ve adlarıyla kalır. | 3mf mesh export
+y.facedxf | dxf | | Yüzü DXF yap | Düz bir yüzün kenarlarını lazer ya da CNC için DXF olarak yazar. | dxf laser cut face outline lazer kesim sac
+y.facesvg | svg | | Yüzü SVG yap | Düz bir yüzün kenarlarını lazer için SVG olarak yazar. | svg laser cut face outline lazer kesim
+y.update | yenile | | Güncelleme | Yeni sürüm var mı bakar; varsa tek tıkla geçersin. | update version new release sürüm yenilik
+y.welcome | yildiz | | Karşılama ekranı | Görünümü, alıştığın programı ve ne yaptığını yeniden seçersin. | welcome first start setup kurulum başlangıç
 y.classictree | satirlar | | Klasik ağaç ve özellikler | FreeCAD'in kendi ağacını ve özellik listesini açar. | property editor model tree
 y.settings | ayar | | Ayarlar | Tema, fare, ızgara ve kısayollar. | settings theme mouse
 y.theme | gunes | | Koyu ya da açık tema | Temayı değiştirir. | dark light theme
