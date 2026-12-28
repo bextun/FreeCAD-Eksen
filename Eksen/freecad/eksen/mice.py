@@ -7,7 +7,7 @@ from PySide6.QtCore import QPointF, QRectF, Qt, Signal
 from . import layouts
 from .core import Later, guard, keys, paints, params, tr
 from .events import bus
-from .theme import T, text_width
+from .theme import T, elide, text_width
 from .widgets import Menu, draw_icon, draw_text, rounded
 
 B, M = Qt.MouseButton, Qt.KeyboardModifier
@@ -158,8 +158,9 @@ class Ways(QtWidgets.QWidget):
                 draw_text(p, QRectF(x, y + 6, w, 18), keys(k), T.mu, 11, 500, Qt.AlignmentFlag.AlignHCenter)
                 x += w + 5
             name, icon = WHAT[what]
-            draw_text(p, QRectF(x + 3, y, self.width() - x, self.ROW), how, T.mu, 13)
             w, right = text_width(tr(name), 13, 600), self.width() - 18
+            how = elide(how, max(24, right - w - 18 - x), 13)       # some languages need more words than there is room
+            draw_text(p, QRectF(x + 3, y, self.width() - x, self.ROW), how, T.mu, 13)
             draw_text(p, QRectF(right - w - 10, y, w + 6, self.ROW), tr(name), T.mu if what == "none" else T.tx, 13, 600)
             if self.ways[i] is not None:
                 draw_icon(p, "asagi", right, y + 9, 12, self, T.tx if i == self.over else T.mu)

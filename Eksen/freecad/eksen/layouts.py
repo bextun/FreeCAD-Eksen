@@ -160,6 +160,13 @@ def choose(id, freecad=None):
     apply()
 
 
+def follow(style):
+    """The settings came from a file: they stand in their places already, now they count. `style` is FreeCAD's own, for those who use its mouse."""
+    x = current()
+    _write(style if x.id == "freecad" and style else x.native)
+    apply()
+
+
 def change(way, what):
     """One thing of the mouse is to be different ("none": nothing at all), all the rest stays: from now on it is one's own."""
     base, table = current().base, {**mouse(), way: what}

@@ -12,6 +12,7 @@ from .widgets import Button, Card, Combo, Hinted, Label, Paragraph, Switch, draw
 class Page(QtWidgets.QWidget):
     """A large sheet in the middle of the window. What lies behind is darker and waits; a click there or Esc closes the page."""
     SIZE = QSize(1010, 690)
+    front = []      # the pages that are open, the topmost last
 
     def __init__(self, host, name):
         super().__init__(host)
@@ -24,6 +25,8 @@ class Page(QtWidgets.QWidget):
         self.hide()
 
     def open(self):
+        if self not in Page.front:
+            Page.front.append(self)
         self.place()
         self.show()
         self.raise_()
@@ -32,6 +35,11 @@ class Page(QtWidgets.QWidget):
         self.setFocus()
 
     def shut(self):
+        from .shell import shell
+        if self in Page.front:
+            Page.front.remove(self)
+        if shell.toast.parentWidget() is self:      # what it says still holds, and it must not go down with the page
+            shell.toast.over(shell.stage)
         self.hide()
         self.gone()
         self.deleteLater()

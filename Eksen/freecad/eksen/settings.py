@@ -156,6 +156,7 @@ def units():
 
 
 def files():
+    from . import carry
     d = params("Document")
     every = combo([(0, tr("Kapalı"))] + [(n, tr("{} dakikada bir").format(n)) for n in (1, 2, 5, 10, 15, 30)],
                   nearest(d.GetInt("AutoSaveTimeout", 15), (1, 2, 5, 10, 15, 30)) if d.GetBool("AutoSaveEnabled", True) else 0,
@@ -164,6 +165,13 @@ def files():
                 lambda n: (d.SetBool("CreateBackupFiles", n > 0), n and d.SetInt("CountBackupFiles", n)), "setBackups")
     undo = combo([(n, str(n)) for n in (20, 50, 100, 200)], nearest(d.GetInt("MaxUndoSize", 20), (20, 50, 100, 200)), lambda n: d.SetInt("MaxUndoSize", n), "setUndo")
     recent = combo([(n, str(n)) for n in (4, 8, 12, 20)], nearest(params("RecentFiles").GetInt("RecentFiles", 12), (4, 8, 12, 20)), lambda n: params("RecentFiles").SetInt("RecentFiles", n), "setRecent")
+
+    pair = QtWidgets.QWidget()
+    line = QtWidgets.QHBoxLayout(pair)
+    line.setContentsMargins(0, 0, 0, 0)
+    line.setSpacing(8)
+    for t, icon, run, name in ((tr("Dışa aktar"), "disari", carry.send, "setSend"), (tr("İçe aktar"), "iceri", carry.fetch, "setFetch")):
+        line.addWidget(Button(t, icon, "plain", 32, 15, radius=9, clicked=run, name=name), 1)
 
     def text(name):
         f = TextField(d.GetString(name, ""), name=f"set{name}")
@@ -178,6 +186,8 @@ def files():
             Row(tr("Adın"), text("prefAuthor"), tr("Yeni tasarımların bilgilerine yazılır. Boş bırakabilirsin."), "author yazar", 230),
             Row(tr("Firma"), text("prefCompany"), "", "company şirket", 230),
             Row(tr("Listede duran son dosya sayısı"), recent, "", "recent files", 110)]),
+        Group(tr("Ayarların"), [
+            Row(tr("Bütün ayarların tek dosyada"), pair, tr("Başka bilgisayara taşı ya da birine ver. Adın, dosyaların ve klasörlerin içinde olmaz."), "export import backup share settings yedek", 250)]),
     ]
 
 

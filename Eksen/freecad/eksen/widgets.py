@@ -795,8 +795,21 @@ class Toast(Card):
         self.timer.again()
 
     def place(self):
-        r = self.parentWidget().rect()
-        self.move((r.width() - self.width()) // 2, r.height() - 38 - 76)
+        r, sheet = self.parentWidget().rect(), getattr(self.parentWidget(), "sheet", None)
+        self.move((r.width() - self.width()) // 2, r.height() - 38 - 76 if sheet is None else sheet.geometry().bottom() - 38 - 16)
+
+    def over(self, host):
+        """Lies on this from now on: the model, or a page in front of it."""
+        if self.parentWidget() is host:
+            return
+        on = self.isVisible()
+        self.hide()
+        self.shade.setParent(host)
+        self.setParent(host)
+        if on:
+            self.place()
+            self.show()
+            self.lift()
 
     @guard
     def _run(self, *_):

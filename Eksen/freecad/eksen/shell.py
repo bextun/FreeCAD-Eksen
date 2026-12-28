@@ -219,6 +219,8 @@ class Shell(QtCore.QObject):
         self.sheets[name].toggle()
 
     def say(self, *a, **k):
+        from .pages import Page
+        self.toast.over(Page.front[-1] if Page.front else self.stage)
         self.toast.say(*a, **k)
 
 
