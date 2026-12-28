@@ -147,7 +147,7 @@ function start(part) {
     () => { s.to(12, { animate: false }); s.turn(pose(22, 4)); if (!narrow.matches) setTimeout(() => scene === 3 && ring.show(), 450) },
     () => { s.turn(pose()); s.play(0, 12, 420) },
     () => { s.to(12, { animate: false }); s.turn(pose(8, -10)); knife.firstElementChild.nextElementSibling.value = 0; s.cut = 62; s.cutGoal = 0 },
-    () => { s.to(12, { animate: false }); s.turn(pose(0, 2, { zoom: narrow.matches ? .5 : .35, z: 14, px: narrow.matches ? 20 : -14 })) }]
+    () => { s.to(12, { animate: false }); s.turn(pose(0, 2, { zoom: narrow.matches ? .5 : .35, z: 14, px: narrow.matches ? 20 : -27 })) }]
   function go(i) {
     if (i === scene) return
     scene = i; s.sway = null; ring.close()
