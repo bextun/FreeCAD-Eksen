@@ -430,6 +430,7 @@ def reset():
         if name not in ("Recent", "TreeFolds", "Dark"):
             {"String": p.RemString, "Boolean": p.RemBool, "Integer": p.RemInt, "Float": p.RemFloat}.get(kind, lambda n: None)(name)
     layouts.reset_keys()
+    layouts.forget()
     layouts.choose(FIRST["Mod/Eksen"]["Layout"])
     show_grid(True)
     show_cube()

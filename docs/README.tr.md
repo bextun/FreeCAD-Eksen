@@ -46,7 +46,7 @@ Hesap gerekmez, yönetici parolası gerekmez. Kaldırmak için Windows'ta *Ayarl
 
 ## Başka bir programdan geçiyorsan
 
-İlk açılışta ya da daha sonra ayarlardan seç. Fare, tekerlek ve kısayollar birlikte şu programlara göre ayarlanır: **Fusion, SolidWorks, Inventor, Onshape, Blender, SketchUp, Tinkercad, Bambu Studio ve PrusaSlicer** ya da FreeCAD'in kendi düzeni. Her tuşu değiştirebilirsin. Fareyi de kendin kurabilirsin: hareketi göster, istersen bir yan tuşu ya da klavye tuşunu basılı tutarak, sonra ne yapacağını seç.
+İlk açılışta ya da daha sonra ayarlardan seç. Fare, tekerlek ve kısayollar birlikte şu programlara göre ayarlanır: **Fusion, SolidWorks, Inventor, Onshape, Blender, SketchUp, Tinkercad, Bambu Studio ve PrusaSlicer** ya da FreeCAD'in kendi düzeni. Her tuşu değiştirebilirsin. Farenin her tuşunu da değiştirebilirsin, ister bu programlardan birinde ister kendi düzeninde: tuşa bas (yan tuşlar da olur), tıklama mı, sürükleme mi, tekerlek mi olduğunu söyle, sonra ne yapacağını seç.
 
 ## Sorular
 

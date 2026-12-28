@@ -110,17 +110,20 @@ def job():
     n = len(ways().lines)
     i = ways().ways.index("M")
     click(ways(), 60, ways().ROW * i + 12); yield 150
-    m = popup()
-    check("a click on a line shows what the button may do", m is not None and [a.text() for a in m.actions() if a.isChecked()] == ["Kaydır"], m and [a.text() for a in m.actions()])
+    from freecad.eksen import record
+    rows = page().findChild(record.Recorder).rows
+    check("a click on a line shows what the button may do", rows.isVisible() and rows.items[rows.tick][1] == "Kaydır", rows.items)
     grab("choice")
-    next(a for a in m.actions() if a.text() == "Yakınlaş").trigger(); m.close(); yield 150
-    check("it is one's own now", layouts.current().id == "own" and layouts.current().base == "fusion" and layouts.mouse()["M"] == "zoom" and ("M", "zoom") in way() and len(ways().lines) > n)
+    click(rows, 60, next(i for i, x in enumerate(rows.items) if x[1] == "Yakınlaş") * 40 + 20); yield 150
+    check("the program has a change of one's own now", layouts.current().id == "fusion" and layouts.changed() and layouts.mouse()["M"] == "zoom" and ("M", "zoom") in way() and len(ways().lines) > n)
     p = names.spot("own")
-    check("the list says so, and shows only what has a job", names.rect().contains(p) and "none" not in {w for _, w in way()} and find("gestureAdd").isVisible(), way())
+    check("the names say so, and shows only what has a job", names.rect().contains(p) and "none" not in {w for _, w in way()} and find("gestureAdd").isVisible(), way())
     grab("own")
     p = names.spot("fusion")
     click(names, p.x(), p.y()); yield 30
-    check("and back to a program", layouts.current().id == "fusion" and layouts.mouse()["M"] == "pan")
+    check("a change stays with its program", layouts.current().id == "fusion" and layouts.mouse()["M"] == "zoom" and names.mine("fusion"))
+    click(find("gestureReset")); yield 60
+    check("and goes with one click", layouts.mouse()["M"] == "pan" and not names.mine("fusion"))
     near_ = P("View").GetBool("InvertZoom")
     click(find("setWheel").button(not near_)); yield 30
     check("the wheel turns round", P("View").GetBool("InvertZoom") != near_)

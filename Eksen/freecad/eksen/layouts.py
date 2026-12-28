@@ -118,9 +118,8 @@ def current():
 
 def _own():
     """What every button does was chosen one by one. The keys stay those of the program one began with."""
-    base = LAYOUTS.get(pref("OwnBase", "")) or LAYOUTS["fusion"]
-    x, table = copy.copy(base), _read(pref("OwnMouse", ""))
-    x.id, x.name, x.left, x.mouse = OWN, "Kendi ayarım", table.get("L", base.left), {k: v for k, v in table.items() if k != "L"} if table else base.mouse
+    x = copy.copy(LAYOUTS.get(pref("OwnBase", "")) or LAYOUTS["fusion"])
+    x.id, x.name = OWN, "Kendi ayarım"
     return x
 
 
@@ -139,29 +138,49 @@ def style():
     return n if n in FREECAD else "CAD"
 
 
-def mouse(layout=None, freecad=None):
-    """What the buttons do: {"M": "pan", …}; "L" is the left button on empty space, "R" always there."""
-    x = layout or current()
+def plain(layout, freecad=None):
+    """What the buttons do in this program, without any change of one's own."""
+    x = LAYOUTS[layout.base]
     table, left = FREECAD[freecad or style()] if x.id == "freecad" else (x.mouse, x.left)
-    own = pref("LeftDrag", "") if layout is None else ""
-    return {"R": "ring", **table, "L": own or left}
+    return {"R": "ring", **table, "L": left}
+
+
+def _where(id=None):
+    """(group, name) of the setting that keeps what was changed: every program has its own, and each mouse style of FreeCAD, too."""
+    id = id or current().id
+    return ("Mod/Eksen", "OwnMouse") if id == OWN else ("Mod/Eksen/Mice", f"freecad.{style()}" if id == "freecad" else id)
+
+
+def changed(id=None):
+    """Does the mouse do something here that was chosen by oneself?"""
+    group, name = _where(id)
+    return bool(_read(params(group).GetString(name)))
+
+
+def mouse(layout=None, freecad=None):
+    """What the buttons do: {"M": "pan", …}; "L" is the left button on empty space, "R" always there. Without a layout: what counts now."""
+    if layout is not None:
+        return plain(layout, freecad)
+    x = current()
+    group, name = _where(x.id)
+    table, first = _read(params(group).GetString(name)), plain(x)
+    return {"R": "ring", "L": first["L"], **table} if table else first
 
 
 # ---------------------------------------------------------------- choosing
 def choose(id, freecad=None):
     """Mouse, wheel and keys of another program."""
     if id == OWN:
-        if pref("OwnMouse", ""):
-            set_pref("Layout", OWN)
-            set_pref("LeftDrag", "")
-            _write(_own().native)
-            apply()
-        else:
-            change("L", mouse()["L"])       # begins with what one has
+        if not pref("OwnMouse", ""):        # begins with what one has
+            table, base = mouse(), current().base
+            set_pref("OwnMouse", json.dumps(table))
+            set_pref("OwnBase", base)
+        set_pref("Layout", OWN)
+        _write(_own().native)
+        apply()
         return
     x = LAYOUTS[id]
     set_pref("Layout", id)
-    set_pref("LeftDrag", "")
     _write(f"Gui::{freecad}NavigationStyle" if freecad else x.native)
     params("View").SetBool("InvertZoom", x.forward == "in")
     apply()
@@ -171,39 +190,77 @@ def follow(style):
     """The settings came from a file: they stand in their places already, now they count. `style` is FreeCAD's own, for those who use its mouse."""
     x = current()
     _write(style if x.id == "freecad" and style else x.native)
+    _older()
     apply()
 
 
-def change(way, what, rest=None):
-    """One thing of the mouse is to be different ("none": nothing at all), all the rest stays: from now on it is one's own."""
-    base, table = current().base, {**(rest or mouse()), way: what}
-    set_pref("OwnMouse", json.dumps(table))
-    set_pref("OwnBase", base)
-    set_pref("Layout", OWN)
-    set_pref("LeftDrag", "")
+def _keep(table):
+    """This is what the mouse does from now on, in the program that is chosen."""
+    x = current()
+    group, name = _where(x.id)
+    if x.id != OWN and table == plain(x):
+        params(group).RemString(name)
+    else:
+        params(group).SetString(name, json.dumps(table))
     apply()
+
+
+def change(way, what, instead_of=None):
+    """One thing of the mouse is to be different ("none": nothing at all), all the rest stays. `instead_of`: the button that did it until now."""
+    table = {}
+    for k, v in mouse().items():
+        if k == instead_of and k != way and k not in ("L", "R"):      # the new one takes its place in the list
+            table[way] = what
+        elif k not in table:
+            table[k] = v
+    _keep({**table, way: what})
 
 
 def remove(way):
-    """This shall do nothing any more; the right button alone opens the ring again."""
-    table = {k: v for k, v in {**mouse(), **({"R": "ring"} if way == "R" else {})}.items() if k != way or way in ("L", "R")}
-    change("L", table["L"], table)
+    """This shall do nothing any more. The left and the right button always do something."""
+    if way not in ("L", "R"):
+        _keep({k: v for k, v in mouse().items() if k != way})
 
 
 def begin_again():
-    """One's own mouse is again that of the program one began with."""
-    x = LAYOUTS[current().base]
-    table, left = FREECAD[style()] if x.id == "freecad" else (x.mouse, x.left)
-    change("L", left, {"R": "ring", **table})
+    """The mouse is again that of the program."""
+    _keep(plain(current()))
+
+
+def kept():
+    """What was changed here, to be brought back after a step too many."""
+    group, name = _where()
+    return group, name, params(group).GetString(name)
+
+
+def bring_back(was):
+    group, name, text = was
+    if text:
+        params(group).SetString(name, text)
+    else:
+        params(group).RemString(name)
+    apply()
+
+
+def forget():
+    """All changes of the mouse, in every program."""
+    p = params("Mod/Eksen/Mice")
+    for name in p.GetStrings():
+        p.RemString(name)
 
 
 def set_left(what):
-    """What the left button does on empty space, whatever the program: "box", "orbit" or "pan"; "" = as the program has it."""
-    if current().id == OWN:
-        change("L", what or "box")
-        return
-    set_pref("LeftDrag", what)
-    apply()
+    """What the left button does on empty space: "box", "orbit" or "pan"."""
+    change("L", what)
+
+
+def _older():
+    """Before there were changes for each program, the left button had a setting of its own."""
+    what = pref("LeftDrag", "")
+    if what:
+        params().RemString("LeftDrag")
+        if gestures.fits("L", what, commands.BY_ID):
+            change("L", what)
 
 
 _writing, _known = [False], [None]
@@ -226,7 +283,6 @@ class _Watch:
         if name == "NavigationStyle" and not _writing[0] and group.GetString(name) != _known[0]:      # FreeCAD's settings window writes everything, changed or not
             _known[0] = group.GetString(name)
             set_pref("Layout", "freecad")
-            set_pref("LeftDrag", "")
             QtCore.QTimer.singleShot(0, guard(apply))
 
 
@@ -237,6 +293,7 @@ def start():
     _group[:] = [params("View")]
     _known[0] = _group[0].GetString("NavigationStyle")
     _group[0].Attach(_watch)
+    _older()
     apply()
 
 
@@ -396,9 +453,9 @@ def key_name(e):
 
 
 def holds(e):
-    """The key of this event if one's own mouse uses it: held down, it changes what the buttons do."""
+    """The key of this event if the mouse uses it: held down, it changes what the buttons do."""
     name = key_name(e)
-    if not name or current().id != OWN or e.modifiers() & M.MetaModifier:
+    if not name or e.modifiers() & M.MetaModifier:
         return ""
     now = {n for m, n in HELD if e.modifiers() & m}
     return name if any(key == name and now <= set(mods) for mods, key, _, _ in map(gestures.split, mouse())) else ""

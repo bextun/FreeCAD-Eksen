@@ -33,11 +33,12 @@ class Rows(QtWidgets.QWidget):
 
     def __init__(self, parent):
         super().__init__(parent)
-        self.items, self.at = [], 0
+        self.items, self.at, self.tick = [], 0, -1
         self.setMouseTracking(True)
 
-    def show_items(self, items):
-        self.items, self.at = items, 0
+    def show_items(self, items, tick=-1):
+        """`tick`: the one that is chosen already."""
+        self.items, self.at, self.tick = items, 0, tick
         self.setFixedHeight(len(items) * ROW)
         self.update()
 
@@ -69,6 +70,9 @@ class Rows(QtWidgets.QWidget):
             else:
                 p.drawPixmap(16, y + 8, icon.pixmap(24, self.devicePixelRatioF()))
             right = self.width() - 18
+            if i == self.tick:
+                draw_icon(p, "tamam", right - 15, y + (ROW - 15) / 2, 15, self, T.focus)
+                right -= 23
             if key:
                 draw_keycap(p, right, y + ROW / 2, key)
                 right -= keycap_width(key) + 8

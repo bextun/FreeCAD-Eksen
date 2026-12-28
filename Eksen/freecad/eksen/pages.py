@@ -281,6 +281,11 @@ class Names(QtWidgets.QWidget):
         self.setAccessibleName(tr("Alışık olduğun program"))
         self.setObjectName("programNames")
 
+    @staticmethod
+    def mine(id):
+        """A program whose mouse was changed by oneself has a small pencil."""
+        return id != layouts.OWN and layouts.changed(id)
+
     def spot(self, id):
         return QPoint(40, self.ids.index(id) * self.ROW + self.ROW // 2)
 
@@ -292,6 +297,7 @@ class Names(QtWidgets.QWidget):
         o = self._at(e.position().y())
         if o != self.over:
             self.over = o
+            self.setToolTip(tr("Bu programın fare ayarını değiştirdin.") if o and self.mine(o) else "")
             self.update()
 
     def leaveEvent(self, _):
@@ -326,8 +332,11 @@ class Names(QtWidgets.QWidget):
                 p.setPen(Qt.PenStyle.NoPen)
                 p.setBrush(T.tx)
                 p.drawEllipse(c, 3.6, 3.6)
-            name = tr(layouts.LAYOUTS[id].name) if id != layouts.OWN else tr("Kendi ayarım")
-            draw_text(p, QRectF(34, r.y(), self.width() - 40, r.height()), elide(name, self.width() - 42, 13, 600 if on else 500), T.tx if on else T.mu, 13, 600 if on else 500)
+            name, room = tr(layouts.LAYOUTS[id].name) if id != layouts.OWN else tr("Kendi ayarım"), self.width() - 42
+            if self.mine(id):
+                draw_icon(p, "kalem", self.width() - 24, r.y() + 9, 13, self, T.focus)
+                room -= 20
+            draw_text(p, QRectF(34, r.y(), room + 2, r.height()), elide(name, room, 13, 600 if on else 500), T.tx if on else T.mu, 13, 600 if on else 500)
         if self.hasFocus():
             rounded(p, self.rect(), 9, None, T.focus, 1.5)
 
@@ -390,7 +399,7 @@ class Programs(QtWidgets.QWidget):
         middle.addSpacing(8)
         self.how = Paragraph("", 12)
         self.add = Button(tr("Tuş ekle"), "arti", "plain", 32, 14, radius=9, name="gestureAdd", clicked=lambda: self.record())
-        self.reset = Button(tr("Sıfırla"), "geriyukle", "ghost", 32, 14, radius=9, name="gestureReset", clicked=layouts.begin_again)
+        self.reset = Button(tr("Sıfırla"), "geriyukle", "ghost", 32, 14, radius=9, name="gestureReset", clicked=lambda: self._undoable(layouts.begin_again, tr("Fare ayarı sıfırlandı.")))
         if self.add.sizeHint().width() + self.reset.sizeHint().width() > 262:      # long words: the picture alone, its name comes with the pointer
             self.reset.setText("")
         row = QtWidgets.QHBoxLayout()
@@ -406,8 +415,10 @@ class Programs(QtWidgets.QWidget):
         top.addWidget(self.cube)
         top.addWidget(self.recorder, 1)
         self.recorder.hide()
-        self.recorder.finished.connect(guard(lambda: self.record(None)))
+        self.recorder.finished.connect(guard(self._finished))
+        self.recorder.dropped.connect(guard(self._drop))
         self.ways.wanted.connect(guard(self.record))
+        self.ways.dropped.connect(guard(self._drop))
         box = QtWidgets.QVBoxLayout(self)
         box.setContentsMargins(0, 0, 0, 0)
         box.setSpacing(12)
@@ -425,8 +436,31 @@ class Programs(QtWidgets.QWidget):
             layouts.choose(id)
             self._show()
 
+    def _reach(self, i):
+        w = self.ways.parentWidget()
+        while w is not None and i is not None:
+            if isinstance(w, QtWidgets.QScrollArea) and w.widget() is not None:
+                p = self.ways.mapTo(w.widget(), QPoint(0, i * self.ways.ROW + self.ways.ROW // 2))
+                w.ensureVisible(0, p.y(), 0, self.ways.ROW)
+            w = w.parentWidget()
+
+    def _finished(self, way):
+        self.ways.news = way        # lights up in the list
+        self.record(None)
+
+    def _drop(self, way):
+        self.record(None)
+        self._undoable(lambda: layouts.remove(way), tr("{} kaldırıldı.").format(mice.sentence(way)))
+
+    @staticmethod
+    def _undoable(do, text):
+        from .shell import shell
+        was = layouts.kept()
+        do()
+        shell.say(text, "tamam", action=tr("Geri al"), run=lambda: layouts.bring_back(was), ms=8000)
+
     def record(self, way=""):
-        """Instead of the list and the cube: the pad for a new gesture. None: back to them."""
+        """Instead of the list and the cube: the page for a button, a new one or one of the list. None: back to them."""
         on = way is not None
         for w in (self.list, self.cube):
             w.setVisible(not on)
@@ -438,10 +472,11 @@ class Programs(QtWidgets.QWidget):
         self.ways.show_layout()
         if self.room:
             self.scroll.setFixedHeight(min(len(self.ways.lines), self.room) * self.ways.ROW)
-        own = layouts.current().id == layouts.OWN
+        if self.ways.on is not None:        # a new line may lie further down
+            QtCore.QTimer.singleShot(0, self, guard(lambda: self._reach(self.ways.on)))
         turns = any(w == "orbit" for w in layouts.mouse().values())
-        self.how.setText(tr("Bir satıra tıkla, işini değiştir.") if turns else tr("Şimdi hiçbir tuş görünümü döndürmüyor. Modelin altındaki çubuktan yine döndürebilirsin."))
-        self.reset.setVisible(own)
+        self.how.setText(tr("Bir satıra tıkla: tuşunu ya da işini değiştir. Çöp kutusu kaldırır.") if turns else tr("Şimdi hiçbir tuş görünümü döndürmüyor. Modelin altındaki çubuktan yine döndürebilirsin."))
+        self.reset.setVisible(layouts.changed() and layouts.mouse() != layouts.plain(layouts.current()))
         self.reset.set_tip(tr("Sıfırla"), tr("Farenin ayarı yine {} gibi olur.").format(tr(layouts.LAYOUTS[layouts.current().base].name)))
         self.cube.show_layout()
         self.names.update()

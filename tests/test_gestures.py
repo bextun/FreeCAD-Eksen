@@ -58,7 +58,7 @@ def job():
                       ("[V]+X2!", "y.home"), ("Shift+R!", "Std_Redo"), ("Alt+L!", "Std_ViewFitAll")):
         layouts.change(way, what)
     yield 60
-    check("all of it is kept", len(layouts.mouse()) == n + 12 and layouts.current().id == "own" and layouts.current().base == "fusion", layouts.mouse())
+    check("all of it is kept", len(layouts.mouse()) == n + 12 and layouts.current().id == "fusion" and layouts.changed(), layouts.mouse())
     check("a side button turns the view", moved(X1) == "orbit" and not done, done)
     check("with Shift it moves it", moved(X1, SHIFT) == "pan")
     check("the rest is as before", moved(MB) == "pan" and moved(MB, SHIFT) == "orbit" and moved(LB) == "")
@@ -158,7 +158,8 @@ def job():
     Gui.ActiveDocument.resetEdit(); d.recompute(); yield 300
 
     # ---- the page
-    layouts.choose("fusion")
+    layouts.choose("fusion"); layouts.begin_again()
+    check("the program is as it was", not layouts.changed() and layouts.mouse() == layouts.plain(layouts.current()) and not core.params("Mod/Eksen/Mice").GetStrings(), layouts.mouse())
     s = settings.Settings(shell.box); s.open("mouse"); yield 200
     find = lambda n: s.findChild(QtWidgets.QWidget, n)      # noqa: E731
     ways, pad, cube = s.findChild(mice.Ways), find("gesturePad"), s.findChild(mice.TryIt)
@@ -213,7 +214,7 @@ def job():
     check("which is found by its name", rec.rows.items[0][4] == "PartDesign_Hole", [x[1] for x in rec.rows.items])
     grab("click")
     T.keyClick(rec.find, KEY.Key_Return); yield 150
-    check("and there it is", layouts.current().id == "own" and layouts.mouse().get("X2!") == "PartDesign_Hole" and rows().get("X2!", ("",))[1] == "PartDesign_Hole" and ways.isVisible() and not pad.isVisible(), layouts.mouse())
+    check("and there it is", layouts.current().id == "fusion" and layouts.changed() and ways.on == ways.ways.index("X2!") and layouts.mouse().get("X2!") == "PartDesign_Hole" and rows().get("X2!", ("",))[1] == "PartDesign_Hole" and ways.isVisible() and not pad.isVisible(), layouts.mouse())
     click(find("gestureAdd")); yield 40
     drag(pad, 40, 60, 110, 80, button=X1); yield 40
     click(rec.rows, 60, 20); yield 150
@@ -233,38 +234,114 @@ def job():
     cube.setFocus(); T.keyPress(cube, KEY.Key_X); drag(cube, 40, 40, 90, 60, button=MB); T.keyRelease(cube, KEY.Key_X); yield 30
     check("a key held over the cube", abs(cube.roll) > 1 and ways.ways[ways.on] == "[X]+M", cube.roll)
 
-    # changing and taking away
-    def menu(way):
-        click(ways, 60, ways.ROW * ways.ways.index(way) + 12); yield 150
-    yield from menu("X2!")
-    m = popup()
-    check("the menu of a click", m is not None and [a.text() for a in m.actions() if a.isChecked()] == ["Delik"] and "Kaldır" in [a.text() for a in m.actions()], m and [a.text() for a in m.actions()])
-    grab("menu")
-    next(a for a in m.actions() if a.text().startswith("Başka")).trigger(); m.close(); yield 100
-    check("another command: the pad knows the gesture already", pad.isVisible() and rec.way == "X2!" and rec.find.isVisible())
-    T.keyClick(rec.find, KEY.Key_Escape); yield 60
+    # ---- a line of the list is opened and any part of it changed
+    def line(way, x=60):
+        click(ways, x, ways.ROW * ways.ways.index(way) + 12); yield 60
+    kind, ok, bin_, no = find("gestureKind"), find("gestureOk"), find("gestureRemove"), find("gestureCancel")
+    ticked = lambda: rec.rows.items[rec.rows.tick][1] if rec.rows.tick >= 0 else ""       # noqa: E731
+    caps = lambda: [n for n in ("Ctrl", "Shift", "Alt") if find("gesture" + n).isChecked()]      # noqa: E731
+    yield from line("X2!")
+    check("a line opens with all that it is", pad.isVisible() and pad._parts() == ([("Fare 5", True)], "click") and kind.value() == "click" and ticked() == "Delik" and not caps()
+          and all(b.isVisible() for b in (ok, bin_, no)) and ok.isEnabled(), pad._parts(), kind.value(), ticked())
+    grab("edit")
+    T.keyClick(pad, KEY.Key_Escape); yield 60
     check("Esc gives up", not pad.isVisible() and s.isVisible() and layouts.mouse()["X2!"] == "PartDesign_Hole")
-    yield from menu("X2!")
-    m = popup()
-    next(a for a in m.actions() if a.text() == "Kaldır").trigger(); m.close(); yield 100
-    check("taken away", "X2!" not in layouts.mouse() and "X2!" not in rows() and layouts.mouse()["X1"] == "orbit")
-    yield from menu("L")
-    m = popup()
-    check("the left button on empty space cannot be taken away", "Kaldır" not in [a.text() for a in m.actions()])
-    m.close()
+    yield from line("X2!")
+    T.mouseClick(pad, Qt.MouseButton.ExtraButton3, NO, pt(60, 60)); yield 40
+    check("another button, the same job", rec.way == "X3!" and ticked() == "Delik" and ok.isEnabled(), rec.way, ticked())
+    before = list(layouts.mouse())
+    click(ok); yield 150
+    check("it has taken the place of the old one", [{"X2!": "X3!"}.get(w, w) for w in before] == list(layouts.mouse()) and layouts.mouse()["X3!"] == "PartDesign_Hole" and ways.ways[ways.on] == "X3!", layouts.mouse())
+    yield from line("X1")
+    T.mouseClick(pad, X2, NO, pt(60, 60)); yield 40
+    check("a drag stays one when only the button is pressed", rec.way == "X2" and kind.value() == "drag" and ticked() == "Döndür", rec.way)
+    click(kind.button("click")); yield 40
+    check("a click cannot do the job of a drag", rec.way == "X2!" and not rec.rows.tick >= 0 and not ok.isEnabled() and rec.find.isVisible(), rec.way, ticked())
+    click(kind.button("drag")); click(find("gestureShift")); yield 40
+    check("Shift is held with it, and the box shows all of it", rec.way == "Shift+X2" and pad._parts() == ([("Shift", False), ("Fare 5", True)], "drag") and caps() == ["Shift"] and pad.hasFocus(), rec.way)
+    click(find("gestureShift")); click(find("gestureAlt")); click(kind.button("wheel")); yield 40
+    check("or the wheel is turned", rec.way == "Alt+X2+W" and ("Tekerlek", True) in pad._parts()[0] and not rec.find.isVisible(), rec.way, pad._parts())
+    click(kind.button("drag")); yield 40
+    click(rec.rows, 60, next(i for i, x in enumerate(rec.rows.items) if x[4] == "pan") * 40 + 20); yield 150
+    check("the line is another one now", layouts.mouse().get("Alt+X2") == "pan" and "X1" not in layouts.mouse(), layouts.mouse())
+    yield from line("[X]+M")
+    check("the key of the keyboard can be left away", find("gestureKey").isVisible() and find("gestureKey").text() == "X")
+    click(find("gestureKey")); yield 40
+    check("without it the button has a job already, and says so", rec.way == "M" and not find("gestureKey").isVisible() and "Kaydır" in rec.text.text() and ticked() == "Yana yatır", rec.way, rec.text.text())
+    click(no); yield 60
+    # chosen without a movement of the hand
+    click(find("gestureAdd")); yield 40
+    check("a new one: first the button", not kind.isEnabled() and not find("gestureCtrl").isEnabled() and not ok.isVisible() and not bin_.isVisible() and not rec.rows.isVisible() and no.text() == "Kapat")
+    T.mouseClick(pad, LB, NO, pt(60, 60)); yield 40
+    check("the left click cannot be changed", kind.value() == "click" and not rec.way and not rec.rows.isVisible() and "Sol tık" in rec.note.text(), rec.way, rec.note.text())
+    grab("left")
+    click(find("gestureAlt")); yield 40
+    check("with Alt it can", rec.way == "Alt+L!" and rec.rows.isVisible() and not rec.note.isVisible(), rec.way, rec.note.text())
+    click(find("gestureAlt")); click(kind.button("drag")); yield 40
+    check("and as a drag", rec.way == "L" and ticked() == "Kutuyla seç" and [x[4] for x in rec.rows.items] == ["box", "orbit", "pan"], rec.way)
+    click(kind.button("wheel")); yield 40
+    check("the wheel alone stays what it is", not rec.way and "Tekerlek" in rec.note.text(), rec.way, rec.note.text())
+    click(find("gestureCtrl")); yield 40
+    check("with Ctrl it can be chosen", rec.way == "Ctrl+W" and [x[4] for x in rec.rows.items] == ["updown", "sideways", "spin", "roll"], rec.way)
+    click(kind.button("drag")); click(kind.button("wheel")); click(find("gestureCtrl")); yield 40
+    check("the button comes back with the drag", rec.state[2] == ("L",), rec.state)
+    click(no); yield 60
+    # what nobody can change says why
+    for way, words in (("L!", "Sol tık"), ("R!", "Sağ tık"), ("W", "Tekerlek")):
+        yield from line(way)
+        check(f"{way} says why it stays", words in rec.note.text() and rec.note.isVisible() and not bin_.isVisible() and not ok.isEnabled(), rec.note.text())
+        click(no); yield 40
+    yield from line("L")
+    check("the left button on empty space cannot be taken away", not bin_.isVisible() and ticked() == "Kutuyla seç")
+    click(no); yield 40
+
+    # taken away: with the bin of the line, and on its page
+    now = layouts.mouse()
+    yield from line("X3!", ways.width() - 12)
+    check("the bin takes a line away at once", "X3!" not in layouts.mouse() and "X3!" not in ways.ways and not pad.isVisible() and shell.toast.isVisible() and "Fare 6" in shell.toast.label.text(), shell.toast.label.text())
+    grab("removed")
+    click(shell.toast.action); yield 150
+    check("and one click brings it back", layouts.mouse() == now and "X3!" in ways.ways, layouts.mouse())
+    yield from line("X1!"); click(bin_); yield 150
+    check("the page has a bin as well", "X1!" not in layouts.mouse() and not pad.isVisible())
+    yield from line("R", ways.width() - 12)
+    check("the right button has none, a click there opens it", pad.isVisible() and rec.origin == "R" and layouts.mouse()["R"] == "ring")
+    click(no); yield 40
+
+    # every program keeps its own
+    names, fusion = s.findChild(QtWidgets.QWidget, "programNames"), layouts.mouse()
+    layouts.choose("blender"); layouts.change("X1", "zoom"); yield 60
+    layouts.choose("own"); mine = layouts.mouse(); layouts.change("X2", "roll"); yield 60
+    check("one's own begins with what one has", mine["X1"] == "zoom" and layouts.current().base == "blender" and layouts.current().id == "own", mine)
+    layouts.choose("fusion"); layouts.change("X4!", "Std_Redo"); yield 60
+    check("a change here leaves the others alone", layouts.mouse() == {**fusion, "X4!": "Std_Redo"} and names.mine("fusion") and names.mine("blender") and not names.mine("solidworks") and not names.mine("own"), layouts.mouse())
+    layouts.choose("own"); check("one's own is untouched", layouts.mouse() == {**mine, "X2": "roll"}, layouts.mouse())
+    layouts.choose("blender"); check("Blender as well", layouts.mouse().get("X1") == "zoom" and "X2" not in layouts.mouse(), layouts.mouse())
+    layouts.begin_again(); check("and it goes back alone", not layouts.changed() and layouts.changed("fusion"))
+    layouts.choose("fusion"); yield 100
+
     for way in [w for w, x in layouts.mouse().items() if x == "orbit"]:
         layouts.remove(way)
     yield 100
     how = next(q for q in s.findChildren(QtWidgets.QLabel) if q.isVisible() and "hiçbir tuş görünümü döndürmüyor" in q.text())
     check("without any way to turn the view it says how it can be done", how is not None)
+    was = layouts.mouse()
     click(find("gestureReset")); yield 100
-    check("back to the program one began with", layouts.current().id == "own" and layouts.mouse() == {"R": "ring", "M": "pan", "Shift+M": "orbit", "L": "box"}, layouts.mouse())
+    check("back to the program", layouts.current().id == "fusion" and layouts.mouse() == {"R": "ring", "M": "pan", "Shift+M": "orbit", "L": "box"} and not find("gestureReset").isVisible(), layouts.mouse())
+    click(shell.toast.action); yield 100
+    check("that can be taken back, too", layouts.mouse() == was and find("gestureReset").isVisible(), layouts.mouse())
+    click(find("gestureReset")); yield 100
 
     # a long list, and a file of somebody else
     for i, k in enumerate("ABCDEFGHJK"):
         layouts.change(f"[{k}]+M", "orbit")
     yield 100
     check("a long list has room", ways.height() == len(ways.lines) * ways.ROW and len(ways.lines) > 14)
+    seen = lambda way: s.rect().contains(ways.mapTo(s, pt(20, ways.ROW * ways.ways.index(way) + 15))) and not ways.visibleRegion().intersected(QtCore.QRect(0, ways.ROW * ways.ways.index(way), 50, ways.ROW)).isEmpty()      # noqa: E731
+    click(find("gestureAdd")); yield 40
+    T.mouseClick(pad, Qt.MouseButton.ExtraButton9, NO, pt(60, 60)); yield 40
+    click(rec.rows, 60, 20); yield 200
+    check("the new line comes into sight", seen("X9!") and ways.ways[ways.on] == "X9!", ways.ways)
     ways.setFixedWidth(150); yield 60
     n = ways.ways.index("[A]+M"); move(ways, 60, ways.ROW * n + 12)
     check("a shortened line says all of it under the pointer", ways.toolTip() == f"{ways.lines[n][2]}: {mice.label('orbit')[0]}", ways.toolTip())
@@ -272,11 +349,19 @@ def job():
     move(ways, 60, ways.ROW * n + 14)
     check("a whole one says nothing", ways.toolTip() == "", ways.toolTip())
     s.shut(); yield 60
+    core.set_pref("OwnBase", "fusion"); layouts.choose("own")
     core.set_pref("OwnMouse", '{"M": "orbit", "X1!": "Std_Undo", "Q!": "Std_Undo", "R!": "Std_Quit", "X2!": "__import__", "Shift+M": 7, "L": "pan", "W": "roll"}')
     check("from a file only what we know counts", layouts.mouse() == {"R": "ring", "M": "orbit", "X1!": "Std_Undo", "L": "pan"}, layouts.mouse())
     for text in ("[1, 2]", "{", "7", '{"M": '):
         core.set_pref("OwnMouse", text)
         check(f"{text} does no harm", layouts.mouse() == {"R": "ring", "M": "pan", "Shift+M": "orbit", "L": "box"}, layouts.mouse())
+    layouts.choose("fusion"); core.params("Mod/Eksen/Mice").SetString("fusion", '{"X1": "sudo", "[F13]": "orbit"}')
+    check("nor does it in a program", layouts.mouse() == layouts.plain(layouts.current()) and not layouts.changed(), layouts.mouse())
+    layouts.forget()
+    # what was set before each program had its own
+    core.set_pref("LeftDrag", "pan"); layouts.start(); yield 60
+    check("an older setting of the left button still counts", layouts.mouse()["L"] == "pan" and not core.pref("LeftDrag", "") and layouts.changed(), layouts.mouse())
+    layouts.forget()
 
     # what KDE keeps for itself
     was = dict(os.environ)

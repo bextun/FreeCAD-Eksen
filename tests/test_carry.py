@@ -32,11 +32,11 @@ def job():
         text = f.read()
     data = json.loads(text)
     check("nothing of the person is in it", not any(w in text for w in ("Ayşe", "ayse", "abc", "ExportFolder", os.path.expanduser("~"))))
-    check("the settings are", data["settings"]["Mod/Eksen"]["Layout"] == ["String", "own"] and data["settings"]["Mod/Eksen/Keys"]["y.extrude"] == ["String", "J"] and "Units" in data["settings"], list(data["settings"]))
+    check("the settings are", data["settings"]["Mod/Eksen"]["Layout"] == ["String", "solidworks"] and "X2!" in data["settings"]["Mod/Eksen/Mice"]["solidworks"][1] and data["settings"]["Mod/Eksen/Keys"]["y.extrude"] == ["String", "J"] and "Units" in data["settings"], list(data["settings"]))
 
     # ---- another computer: everything as it came
     def fresh():
-        layouts.reset_keys(); layouts.choose("fusion"); theme.choose("dark" if dark else "light"); purpose.choose("all")
+        layouts.reset_keys(); layouts.forget(); layouts.choose("fusion"); theme.choose("dark" if dark else "light"); purpose.choose("all")
         core.set_pref("ToolNames", True); shell.ribbon.names(); settings.show_grid(True)
         P("Units").SetInt("UserSchema", 0); App.Units.setSchema(0)
         P("Mod/Part").RemFloat("MeshDeviation")
@@ -47,7 +47,7 @@ def job():
     check("both buttons are there", all(shell.mw.findChild(QtWidgets.QWidget, n).isVisible() for n in ("setSend", "setFetch")))
     carry.take(file); yield 500
     check("theme", colors.dark != dark)
-    check("mouse and keys", layouts.current().id == "own" and layouts.mouse() == mouse and commands.get("y.extrude").key == "J", layouts.mouse(), mouse)
+    check("mouse and keys", layouts.current().id == "solidworks" and layouts.mouse() == mouse and commands.get("y.extrude").key == "J", layouts.mouse(), mouse)
     check("purpose, bar and grid", purpose.current().id == "print" and shell.ribbon.height() == height and not shell.nav.grid.isChecked())
     check("units and FreeCAD's settings", App.Units.getSchema() == 3 and abs(P("Mod/Part").GetFloat("MeshDeviation") - .05) < 1e-9)
     check("the name stays that of the person here", P("Document").GetString("prefAuthor") == "Can")

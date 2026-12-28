@@ -87,6 +87,10 @@ def job():
         calm = calm + 1 if QtWidgets.QApplication.activeWindow() is not None else 0
         if calm > 4:
             break
+        if not calm and i % 20 == 19:       # on a busy computer the window manager may have passed over the first request
+            mw.showMinimized() if i % 60 == 59 else None
+            mw.showNormal() if mw.isMinimized() else None
+            mw.raise_(); mw.activateWindow()
         yield 50
     log(f"the window is active after {i * 50} ms")
     key(shell.hands.viewer, Qt.Key.Key_0, CTRL); yield 300

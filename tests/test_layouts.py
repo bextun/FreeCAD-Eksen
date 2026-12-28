@@ -118,19 +118,20 @@ def job():
     layouts.choose("solidworks")
     before = layouts.mouse()
     layouts.change("L", "pan"); camera.home(0); yield 40
-    check("one's own mouse", layouts.current().id == "own" and layouts.mouse() == {**before, "L": "pan"}, layouts.mouse())
+    check("one thing is different", layouts.current().id == "solidworks" and layouts.changed() and layouts.mouse() == {**before, "L": "pan"}, layouts.mouse())
     check("it does what was chosen", moved(LB) == "pan" and moved(MB) == "orbit" and moved(MB, CTRL) == "pan")
     done.clear(); key(v, KEY.Key_F); yield 30
     check("the keys stay", done == ["Std_ViewFitAll"], done)
     layouts.change("M", "none"); layouts.change("Shift+M", "orbit"); camera.home(0); yield 40
     check("a button may do nothing", moved(MB) == "" and moved(MB, SHIFT) == "orbit")
     layouts.set_left("box")
-    check("the switch for the left button changes it, too", layouts.current().id == "own" and layouts.mouse()["L"] == "box" and moved(LB) == "")
+    check("the switch for the left button changes it, too", layouts.changed() and layouts.mouse()["L"] == "box" and moved(LB) == "")
+    layouts.choose("own")
     own = layouts.mouse()
-    layouts.choose("fusion")
+    layouts.choose("fusion"); layouts.begin_again()
     check("another program", moved(MB) == "pan" and layouts.mouse() != own)
     layouts.choose("own")
-    check("one's own is kept", layouts.mouse() == own and layouts.current().base == "solidworks")
+    check("one's own is kept", layouts.mouse() == own and moved(MB, SHIFT) == "orbit" and layouts.current().base == "solidworks")
 
     # someone chooses a style in FreeCAD's own settings
     App.ParamGet("User parameter:BaseApp/Preferences/View").SetString("NavigationStyle", "Gui::GestureNavigationStyle"); yield 80

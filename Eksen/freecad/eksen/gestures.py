@@ -24,7 +24,12 @@ _part = re.compile(r"\[(.[^\]]*)\]|([^+\[\]]+)")
 
 
 def name(buttons, mods, key="", kind=DRAG):
-    parts = [n for m, n in HELD if mods & m] + ([f"[{key}]"] if key else []) + [n for b, n in BUTTONS if buttons & b] + (["W"] if kind == WHEEL else [])
+    return word([n for m, n in HELD if mods & m], key, [n for b, n in BUTTONS if buttons & b], kind)
+
+
+def word(mods, key, buttons, kind):
+    """The same from the names of the parts, in whatever order they come."""
+    parts = [n for n in MODS if n in mods] + ([f"[{key}]"] if key else []) + [n for n in NAMES if n in buttons] + (["W"] if kind == WHEEL else [])
     return "+".join(parts) + ("!" if kind == CLICK else "")
 
 
@@ -50,9 +55,7 @@ def alone(way):
 def well_written(way):
     """Is this a word of ours, and in the order in which we look it up?"""
     mods, key, buttons, kind = split(way)
-    m = functools.reduce(lambda a, b: a | b, (x for x, n in HELD if n in mods), M.NoModifier)
-    b = functools.reduce(lambda a, b: a | b, (x for x, n in BUTTONS if n in buttons), B.NoButton)
-    return bool(way) and name(b, m, key, kind) == way
+    return bool(way) and word(mods, key, buttons, kind) == way
 
 
 def always(way):

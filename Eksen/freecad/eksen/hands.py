@@ -237,8 +237,8 @@ class Hands(QtCore.QObject):
                 return False
             elif what == "orbit" and not mods and not key and state.in_sketch():
                 what = "pan"        # a sketch stays flat
-        elif what in (None, "ring") and not click and (b == B.RightButton or layouts.current().id != layouts.OWN):
-            return False            # in one's own mouse a button without a job does nothing, FreeCAD's included
+        elif what in (None, "ring") and not click and (b == B.RightButton or not layouts.changed()):
+            return False            # once the mouse was changed by oneself, a button without a job does nothing, FreeCAD's included
         self.hold = Hold(b, "none" if what in (None, "ring", "box") else what, e.position(), mods, t == E.MouseButtonDblClick, key)
         if b == B.RightButton and not mods and not key:
             self.wait.start()

@@ -341,8 +341,13 @@ class Segment(QtWidgets.QWidget):
         return self.values[self.group.checkedId()]
 
     def set_value(self, v):
+        """None: no choice is on."""
         if v in self.values:
             self.group.button(self.values.index(v)).setChecked(True)
+        elif v is None and self.group.checkedButton() is not None:
+            self.group.setExclusive(False)
+            self.group.checkedButton().setChecked(False)
+            self.group.setExclusive(True)
 
     def button(self, v):
         return self.group.button(self.values.index(v))
