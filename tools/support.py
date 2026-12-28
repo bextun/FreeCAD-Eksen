@@ -15,6 +15,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "site", "support.json")
 SITE = "https://bextun.github.io/FreeCAD-Eksen/"
+HEART = "https://img.shields.io/badge/Sponsor-%E2%99%A5-ea4aaa?logo=buymeacoffee&logoColor=white"
 BEGIN, END = "<!-- support: made by tools/support.py -->", "<!-- /support -->"
 B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
 B32 = "qpzry9x8gf2tvdw0s3jn54khce6mua7l"
@@ -155,9 +156,12 @@ def main():
         s = open(f, encoding="utf-8").read()
         s = re.sub(re.escape(BEGIN) + ".*?" + re.escape(END) + "\n\n", "", s, flags=re.S)
         s = re.sub(r" · \[[^\]\n]*\]\(#support\)", "", s)
+        s = re.sub(r"\n\[!\[Sponsor\][^\n]*", "", s)
         if some:
             heads = [m.start() for m in re.finditer("^## ", s, re.M)]      # before "Taking part", which is the last but one
             s = s[:heads[-2]] + part(t, data, *(("", SITE) if lang == "en" else ("../", f"{SITE}{lang}/"))) + "\n\n" + s[heads[-2]:]
+            badge = re.search(r"^\[!\[FreeCAD [^\n]*", s, re.M)        # the heart stands behind the last badge
+            s = s[:badge.end()] + f"\n[![Sponsor]({HEART})]({SITE}{'' if lang == 'en' else lang + '/'}#support)" + s[badge.end():]
             nav = re.search(r"^\[\*\*[^\n]*", s, re.M)              # the line of links under the title
             s = s[:nav.end()] + f" · [{t['nav_support']}](#support)" + s[nav.end():]
         want[f] = s
