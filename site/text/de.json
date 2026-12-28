@@ -312,7 +312,7 @@
   ],
   [
    "Was passiert bei einer neuen FreeCAD-Version?",
-   "Eksen wird jeweils mit einer FreeCAD-Version getestet, derzeit mit 26.3. Sobald eine neue Version für Eksen bereit ist, bringt das Update beide mit. Bis dahin funktioniert die alte weiter."
+   "Eksen wird regelmäßig aktualisiert. Wenn eine neue FreeCAD-Version erscheint, wird sie zuerst auf jedem System mit Eksen getestet; danach bringt ein Update beide auf den neuesten Stand."
   ],
   [
    "Welche Sprachen gibt es?",

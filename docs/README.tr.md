@@ -37,6 +37,7 @@ Hesap gerekmez, yönetici parolası gerekmez. Kaldırmak için Windows'ta *Ayarl
 
 <table>
 <tr><td><b>FreeCAD, FreeCAD olarak kalır</b></td><td>Altta resmî 26.3 sürümü değiştirilmeden çalışır. Tasarımların sıradan <code>.FCStd</code> dosyalarıdır; Eksen olmadan, düz FreeCAD'de de açılır.</td></tr>
+<tr><td><b>FreeCAD'i takip eder</b></td><td>Eksen düzenli olarak güncellenir. Yeni bir FreeCAD çıkınca önce Eksen'le birlikte her sistemde sınanır; sonra tek bir güncelleme ikisini de getirir.</td></tr>
 <tr><td><b>Kendi FreeCAD'ine dokunulmaz</b></td><td>Eksen'in kendi klasörü ve kendi ayarları var.</td></tr>
 <tr><td><b>Her indirme denetlenir</b></td><td>FreeCAD kendi yayın sayfasından gelir. Kurucu, kullanmadan önce dosyayı SHA-256 toplamıyla karşılaştırır.</td></tr>
 <tr><td><b>Denenmeden yayımlanmaz</b></td><td>Bir sürüm ancak testler gerçek programı Windows, macOS ve Linux'ta kullandıktan sonra yayımlanır.</td></tr>
@@ -76,8 +77,6 @@ Hesap gerekmez, yönetici parolası gerekmez. Kaldırmak için Windows'ta *Ayarl
 **Fusion 360 veya SolidWorks'e ücretsiz bir alternatif mi?** Kendi bilgisayarında parça, montaj, teknik resim ve takım yolları için olabilir. Abonelik yok, bulut yok; başka programlardan gelen tasarımlar STEP dosyası olarak açılır.
 
 **FreeCAD'i yavaşlatır mı?** Yaklaşık saniyenin onda biri kadar geç açılır. Modeli döndürmek eskisi kadar akıcıdır. Ölçüm, tek bir Linux bilgisayarda tek bir parçayla yapıldı.
-
-**Yeni bir FreeCAD sürümü çıkınca ne olur?** Eksen aynı anda yalnızca bir FreeCAD sürümüyle sınanır. Sonraki sürüm Eksen'e hazır olduğunda güncelleme ikisini birlikte getirir.
 
 <!-- support: made by tools/support.py -->
 <a id="support"></a>

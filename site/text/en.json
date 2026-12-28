@@ -103,7 +103,7 @@
   ["Is it a free alternative to Fusion 360 or SolidWorks?", "For parts, assemblies, drawings and toolpaths on your own computer it can be. There is no subscription, no account and no cloud. Eksen takes over the mouse and shortcuts you are used to; designs from other programs come in as STEP files."],
   ["Will my normal FreeCAD change?", "No. Eksen has its own icon, its own settings folder and, if you like, its own FreeCAD. Take it out and everything is as before."],
   ["Does it make FreeCAD slower?", "The start takes about a tenth of a second longer. Turning a model is as smooth as in FreeCAD itself, and memory use stays the same. Measured with one part on one Linux computer."],
-  ["What happens when a new FreeCAD comes out?", "Eksen is tested with one version of FreeCAD at a time, now 26.3. When a new one is ready for Eksen, the update brings both, and the old one keeps working until then."],
+  ["What happens when a new FreeCAD comes out?", "Eksen is updated regularly. When a new FreeCAD comes out, it is first tested with Eksen on every system; then one update brings both."],
   ["Which languages does it speak?", "LANGUAGES"],
   ["What does it send over the internet?", "Once a day it asks GitHub for the number of the newest version. You can switch that off. Your designs and settings never leave the computer."]
  ],

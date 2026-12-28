@@ -37,6 +37,7 @@ No account, no administrator password. To take it out again: *Settings, Apps* on
 
 <table>
 <tr><td><b>FreeCAD stays FreeCAD</b></td><td>The official version 26.3 runs underneath, unchanged. Your designs are ordinary <code>.FCStd</code> files that open in plain FreeCAD as well.</td></tr>
+<tr><td><b>It keeps up with FreeCAD</b></td><td>Eksen is updated regularly. When a new FreeCAD comes out, it is first tested with Eksen on every system; then one update brings both.</td></tr>
 <tr><td><b>Your own FreeCAD is left alone</b></td><td>Eksen has a folder and settings of its own.</td></tr>
 <tr><td><b>Every download is checked</b></td><td>FreeCAD comes from its own release page. The installer compares it with its SHA-256 sum before it uses it.</td></tr>
 <tr><td><b>Tested before it goes out</b></td><td>A version is only published after tests have worked with the real program on Windows, macOS and Linux.</td></tr>
@@ -76,8 +77,6 @@ Choose it at the first start or later in the settings. Mouse, wheel and shortcut
 **Is it a free alternative to Fusion 360 or SolidWorks?** For parts, assemblies, drawings and toolpaths on your own computer it can be. There is no subscription and no cloud; designs from other programs come in as STEP files.
 
 **Does it make FreeCAD slower?** It starts about a tenth of a second later. Turning a model is as smooth as before. Measured with one part on one Linux computer.
-
-**And when a new FreeCAD comes out?** Eksen is tested with one version of FreeCAD at a time. When the next one is ready for Eksen, the update brings both.
 
 <!-- support: made by tools/support.py -->
 <a id="support"></a>

@@ -312,7 +312,7 @@
   ],
   [
    "Yeni FreeCAD sürümü çıkınca ne olur?",
-   "Eksen her seferinde tek bir FreeCAD sürümüyle test edilir; şu an 26.3 ile. Eksen için yeni sürüm hazır olduğunda güncelleme ikisini birlikte getirir. O zamana kadar eski sürüm çalışmaya devam eder."
+   "Eksen düzenli olarak güncellenir. Yeni bir FreeCAD çıkınca önce Eksen'le birlikte her sistemde sınanır; sonra tek bir güncelleme ikisini de getirir."
   ],
   [
    "Hangi dillerde kullanılabilir?",

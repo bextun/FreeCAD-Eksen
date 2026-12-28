@@ -37,6 +37,7 @@ Kein Konto, kein Administratorkennwort. Zum Entfernen öffnest du unter Windows 
 
 <table>
 <tr><td><b>FreeCAD bleibt FreeCAD</b></td><td>Darunter läuft unverändert die offizielle FreeCAD-Version 26.3. Deine Entwürfe sind gewöhnliche <code>.FCStd</code>-Dateien und lassen sich auch im normalen FreeCAD öffnen.</td></tr>
+<tr><td><b>Hält mit FreeCAD Schritt</b></td><td>Eksen wird regelmäßig aktualisiert. Wenn eine neue FreeCAD-Version erscheint, wird sie zuerst auf jedem System mit Eksen getestet; danach bringt ein Update beide auf den neuesten Stand.</td></tr>
 <tr><td><b>Deine vorhandene FreeCAD-Installation bleibt unberührt</b></td><td>Eksen hat einen eigenen Ordner und eigene Einstellungen.</td></tr>
 <tr><td><b>Jeder Download wird geprüft</b></td><td>FreeCAD wird von der offiziellen FreeCAD-Versionsseite geladen. Das Installationsprogramm vergleicht den Download vor der Verwendung mit seiner SHA-256-Prüfsumme.</td></tr>
 <tr><td><b>Vor der Veröffentlichung getestet</b></td><td>Eine Version wird erst veröffentlicht, wenn automatische Tests mit dem echten Programm unter Windows, macOS und Linux erfolgreich waren.</td></tr>
@@ -76,8 +77,6 @@ Wähle das Programm beim ersten Start oder später in den Einstellungen aus. Mau
 **Ist es eine kostenlose Alternative zu Fusion 360 oder SolidWorks?** Für Bauteile, Baugruppen, technische Zeichnungen und Werkzeugwege auf deinem eigenen Rechner kann es das sein. Es gibt weder ein Abo noch eine Cloud; Entwürfe aus anderen Programmen lassen sich als STEP-Dateien öffnen.
 
 **Macht es FreeCAD langsamer?** Es startet etwa eine Zehntelsekunde später. Ein Modell lässt sich genauso flüssig drehen wie zuvor. Gemessen wurde das mit einem Bauteil auf einem Linux-Rechner.
-
-**Was passiert, wenn eine neue FreeCAD-Version erscheint?** Eksen wird jeweils mit einer FreeCAD-Version getestet. Sobald die nächste Version mit Eksen bereit ist, bringt das Update beide mit.
 
 <!-- support: made by tools/support.py -->
 <a id="support"></a>

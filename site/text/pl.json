@@ -312,7 +312,7 @@
   ],
   [
    "Co się stanie po wydaniu nowej wersji FreeCAD?",
-   "Eksen jest testowany z jedną wersją FreeCAD naraz — obecnie 26.3. Gdy nowa wersja będzie gotowa do użycia z Eksen, aktualizacja przyniesie obie. Do tego czasu stara wersja nadal działa."
+   "Eksen jest regularnie aktualizowany. Gdy pojawia się nowa wersja FreeCAD, najpierw jest testowana z Eksenem w każdym systemie; potem jedna aktualizacja zawiera obie wersje."
   ],
   [
    "Jakie języki obsługuje?",

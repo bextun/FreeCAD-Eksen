@@ -37,6 +37,7 @@ FreeCAD 几乎什么都能做。Eksen 让你更容易找到需要的工具。它
 
 <table>
 <tr><td><b>FreeCAD 仍是 FreeCAD</b></td><td>底层运行的是未作修改的官方 FreeCAD 26.3。你的设计是普通的 <code>.FCStd</code> 文件，在原版 FreeCAD 中也能打开。</td></tr>
+<tr><td><b>与 FreeCAD 同步更新</b></td><td>Eksen 会定期更新。FreeCAD 发布新版本后，会先在每个系统上与 Eksen 一起测试；随后通过一次更新带来两个新版本。</td></tr>
 <tr><td><b>你现有的 FreeCAD 安装不受影响</b></td><td>Eksen 有自己的文件夹和设置。</td></tr>
 <tr><td><b>每次下载都会经过验证</b></td><td>FreeCAD 从其官方发布页面下载。安装程序会在使用前将文件与 SHA-256 校验和进行比对。</td></tr>
 <tr><td><b>发布前经过测试</b></td><td>只有在 Windows、macOS 和 Linux 上使用实际程序通过自动测试后，才会发布新版本。</td></tr>
@@ -76,8 +77,6 @@ FreeCAD 几乎什么都能做。Eksen 让你更容易找到需要的工具。它
 **它能替代 Fusion 360 或 SolidWorks 吗？** 如果你要在自己的电脑上设计零件、装配、工程图和刀具路径，它可以胜任。没有订阅，也不依赖云服务；其他程序的设计可以作为 STEP 文件导入。
 
 **它会让 FreeCAD 变慢吗？** 启动大约多花十分之一秒。旋转模型仍和以前一样流畅。测试使用一台 Linux 电脑上的一个零件。
-
-**FreeCAD 发布新版本时怎么办？** Eksen 每次只针对一个 FreeCAD 版本进行测试。下一个版本适配好后，更新程序会同时带上两者。
 
 <!-- support: made by tools/support.py -->
 <a id="support"></a>
