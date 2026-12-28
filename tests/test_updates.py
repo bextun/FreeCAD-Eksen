@@ -88,7 +88,7 @@ def job():
     was, updates.restart = updates.restart, lambda installer=None: ran.append(installer) or True
     click(button); yield 40
     updates.restart = was
-    check("the button starts it", len(ran) == 1 and os.path.exists(ran[0]), ran)
+    check("the button starts it", len(ran) == 1 and os.path.exists(ran[0]), ran, sorted(os.listdir(C + "/home/update")), [os.listdir(x) for x in map(os.path.dirname, ran) if os.path.isdir(x)])
     settings.close(); yield 60
 
     # ---- the next start
