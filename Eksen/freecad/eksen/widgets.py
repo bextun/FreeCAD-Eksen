@@ -234,6 +234,7 @@ class Button(Hinted, QtWidgets.QAbstractButton):
         super().__init__(parent)
         self.icon_name, self.kind, self.icon_size, self.radius, self.px, self.weight = icon, kind, icon_size, radius, px, weight
         self.tint = None  # colour of a line icon, if not that of the text
+        self.bare = False       # no room for the picture beside the word
         self._h = height
         self.setText(text)
         self.setAttribute(Qt.WidgetAttribute.WA_Hover)
@@ -287,7 +288,7 @@ class Button(Hinted, QtWidgets.QAbstractButton):
             rounded(p, self.rect(), self.radius, fill, line)
         if self.hasFocus():
             rounded(p, self.rect(), self.radius, None, T.focus, 2)
-        text, iw = self.text(), self.icon_size if self.icon_name else 0
+        text, iw = self.text(), self.icon_size if self.icon_name and not self.bare else 0
         gap = 7 if text and iw else 0
         room = self.width() - iw - gap - 12
         text = elide(text, room, self.px, self.weight) if text else ""
@@ -322,6 +323,19 @@ class Segment(QtWidgets.QWidget):
             self.setObjectName(name)
         self.set_value(value if value is not None else options[0][0])
         self.group.idClicked.connect(guard(lambda i: self.changed.emit(self.values[i])))
+
+    def resizeEvent(self, _):
+        """Long words in a narrow row: first every choice gets the room its word needs, then the pictures go, then the letters shrink."""
+        all_, room = self.group.buttons(), self.width() - 6 - 2 * (len(self.values) - 1)
+        for icons_, px in ((True, 12), (False, 12), (False, 11), (False, 10)):
+            need = [text_width(b.text(), px, b.weight) + 14 + (b.icon_size + 7 if icons_ and b.icon_name else 0) for b in all_]
+            if sum(need) <= room or not all(b.text() for b in all_):
+                break
+        equal = max(need) <= room / len(all_)
+        for i, (b, n) in enumerate(zip(all_, need)):
+            b.bare, b.px = not icons_, px
+            self.layout().setStretch(i, 1 if equal else round(n))
+            b.update()
 
     def value(self):
         return self.values[self.group.checkedId()]

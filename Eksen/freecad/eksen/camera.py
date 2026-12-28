@@ -12,6 +12,7 @@ from .events import bus
 
 V, R = App.Vector, App.Rotation
 HOME = V(1, -1, 1)
+CORNER = 35.264      # how high the eye stands when it looks at a cube from its corner
 
 
 class Camera(QtCore.QObject):
@@ -136,6 +137,45 @@ class Camera(QtCore.QObject):
         r, t = self._goal if self._flight is not None and self._goal is not None else (self.rotation(cam), self.target(cam))
         goal = self._orbited(r, t, dx, dy)
         self.fly(*goal, ms=ms)
+        self._goal = goal
+
+    @staticmethod
+    def angles(r):
+        """(yaw, pitch) of the eye in degrees; from straight above or below the side that is up in the picture decides."""
+        look, up = r.multVec(V(0, 0, 1)), r.multVec(V(0, 1, 0))
+        side = look if abs(look.z) < .999 else up * (-1 if look.z > 0 else 1)
+        return math.degrees(math.atan2(side.y, side.x)), math.degrees(math.asin(max(-1, min(1, look.z))))
+
+    def straight(self, yaw, pitch):
+        """The orientation of an eye at these angles, with the vertical upright."""
+        a, b = math.radians(yaw), math.radians(pitch)
+        level = V(math.cos(a), math.sin(a), 0)
+        if abs(pitch) > 89.9:
+            return self.look(V(0, 0, math.copysign(1, pitch)), level * (-1 if pitch > 0 else 1))
+        return self.look(V(level.x * math.cos(b), level.y * math.cos(b), math.sin(b)))
+
+    def snap(self, free, around):
+        """Of a free turn (orientation, target) the nearest straight view: the six sides and the views from edges and corners between them."""
+        r, t = free
+        yaw, pitch = self.angles(r)
+        pitch = min((-90, -CORNER, 0, CORNER, 90), key=lambda p: abs(p - pitch))
+        to = self.straight(round(yaw / 45) * 45, pitch)
+        c = around or t
+        return to, c + to.multiply(r.inverted()).multVec(t - c)
+
+    def step(self, right, up):
+        """The next straight view to this side: 1 or -1 to the right or up, as the hand moves the model."""
+        cam = self.node()
+        if cam is None:
+            return
+        r, t = self._goal if self._flight is not None and self._goal is not None else (self.rotation(cam), self.target(cam))
+        yaw, pitch = self.angles(r)
+        if right:
+            yaw, pitch = round((yaw - 60 * right) / 90) * 90, 0 if abs(pitch) < 89 else pitch
+        else:
+            yaw, pitch = round(yaw / 90) * 90, max(-90, min(90, round((pitch + 60 * up) / 90) * 90))
+        goal = self.straight(yaw, pitch), t
+        self.fly(*goal, ms=200)
         self._goal = goal
 
     def roll(self, angle):

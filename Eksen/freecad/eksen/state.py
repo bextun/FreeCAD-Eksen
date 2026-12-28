@@ -267,3 +267,8 @@ def describe():
     if not parts:
         parts.append(f"{len(p.objects)} {tr('öğe seçili')}")
     return " · ".join(parts)
+
+
+def parallel(v):
+    """Does this view show things without perspective?"""
+    return v.getCameraType() == "Orthographic"

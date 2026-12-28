@@ -378,6 +378,7 @@ def show_grid(on):
 def show_cube():
     from .shell import shell
     shell.cube.follow()
+    shell.nav._show()
 
 
 def languages():

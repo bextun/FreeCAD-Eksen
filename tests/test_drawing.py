@@ -46,7 +46,8 @@ def job():
         shell.card.accept(); yield 300
     grab("olcu")
     n = sum("Dimension" in o.TypeId for o in d.Objects)
-    Gui.Selection.clearSelection(); Gui.Selection.addSelection(d.Name, v.Name, f"Edge{i}"); T.keyClick(view.viewport(), Qt.Key.Key_D); yield 700
+    Gui.Selection.clearSelection(); Gui.Selection.addSelection(d.Name, v.Name, f"Edge{i}"); T.keyClick(view.viewport(), Qt.Key.Key_D); yield 300
+    yield from until(lambda: sum("Dimension" in o.TypeId for o in d.Objects) > n)
     check("D gives a measure on the sheet", sum("Dimension" in o.TypeId for o in d.Objects) == n + 1)
     T.keyClick(view.viewport(), Qt.Key.Key_S); yield 400
     check("S opens the search on the sheet", shell.palette.isVisible())

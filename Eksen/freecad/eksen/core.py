@@ -5,6 +5,7 @@ import os
 import shutil
 import sys
 import traceback
+import unicodedata
 
 import FreeCAD as App
 import shiboken6
@@ -144,7 +145,10 @@ def soon(fn, ms=0):
     QtCore.QTimer.singleShot(ms, guard(fn))
 
 
-# ---- texts: the source is Turkish; other languages come from data/en.json
+# ---- texts: the source is Turkish; other languages come from data/en.json, and from data/languages/*.json on top of it
+# FreeCAD's names of the languages we have, and what the system calls them
+LANGUAGES = {"German": "de", "French": "fr", "Spanish": "es", "Spanish (Argentina)": "es", "Portuguese (Brazilian)": "pt-BR", "Portuguese": "pt-BR",
+             "Italian": "it", "Polish": "pl", "Russian": "ru", "Chinese (Simplified)": "zh-CN", "Japanese": "ja"}
 _table, misses = None, set()        # texts that were asked for and have no English (the tests look here)
 
 
@@ -153,8 +157,20 @@ def turkish():
     return _table is _TURKISH
 
 
+def language():
+    """Which of our languages the user reads: FreeCAD's setting, or without one the language of the system."""
+    name = App.ParamGet(PREFS + "General").GetString("Language", "")
+    if name:
+        return "tr" if name == "Turkish" else LANGUAGES.get(name, "en")
+    system = QtCore.QLocale.system().name().replace("_", "-")       # de-AT, zh-TW …
+    short = system.split("-")[0]
+    if short == "zh":
+        return "zh-CN" if system in ("zh-CN", "zh-SG") else "en"
+    return {"tr": "tr", "pt": "pt-BR"}.get(short, short if short in LANGUAGES.values() else "en")
+
+
 def tr(text):
-    """The text in the user's language: Turkish as it is written here, English for everyone else."""
+    """The text in the user's language: Turkish as it is written here, English where we do not have theirs."""
     _load_table()
     if text not in _table["texts"] and _table is not _TURKISH:
         misses.add(text)
@@ -183,17 +199,20 @@ def _load_table():
     global _table
     if _table is None:
         _table = _TURKISH
-        lang = App.ParamGet(PREFS + "General").GetString("Language", "")
-        ours = lang == "Turkish" or (not lang and QtCore.QLocale.system().language() == QtCore.QLocale.Language.Turkish)
-        file = path("data", "en.json")
-        if not ours and os.path.exists(file):
-            with open(file, encoding="utf-8") as f:
+        lang = language()
+        if lang != "tr":
+            with open(path("data", "en.json"), encoding="utf-8") as f:
                 _table = json.load(f)
+        if lang not in ("tr", "en"):
+            with open(path("data", "languages", lang + ".json"), encoding="utf-8") as f:
+                for part, texts in json.load(f).items():
+                    _table[part].update(texts)
 
 
 _FOLD = str.maketrans("ıİşŞğĞüÜöÖçÇâÂîÎûÛ", "iissgguuooccaaiiuu")
 
 
 def fold(text):
-    """Lower case without Turkish marks, so that 'yarıçap', 'yaricap' and 'YARIÇAP' are the same word."""
-    return text.translate(_FOLD).lower()
+    """Lower case without marks, so that 'yarıçap', 'yaricap' and 'YARIÇAP' are the same word."""
+    text = text.translate(_FOLD).lower()
+    return text if text.isascii() else "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))

@@ -13,6 +13,7 @@ from .widgets import draw_icon, draw_text, rounded
 B, M = Qt.MouseButton, Qt.KeyboardModifier
 BUTTONS = {"M": "orta tuş", "L": "sol tuş", "R": "sağ tuş"}
 WHAT = {"select": ("Seç", "imlec"), "orbit": ("Döndür", "orbit"), "pan": ("Kaydır", "pan"), "zoom": ("Yakınlaş", "ara"), "roll": ("Yana yatır", "yenile"),
+        "step": ("Düz bakışa geç", "kup"),
         "ring": ("Halka menü", "cember"), "box": ("Kutuyla seç", "cerceve")}
 
 
@@ -206,6 +207,14 @@ class TryIt(QtWidgets.QWidget):
         if w == "orbit":
             self.yaw += d.x() * .6
             self.pitch = max(-88, min(88, self.pitch + d.y() * .6))
+        elif w == "step":
+            far = self.last - self.start
+            if max(abs(far.x()), abs(far.y())) > 30:
+                self.start = self.last
+                if abs(far.x()) > abs(far.y()):
+                    self.yaw, self.pitch = round((self.yaw + math.copysign(60, far.x())) / 90) * 90, 0
+                else:
+                    self.pitch = max(-88, min(88, round((self.pitch + math.copysign(60, far.y())) / 90) * 90))
         elif w == "pan":
             self.off += d
         elif w == "zoom":

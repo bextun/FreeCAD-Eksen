@@ -5,7 +5,10 @@ from PySide6 import QtCore, QtGui, QtWidgets, QtTest
 C = os.environ["OUTDIR"]; T0 = float(os.environ["STARTED"])
 import faulthandler
 _crash = open(C + "/python.txt", "w")      # where Python was when FreeCAD fell over
-faulthandler.enable(_crash)
+try:
+    faulthandler.enable(_crash)
+except OSError:     # macOS does not let every program do this; the test itself needs nothing of it
+    pass
 _f = open(C + "/log.txt", "a" if os.environ.get("EKSEN_START") == "2" else "w", buffering=1, encoding="utf-8")
 def log(*a): _f.write(" ".join(str(x) for x in a) + "\n")
 def elapsed(): return time.time() - T0

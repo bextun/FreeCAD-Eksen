@@ -4,6 +4,7 @@ turns and moves the view, what the left button does on empty space, the directio
 Mouse: M, L, R are the buttons, held keys stand before them ("Shift+M"), two buttons together are "M+L".
 Keys:  KEY=command; a key without a command takes one away that would be there otherwise."""
 import json
+import os
 import sys
 
 import FreeCADGui as Gui
@@ -63,7 +64,7 @@ LAYOUTS = {x.id: x for x in (
                   "H=Sketcher_ConstrainHorizontal V=Sketcher_ConstrainVertical T=Sketcher_ConstrainTangent I=Sketcher_ConstrainCoincidentUnified B=Sketcher_ConstrainParallel "
                   "Shift+L=Sketcher_ConstrainPerpendicular Shift+Q=Sketcher_ConstrainSymmetric Shift+S=Sketcher_CreatePoint Shift+J=Sketcher_ConstrainBlock",
            native="Gui::TinkerCADNavigationStyle"),
-    Layout("blender", "Blender", "Orta tuş döndürür, Shift ile kaydırır.", {"M": "orbit", "Shift+M": "pan", "Ctrl+M": "zoom"},
+    Layout("blender", "Blender", "Orta tuş döndürür, Shift ile kaydırır.", {"M": "orbit", "Shift+M": "pan", "Ctrl+M": "zoom", "Alt+M": "step"},
            both="Home=Std_ViewFitAll Num+.=Std_ViewFitSelection Num+1=Std_ViewFront Num+3=Std_ViewRight Num+7=Std_ViewTop Ctrl+Num+1=Std_ViewRear Ctrl+Num+3=Std_ViewLeft "
                 "Ctrl+Num+7=Std_ViewBottom Num+0=y.home Num+5=y.projection F3=search H=y.visible X=Std_Delete Tab=y.edit A=Std_SelectAll",
            solid="E=y.extrude G=y.move R=y.move Ctrl+B=PartDesign_Fillet Ctrl+M=PartDesign_Mirrored Shift+A=y.shapes K=y.sketch I=Std_Measure",
@@ -321,6 +322,23 @@ def held(buttons, modifiers):
     return "+".join([n for m, n in HELD if modifiers & m] + [n for b, n in ((B.MiddleButton, "M"), (B.LeftButton, "L"), (B.RightButton, "R")) if buttons & b])
 
 
+_wheels = []
+
+
+def middle_scrolls():
+    """KDE can turn a mouse that is moved with its middle button down into a wheel; then the button itself never arrives here."""
+    if not _wheels:
+        found = False
+        if sys.platform.startswith("linux"):
+            try:
+                with open(os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "kcminputrc"), encoding="utf-8") as f:
+                    found = "\nScrollMethod=4" in f.read()
+            except OSError:
+                pass
+        _wheels.append(found)
+    return _wheels[0]
+
+
 def action(buttons, modifiers):
-    """What this does with the view: "orbit", "pan", "zoom", "roll", "ring", "box"; None if nothing."""
+    """What this does with the view: "orbit", "pan", "zoom", "roll", "step", "ring", "box"; None if nothing."""
     return mouse().get(held(buttons, modifiers))

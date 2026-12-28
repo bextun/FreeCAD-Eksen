@@ -56,6 +56,7 @@ def job():
     ours("OK in FreeCAD's settings")
     for id in ("DraftWorkbench", "PartWorkbench", "PartDesignWorkbench"):
         Gui.activateWorkbench(id); yield 150
+        yield from until(lambda: shell.box.height() == mw.height())
         ours(id)
     Gui.runCommand("Std_DockOverlayAll"); yield 200
     Gui.runCommand("Std_DockOverlayAll"); yield 200

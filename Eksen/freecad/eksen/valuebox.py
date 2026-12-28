@@ -1,4 +1,6 @@
 """The value box beside the model: the main measure of the open step, big, with OK and cancel. Typing works without clicking first."""
+import math
+
 import FreeCAD as App
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QPoint, QRect, Qt
@@ -16,7 +18,7 @@ class ValueBox(Card):
     def __init__(self, stage, card):
         super().__init__(stage, 14, movable=True)
         self.setObjectName("eksenValue")
-        self.card, self.panel, self.field, self.paths, self.side = card, None, None, None, 0
+        self.card, self.panel, self.field, self.paths, self.outline, self.side = card, None, None, None, None, 0
         row = self.row = QtWidgets.QHBoxLayout(self)
         row.setContentsMargins(8, 8, 8, 8)
         row.setSpacing(6)
@@ -120,7 +122,7 @@ class ValueBox(Card):
     def _forget(self, *_):
         for _, p in self.paths or ():
             p.unref()
-        self.paths = None
+        self.paths = self.outline = None
 
     def _computed(self):
         self._forget()      # another way of making the step may have other arrows
@@ -159,7 +161,7 @@ class ValueBox(Card):
                 except ReferenceError:
                     return
                 at = self._on_screen(v, p) if p is not None else QPoint(r.width() // 2, r.height() // 3)
-            spot = self._free_spot(at, r, [self._around(h) for h in hands])
+            spot = self._free_spot(at, r, [self._around(h) for h in hands], self._silhouette(v))
             if spot != self.geometry():
                 self.setGeometry(spot)
         if not self.isVisible():
@@ -172,24 +174,108 @@ class ValueBox(Card):
         x, y = [p.x() for p in points], [p.y() for p in points]
         return QRect(QPoint(min(x), min(y)), QPoint(max(x), max(y))).adjusted(-14, -14, 14, 14)
 
-    def _free_spot(self, at, r, taken):
-        """Beside the arrow, where the box covers neither an arrow nor the card, the cube or the bar. It keeps to the side it is on as long as that is free."""
+    # ---- the part itself stays in sight
+    def _corners(self):
+        """Points on the edges of every solid in sight; between them they tell how far the parts reach in the picture."""
+        if self.outline is None:
+            shapes, pts = [], []
+            for o in state.doc().Objects:
+                if state.is_body(o) and o.Visibility or o.TypeId.startswith("Part::") and o.Visibility and not o.InList or o is getattr(self.panel, "o", None):
+                    s = getattr(o, "Shape", None)
+                    if s is not None and not s.isNull() and s.Edges:
+                        shapes.append(s)
+            for s in shapes:
+                edges = s.Edges
+                if len(edges) > 400:        # large ones by their box
+                    q = s.BoundBox
+                    pts += [V(x, y, z) for x in (q.XMin, q.XMax) for y in (q.YMin, q.YMax) for z in (q.ZMin, q.ZMax)]
+                    continue
+                for e in edges:
+                    a, z = e.ParameterRange
+                    straight = type(e.Curve).__name__ in ("Line", "LineSegment")
+                    pts += [e.valueAt(a + (z - a) * k / 4) for k in ((0, 4) if straight else range(5))] if abs(a) < 1e9 and abs(z) < 1e9 else []
+            self.outline = pts
+        return self.outline
+
+    def _silhouette(self, v):
+        """The outline of the parts in the picture, a little larger; None when nothing is there."""
+        try:
+            pts = self._corners()
+        except Exception:       # a step in the middle of being made
+            return None
+        cam = camera.node(v)
+        if len(pts) < 3 or cam is None:
+            return None
+        k, (w, h) = dpr(v), v.getSize()
+        if state.parallel(v):
+            r, t = camera.rotation(cam).inverted(), camera.target(cam)
+            s = h / camera.height(cam) / k
+            flat = [r.multVec(p - t) for p in pts]
+            on = [(w / k / 2 + p.x * s, h / k / 2 - p.y * s) for p in flat]
+        else:
+            on = [(q.x(), q.y()) for q in (self._on_screen(v, p) for p in pts)]
+        return Outline(hull(on))
+
+    def _free_spot(self, at, r, taken, part=None):
+        """As near to the arrow as it can be without covering the part, an arrow, the card, the cube or the bar. Where the part fills the picture
+        the box goes to the bottom. It keeps to its side as long as another one is not clearly nearer."""
         from .shell import shell
         w, h, x, y = self.width(), self.height(), at.x(), at.y()
-        sides = [(x + 18 - w, y - 16 - h), (x - 18, y - 16 - h), (x - w - 26, y - h // 2), (x + 26, y - h // 2), (x + 18 - w, y + 18), (x - 18, y + 18)]
-        for far in (70, 120, 180):
-            sides += [(x - w // 2, y - far - h), (x - w - far, y - h // 2), (x + far, y - h // 2), (x - w // 2, y + far), (x - w - far, y - far - h), (x + far, y - far - h)]
-        taken = taken + [q for q in (self.card.zone(), shell.cube.geometry() if shell.cube.isVisible() else QRect(), shell.nav.geometry()) if not q.isNull()]
-        best = None
-        for n in [self.side] + [i for i in range(len(sides)) if i != self.side]:
-            q = QRect(max(10, min(sides[n][0], r.width() - w - 10)), max(10, min(sides[n][1], r.height() - h - 10)), w, h)
-            over = sum(c.width() * c.height() for c in (q.intersected(t) for t in taken) if not c.isEmpty())
-            if best is None or over < best[0]:
-                best = over, n, q
-            if not over:
+        nav = shell.nav.geometry()
+        taken = taken + [q for q in (self.card.zone(), shell.cube.geometry() if shell.cube.isVisible() else QRect(), nav) if not q.isNull()]
+        room, best = r.adjusted(10, 10, -10, -10), None
+        for n in range(16):
+            a = math.tau * n / 16
+            dx, dy = math.cos(a), -math.sin(a)
+            for far in range(0, 421, 14):
+                # the edge of the box that looks at the arrow starts this far from it
+                q = QRect(round(x + dx * (far + 22 + w / 2) - w / 2), round(y + dy * (far + 22 + h / 2) - h / 2), w, h)
+                if not room.contains(q):
+                    if far > 60:
+                        break
+                    continue
+                if any(q.intersects(t) for t in taken) or part is not None and part.meets(q.x() - 8, q.y() - 8, q.x() + w + 8, q.y() + h + 8):
+                    continue
+                cost = far + (0 if n == self.side else 45) + (14 if n in (0, 8) else 0)
+                if best is None or cost < best[0]:
+                    best = cost, n, q
                 break
-        self.side = best[1]
-        return best[2]
+        if best is not None:
+            self.side = best[1]
+            return best[2]
+        # no free place: at the bottom, where the hand and the eye do not work
+        left, right = 10, (self.card.zone().left() if not self.card.zone().isNull() and self.card.zone().bottom() > nav.top() - h - 12 else r.width()) - 10
+        return QRect(max(left, min(right - w, nav.center().x() - w // 2)), nav.top() - h - 10, w, h)
+
+
+def hull(points):
+    """The corners of the smallest outline without dents around the points."""
+    pts, out = sorted({(round(x), round(y)) for x, y in points}), []
+    for run in (pts, pts[::-1]):
+        part = []
+        for p in run:
+            while len(part) > 1 and (part[-1][0] - part[-2][0]) * (p[1] - part[-2][1]) - (part[-1][1] - part[-2][1]) * (p[0] - part[-2][0]) <= 0:
+                part.pop()
+            part.append(p)
+        out += part[:-1]
+    return out
+
+
+class Outline:
+    """An outline without dents, ready to be asked often whether an upright box meets it."""
+
+    def __init__(self, points):
+        x, y = [p[0] for p in points], [p[1] for p in points]
+        self.left, self.right, self.top, self.bottom = min(x), max(x), min(y), max(y)
+        self.edges = []     # (nx, ny, c): outside is where nx x + ny y > c
+        for (ax, ay), (bx, by) in zip(points, points[1:] + points[:1]):
+            nx, ny = by - ay, ax - bx
+            self.edges.append((nx, ny, nx * ax + ny * ay))
+
+    def meets(self, x0, y0, x1, y1):
+        if x0 > self.right or x1 < self.left or y0 > self.bottom or y1 < self.top:
+            return False
+        return not any(nx * (x0 if nx > 0 else x1) + ny * (y0 if ny > 0 else y1) > c for nx, ny, c in self.edges)
 
 
 class _Operation(Button):

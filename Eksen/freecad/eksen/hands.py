@@ -45,13 +45,14 @@ class Hold:
     def __init__(self, button, what, pos, held, twice):
         self.button, self.what, self.start, self.last, self.held, self.twice = button, what, QtCore.QPointF(pos), QtCore.QPointF(pos), held, twice
         self.moved, self.around = False, None
+        self.free, self.shown, self.far, self.need = None, None, QtCore.QPointF(), 45     # a turn that keeps to the straight views: where the hand is, what is shown
 
 
 class Hands(QtCore.QObject):
     def __init__(self, shell):
         super().__init__(shell)
         self.shell, self.viewer, self.gl, self.press, self.right, self.hold = shell, None, None, None, None, None
-        self.passing, self.bare = False, None
+        self.passing, self.bare, self.rolling = False, None, None
         self.sheet = SheetKeys(self)
         self.wait = QtCore.QTimer(self)
         self.wait.setSingleShot(True)
@@ -177,7 +178,7 @@ class Hands(QtCore.QObject):
                 self.wait.stop()
                 QtWidgets.QApplication.setOverrideCursor(Qt.CursorShape.ClosedHandCursor if h.what == "pan" else Qt.CursorShape.SizeAllCursor)
             d, h.last = pos - h.last, QtCore.QPointF(pos)
-            self._turn(h, h.what, d)
+            self._turn(h, h.what, d, e.modifiers())
         elif t in DOWN:             # a second button: together they may mean something else
             h.what = layouts.action(e.buttons(), e.modifiers()) or h.what
             self.wait.stop()
@@ -189,19 +190,39 @@ class Hands(QtCore.QObject):
                 self._clicked(h, e)
         return True
 
-    def _turn(self, h, what, d):
+    def _turn(self, h, what, d, mods=M.NoModifier):
         if what == "pan":
             camera.pan(d.x(), d.y())
         elif what == "orbit":
             if h.around is None:
                 h.around = self._pivot(h.start)
-            camera.orbit(d.x() * .5, d.y() * .5, h.around)
+            if mods & (M.ControlModifier | M.AltModifier) & ~h.held:       # pressed while turning: from one straight view to the next
+                self._straight(h, d)
+            else:
+                h.free = None
+                camera.orbit(d.x() * .5, d.y() * .5, h.around)
+        elif what == "step":
+            h.far += d
+            x, y = h.far.x(), h.far.y()
+            if max(abs(x), abs(y)) > h.need:
+                camera.step(*((1 if x > 0 else -1, 0) if abs(x) > abs(y) else (0, 1 if y > 0 else -1)))
+                h.far, h.need = QtCore.QPointF(), 120       # the next one comes later than the first
         elif what == "zoom":
             camera.zoom(math.exp(max(-1, min(1, d.y() * .008))), h.start)
         elif what == "roll":
             c = QtCore.QPointF(self.gl.width() / 2, self.gl.height() / 2)
             a, b = h.last - d - c, h.last - c
             camera.roll(math.degrees(math.remainder(math.atan2(b.y(), b.x()) - math.atan2(a.y(), a.x()), math.tau)))
+
+    def _straight(self, h, d):
+        if h.free is None:
+            cam = camera.node()
+            h.free, h.shown = (camera.rotation(cam), camera.target(cam)), None
+        h.free = camera._orbited(*h.free, d.x() * .5, d.y() * .5, h.around)
+        r, t = camera.snap(h.free, h.around)
+        if h.shown is None or not r.isSame(h.shown, 1e-4):
+            h.shown = r
+            camera.fly(r, t, ms=110)
 
     def _let_go(self):
         self.wait.stop()
@@ -326,6 +347,8 @@ class Hands(QtCore.QObject):
     # ---- wheel and touch pad
     def _wheel(self, e):
         """Two fingers on a touch pad move the picture, with Shift they turn it; a mouse wheel zooms as always."""
+        if e.phase() == Qt.ScrollPhase.NoScrollPhase and self._rolled(e):
+            return True
         if e.phase() == Qt.ScrollPhase.NoScrollPhase or e.pixelDelta().isNull() or not pref("TouchPad", True):
             return False
         d = e.pixelDelta()
@@ -335,6 +358,28 @@ class Hands(QtCore.QObject):
             camera.orbit((d.x() or 0) * .5, d.y() * .5)
         else:
             camera.pan(d.x(), d.y())
+        return True
+
+    def _rolled(self, e):
+        """A wheel that is no wheel: the middle button that the desktop turned into scrolling, or two fingers on a touch pad under X11. A wheel only
+        goes up and down in whole notches; these also go sideways. What they had zoomed until then is taken back."""
+        d, cam, mine = e.angleDelta(), camera.node(), layouts.middle_scrolls()
+        s = self.rolling
+        if s is None or abs(e.timestamp() - s["last"]) > 300:
+            s = self.rolling = dict(hold=None, view=(camera.rotation(cam), camera.target(cam), camera.height(cam)))
+        s["last"] = e.timestamp()
+        if s["hold"] is None:
+            if not d.x() % 120 and not (mine and d.y() % 120) or not mine and not pref("TouchPad", True):
+                return False
+            s["hold"] = Hold(B.NoButton, "pan", e.position(), e.modifiers(), False)
+            camera.stop()
+            camera.put(cam, *s["view"])
+        d = QtCore.QPointF(d) / 12      # the desktop makes twelve of every pixel
+        h, held = s["hold"], e.modifiers()
+        if mine:
+            self._turn(h, layouts.action(B.MiddleButton, held) or layouts.action(B.MiddleButton, M.NoModifier) or "pan", -d)
+        else:
+            self._turn(h, "orbit" if held & M.ShiftModifier else "zoom" if held & M.ControlModifier else "pan", d)
         return True
 
     def _pinch(self, e):

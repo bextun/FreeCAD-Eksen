@@ -1,0 +1,1925 @@
+{
+"texts": {
+"1 bölge seçili": "Выбрана 1 область",
+"1 gövde": "1 тело",
+"1 kenar": "1 ребро",
+"1 yüz": "1 грань",
+"3 köşeden": "3 вершины",
+"3B baskı": "3D-печать",
+"3MF kaydet": "Сохранить 3MF",
+"ABS": "ABS",
+"ALT": "СНИЗУ",
+"ANSI boru": "Труба ANSI",
+"ARKA": "СЗАДИ",
+"ASA": "ASA",
+"Ad": "Имя",
+"Ad harfle başlamalı; boşluk, işaret ve birim adı olmaz.": "Имя должно начинаться с буквы; пробелы, символы и названия единиц нельзя.",
+"Adet": "Количество",
+"Adsız": "Без имени",
+"Adım": "Шаг",
+"Adım seç": "Выберите шаг",
+"Adım ve boy": "Шаг и высота",
+"Adım ve tur": "Шаг и витки",
+"Adın": "Ваше имя",
+"Aklında üç şey kalsın; gerisini ekranda görürsün.": "Запомните три вещи. Остальное видно на экране.",
+"Alt yarıçap": "Нижний радиус",
+"Alüminyum": "Алюминий",
+"Alışık olduğun program": "Привычная программа",
+"Ana görünüm": "Начальный вид",
+"Analiz": "Анализ",
+"Antet": "Основная надпись",
+"Ara": "Поиск",
+"Ara ve başlat": "Найти и запустить",
+"Aradığını yaz": "Введите, что ищете",
+"Aralık": "Диапазон",
+"Araç gövde": "Инструментальное тело",
+"Artık {} sürümündesin.": "Теперь у вас версия {}.",
+"Ayak": "Кронштейн",
+"Ayar klasörü": "Папка настроек",
+"Ayarlar": "Настройки",
+"Ayarlar ilk hâline döndü.": "Настройки восстановлены.",
+"Ayarlarda ara": "Поиск в настройках",
+"Ayna": "Зеркало",
+"Ayna düzlemi": "Плоскость зеркала",
+"Aynı düzlemdeki yüzleri birleştir": "Объединить копланарные грани",
+"Ayrı duran parçalar tek gövdede olabilsin": "Разрешить отдельные детали в одном теле",
+"Ayrıca": "Также",
+"Ayrıntı": "Подробности",
+"Aç": "Открыть",
+"Açı": "Угол",
+"Açık": "Светлая",
+"Açık kalacak yüze tıkla": "Щёлкните грань, которая останется открытой",
+"Açık tasarımda ve yenilerinde geçerli olur. Kutulara her zaman başka birimle de yazabilirsin: 1 in, 2 cm gibi.": "Применяется к открытому и новым проектам. В поле всегда можно ввести другую единицу, например 1 in или 2 cm.",
+"Açık ya da koyu tema": "Светлая или тёмная тема",
+"Açık yüzler": "Открытые грани",
+"Ağ": "Сетка",
+"Ağaçta ara": "Поиск в дереве",
+"Ağırlık": "Масса",
+"Aşağıdaki adımlardan birine çift tıkla ve ölçüsünü değiştir.": "Дважды щёлкните один из шагов ниже и измените его размер.",
+"BSF Whitworth": "BSF Whitworth",
+"BSW Whitworth": "BSW Whitworth",
+"Bakılıyor …": "Проверка …",
+"Bakır": "Медь",
+"Bakış": "Проекция",
+"Bakış açısı değişmez; bütün model ekrana sığar.": "Угол не меняется; вся модель помещается на экране.",
+"Balonu koymak istediğin yere tıkla.": "Щёлкните место для выноски.",
+"Bambu, PrusaSlicer": "Bambu, PrusaSlicer",
+"Baskı denetimi": "Проверка печати",
+"Basılı tut": "Удерживать",
+"Bağlamak için montajda en az iki parça gerekir.": "Для добавления соединения в сборке нужно хотя бы две детали.",
+"Bağlantı": "Соединение",
+"Bağlantı ayağı": "Кронштейн подшипника",
+"Bağlantılar": "Соединения",
+"Baş derinliği": "Глубина головки",
+"Baş çapı": "Диаметр головки",
+"Başa dön": "В начало",
+"Başa dönsün": "Замкнуть контур",
+"Başka yüze taşı": "Перенести эскиз",
+"Başkası": "Другой",
+"Başlangıç düzlemleri": "Плоскости координат",
+"Başlangıç düzlemlerini göster": "Показать плоскости координат",
+"Başlangıç noktası": "Начало координат",
+"Başvuru": "Ссылка",
+"Başı": "Головка",
+"Bilgisayarım gibi": "Как на моём компьютере",
+"Bir daire çizince sıradakini çizmeye devam edersin.": "Нарисовав один круг, переходите к следующему.",
+"Bir daireye tıkla, sonra yeniden bas.": "Щёлкните круг, затем нажмите ещё раз.",
+"Bir düzlem seç ve çizmeye başla.": "Выберите плоскость и начните создавать эскиз.",
+"Bir gövde seçince altta ağırlığı da yazar.": "Выберите тело — его масса отобразится ниже.",
+"Bir kılavuz çizgisine tıkla, sonra yeniden bas.": "Щёлкните линию-выноску, затем нажмите ещё раз.",
+"Bir tek düz yüz seç.": "Выберите одну плоскую грань.",
+"Bir ya da birkaç daireye tıkla, sonra yeniden bas.": "Щёлкните один или несколько кругов, затем нажмите ещё раз.",
+"Bir yaya tıkla, sonra yeniden bas.": "Щёлкните дугу, затем нажмите ещё раз.",
+"Bir yüzden": "От грани",
+"Bir yüze ya da iki çizgiye tıkla, sonra yeniden bas.": "Щёлкните грань или две линии, затем нажмите ещё раз.",
+"Bir yüze, kenara ya da köşeye tıkla: oradan bakar. Sürükle: model döner.": "Щёлкните грань, ребро или вершину, чтобы посмотреть оттуда. Перетаскивайте, чтобы вращать модель.",
+"Bir yüzü DXF ya da SVG olarak al.": "Экспортировать грань в DXF или SVG.",
+"Bir çap ölçüsüne tıkla, sonra yeniden bas.": "Щёлкните размер диаметра, затем нажмите ещё раз.",
+"Biraz ondan, biraz bundan.": "Понемногу разного.",
+"Birbirini tutmayan ölçü ya da kısıt var. Son ekleneni sil.": "Размеры или ограничения конфликтуют. Удалите последнее.",
+"Birden çoksa sor": "Спрашивать, если вариантов несколько",
+"Birim": "Единица",
+"Birleşik dizi": "Массив преобразований",
+"Birleştir": "Объединить",
+"Birleştirilecek gövdeye tıkla": "Щёлкните тело для объединения",
+"Birleştirmek için en az iki gövde gerekir. “Uzat” kartında “Yeni gövde” ile ikinciyi yapabilirsin.": "Для объединения нужны минимум два тела. На панели «Выдавливание» выберите «Новое тело», чтобы создать второе.",
+"Birlikte kalacak parçaları Ctrl ile seç, sonra yeniden bas.": "Удерживая Ctrl, выберите детали, которые должны двигаться вместе, затем нажмите ещё раз.",
+"Bitir": "Завершить",
+"Biçim": "Стиль",
+"Blender": "Blender",
+"Blender gibi": "Как в Blender",
+"Boy": "Высота",
+"Boy ve tur": "Высота и витки",
+"Boy, tur, büyüme": "Высота, витки и рост",
+"Boş başla": "Начать с пустого проекта",
+"Boş bir tasarım açar.": "Открывает пустой проект.",
+"Boş bir çizim yüzeyi: parçada düz yüz olmayan bir yere eskiz çizmek için.": "Пустая поверхность для эскиза, если на детали нет плоской грани.",
+"Boş eskiz. Bir çizim aracı seçip düzleme tıkla.": "Пустой эскиз. Выберите инструмент рисования и щёлкните плоскость.",
+"Boşluk": "Пустое место",
+"Boşlukta sol tuş döndürür, sağ tuş kaydırır.": "Левая кнопка вращает модель на пустом месте, правая — панорамирует.",
+"Boşlukta sol tuşla sürükleyince": "ЛКМ: перетаскивание по пустому месту",
+"Boşlukta sürükle": "Перетаскивать по пустому месту",
+"Boşluğu sol tuşla tutup sürükle, model döner.": "Перетаскивайте пустое место левой кнопкой, чтобы вращать модель.",
+"Bu adım bir yüzden yapıldı; bölge seçilemez.": "Эта операция создана из грани, поэтому область выбрать нельзя.",
+"Bu adım hesaplanamadı. Çift tıkla, düzelt.": "Не удалось вычислить операцию. Дважды щёлкните её, чтобы исправить.",
+"Bu adıma dön": "Откатиться сюда",
+"Bu araç için önce uygun bir şey seç.": "Сначала выберите объект для этого инструмента.",
+"Bu araç seçtiğin şeyle çalışmıyor.": "Этот инструмент несовместим с выбранными объектами.",
+"Bu bilgisayarda bulunanlar.": "Найдено на этом компьютере.",
+"Bu bilgisayarda dilimleyici bulamadım.": "На этом компьютере не найден слайсер.",
+"Bu dosya açılamadı.": "Не удалось открыть этот файл.",
+"Bu duvar kalınlığı parçaya sığmıyor. İncelt ya da başka yüz seç.": "Такая толщина стенки не подходит детали. Уменьшите её или выберите другую грань.",
+"Bu eksenle döndürülemedi. Eksen, eskizin içinden geçmemeli.": "Невозможно вращать вокруг этой оси. Ось не должна пересекать эскиз.",
+"Bu gövdeler birleştirilemedi. Birbirine değiyorlar mı, bak.": "Не удалось объединить тела. Проверьте, соприкасаются ли они.",
+"Bu komut bulunamadı.": "Команда не найдена.",
+"Bu komut şu an yüklenemedi.": "Не удалось загрузить эту команду.",
+"Bu seçimle düzlem kurulamadı. Başka bir yüz seç.": "Из выбранного нельзя создать плоскость. Выберите другую грань.",
+"Bu sürümde": "В этой версии",
+"Bu tuş ölçü yazmak için gerekli. Başka bir tuş dene.": "Эта клавиша нужна для ввода размеров. Попробуйте другую.",
+"Bu yarıçap seçilen kenarlara sığmıyor. Küçült ya da bir kenarı çıkar.": "Такой радиус не подходит выбранным рёбрам. Уменьшите его или уберите ребро.",
+"Bu yol boyunca süpürülemedi. Yol, kesitin düzleminden başlamalı; keskin dönüşler sorun çıkarabilir.": "Не удалось выполнить протяжку по траектории. Она должна начинаться на плоскости сечения; резкие повороты могут мешать.",
+"Bu yüz düz değil. Düz bir yüze ya da bir kenara tıkla.": "Эта грань не плоская. Щёлкните плоскую грань или ребро.",
+"Bu yüzün çizgileri okunamadı.": "Не удалось прочитать контур этой грани.",
+"Bu ölçüyle hesaplanamadı. Değeri küçültmeyi ya da seçimi değiştirmeyi dene.": "Не удалось вычислить с такими размерами. Попробуйте уменьшить значения или изменить выбор.",
+"Bu ölçüyle uzatılamadı.": "Не удалось выполнить выдавливание с такими размерами.",
+"Bu üç noktadan düzlem geçmiyor. Aynı çizgide olmayan üç köşeye tıkla.": "Через эти три точки нельзя провести плоскость. Выберите три вершины не на одной линии.",
+"Bundan sonra normal çizgi çizilir.": "Новые линии будут обычными.",
+"Bundan sonra yardımcı çizgi çizilir.": "Новые линии будут вспомогательными.",
+"Bundan sonra ölçüler yalnız gösterir, çizimi değiştirmez.": "Новые размеры будут только отображаться и не будут управлять эскизом.",
+"Bundan sonra ölçüler çizimi belirler.": "Новые размеры будут управлять эскизом.",
+"Bunları atla": "Пропустить",
+"Bunu anlayamadım: {}": "Не удалось понять: {}",
+"Bunun için önce bir gövde gerekir.": "Сначала создайте тело.",
+"Burada farenle dene": "Попробуйте здесь мышью",
+"Burada olmayan her şey orada durur.": "Всё, чего нет здесь, находится там.",
+"Buradan sonrası beklemede": "Дальнейшие операции ожидают расчёта",
+"Bölgelere tıkla: seçilir ya da bırakılır": "Щёлкайте области, чтобы выбрать или снять выбор",
+"Bölümler": "Сечения",
+"Bütün adımları gösterir.": "Показывает все операции.",
+"Bütün eskizleri gizle": "Скрыть все эскизы",
+"Bütün gövde": "Всё тело",
+"Bütün gövdeleri göster": "Показать все тела",
+"Bütün kenarlar": "Все рёбра",
+"Bütün tuşlar ilk hâline döndü.": "Все клавиши восстановлены.",
+"Büyüme": "Рост",
+"Büyütülecek görünümü seç, sonra yeniden bas.": "Выберите вид для увеличения, затем нажмите ещё раз.",
+"Ctrl ile iki gövdeye tıkla, sonra yeniden bas.": "Удерживая Ctrl, щёлкните два тела, затем нажмите ещё раз.",
+"Ctrl ile iki kenara tıkla, sonra yeniden bas.": "Удерживая Ctrl, щёлкните два ребра, затем нажмите ещё раз.",
+"Ctrl ile iki çizgi seç, sonra yeniden bas.": "Удерживая Ctrl, выберите две линии, затем нажмите ещё раз.",
+"Daire": "Окружность",
+"Dairesel dizi": "Круговой массив",
+"Dar": "Узкий",
+"Delik": "Отверстие",
+"Delik açmak için önce bir gövde gerekir.": "Сначала создайте тело, чтобы сделать отверстие.",
+"Delik açılamadı. Eskizde daire ya da nokta var mı, parçanın üstüne geliyor mu, bak.": "Не удалось сделать отверстие. Убедитесь, что в эскизе есть окружность или точка и что он лежит на детали.",
+"Delik eskizi": "Эскиз отверстия",
+"Delik yeri": "Положение отверстия",
+"Deliğin yerine tıkla: düz bir yüzün üstünde": "Щёлкните место отверстия на плоской грани",
+"Denemek için bir küp": "Куб для пробы",
+"Denetle": "Проверить",
+"Denetlenecek gövdeye tıkla, sonra yeniden bas.": "Щёлкните тело для проверки, затем нажмите ещё раз.",
+"Dengeli": "Сбалансированный",
+"Derinlik": "Глубина",
+"Destek gerekmiyor": "Опоры не нужны",
+"Destek isteyebilir": "Может потребоваться опора",
+"Devam": "Продолжить",
+"Devre dışı bırak": "Отключить",
+"Değer": "Значение",
+"Değişen yeri saydam göster": "Показывать изменения в полупрозрачном виде",
+"Değişken": "Переменная",
+"Değişkeni sil": "Удалить переменную",
+"Değişkenler": "Переменные",
+"Değiştir": "Изменить",
+"Dil": "Язык",
+"Dil, programı kapatıp açınca değişir.": "Язык изменится при следующем запуске программы.",
+"Dilimleyici": "Слайсер",
+"Dilimleyici yanlış anlayabilir.": "Слайсер может прочитать это неправильно.",
+"Dilimleyicide aç": "Открыть в слайсере",
+"Dizi": "Массив",
+"Diğer": "Другое",
+"Diğer seçenekler": "Дополнительные параметры",
+"Dişli olsun": "С резьбой",
+"Dokunmatik yüzey": "Сенсорная панель",
+"Dokunmatik yüzeyde iki parmakla kaydır": "Панорамировать двумя пальцами на сенсорной панели",
+"Doldurulacak yüze tıkla, sonra yeniden bas.": "Щёлкните грань для заполнения, затем нажмите ещё раз.",
+"Dosya": "Файл",
+"Dosya aç": "Открыть файл",
+"Dosya işleri ve FreeCAD'in bütün menüleri.": "Файловые инструменты и все меню FreeCAD.",
+"Dosya ve görünüm": "Файл и вид",
+"Dosya yazılamadı. Başka bir klasör dene.": "Не удалось записать файл. Попробуйте другую папку.",
+"Dosyanın içindeki bilgiler": "Данные в файле",
+"Durulacak yüze tıkla": "Щёлкните грань, до которой нужно дойти",
+"Duvar": "Стенка",
+"Döküm demir": "Чугун",
+"Döndür": "Вращение",
+"Döndürerek kes": "Вырез вращением",
+"Döndürme merkezi": "Центр вращения",
+"Döndürme önde, takım yolu yanında.": "Сначала вращение, рядом траектории инструмента.",
+"Düz": "Плоский",
+"Düz bir yüz seç.": "Выберите плоскую грань.",
+"Düz yüzeylerle": "По плоским граням",
+"Düzenle": "Изменить",
+"Düzlem": "Плоскость",
+"Düzlem hazır. Şimdi üstüne çizebilirsin.": "Плоскость готова. Теперь можно создавать на ней эскиз.",
+"Düzleme dik bak": "Смотреть перпендикулярно плоскости",
+"Düzlemin başlayacağı yüze tıkla. Kenara tıklarsan ona dik durur.": "Щёлкните грань, от которой начинается плоскость. Щёлкните ребро, чтобы плоскость встала перпендикулярно ему.",
+"Dışa aktar": "Экспорт",
+"Dışa doğru": "Наружу",
+"Ekle": "Добавить",
+"Eklentiler": "Дополнения",
+"Ekranın ortası": "Центр экрана",
+"Eksen": "Ось",
+"Eksen'in ayarları": "Настройки Eksen",
+"Eksen'in ayarları ilk hâline dönsün mü?": "Вернуть все настройки Eksen к исходным?",
+"Elipsoid": "Эллипсоид",
+"En": "Ширина",
+"En ince yer {}": "Самое тонкое место — {}",
+"En yeni sürüm sende.": "У вас последняя версия.",
+"En çok gerekenler imlecin çevresinde açılır; istediğine doğru kaydırıp bırak.": "Самые нужные команды появляются вокруг указателя. Подведите курсор к нужной и отпустите.",
+"Eski sürümler": "Старые версии",
+"Eskiz": "Эскиз",
+"Eskiz hazır.": "Эскиз готов.",
+"Eskiz içinde": "В эскизе",
+"Eskiz seç": "Выбрать эскиз",
+"Eskiz yalnız düz bir yüze çizilir. Başka bir yüz seç.": "Эскизы можно создавать только на плоской грани. Выберите другую грань.",
+"Eskiz çiz": "Создать эскиз",
+"Eskizde": "В эскизах",
+"Eskizde kapalı bir alan bulunamadı. Çizgilerin uçları birleşiyor mu, bak.": "В эскизе не найдена замкнутая область. Проверьте, соединены ли концы линий.",
+"Eskizdeki ve teknik resimdeki ölçüler için.": "Для размеров в эскизах и чертежах.",
+"Eskize dik": "Перпендикулярно эскизу",
+"Eskizi aç": "Открыть эскиз",
+"Eskizi bitir": "Завершить эскиз",
+"Eskizin dik ekseni": "Вертикальная ось эскиза",
+"Eskizin düzlemini seç: renkli bir düzleme ya da modelin düz bir yüzüne tıkla": "Выберите плоскость эскиза: щёлкните цветную плоскость или плоскую грань модели",
+"Eskizin yatay ekseni": "Горизонтальная ось эскиза",
+"Eskizler": "Эскизы",
+"Eskizleri göster ya da gizle": "Показать или скрыть эскизы",
+"Etkin gövde yap": "Сделать тело активным",
+"Eğilecek yüzlere tıkla": "Щёлкните грани для уклона",
+"Eğim": "Уклон",
+"Eğim açısı": "Угол уклона",
+"Eğimin başlayacağı düzleme tıkla": "Щёлкните плоскость, от которой начинается уклон",
+"Eşit": "Равно",
+"Fare": "Мышь",
+"Fare düzeni": "Управление мышью",
+"Fare ve dokunmatik yüzey": "Мышь и сенсорная панель",
+"Fare ve tuşlar FreeCAD'deki gibi.": "Управление мышью и клавиши как в FreeCAD.",
+"Fare, tekerlek ve kısayollar birlikte değişir. Sağdaki küpte hemen deneyebilirsin.": "Мышь, колесо и клавиши меняются вместе. Сразу попробуйте на кубе.",
+"Fare, tekerlek ve kısayollar birlikte değişir. Seçince hemen geçerli olur.": "Мышь, колесо и клавиши меняются вместе при выборе.",
+"Fareyi oynat": "Двигайте мышь",
+"Fazla kısıtı kendiliğinden sil": "Автоматически удалять лишние ограничения",
+"Firma": "Компания",
+"FreeCAD": "FreeCAD",
+"FreeCAD Eksen'e hoş geldin": "Добро пожаловать в FreeCAD Eksen",
+"FreeCAD menüleri": "Меню FreeCAD",
+"FreeCAD menüsü": "Меню FreeCAD",
+"FreeCAD tasarımı aç.": "Открыть проект FreeCAD.",
+"FreeCAD {} ile çalışıyor.": "Работает с FreeCAD {}.",
+"FreeCAD {} çıktı. Eksen ile denenip hazır olunca buradan birlikte gelecek.": "Вышел FreeCAD {}. После проверки совместимости с Eksen обе версии появятся здесь.",
+"FreeCAD'de hangisini kullanıyorsan onu seç.": "Выберите вариант, которым пользуетесь в FreeCAD.",
+"FreeCAD'in ayarlarında ara": "Поиск в настройках FreeCAD",
+"FreeCAD'in bütün ayarları": "Все настройки FreeCAD",
+"FreeCAD'in fare biçimi": "Управление мышью FreeCAD",
+"Fusion": "Fusion",
+"Fusion gibi": "Как в Fusion",
+"Gelişmiş": "Дополнительно",
+"Genel": "Общие",
+"Geniş": "Широкий",
+"Geniş olunca kenara yaklaşman yeter, çok küçük yüzleri seçmek zorlaşır.": "Широкая: достаточно подвести указатель к ребру, но очень маленькие грани выбирать сложнее.",
+"Genişlik, derinlik, yükseklik.": "Ширина, глубина, высота.",
+"Geri": "Назад",
+"Geri al": "Отменить",
+"Geri alınabilen adım": "Шаги отмены",
+"Geçiş": "Переход",
+"Geçiş için farklı düzlemlerde en az iki kapalı eskiz gerekir.": "Для перехода нужны минимум два замкнутых эскиза на разных плоскостях.",
+"Geçiş kurulamadı. Eskizler birbirine paralel ve sıralı mı, bak.": "Не удалось создать переход. Проверьте, параллельны ли эскизы и правильно ли они упорядочены.",
+"Geçişin gideceği eskizlere sırayla tıkla": "Щёлкните эскизы по порядку перехода",
+"Geçişle kes": "Вырез переходом",
+"GitHub'a soruluyor …": "Запрос к GitHub …",
+"GitHub'a ulaşılamadı. İnternet bağlantısı var mı?": "Не удалось связаться с GitHub. Есть подключение к интернету?",
+"GitHub'da oku": "Читать на GitHub",
+"GitHub'dan beklenmedik bir yanıt geldi.": "GitHub ответил неожиданным образом.",
+"Gizle": "Скрыть",
+"Gizli kenarlar silinmiş": "Скрытые рёбра удалены",
+"Grup": "Группа",
+"Gönder": "Отправить",
+"Görünüm": "Вид",
+"Görünüm biçimi": "Стиль отображения",
+"Görünüm küpü": "Куб видов",
+"Görünüm, alışkanlık ve amaç: üç kısa seçim.": "Вид, привычки и назначение: три простых выбора.",
+"Görünüşler": "Виды",
+"Görünüşler hazır, ölçek {}. Ölçü için bir çizgiye tıkla, D'ye bas.": "Виды готовы, масштаб {}. Щёлкните линию для размера, затем нажмите D.",
+"Göster": "Показать",
+"Gösterme": "Не показывать",
+"Gövde": "Тело",
+"Gövde seç": "Выбрать тело",
+"Gövde ve kenarlar": "Тело и рёбра",
+"Gövdeler": "Тела",
+"Gövdeye çevir": "Преобразовать в тело",
+"Güncelle": "Обновить",
+"Güncelleme": "Обновление",
+"Güncelleme olmadı, önceki sürümle devam ediyorsun.": "Не удалось обновиться. Продолжайте работать в прежней версии.",
+"Günde bir kez GitHub'a sorar. Senden ya da tasarımlarından hiçbir şey göndermez.": "Раз в день проверяет GitHub. Данные о вас и ваших проектах не отправляются.",
+"Güvende kalsın": "Надёжное сохранение",
+"Halka": "Тор",
+"Halka menü": "Кольцевое меню",
+"Halka yarıçapı": "Радиус кольца",
+"Halkanın altındaki uzun liste ne zaman açılsın.": "Когда открывать длинный список под кольцом.",
+"Ham parça": "Заготовка",
+"Hangi programa alışıksın?": "К какой программе вы привыкли?",
+"Hangisiyle açılsın?": "В какой программе открыть?",
+"Hareket için montajda önce en az bir bağlantı kurulur.": "Для движения в сборке нужно хотя бы одно соединение.",
+"Havşa açısı": "Угол зенковки",
+"Havşa başlı": "Зенковка",
+"Hazır değerler": "Таблица настроек",
+"Hazırla": "Подготовить",
+"Hazırlanıyor …": "Подготовка …",
+"Hazırlanıyor … %{}. Bu sırada çalışmaya devam edebilirsin.": "Подготовка … {}%. Пока можно продолжать работу.",
+"Hazırlık": "Настройка",
+"Hazırsın": "Всё готово",
+"Henüz yayımlanmış bir sürüm yok.": "Пока нет опубликованных версий.",
+"Hep açık dursun": "Всегда открыто",
+"Hepsini gizle": "Скрыть всё",
+"Hepsini göster": "Показать всё",
+"Hepsini ilk hâline getir": "Сбросить всё",
+"Her kayıtta bir önceki dosya .FCBak olarak yanında kalır.": "При каждом сохранении предыдущий файл остаётся рядом как .FCBak.",
+"Her şey": "Всё",
+"Hızlı": "Быстро",
+"ISO lastik supabı": "Вентиль шины ISO",
+"ISO/BSP boru": "Труба ISO/BSP",
+"Inventor": "Inventor",
+"Izgaraya yapış": "Привязка к сетке",
+"Izgarayı göster": "Показать сетку",
+"Kabuk": "Оболочка",
+"Kaburga": "Ребро жёсткости",
+"Kaburga eskizi": "Эскиз ребра жёсткости",
+"Kademeli": "Ступенчатый",
+"Kalıbın açılacağı yöndeki kenara tıkla": "Щёлкните ребро в направлении раскрытия формы",
+"Kalınlık yarıçapı": "Радиус трубки",
+"Kama": "Клин",
+"Kapalı": "Выкл.",
+"Kapalı bir eskize tıkla, sonra yeniden bas.": "Щёлкните замкнутый эскиз, затем нажмите ещё раз.",
+"Kapalı bir yüzeye tıkla, sonra yeniden bas.": "Щёлкните замкнутую поверхность, затем нажмите ещё раз.",
+"Kapalı, sağlam katı": "Замкнутый, целый твёрдый объект",
+"Kapat": "Закрыть",
+"Karşılama ekranı": "Экран приветствия",
+"Karşılıklı iki yüze tıkla, düzlem tam ortasına gelir": "Щёлкните две противоположные грани — плоскость пройдёт посередине",
+"Katı": "Твёрдое тело",
+"Katıda açık ya da bozuk yer var": "В теле есть разрыв или повреждение",
+"Kaydet": "Сохранить",
+"Kaydır": "Панорама",
+"Kenar": "Ребро",
+"Kenar sayısı": "Число сторон",
+"Kenar seç": "Выбрать ребро",
+"Kenar yumuşatma": "Сглаживание рёбер",
+"Kenarlar": "Рёбра",
+"Kenarlar, tel kafes, perspektif, göster ve gizle.": "Рёбра, каркас, перспектива, отображение и скрытие.",
+"Kenarı yakalama mesafesi": "Зона выбора рёбер",
+"Kendi ölçüm": "Свой размер",
+"Kendi ölçüm …": "Свой размер …",
+"Kendiliğinden": "Автоматически",
+"Kes": "Вырез",
+"Kesilecek görünümü seç, sonra yeniden bas.": "Выберите вид для разреза, затем нажмите ещё раз.",
+"Kesit": "Разрез",
+"Kesiti kaldır": "Убрать разрез",
+"Kesitin yeri": "Положение разреза",
+"Keskin": "Острый",
+"Kesmek için önce bir gövde gerekir.": "Сначала создайте тело для выреза.",
+"Klasik ağaç ve özellikler": "Классическое дерево",
+"Klasik pencereler": "Классические панели",
+"Klasörü aç": "Открыть папку",
+"Komut ya da parça ara": "Поиск команд или деталей",
+"Komut ya da tuş ara": "Поиск команды или клавиши",
+"Komut, parça ya da değişken yaz": "Введите команду, деталь или переменную",
+"Koni": "Конус",
+"Koni açısı": "Угол конуса",
+"Kontrplak": "Фанера",
+"Koordinat takımı": "Система координат",
+"Kopyalanacak gövdeye tıkla, sonra yeniden bas.": "Щёлкните тело для копирования, затем нажмите ещё раз.",
+"Koyu": "Тёмная",
+"Kulak": "Проушина",
+"Kulak eskizi": "Эскиз проушины",
+"Kurtarma kopyası": "Восстановленная копия",
+"Kurucu başlatılamadı.": "Не удалось запустить установщик.",
+"Kutu": "Параллелепипед",
+"Kutulara her zaman başka birimle de yazabilirsin.": "В поле всегда можно ввести другую единицу.",
+"Kutuyla seç": "Выбор рамкой",
+"Köşe seç": "Выбрать вершину",
+"Köşeler": "Вершины",
+"Küre": "Сфера",
+"Kütle": "Масса",
+"Kılavuz çekilecek": "С резьбой",
+"Kırmızı yerler {} altında": "Красные области ниже {}.",
+"Kırılacak görünüme tıkla, sonra yeniden bas.": "Щёлкните вид для разрыва, затем нажмите ещё раз.",
+"Kısa": "Узкая",
+"Kısa görünüm": "Краткий вид",
+"Kısa yol: {}.": "Быстрее: {}.",
+"Kısayollar": "Горячие клавиши",
+"Kısıt aracı açık kalsın": "Оставить инструмент ограничений включённым",
+"Kısıtla": "Наложить ограничение",
+"Lazer": "Лазер",
+"Lazer ve sac": "Лазер и листовой металл",
+"Listede duran son dosya sayısı": "Количество недавних файлов в списке",
+"MDF": "МДФ",
+"Makine ve ürün": "Станки и изделия",
+"Makrolar": "Макросы",
+"Malzeme": "Материал",
+"Malzemesi seçilecek gövdeye tıkla, sonra yeniden bas.": "Щёлкните тело для назначения материала, затем нажмите ещё раз.",
+"Mavi çizgiler hâlâ serbest: sürükleyebilir ya da ölçü (D) verebilirsin.": "Синие линии ещё не закреплены: перетащите их или задайте размер (D).",
+"Menü": "Меню",
+"Mesafe": "Расстояние",
+"Mesh": "Сетка",
+"Metre": "Метр",
+"Metrik (M)": "Метрическая система (M)",
+"Metrik ince": "Точная метрическая",
+"Mevcut parçayla": "С существующей деталью",
+"Milimetre": "Миллиметр",
+"Milimetre, CNC için mm/dk": "Миллиметры, мм/мин для ЧПУ",
+"Mimari": "Архитектура",
+"Model": "Модель",
+"Model görünümü": "Вид модели",
+"Modelden seç…": "Выбрать в модели…",
+"Modeli köşeden bakışa çevirir ve ekrana sığdırır.": "Повернуть модель к изометрическому виду и вписать в экран.",
+"Modelin altında ölçüye göre sıklaşan çizgiler.": "Линии под моделью с шагом по масштабу.",
+"Modelin ortası": "Центр модели",
+"Modelin yanında ölçü kutusu": "Поле размера рядом с моделью",
+"Modelin üstünde sol tuş her zaman seçer.": "На модели левая кнопка всегда выбирает.",
+"Modelin üstündeki oklar": "Стрелки на модели",
+"Modelleme": "Моделирование",
+"Montaj": "Сборка",
+"Montaj hazır. Şimdi parçaları getir.": "Сборка готова. Добавьте детали.",
+"Montajda henüz parça yok.": "В сборке пока нет деталей.",
+"Ne": "Что",
+"Ne geldiğini gör, tek tıkla geç.": "Посмотрите, что появилось, и переключайтесь одним щелчком.",
+"Ne için": "Назначение",
+"Ne tasarlıyoruz?": "Что проектируем?",
+"Ne yapıyorsun?": "Что вы делаете?",
+"Nereden": "От",
+"Nereye kadar": "До",
+"Nokta": "Точка",
+"Normal": "Нормаль",
+"Not": "Примечание",
+"Numara verilecek görünümü seç, sonra yeniden bas.": "Щёлкните вид для добавления номера, затем нажмите ещё раз.",
+"Offset": "Смещение",
+"Ofset verilecek gövdeye ya da yüzeye tıkla, sonra yeniden bas.": "Щёлкните тело или поверхность для смещения, затем нажмите ещё раз.",
+"Oku çek ya da sayıyı yaz": "Перетащите стрелку или введите число",
+"Olduğu gibi": "Как есть",
+"Olmadı: {}": "Не получилось: {}",
+"Oluştur": "Создать",
+"Onshape": "Onshape",
+"Orta": "Средняя",
+"Orta tuş": "Средняя кнопка мыши",
+"Orta tuş döndürür, Ctrl ile kaydırır.": "Средняя кнопка вращает, Ctrl + средняя — панорамирует.",
+"Orta tuş döndürür, Shift ile kaydırır.": "Средняя кнопка вращает, Shift + средняя — панорамирует.",
+"Orta tuş kaydırır, Shift ile döndürür.": "Средняя кнопка панорамирует, Shift + средняя — вращает.",
+"Orta tuş kaydırır; orta ve sol tuş birlikte döndürür.": "Панорамирование средней кнопкой, вращение — средней и левой вместе.",
+"Ortadan": "Посередине",
+"Ortak": "Общее",
+"Ortası bulunamadı. İki düz yüze tıkla.": "Середина не найдена. Щёлкните две плоские грани.",
+"Oturt": "Разместить",
+"PA (naylon)": "ПА (нейлон)",
+"PETG": "PETG",
+"PLA": "PLA",
+"POM": "POM",
+"Pah": "Фаска",
+"Pah kırılacak kenarlara tıkla": "Щёлкните рёбра для фаски",
+"Paralel": "Параллельно",
+"Parmak hareketleri": "Жесты",
+"Parça": "Деталь",
+"Parça ağacı": "Дерево модели",
+"Parça bu yüzün üstüne yattı.": "Теперь деталь лежит на этой грани.",
+"Parça ekle": "Вставить деталь",
+"Parçalar": "Детали",
+"Parçalar bağlantılara göre yerine oturtuldu.": "Детали перемещены в соответствии с соединениями.",
+"Parçanın adım adım oluşmasını oynatır.": "Показывает пошаговое создание детали.",
+"Paslanmaz çelik": "Нержавеющая сталь",
+"Perspektif": "Перспектива",
+"Perspektifte uzaktaki kenarlar kısalır; paralelde ölçüler gerçek oranında durur.": "В перспективе дальние рёбра выглядят короче. В параллельной проекции размеры сохраняют пропорции.",
+"Pirinç": "Латунь",
+"Pleksi": "Акрил",
+"Polikarbonat": "Поликарбонат",
+"Prizma": "Призма",
+"Program ya da elektrik giderse kaldığın yerden sürdürürsün.": "Продолжайте работу с того места, где остановились после сбоя или отключения питания.",
+"Programı kapatıp açınca değişir.": "Изменится при следующем запуске программы.",
+"Python konsolu": "Консоль Python",
+"Rapor": "Отчёт",
+"Rengi değişecek gövdeye tıkla, sonra yeniden bas.": "Щёлкните тело для смены цвета, затем нажмите ещё раз.",
+"Renk": "Цвет",
+"Renk ve dil": "Цвет и язык",
+"Resim kaydet": "Сохранить изображение",
+"Reçine": "Смола",
+"SAĞ": "СПРАВА",
+"SOL": "СЛЕВА",
+"STEP, STL, DXF, SVG …": "STEP, STL, DXF, SVG …",
+"Sabit düzlem": "Фиксированная плоскость",
+"Santimetre": "Сантиметр",
+"Sarmal": "Спираль",
+"Sarmal kurulamadı: kesit kendine değiyor olabilir. Adımı büyüt.": "Не удалось создать спираль: возможно, сечение пересекает само себя. Увеличьте шаг.",
+"Sarı yerler 45°'den yatık: {}": "Жёлтое — наклон >45°: {}",
+"Saydam yap": "Полупрозрачный",
+"Saydamlığı kapat": "Вернуть сплошной вид",
+"Sayfa": "Лист",
+"Sayfada henüz görünüm yok.": "На листе пока нет видов.",
+"Sayfaya koyacak bir parça yok. Önce bir gövde yap ya da göster.": "На лист нечего поместить. Сначала создайте или покажите тело.",
+"Sayıların yazımı": "Формат чисел",
+"Sağ düzlem": "Правая плоскость",
+"Sağ düzlem (YZ)": "Правая плоскость (YZ)",
+"Sağ tuş": "Правая кнопка мыши",
+"Sağ tuş döndürür, orta tuş kaydırır.": "Правая кнопка вращает, средняя панорамирует.",
+"Sağ tuşu basılı tut": "Удерживать правую кнопку",
+"Sağ tık menüsü": "Контекстное меню",
+"Sağ tık menüsündeki liste": "Список в контекстном меню",
+"Sağ üstteki küp; yüzüne tıklayınca oradan bakar.": "Куб вверху справа. Щёлкните грань, чтобы посмотреть с этой стороны.",
+"Sağdaki kartı açar ya da kapatır.": "Открывает или закрывает панель справа.",
+"Seç": "Выбрать",
+"Seçilen dildeki gibi": "Как в выбранном языке",
+"Seçilen gövdeye kadar": "До тела",
+"Seçilen yüze kadar": "До грани",
+"Seçilmedi": "Не выбрано",
+"Seçim listesi": "Список выбранного",
+"Seçime dik bak": "Смотреть перпендикулярно",
+"Seçime yaklaş": "Приблизить к выбору",
+"Shift ile kaydırır, Alt ile döndürür.": "Shift панорамирует, Alt вращает.",
+"Sil": "Удалить",
+"Silindir": "Цилиндр",
+"Silindir başlı": "Цековка",
+"Silindir yüz": "Цилиндрическая грань",
+"Simetrik": "Симметрично",
+"Simetrik uzat": "Симметричное выдавливание",
+"Sistem": "Система",
+"Sistem seçiliyken gündüz ve gece ayarını bilgisayarından alır.": "При выборе «Система» светлая или тёмная тема зависит от настроек компьютера.",
+"Sistemdeki gibi": "Как в системе",
+"Sistemin dili": "Язык системы",
+"SketchUp": "SketchUp",
+"Sol": "Слева",
+"Sol tuşla sürükleyerek döndür.": "Перетаскивайте левой кнопкой, чтобы вращать вид.",
+"Sol tuşla sürükleyerek döndür. Kısa yol: Shift ile orta tuş.": "Перетаскивайте левой кнопкой, чтобы вращать. Быстрый способ: Shift и средняя кнопка.",
+"Sol tuşla sürükleyerek kaydır.": "Перетаскивайте левой кнопкой, чтобы панорамировать вид.",
+"Sol tuşla sürükleyerek kaydır. Kısa yol: orta tuş.": "Перетаскивайте левой кнопкой, чтобы панорамировать. Быстрый способ: средняя кнопка.",
+"Sola saran": "Левая резьба",
+"SolidWorks": "SolidWorks",
+"SolidWorks gibi": "Как в SolidWorks",
+"Son dosyalar": "Недавние файлы",
+"Son yüze kadar": "До последней грани",
+"Son çalıştıkların": "Недавняя работа",
+"Sona git": "В конец",
+"Sonuna kadar": "Насквозь",
+"Süpür": "Протяжка",
+"Süpürerek kes": "Вырез протяжкой",
+"Sürükle": "Перетащить",
+"Sürüm": "Версия",
+"Sıkıştırınca yakınlaşır.": "Сведите пальцы для зума.",
+"Sığdır": "Вписать",
+"TPU": "TPU",
+"Taban": "Основание",
+"Taban eskizi": "Эскиз основания",
+"Taban kenarı": "Ребро основания",
+"Tabla": "Плита",
+"Tabla, destek denetimi, tek tıkla dilimleyici.": "Плита, проверка опор и переход в слайсер одним щелчком.",
+"Tablanın ortasında, yerde duruyor.": "Деталь стоит по центру плиты на полу.",
+"Tablanın ölçüsü": "Размер плиты",
+"Tablanın üstünde durmuyor": "Не стоит на плите",
+"Tablası yerde görünür; tasarım büyük gelirse kırmızı olur.": "Плита отображается на полу и краснеет, если проект слишком большой.",
+"Tablaya az basıyor": "Едва касается плиты",
+"Tablaya basacak düz yüze tıkla": "Щёлкните плоскую грань, которая должна лежать на плите",
+"Tablaya iyi basıyor": "Хорошо стоит на плите",
+"Tablaya oturt": "Поставить на плиту",
+"Tablaya sığmıyor": "Не помещается на принтере",
+"Tablaya sığıyor": "Подходит для принтера",
+"Tablayı göster": "Показать плиту",
+"Tablo": "Таблица",
+"Takımlar": "Инструменты",
+"Tam belirli: hiçbir çizgi kendiliğinden kaymaz.": "Полностью ограничен: ни одна линия не может двигаться сама.",
+"Tam ekran. F11 ile geri dönersin.": "На весь экран. Нажмите F11, чтобы вернуться.",
+"Tamam": "Готово",
+"Taslak": "Черновик",
+"Taşınacak gövdeyi seç, sonra yeniden dene.": "Выберите тело для перемещения и попробуйте ещё раз.",
+"Tek": "Один",
+"Tekerlek": "Колесо",
+"Tekerlek yönünü çevir": "Изменить направление колеса",
+"Tekerleği ileri çevirince": "При прокрутке колеса вперёд",
+"Teknik resim": "Чертёж",
+"Teknik resimler": "Чертежи",
+"Tel kafes": "Каркас",
+"Tema": "Тема",
+"Tema, fare, kısayollar ve bu sayfadakiler. Tasarımlarına dokunmaz.": "Тема, мышь, горячие клавиши и содержимое этих страниц. Проекты не затрагиваются.",
+"Tema, fare, ızgara ve kısayollar.": "Тема, мышь, сетка и горячие клавиши.",
+"Ters yöne": "В обратную сторону",
+"Tinkercad": "Tinkercad",
+"Titanyum": "Титан",
+"Topla": "Объединить",
+"Toplam açı": "Общий угол",
+"Toplam boy": "Общая длина",
+"Torna ve freze": "Токарка и фрезеровка",
+"Tur": "Обороты",
+"Tutma": "Привязка",
+"Tuş ver": "Назначить клавишу",
+"Tuşa bas …": "Нажмите клавишу …",
+"Tüm seçenekler": "Все параметры",
+"Tıkla": "Щёлкнуть",
+"Tıkla ya da basılı tut": "Щёлкнуть или удерживать",
+"Tıklayınca açılsın": "Открывать щелчком",
+"UTS ince": "UTS мелкая",
+"UTS kaba": "UTS крупная",
+"UTS çok ince": "UTS очень мелкая",
+"Uzaklaş": "Отдалить",
+"Uzaklık": "Расстояние",
+"Uzat": "Выдавить",
+"Uzatılacak bölgeye tıkla": "Щёлкните область для выдавливания",
+"Uzatılacak yüze tıkla, sonra yeniden bas.": "Щёлкните грань для продления, затем нажмите ещё раз.",
+"Uzatırken ya da yuvarlarken ölçüyü okla çekersin.": "Перетаскивайте стрелку, чтобы задать размер при выдавливании или скруглении.",
+"Uzatırken ölçüyü modelin yanında yazarsın.": "При выдавливании введите размер рядом с моделью.",
+"Uzaydan": "3D-вид",
+"Vazgeç": "Отмена",
+"Vida delikleri": "Отверстия под винты",
+"Vida geçsin": "Зазор",
+"Vida ölçüsü": "Размер резьбы",
+"Vida, sac metal ve daha yüzlercesi; çalışma alanı olarak sekmelere gelir.": "Винты, листовой металл и многое другое. Они появляются в виде вкладок.",
+"Virgülden sonraki basamak": "Знаков после запятой",
+"X ekseni": "Ось X",
+"X yarıçapı": "Радиус X",
+"Y ekseni": "Ось Y",
+"Y yarıçapı": "Радиус Y",
+"Yaklaş": "Приблизить",
+"Yaklaşık {} g {}": "Около {} г материала {}",
+"Yakınlaş": "Приблизить",
+"Yalnız bunu göster": "Показать только это",
+"Yalnız gövde": "Только тело",
+"Yalnızca ekrandaki görüntü; modelin kendisi hep tam yuvarlaktır.": "Это относится только к изображению на экране; сама модель всегда идеально круглая.",
+"Yana eğim": "Наклон вбок",
+"Yana yatır": "Наклонить",
+"Yandan": "Вид сбоку",
+"Yapılışını izle": "Показать построение",
+"Yapım sırasında gez": "Перемещаться по ходу построения",
+"Yardımcı": "Вспомогательная геометрия",
+"Yardımcılar": "Вспомогательная геометрия",
+"Yarıçap": "Радиус",
+"Yay": "Дуга",
+"Yazıcı": "Принтер",
+"Yazıcını seç, sığıyor mu bakayım.": "Выберите принтер, чтобы проверить, поместится ли деталь.",
+"Yeni FreeCAD": "Новый FreeCAD",
+"Yeni açılan pencerelerde geçerli olur. Yavaş ekran kartında kapat.": "Применяется к новым окнам. Отключите при медленной видеокарте.",
+"Yeni gövde": "Новое тело",
+"Yeni iş": "Новая задача",
+"Yeni parça": "Новая деталь",
+"Yeni sayfa": "Новая страница",
+"Yeni sürüm var": "Доступна новая версия",
+"Yeni sürüm çıkınca haber ver": "Сообщать о новых версиях",
+"Yeni tasarım": "Новый проект",
+"Yeni tasarımların bilgilerine yazılır. Boş bırakabilirsin.": "Записывается в сведения новых проектов. Можно оставить пустым.",
+"Yeniden adlandır": "Переименовать",
+"Yeniden başlat": "Перезапустить",
+"Yeniden dene": "Повторить попытку",
+"Yeniden kat": "Включить",
+"Yenilikler": "Что нового",
+"Yer": "Положение",
+"Yer ızgarası": "Сетка пола",
+"Yerinde kalacak parçaya tıkla, sonra yeniden bas.": "Щёлкните деталь, которая останется на месте, затем нажмите ещё раз.",
+"Yinele": "Повторить",
+"Yok, çapı ben yazarım": "Пользовательский",
+"Yol": "Траектория",
+"Yol seç": "Выбрать траекторию",
+"Yolu düzelt": "Исправить траекторию",
+"Yolu gösteren eskize tıkla": "Щёлкните эскиз, задающий траекторию",
+"Yumuşak bakış geçişleri": "Плавные переходы видов",
+"Yuva": "Бобышка",
+"Yuva eskizi": "Эскиз бобышки",
+"Yuvarla": "Скруглить",
+"Yuvarlak": "Скруглённый",
+"Yuvarlak yüzeylerin inceliği": "Качество скруглённых поверхностей",
+"Yuvarlanacak kenarlara tıkla": "Щёлкните рёбра для скругления",
+"Yön": "Направление",
+"Yönü çevir": "Обратить направление",
+"Yükseklik": "Высота",
+"Yüz": "Грань",
+"Yüz seç": "Выбрать грань",
+"Yüze dik": "Перпендикулярно грани",
+"Yüzey": "Поверхность",
+"Yüzler": "Грани",
+"Yüzü yere yatır": "Положить на грань",
+"Z ekseni": "Ось Z",
+"Z yarıçapı": "Радиус Z",
+"adet": "Количество count",
+"adım": "Шаг pitch",
+"aldır": "Удалить remove",
+"autosave recovery otomatik kayıt": "Автосохранение восстановление резервная копия сбой autosave recovery backup crash",
+"bölge": "Область region",
+"bölge seçili": "Область выбрана region selected",
+"company şirket": "Компания company organisation",
+"dark light koyu açık renk": "Тёмный светлый цвет режим ночной dark light colour color mode night",
+"değişken": "Переменная variable",
+"freecad.org sayfasını aç": "Открыть freecad.org",
+"gövde": "Тело body",
+"kenar": "Ребро edge",
+"köşe": "Вершина corner",
+"language türkçe english ingilizce": "Язык турецкий английский перевод language turkish english translation",
+"nokta": "Точка point",
+"orta tuş": "Средняя кнопка middle button",
+"preview önizleme": "Предпросмотр прозрачный preview transparent",
+"purpose 3d print metal lathe laser baskı torna freze lazer amaç": "Назначение 3D-печать металл токарный станок лазер фрезеровка промышленность purpose 3d print metal lathe laser mill industrial",
+"reset sıfırla": "Сброс reset default factory",
+"sayı": "Число number",
+"sağ tuş": "Правая кнопка right button",
+"seçim": "Выбрано selected",
+"sol tuş": "Левая кнопка left button",
+"sonuna kadar": "Насквозь through all",
+"toplam": "Итого total",
+"unit mm inch metre inç": "Единица мм дюйм метр фут unit mm inch metre meter feet",
+"uzunluk": "Длина length",
+"vazgeç": "Отмена cancel",
+"version update release güncelleme yenilik": "Версия обновление выпуск version update release new",
+"weight material density kütle yoğunluk": "Масса материал плотность weight material density mass",
+"wheel zoom invert tekerlek yön": "Колесо масштаб инвертировать направление прокрутки wheel zoom invert direction scroll",
+"yarıçap": "Радиус radius",
+"yuv": "Скр fil",
+"yüz": "Грань face",
+"{} (kaynak)": "{} (источник)",
+"{} ayrı parça": "{} отдельные детали",
+"{} açılamadı.": "Не удалось открыть {}.",
+"{} açılıyor …": "Открытие {} …",
+"{} dakikada bir": "Каждые {} минут",
+"{} değiyor": "{} касаются",
+"{} hazır.": "{} готово.",
+"{} hazır. Açık tasarımların yeniden açılacak.": "{} готово. Открытые проекты снова откроются.",
+"{} ile gelenler": "Новое в {}",
+"{} ile {}": "{} и {}",
+"{} için önce kapalı bir eskiz gerekir.": "Для {} нужен сначала замкнутый эскиз.",
+"{} olarak kaydet": "Сохранить как {}",
+"{} tuşuna bas, adını yazmaya başla: her komut bir satır uzakta.": "Нажмите {} и начните вводить имя: до любой команды всего одна строка.",
+"{} ve {}": "{} и {}",
+"{} × {}, kesim yolu {}": "{} × {}, траектория резания {}",
+"{} çıktı.": "{} вышел.",
+"{}: önce düzlemi seç, renkli bir düzleme ya da düz bir yüze tıkla": "{}: сначала выберите плоскость, щёлкнув цветную плоскость или плоскую грань",
+"°": "°",
+"Çalıştır": "Запустить",
+"Çap": "Диаметр",
+"Çekme yönü": "Направление вытягивания",
+"Çelik": "Сталь",
+"Çevir": "Прокрутка",
+"Çiz": "Нарисовать",
+"Çiz, uzat, köşeleri yuvarla. Aradığını bulamazsan {} tuşuna bas.": "Рисуйте, выдавливайте и скругляйте углы. Если не нашли инструмент, нажмите {}.",
+"Çizginin bağlanacağı görünüme tıkla, sonra yeniden bas.": "Щёлкните вид для привязки линии, затем нажмите ещё раз.",
+"Çizim aracı açık kalsın": "Оставить инструмент рисования включённым",
+"Çizim sayfası": "Страница чертежа",
+"Çok parçalı işler, montaj, teknik resim.": "Много деталей, сборка, чертежи.",
+"Çoğalt": "Массив",
+"Çoğaltmak için önce bir gövde gerekir.": "Сначала создайте тело для массива.",
+"Çoğaltılacak adıma tıkla: ağaçta, yapım sırasında ya da modelde": "Щёлкните операцию для массива: в дереве, на шкале времени или на модели",
+"Çoğaltılan parçalar gövdeye değmiyor ya da hesaplanamadı. Aralığı ya da yönü değiştir.": "Элементы массива не касаются тела или их не удалось вычислить. Измените шаг или направление.",
+"Çubuğu sürükle: yeni adım, çubuğun olduğu yere girer.": "Перетащите ползунок: новая операция появится на его месте.",
+"Çık": "Выйти",
+"Çıkar": "Вырезать",
+"Çıktı": "Вывод",
+"ÖN": "СПЕРЕДИ",
+"Öbür açı": "Другой угол",
+"Öbür eskizler": "Другие эскизы",
+"Öbür yarıyı göster": "Показать другую половину",
+"Öbür yön": "Другое направление",
+"Ölçü": "Размер",
+"Ölçü birimi": "Единица измерения",
+"Ölçü modelin yanında durur. 3/4 in ya da 2*12+3 de yazabilirsin.": "Размер остаётся рядом с моделью. Можно также ввести 3/4 in или 2*12+3.",
+"Ölçü ve açı": "Размер и угол",
+"Ölçü ve birim": "Единицы измерения",
+"Ölçü verince değerini hemen sor": "Запрашивать значение сразу после добавления размера",
+"Ölçülecek kenara tıkla, sonra yeniden bas.": "Щёлкните ребро для размера, затем нажмите ещё раз.",
+"Ölçüler": "Размеры",
+"Ölçülere ad ver, sonra herhangi bir kutuya adını yaz: genişlik / 2 gibi. Burada değiştirince bütün parça uyar.": "Назовите размеры, затем введите имя в любое поле, например ширина / 2. Измените здесь — обновится вся деталь.",
+"Ölçülerin yanında birim yazmasın": "Не показывать единицу рядом с размерами",
+"Ölçüyü eskizin iki yanına eşit böler.": "Размер поровну делится по обе стороны эскиза.",
+"Ön": "Спереди",
+"Ön düzlem": "Передняя плоскость",
+"Ön düzlem (XZ)": "Передняя плоскость (XZ)",
+"Önce açılacak adımı ya da eskizi seç.": "Сначала выберите шаг или эскиз для открытия.",
+"Önce bir ağ (mesh) modeline tıkla, sonra yeniden bas.": "Сначала щёлкните сетчатую модель, затем нажмите ещё раз.",
+"Önce bir gövde yap ya da göster.": "Сначала создайте или покажите тело.",
+"Önce bir iş kurulur: parça, ham malzeme ve takım.": "Сначала настройте задание: выберите деталь, заготовку и инструмент.",
+"Önce bir çizim sayfası gerekir.": "Сначала создайте страницу чертежа.",
+"Önce düzlemin nereden başlayacağını seç.": "Сначала выберите начало плоскости.",
+"Önce gizlenecek ya da gösterilecek öğeyi seç.": "Сначала выберите объект, который нужно скрыть или показать.",
+"Önce modelin olduğu sekmeye geç.": "Сначала перейдите на вкладку модели.",
+"Önden": "Спереди",
+"Öne eğim": "Наклон вперёд",
+"Örnek parçayı aç": "Открыть пример детали",
+"Örnek: {}": "Например: {}",
+"Özel yön": "Пользовательская ориентация",
+"ÜST": "СВЕРХУ",
+"Üretim": "Производство",
+"Üst": "Сверху",
+"Üst düzlem": "Верхняя плоскость",
+"Üst düzlem (XY)": "Верхняя плоскость (XY)",
+"Üst yarıçap": "Верхний радиус",
+"Üstten": "Сверху",
+"Üstüne gelince açılsın": "Открывать при наведении",
+"Üç görünüş": "Три вида",
+"Üç görünüş yap": "Создать три вида",
+"Üç köşeye tıkla, düzlem üçünden de geçer": "Щёлкните три вершины — плоскость пройдёт через все",
+"Üç kısa seçimle sana göre kuralım. Hepsi sonradan Ayarlar'da da duruyor.": "Три коротких выбора — и всё настроено. Их всегда можно изменить в настройках.",
+"çap": "Диаметр diameter",
+"çizgi": "Линия line",
+"öğe seçili": "Выбран объект item selected",
+"İki duvar ve %15 dolguyla; tam dolusu {} g": "При двух стенках и заполнении 15% сплошная деталь весит {} г",
+"İki parmakla kaydır, sıkıştırarak yakınlaş": "Панорамируйте двумя пальцами и сведите их, чтобы приблизить.",
+"İki yön": "Два направления",
+"İki ölçü": "Два размера",
+"İkinci yön": "Второе направление",
+"İkinci ölçü": "Второй размер",
+"İlgili sekmeler ve araçlar öne gelir; hiçbiri kaybolmaz.": "Связанные вкладки и инструменты выйдут на передний план. Ничего не исчезнет.",
+"İlk adımdan sonraki hâli gösterir.": "Показывает результат после первой операции.",
+"İlk hâline getir": "Вернуть исходное",
+"İlk kez 3B": "Впервые в 3D",
+"İlk yüze kadar": "До первой грани",
+"İmlecin altındaki nokta": "Точка под указателем",
+"İmlecin olduğu yere yakınlaş": "Приблизить к указателю",
+"İmlecin yanında koordinat": "Координаты рядом с указателем",
+"İnce": "Мелкий",
+"İnce yer aranıyor …": "Поиск тонких стенок …",
+"İnce yer var: {}": "Тонкая стенка: {}",
+"İnce yer yok": "Тонких стенок нет",
+"İncele": "Проверить",
+"İndir": "Скачать",
+"İnen dosya bozuk. Yeniden dener misin?": "Загрузка повреждена. Попробуйте ещё раз.",
+"İnç": "Дюйм",
+"İnç, kesirli": "Дюймы, дроби",
+"İçe al": "Импортировать",
+"İçe alınan katı": "Импортированное твёрдое тело",
+"İçe doğru": "Внутрь",
+"İçi boşaltılacak gövdeye tıkla, sonra yeniden bas.": "Щёлкните тело, которое нужно сделать полым, затем нажмите ещё раз.",
+"İş": "Задание",
+"İşle": "Обработать",
+"İşlem": "Операция",
+"İşlem açıkken": "Пока операция активна",
+"İşlemden sonra gereksiz çizgi kalmaz.": "После операции не остаётся лишних линий.",
+"İşlemler": "Операции",
+"İşlenecek bir parça yok. Önce bir gövde yap ya da göster.": "Нет деталей для обработки. Сначала создайте или покажите тело.",
+"Şimdi bak": "Проверить сейчас",
+"Şimdi {} tuşları geçerli. Bir komuta tıkla, sonra vermek istediğin tuşa bas.": "Клавиши {} уже используются. Щёлкните команду, затем нажмите нужную клавишу.",
+"“{}” artık tuşsuz.": "Для «{}» клавиша не назначена.",
+"“{}” artık {} ile başlar.": "Команда «{}» теперь запускается клавишей {}.",
+"“{}” artık {} ile başlar. “{}” tuşsuz kaldı.": "Команда «{}» теперь запускается клавишей {}. Команде «{}» больше не назначена клавиша.",
+"“{}” için yeni tuşa bas. Esc vazgeçer, Sil tuşu boş bırakır.": "Нажмите новую клавишу для «{}». Esc отменяет, Delete оставляет команду без клавиши.",
+"“{}” kapalı bir alan içermiyor. Çizgilerin uçları birleşmeli.": "«{}» не содержит замкнутой области. Концы линий должны соединяться.",
+"“{}” kaydedildi.": "«{}» сохранён.",
+"“{}” kullanılıyor: {}. Önce orada değiştir.": "«{}» уже используется: {}. Сначала измените назначение там.",
+"“{}” yine ilk tuşunda.": "Для «{}» восстановлена исходная клавиша.",
+"“{}” zaten var.": "«{}» уже существует.",
+"“{}”: FreeCAD'in ayarlarında ara": "«{}»: поиск в настройках FreeCAD"
+},
+"commands": {
+"Assembly_CreateAssembly": [
+"Новая сборка",
+"Создайте сборку, чтобы соединить детали."
+],
+"Assembly_CreateBom": [
+"Спецификация",
+"Создайте список деталей с указанием количества."
+],
+"Assembly_CreateJointAngle": [
+"Угловое соединение",
+"Задайте угол между двумя гранями."
+],
+"Assembly_CreateJointBall": [
+"Шаровое соединение",
+"Позвольте детали вращаться в любом направлении."
+],
+"Assembly_CreateJointBelt": [
+"Ремённое соединение",
+"Свяжите вращение двух шкивов."
+],
+"Assembly_CreateJointCylindrical": [
+"Цилиндр. соединение",
+"Позвольте детали вращаться и скользить."
+],
+"Assembly_CreateJointDistance": [
+"Дистанц. соединение",
+"Задайте расстояние между двумя гранями."
+],
+"Assembly_CreateJointFixed": [
+"Неподвижное соединение",
+"Соедините две неподвижные детали."
+],
+"Assembly_CreateJointGears": [
+"Зубчатое соединение",
+"Свяжите вращение двух деталей с заданным передаточным отношением."
+],
+"Assembly_CreateJointParallel": [
+"Параллельное соединение",
+"Сохраните параллельность двух граней."
+],
+"Assembly_CreateJointPerpendicular": [
+"Перпендикулярное соединение",
+"Сохраните перпендикулярность двух граней."
+],
+"Assembly_CreateJointRackPinion": [
+"Рейка и шестерня",
+"Преобразуйте вращение в прямолинейное движение."
+],
+"Assembly_CreateJointRevolute": [
+"Вращ. соединение",
+"Вращайте деталь вокруг одной оси, как петлю."
+],
+"Assembly_CreateJointRigidGroup": [
+"Жёсткая группа",
+"Объедините выбранные детали, чтобы они двигались как одна."
+],
+"Assembly_CreateJointScrew": [
+"Винтовое соединение",
+"При вращении перемещайте деталь на один шаг."
+],
+"Assembly_CreateJointSlider": [
+"Скользящее соединение",
+"Перемещайте деталь в одном направлении, как ящик."
+],
+"Assembly_CreateSimulation": [
+"Симуляция движения",
+"Воспроизведите движение, заданное соединениями."
+],
+"Assembly_CreateSnapshot": [
+"Сохранить положение",
+"Сохраните текущие положения деталей."
+],
+"Assembly_CreateView": [
+"Взорванный вид",
+"Покажите раздвинутые детали."
+],
+"Assembly_Insert": [
+"Вставить деталь",
+"Добавьте деталь из открытого документа или файла."
+],
+"Assembly_InsertNewPart": [
+"Новая деталь",
+"Создайте пустую деталь внутри сборки."
+],
+"Assembly_SolveAssembly": [
+"Решить сборку",
+"Пересчитайте все соединения сборки."
+],
+"Assembly_ToggleGrounded": [
+"Зафиксировать",
+"Зафиксируйте деталь или снимите фиксацию."
+],
+"CAM_Adaptive": [
+"Адаптивная обработка",
+"Быстро снимайте материал, не перегружая инструмент."
+],
+"CAM_Deburr": [
+"Удалить заусенцы",
+"Добавьте небольшую фаску, чтобы убрать заусенцы."
+],
+"CAM_DressupDogbone": [
+"Догбон",
+"Удалите материал из внутреннего угла, недоступного инструменту."
+],
+"CAM_DressupLeadInOut": [
+"Вход/выход",
+"Подведите инструмент к кромке по дуге."
+],
+"CAM_DressupRampEntry": [
+"Вход по рампе",
+"Введите инструмент в материал под углом."
+],
+"CAM_DressupTag": [
+"Перемычки",
+"Оставьте перемычки, чтобы деталь не отделилась."
+],
+"CAM_Drilling": [
+"Сверление",
+"Просверлите отверстия."
+],
+"CAM_Engrave": [
+"Гравировка",
+"Нанесите гравировку на линию или текст."
+],
+"CAM_Helix": [
+"Спиральная расточка",
+"Обработайте большое отверстие по спиральной траектории."
+],
+"CAM_Inspect": [
+"Проверить траекторию",
+"Покажите траекторию инструмента по шагам."
+],
+"CAM_Job": [
+"Новая задача",
+"Задайте задачу, выбрав модель, заготовку и инструмент."
+],
+"CAM_MillFacing": [
+"Торцевание",
+"Выровняйте верхнюю грань."
+],
+"CAM_OperationCopy": [
+"Копировать операцию",
+"Создайте копию выбранной операции."
+],
+"CAM_Pocket3D": [
+"Карман 3D",
+"Обработайте карман с кривым дном."
+],
+"CAM_Pocket_Shape": [
+"Карман",
+"Удалите материал из замкнутой области."
+],
+"CAM_Post": [
+"Постпроцессор",
+"Создайте G-код для станка."
+],
+"CAM_Profile": [
+"Контур",
+"Обработайте периметр детали."
+],
+"CAM_SimulatorGL": [
+"Симуляция",
+"Воспроизведите процесс резания на экране."
+],
+"CAM_Slot": [
+"Паз",
+"Вырежьте прямой паз."
+],
+"CAM_Tapping": [
+"Нарезать резьбу",
+"Нарежьте резьбу в отверстии."
+],
+"CAM_ThreadMilling": [
+"Резьбофрезерование",
+"Нарежьте резьбу фрезой."
+],
+"CAM_ToolBitDock": [
+"Библиотека инструмента",
+"Покажите фрезы и сверла."
+],
+"PartDesign_Body": [
+"Новое тело",
+"Создайте отдельное тело."
+],
+"PartDesign_Chamfer": [
+"Фаска",
+"Срежьте кромку выбранных рёбер плоской фаской."
+],
+"PartDesign_CircularPattern": [
+"Кольцевой массив",
+"Повторите операцию концентрическими кольцами."
+],
+"PartDesign_Clone": [
+"Клон",
+"Создайте копию тела, которая обновляется вместе с оригиналом."
+],
+"PartDesign_CompPrimitiveAdditive:0": [
+"Параллелепипед",
+"Добавьте параллелепипед, задав его размеры."
+],
+"PartDesign_CompPrimitiveAdditive:1": [
+"Цилиндр",
+"Добавьте цилиндр, задав радиус и высоту."
+],
+"PartDesign_CompPrimitiveAdditive:2": [
+"Сфера",
+"Добавьте сферу, задав радиус."
+],
+"PartDesign_CompPrimitiveAdditive:3": [
+"Конус",
+"Добавьте конус, задав два радиуса и высоту."
+],
+"PartDesign_CompPrimitiveAdditive:4": [
+"Эллипсоид",
+"Добавьте эллипсоид, задав три радиуса."
+],
+"PartDesign_CompPrimitiveAdditive:5": [
+"Тор",
+"Добавьте тор."
+],
+"PartDesign_CompPrimitiveAdditive:6": [
+"Призма",
+"Добавьте многоугольную призму, например шестиугольную."
+],
+"PartDesign_CompPrimitiveAdditive:7": [
+"Клин",
+"Добавьте блок с наклонной гранью."
+],
+"PartDesign_CoordinateSystem": [
+"Система координат",
+"Добавьте локальную систему координат."
+],
+"PartDesign_Defeaturing": [
+"Удалить элементы",
+"Удалите выбранные отверстия или скругления и закройте грани."
+],
+"PartDesign_Draft": [
+"Уклон",
+"Наклоните грани, чтобы деталь выходила из формы."
+],
+"PartDesign_Fillet": [
+"Скругление",
+"Скруглите выбранные рёбра."
+],
+"PartDesign_Hole": [
+"Отверстие",
+"Создайте обычные отверстия, отверстия с цековкой, зенковкой или резьбой в точках эскиза."
+],
+"PartDesign_InvoluteGear": [
+"Шестерня",
+"Создайте профиль шестерни по числу зубьев и модулю."
+],
+"PartDesign_Line": [
+"Опорная ось",
+"Добавьте ось для вращения и массивов."
+],
+"PartDesign_LinearPattern": [
+"Линейный массив",
+"Повторите операцию в прямом ряду."
+],
+"PartDesign_Mirrored": [
+"Зеркало",
+"Скопируйте операцию на другую сторону плоскости."
+],
+"PartDesign_MultiTransform": [
+"Массив преобразований",
+"Последовательно примените зеркало и массивы."
+],
+"PartDesign_PathPattern": [
+"Массив по траектории",
+"Повторите операцию вдоль траектории."
+],
+"PartDesign_Plane": [
+"Опорная плоскость",
+"Добавьте базовую плоскость для новых эскизов."
+],
+"PartDesign_Point": [
+"Опорная точка",
+"Добавьте опорную точку."
+],
+"PartDesign_PointPattern": [
+"Точечный массив",
+"Повторите операцию в точках эскиза."
+],
+"PartDesign_PolarPattern": [
+"Круговой массив",
+"Повторите операцию вокруг оси."
+],
+"PartDesign_Sprocket": [
+"Звёздочка",
+"Создайте профиль звёздочки для цепи."
+],
+"PartDesign_SubShapeBinder": [
+"Связка формы",
+"Свяжите ребро или грань другого тела с этим телом."
+],
+"PartDesign_Thickness": [
+"Оболочка",
+"Опустошите тело, оставив стенку и открыв выбранную грань."
+],
+"PartDesign_WizardShaft": [
+"Ступенчатый вал",
+"Создайте ступенчатый вал, заполнив таблицу."
+],
+"Part_CheckGeometry": [
+"Проверить геометрию",
+"Проверьте тело на ошибки геометрии."
+],
+"Part_Common": [
+"Общая часть",
+"Оставьте только общий объём объектов."
+],
+"Part_Cut": [
+"Вырез",
+"Вычтите второй объект из первого."
+],
+"Part_Extrude": [
+"Выдавливание поверхности",
+"Выдавите линию или эскиз как поверхность."
+],
+"Part_Fuse": [
+"Объединить",
+"Объедините выбранные объекты в один."
+],
+"Part_Loft": [
+"Поверхностный переход",
+"Создайте поверхность между линиями."
+],
+"Part_MakeFace": [
+"Создать грань",
+"Преобразуйте замкнутый контур в плоскую грань."
+],
+"Part_MakeSolid": [
+"Создать твёрдое тело",
+"Создайте твёрдое тело из замкнутых поверхностей."
+],
+"Part_Offset": [
+"Сместить поверхность",
+"Скопируйте поверхность на заданное расстояние."
+],
+"Part_ProjectionOnSurface": [
+"Проекция на поверхность",
+"Проецируйте текст или линию на кривую грань."
+],
+"Part_Revolve": [
+"Вращение поверхности",
+"Вращайте линию вокруг оси, чтобы создать поверхность."
+],
+"Part_RuledSurface": [
+"Линейчатая поверхность",
+"Соедините два ребра прямыми линиями."
+],
+"Part_Scale": [
+"Масштаб",
+"Увеличьте или уменьшите тело."
+],
+"Part_Section": [
+"Кривая сечения",
+"Создайте кривую пересечения двух объектов."
+],
+"Part_SliceApart": [
+"Разрезать на части",
+"Разделите объект на части другим объектом."
+],
+"Part_Sweep": [
+"Протяжка поверхности",
+"Протяните линию вдоль траектории как поверхность."
+],
+"Part_Thickness": [
+"Утолщение",
+"Преобразуйте твёрдое тело в открытую оболочку."
+],
+"Sketcher_CarbonCopy": [
+"Копировать геометрию",
+"Добавьте линии из другого эскиза как связанную геометрию."
+],
+"Sketcher_ConstrainAngle": [
+"Угол",
+"Задайте угол между двумя линиями."
+],
+"Sketcher_ConstrainBlock": [
+"Зафиксировать",
+"Зафиксируйте выбранные элементы на месте."
+],
+"Sketcher_ConstrainCoincidentUnified": [
+"Совпадение",
+"Соедините точки или поместите точку на линию."
+],
+"Sketcher_ConstrainDiameter": [
+"Диаметр",
+"Задайте диаметр окружности."
+],
+"Sketcher_ConstrainDistanceX": [
+"Горизонт. расстояние",
+"Задайте расстояние по горизонтали между двумя точками."
+],
+"Sketcher_ConstrainDistanceY": [
+"Вертик. расстояние",
+"Задайте расстояние по вертикали между двумя точками."
+],
+"Sketcher_ConstrainEqual": [
+"Равенство",
+"Сделайте выбранные элементы одного размера."
+],
+"Sketcher_ConstrainHorVer": [
+"Горизонталь/вертикаль",
+"Сделайте линию горизонтальной или вертикальной — по ближайшему направлению."
+],
+"Sketcher_ConstrainHorizontal": [
+"Горизонтальность",
+"Сохраните горизонтальное положение линии."
+],
+"Sketcher_ConstrainParallel": [
+"Параллельность",
+"Сохраните параллельность двух линий."
+],
+"Sketcher_ConstrainPerpendicular": [
+"Перпендикулярность",
+"Сохраните перпендикулярность двух линий."
+],
+"Sketcher_ConstrainRadius": [
+"Радиус",
+"Задайте радиус дуги или окружности."
+],
+"Sketcher_ConstrainSymmetric": [
+"Симметрия",
+"Сделайте две точки равноудалёнными от линии."
+],
+"Sketcher_ConstrainTangent": [
+"Касательность",
+"Плавно соедините дугу и линию."
+],
+"Sketcher_ConstrainVertical": [
+"Вертикальность",
+"Сохраните вертикальное положение линии."
+],
+"Sketcher_Create3PointArc": [
+"Дуга по 3 точкам",
+"Постройте дугу по двум концам и промежуточной точке."
+],
+"Sketcher_Create3PointCircle": [
+"Окружность по 3 точкам",
+"Постройте окружность через три точки."
+],
+"Sketcher_CreateArc": [
+"Дуга от центра",
+"Постройте дугу от центра и двух концов."
+],
+"Sketcher_CreateArcSlot": [
+"Дуговой паз",
+"Постройте длинный паз вдоль дуги."
+],
+"Sketcher_CreateBSpline": [
+"Сплайн",
+"Нарисуйте произвольную кривую по контрольным точкам."
+],
+"Sketcher_CreateBSplineByInterpolation": [
+"Подогнать сплайн",
+"Постройте кривую через заданные точки."
+],
+"Sketcher_CreateChamfer": [
+"Фаска эскиза",
+"Срежьте угол эскиза плоской фаской."
+],
+"Sketcher_CreateCircle": [
+"Окружность",
+"Нарисуйте окружность от её центра."
+],
+"Sketcher_CreateEllipseByCenter": [
+"Эллипс",
+"Нарисуйте эллипс от его центра."
+],
+"Sketcher_CreateFillet": [
+"Скругление эскиза",
+"Скруглите угол между двумя линиями эскиза."
+],
+"Sketcher_CreateHexagon": [
+"Шестиугольник",
+"Нарисуйте шестиугольник от центра."
+],
+"Sketcher_CreateLine": [
+"Линия",
+"Нарисуйте отрезок между двумя точками."
+],
+"Sketcher_CreateOblong": [
+"Скруглённый прямоугольник",
+"Нарисуйте прямоугольник со скруглёнными углами."
+],
+"Sketcher_CreatePoint": [
+"Точка",
+"Добавьте точку, например для расположения отверстия."
+],
+"Sketcher_CreateRectangle": [
+"Прямоугольник",
+"Нарисуйте прямоугольник по двум углам."
+],
+"Sketcher_CreateRectangle_Center": [
+"Прямоугольник от центра",
+"Нарисуйте прямоугольник от его центра."
+],
+"Sketcher_CreateRegularPolygon": [
+"Многоугольник",
+"Выберите число сторон."
+],
+"Sketcher_CreateSlot": [
+"Паз",
+"Нарисуйте длинный паз со скруглёнными концами."
+],
+"Sketcher_CreateSquare": [
+"Квадрат",
+"Нарисуйте квадрат от его центра."
+],
+"Sketcher_CreateText": [
+"Текст",
+"Добавьте текст в эскиз."
+],
+"Sketcher_CreateTriangle": [
+"Треугольник",
+"Нарисуйте равносторонний треугольник."
+],
+"Sketcher_Dimension": [
+"Размер",
+"Добавьте размер длины, диаметра или угла в зависимости от выбора."
+],
+"Sketcher_EditSketch": [
+"Изменить эскиз",
+"Откройте выбранный эскиз для редактирования."
+],
+"Sketcher_Extend": [
+"Продлить",
+"Продлите линию до следующей линии."
+],
+"Sketcher_Intersection": [
+"Пересечение",
+"Добавьте линию пересечения модели и плоскости эскиза."
+],
+"Sketcher_MapSketch": [
+"Перенести эскиз",
+"Прикрепите эскиз к другой грани или плоскости."
+],
+"Sketcher_MergeSketches": [
+"Объединить эскизы",
+"Объедините выбранные эскизы в один."
+],
+"Sketcher_MirrorSketch": [
+"Зеркальный эскиз",
+"Создайте зеркальную копию эскиза."
+],
+"Sketcher_Offset": [
+"Смещение",
+"Скопируйте линии на заданном расстоянии."
+],
+"Sketcher_Projection": [
+"Проецировать геометрию",
+"Добавьте ребро модели в эскиз как ссылку."
+],
+"Sketcher_Rotate": [
+"Повернуть",
+"Поверните выбор или повторите его по окружности."
+],
+"Sketcher_Scale": [
+"Масштаб",
+"Увеличьте или уменьшите выбранное."
+],
+"Sketcher_Split": [
+"Разделить",
+"Разрежьте линию в месте щелчка."
+],
+"Sketcher_Symmetry": [
+"Симметрия",
+"Скопируйте выбор на другую сторону линии."
+],
+"Sketcher_ToggleConstruction": [
+"Вспом. геометрия",
+"Преобразуйте выбранную линию во вспомогательную, чтобы она не вошла в твёрдое тело."
+],
+"Sketcher_ToggleDrivingConstraint": [
+"Справочный размер",
+"Сделайте размер справочным, чтобы он не управлял эскизом."
+],
+"Sketcher_Translate": [
+"Переместить/копировать",
+"Переместите выбор или повторите его в ряд."
+],
+"Sketcher_Trimming": [
+"Обрезать",
+"Удалите часть линии, по которой щёлкнули."
+],
+"Sketcher_ValidateSketch": [
+"Проверить эскиз",
+"Найдите разрывы и недостающие ограничения."
+],
+"Sketcher_ViewSection": [
+"Разрез",
+"Скройте материал перед плоскостью эскиза."
+],
+"Spreadsheet_CreateSheet": [
+"Электронная таблица",
+"Откройте таблицу для размеров и формул."
+],
+"Std_AddonMgr": [
+"Дополнения",
+"Установите или удалите дополнения."
+],
+"Std_AlignToSelection": [
+"Смотреть по грани",
+"Посмотрите прямо на выбранную грань."
+],
+"Std_Copy": [
+"Копировать",
+"Скопируйте выбор."
+],
+"Std_Cut": [
+"Вырезать",
+"Вырежьте выбор в буфер обмена."
+],
+"Std_Delete": [
+"Удалить",
+"Удалите выбор."
+],
+"Std_DlgCustomize": [
+"Настроить клавиши",
+"Измените клавиши и панели инструментов."
+],
+"Std_DlgMacroExecute": [
+"Макросы",
+"Откройте сохранённые макросы."
+],
+"Std_DlgPreferences": [
+"Настройки FreeCAD",
+"Откройте все настройки FreeCAD."
+],
+"Std_Export": [
+"Экспорт",
+"Сохраните выбранное тело в STEP, STL или 3MF."
+],
+"Std_Group": [
+"Группа",
+"Создайте папку для элементов дерева."
+],
+"Std_Import": [
+"Импорт",
+"Добавьте другой файл в этот проект."
+],
+"Std_MassProperties": [
+"Массовые характеристики",
+"Покажите объём, массу и центр масс."
+],
+"Std_Measure": [
+"Измерить",
+"Измерьте расстояние, диаметр, угол или площадь."
+],
+"Std_New": [
+"Новый проект",
+"Откройте пустой проект."
+],
+"Std_Open": [
+"Открыть",
+"Откройте проект или файл, например STEP или STL."
+],
+"Std_OrthographicCamera": [
+"Ортогональная проекция",
+"Показывайте размеры без перспективных искажений."
+],
+"Std_Part": [
+"Новая деталь",
+"Создайте деталь для объединения тел."
+],
+"Std_Paste": [
+"Вставить",
+"Добавьте содержимое буфера обмена."
+],
+"Std_PerspectiveCamera": [
+"Перспектива",
+"Покажите дальние объекты меньше."
+],
+"Std_Print": [
+"Печать",
+"Распечатайте вид."
+],
+"Std_ProjectInfo": [
+"Сведения о проекте",
+"Покажите имя, заметки и автора."
+],
+"Std_Redo": [
+"Повторить",
+"Повторите последнее отменённое действие."
+],
+"Std_Refresh": [
+"Пересчитать",
+"Пересчитайте изменённые операции."
+],
+"Std_Save": [
+"Сохранить",
+"Сохраните проект."
+],
+"Std_SaveAs": [
+"Сохранить как",
+"Сохраните проект под новым именем."
+],
+"Std_SelectAll": [
+"Выбрать всё",
+"Выберите всё."
+],
+"Std_SetAppearance": [
+"Внешний вид",
+"Измените цвет и блеск тела."
+],
+"Std_SetMaterial": [
+"Материал",
+"Назначьте телу материал для расчёта массы."
+],
+"Std_Undo": [
+"Отменить",
+"Отмените последнее действие."
+],
+"Std_ViewBottom": [
+"Снизу",
+"Посмотрите на модель снизу."
+],
+"Std_ViewFitAll": [
+"Вписать всё",
+"Угол не меняется; модель целиком помещается на экране."
+],
+"Std_ViewFitSelection": [
+"Вписать выбор",
+"Впишите выбранное в экран."
+],
+"Std_ViewFront": [
+"Спереди",
+"Посмотрите на модель спереди."
+],
+"Std_ViewLeft": [
+"Слева",
+"Посмотрите на модель слева."
+],
+"Std_ViewRear": [
+"Сзади",
+"Посмотрите на модель сзади."
+],
+"Std_ViewRight": [
+"Справа",
+"Посмотрите на модель справа."
+],
+"Std_ViewScreenShot": [
+"Сохранить изображение",
+"Сохраните вид как изображение."
+],
+"Std_ViewTop": [
+"Сверху",
+"Посмотрите на модель сверху."
+],
+"Surface_BlendCurve": [
+"Скругляющая кривая",
+"Создайте плавную кривую между двумя рёбрами."
+],
+"Surface_CurveOnMesh": [
+"Кривая по сетке",
+"Нарисуйте кривую на сетке."
+],
+"Surface_ExtendFace": [
+"Продлить поверхность",
+"Продлите поверхность от её ребра."
+],
+"Surface_Filling": [
+"Заполнить",
+"Заполните замкнутые рёбра гладкой поверхностью."
+],
+"Surface_GeomFillSurface": [
+"Граничная поверхность",
+"Создайте поверхность между двумя, тремя или четырьмя рёбрами."
+],
+"Surface_Sections": [
+"Сечения",
+"Создайте поверхность через последовательность кривых."
+],
+"TechDraw_ActiveView": [
+"Активный вид",
+"Поместите текущий 3D-вид на страницу."
+],
+"TechDraw_AngleDimension": [
+"Угол",
+"Добавьте угол между двумя линиями."
+],
+"TechDraw_Annotation": [
+"Аннотация",
+"Добавьте заметку на страницу."
+],
+"TechDraw_Balloon": [
+"Выноска",
+"Добавьте номер к детали."
+],
+"TechDraw_BrokenView": [
+"Разрыв вида",
+"Укоротите длинную деталь на чертеже."
+],
+"TechDraw_CenterLineGroup": [
+"Осевая линия",
+"Добавьте осевую линию."
+],
+"TechDraw_DetailView": [
+"Увеличенный вид",
+"Увеличьте небольшой участок."
+],
+"TechDraw_DiameterDimension": [
+"Диаметр",
+"Добавьте диаметр окружности."
+],
+"TechDraw_Dimension": [
+"Размер",
+"Добавьте размер выбранной геометрии."
+],
+"TechDraw_ExportPageDXF": [
+"Экспорт DXF",
+"Сохраните страницу как DXF."
+],
+"TechDraw_ExportPagePDF": [
+"Экспорт PDF",
+"Сохраните страницу как PDF."
+],
+"TechDraw_ExportPageSVG": [
+"Экспорт SVG",
+"Сохраните страницу как SVG."
+],
+"TechDraw_ExtensionCircleCenterLines": [
+"Центровая метка",
+"Добавьте крестообразные метки центров окружностей."
+],
+"TechDraw_Hatch": [
+"Штриховка",
+"Заполните грань штриховкой."
+],
+"TechDraw_HoleShaftFit": [
+"Посадка и допуск",
+"Добавьте допуск посадки вала и отверстия."
+],
+"TechDraw_LeaderLine": [
+"Выноска",
+"Нарисуйте стрелку, указывающую на нужное место."
+],
+"TechDraw_LengthDimension": [
+"Длина",
+"Измерьте расстояние между точками или вдоль ребра."
+],
+"TechDraw_PageDefault": [
+"Новый лист",
+"Откройте лист чертежа."
+],
+"TechDraw_PageTemplate": [
+"Шаблон листа",
+"Откройте лист с выбранным форматом и основной надписью."
+],
+"TechDraw_PrintAll": [
+"Печатать всё",
+"Распечатайте все листы."
+],
+"TechDraw_ProjectionGroup": [
+"Три вида",
+"Разместите виды спереди, сверху и сбоку по одной линии."
+],
+"TechDraw_RadiusDimension": [
+"Радиус",
+"Добавьте радиус дуги."
+],
+"TechDraw_SectionView": [
+"Вид в разрезе",
+"Создайте разрез по виду."
+],
+"TechDraw_SurfaceFinishSymbols": [
+"Шероховатость",
+"Добавьте обозначение шероховатости поверхности."
+],
+"TechDraw_View": [
+"Вид",
+"Поместите вид выбранного тела на лист."
+],
+"TechDraw_WeldSymbol": [
+"Обозначение сварки",
+"Добавьте обозначение сварного шва."
+],
+"y.3mf": [
+"3MF",
+"Запишите файл 3MF для печати. Детали сохраняются отдельно и со своими именами."
+],
+"y.bed": [
+"Плита",
+"Показывает плиту принтера на полу. Выберите здесь свой принтер."
+],
+"y.classictree": [
+"Классическое дерево",
+"Откройте стандартное дерево FreeCAD и список свойств."
+],
+"y.combine": [
+"Объединить",
+"Объедините тела, вычтите одно из другого или оставьте общий объём."
+],
+"y.cut": [
+"Вырез выдавливанием",
+"Удалите материал по форме эскиза."
+],
+"y.edit": [
+"Изменить",
+"Откройте выбранную операцию или эскиз; если уже открыт, завершите редактирование."
+],
+"y.extrude": [
+"Выдавливание",
+"Добавьте материал, удалите его или создайте тело по эскизу."
+],
+"y.facedxf": [
+"Грань в DXF",
+"Сохраните контур плоской грани в DXF для лазера или ЧПУ."
+],
+"y.facesvg": [
+"Грань в SVG",
+"Сохраните контур плоской грани в SVG для лазерной резки."
+],
+"y.finish": [
+"Завершить эскиз",
+"Закройте эскиз и вернитесь к модели."
+],
+"y.fullscreen": [
+"На весь экран",
+"Окно занимает весь экран; нажмите ту же клавишу, чтобы вернуться."
+],
+"y.groove": [
+"Вырез вращением",
+"Вращайте эскиз вокруг оси, чтобы удалить материал."
+],
+"y.helix": [
+"Спираль",
+"Сформируйте спираль из эскиза."
+],
+"y.helixcut": [
+"Вырез спиралью",
+"Вырежьте спиральную канавку, например резьбу."
+],
+"y.home": [
+"Начальный вид",
+"Поверните модель к изометрическому виду и впишите её в экран."
+],
+"y.keys": [
+"Горячие клавиши",
+"Покажите все одноклавишные команды."
+],
+"y.laydown": [
+"Положить на грань",
+"Поверните деталь так, чтобы выбранная плоская грань легла на плиту."
+],
+"y.line": [
+"Ломаная",
+"Рисуйте связанные линии. Дважды щёлкните или нажмите Esc, чтобы завершить."
+],
+"y.loft": [
+"Переход",
+"Плавно соедините два или несколько эскизов."
+],
+"y.loftcut": [
+"Вырез переходом",
+"Удалите объём между эскизами."
+],
+"y.move": [
+"Переместить",
+"Перемещайте или вращайте тело стрелками и кольцами."
+],
+"y.orbit": [
+"Вращать вид",
+"Вращайте вид левой кнопкой; нажмите ещё раз, чтобы завершить."
+],
+"y.origin": [
+"Плоскости координат",
+"Показывайте или скрывайте плоскости координат."
+],
+"y.pan": [
+"Панорамировать вид",
+"Панорамируйте левой кнопкой; нажмите ещё раз, чтобы завершить."
+],
+"y.params": [
+"Переменные",
+"Управляйте размерами по имени, чтобы модель обновлялась при изменении значений."
+],
+"y.printcheck": [
+"Проверка печати",
+"Проверьте, помещается ли деталь, нужны ли опоры, есть ли тонкие стенки и какова масса."
+],
+"y.projection": [
+"Параллельная/перспективная",
+"Измените тип проекции."
+],
+"y.repeat": [
+"Повторить команду",
+"Запустите последнюю использованную команду ещё раз."
+],
+"y.revolve": [
+"Вращение",
+"Вращайте эскиз вокруг оси, чтобы создать твёрдое тело."
+],
+"y.seat": [
+"Поставить на плиту",
+"Переместите деталь в центр плиты и опустите на неё, не поворачивая."
+],
+"y.section": [
+"Разрез",
+"Разрежьте модель на экране, чтобы заглянуть внутрь, не меняя её."
+],
+"y.settings": [
+"Настройки",
+"Тема, мышь, сетка и горячие клавиши."
+],
+"y.shapes": [
+"Готовые формы",
+"Выберите параллелепипед, цилиндр, сферу или конус и задайте размер."
+],
+"y.sketch": [
+"Эскиз",
+"Создайте эскиз на плоскости или плоской грани."
+],
+"y.sketches": [
+"Показать эскизы",
+"Покажите или скройте все эскизы сразу."
+],
+"y.slicer": [
+"Открыть в слайсере",
+"Откройте деталь в Bambu Studio, OrcaSlicer, PrusaSlicer или Cura."
+],
+"y.stl": [
+"STL",
+"Запишите файл STL для печати."
+],
+"y.sweep": [
+"Протяжка",
+"Протяните эскиз вдоль траектории."
+],
+"y.sweepcut": [
+"Вырез протяжкой",
+"Протяните эскиз вдоль траектории, чтобы удалить материал."
+],
+"y.theme": [
+"Тема",
+"Измените тему."
+],
+"y.update": [
+"Обновить",
+"Проверьте наличие новой версии. Если она есть, переключитесь одним щелчком."
+],
+"y.views": [
+"Виды",
+"Краткий список видов: спереди, сверху, сбоку и другие."
+],
+"y.visible": [
+"Видимость",
+"Измените видимость выбранного."
+],
+"y.welcome": [
+"Экран приветствия",
+"Снова выберите оформление, привычную программу и тип вашей работы."
+]
+}
+}

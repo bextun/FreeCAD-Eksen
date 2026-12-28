@@ -68,6 +68,13 @@ def errors():
     return [l for l in text.splitlines() if "Eksen," in l or "Traceback" in l]
 
 
+def until(what, ms=3000):
+    """yield from until(…): goes on as soon as it is true, on a slow computer later. The check after it says what is wrong if it never is."""
+    while ms > 0 and not what():
+        ms -= 50
+        yield 50
+
+
 def test(job, ms=600, layout="fusion"):
     """Most tests were written for the mouse and keys of Fusion."""
     def end():

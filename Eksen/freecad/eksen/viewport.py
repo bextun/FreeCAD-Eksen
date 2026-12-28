@@ -12,8 +12,8 @@ from .camera import camera, dpr
 from .commands import trigger
 from .core import guard, paints, pref, set_pref, tr
 from .events import bus
-from .theme import T, font
-from .widgets import Button, Card, Hinted, Menu, draw_icon
+from .theme import T, font, text_width
+from .widgets import Button, Card, Hinted, Menu, draw_icon, rounded
 
 V = App.Vector
 
@@ -146,15 +146,39 @@ class Grid:
 
 
 # ---------------------------------------------------------------- cube
-FACES = [(V(0, -1, 0), V(1, 0, 0), V(0, 0, 1), "ÖN", 1), (V(0, 1, 0), V(-1, 0, 0), V(0, 0, 1), "ARKA", 1),
-         (V(1, 0, 0), V(0, 1, 0), V(0, 0, 1), "SAĞ", 2), (V(-1, 0, 0), V(0, -1, 0), V(0, 0, 1), "SOL", 2),
-         (V(0, 0, 1), V(1, 0, 0), V(0, 1, 0), "ÜST", 0), (V(0, 0, -1), V(1, 0, 0), V(0, -1, 0), "ALT", 0)]
-TONES = {True: (("#4A535F", "#39414B", "#2D343D"), "#DDE3EA", "#5E6875"), False: (("#FFFFFF", "#EDF0F4", "#DDE2E9"), "#36404C", "#B4BDC8")}
+SIDES = [(V(0, -1, 0), V(0, 0, 1), "ÖN", 1), (V(0, 1, 0), V(0, 0, 1), "ARKA", 1), (V(1, 0, 0), V(0, 0, 1), "SAĞ", 2),
+         (V(-1, 0, 0), V(0, 0, 1), "SOL", 2), (V(0, 0, 1), V(0, 1, 0), "ÜST", 0), (V(0, 0, -1), V(0, -1, 0), "ALT", 0)]
+TONES = {True: (("#4A535F", "#39414B", "#2D343D"), "#5F6B79", "#DDE3EA", "#161A1F"), False: (("#FFFFFF", "#EDF0F4", "#DDE2E9"), "#C6CED8", "#36404C", "#98A4B1")}
+FLAT = .70      # how much of a side is flat; the rest is cut off for the edges and corners
+
+
+def _facets():
+    """The cube with its edges and corners cut off: [(direction, corners, name, tone)]. Every facet is a place to look from."""
+    out = []
+    for n, up, text, tone in SIDES:
+        r = up.cross(n)
+        out.append((n, [n + (r * a + up * b) * FLAT for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], text, tone))
+    normals = [s[0] for s in SIDES]
+    for i, n in enumerate(normals):
+        for m in normals[i + 1:]:
+            if abs(n.dot(m)) < .5:
+                t = n.cross(m) * FLAT
+                out.append((n + m, [n + m * FLAT + t, n + m * FLAT - t, m + n * FLAT - t, m + n * FLAT + t], "", 3))
+    for x in (-1, 1):
+        for y in (-1, 1):
+            for z in (-1, 1):
+                out.append((V(x, y, z), [V(x, y * FLAT, z * FLAT), V(x * FLAT, y, z * FLAT), V(x * FLAT, y * FLAT, z)], "", 3))
+    return out
+
+
+FACETS = _facets()
+HOUSE = QRectF(0, 0, 26, 26)
+TURNS = ((-1, 0), (1, 0), (0, -1), (0, 1))      # the small arrows around the cube
 
 
 class Cube(Hinted, QtWidgets.QWidget):
-    """Shows from where one looks. A click on a face, an edge or a corner looks from there; dragging turns the model."""
-    SIZE, HALF, RIM = 92, 23.0, .56
+    """Shows from where one looks. A click on a side, an edge or a corner looks from there; the arrows turn it on, dragging turns the model, the house is the way home."""
+    SIZE, HALF = 122, 29.0
 
     def __init__(self, stage):
         super().__init__(stage)
@@ -168,7 +192,7 @@ class Cube(Hinted, QtWidgets.QWidget):
         self.hide()
 
     def place(self):
-        self.move(self.parentWidget().width() - self.SIZE - 16, 10)
+        self.move(self.parentWidget().width() - self.SIZE - 8, 6)
 
     def follow(self):
         cam = camera.node()
@@ -180,62 +204,59 @@ class Cube(Hinted, QtWidgets.QWidget):
                 self.update()
 
     def _seen(self):
-        inv = self.rot.inverted()
-        for n, r, u, text, tone in FACES:
-            m = inv.multVec(n)
-            if m.z > .02:
-                yield n, inv.multVec(r), inv.multVec(u), m, r, u, text, tone
+        """What of the cube is in sight: (number, shape on the widget, how much it looks at us)."""
+        inv, c, h = self.rot.inverted(), self.SIZE / 2, self.HALF
+        for i, (n, corners, *_) in enumerate(FACETS):
+            z = inv.multVec(n).z / n.Length
+            if z > .02:
+                yield i, QtGui.QPolygonF([QPointF(c + q.x * h, c - q.y * h) for q in map(inv.multVec, corners)]), z
 
-    def _spot(self, m, r, u, a, b):
-        """Point (a, b) of a face on the widget; a and b go from -1 to 1."""
-        h, c = self.HALF, self.SIZE / 2
-        return QPointF(c + (m.x + r.x * a + u.x * b) * h, c - (m.y + r.y * a + u.y * b) * h)
+    def _arrow(self, x, y):
+        c, far, w = self.SIZE / 2, 50, 6.5
+        tip = QPointF(c + x * (far + 7), c + y * (far + 7))
+        return QtGui.QPolygonF([tip, QPointF(c + x * far - y * w, c + y * far + x * w), QPointF(c + x * far + y * w, c + y * far - x * w)])
 
     def _hit(self, pos):
-        """The direction that belongs to the place under the mouse."""
-        h, c = self.HALF, self.SIZE / 2
-        x, y = (pos.x() - c) / h, -(pos.y() - c) / h
-        for n, r, u, m, wr, wu, *_ in self._seen():
-            det = r.x * u.y - r.y * u.x
-            if abs(det) < 1e-6:
-                continue
-            dx, dy = x - m.x, y - m.y
-            a, b = (dx * u.y - dy * u.x) / det, (r.x * dy - r.y * dx) / det
-            if abs(a) <= 1.02 and abs(b) <= 1.02:
-                i, j = (0 if abs(a) < self.RIM else 1 if a > 0 else -1), (0 if abs(b) < self.RIM else 1 if b > 0 else -1)
-                return n + wr * i + wu * j
-        return None
+        """What lies under the mouse: the number of a facet, "home", one of the arrows, or None."""
+        if HOUSE.contains(pos):
+            return "home"
+        for t in TURNS:
+            if self._arrow(*t).boundingRect().adjusted(-5, -5, 5, 5).contains(pos):
+                return t
+        return next((i for i, shape, _ in self._seen() if shape.containsPoint(pos, Qt.FillRule.WindingFill)), None)
 
     @paints
     def paintEvent(self, _):
         p = QtGui.QPainter(self)
         p.setRenderHint(QtGui.QPainter.RenderHint.Antialiasing)
-        tones, ink, edge = TONES[T.dark]
-        k = self.RIM
-        cells = ((-1, -k), (-k, k), (k, 1))
-        for n, r, u, m, wr, wu, text, tone in self._seen():
-            q = lambda a, b: self._spot(m, r, u, a, b)  # noqa: E731
+        tones, cut, ink, edge = TONES[T.dark]
+        inv = self.rot.inverted()
+        for i, shape, z in self._seen():
+            n, _, text, tone = FACETS[i]
+            on = self.over == i
             p.setPen(QtGui.QPen(QtGui.QColor(edge), 1, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap, Qt.PenJoinStyle.RoundJoin))
-            p.setBrush(QtGui.QColor(tones[tone]))
-            p.drawPolygon([q(-1, -1), q(1, -1), q(1, 1), q(-1, 1)])
-            if self.over is not None:
-                p.setPen(Qt.PenStyle.NoPen)
-                p.setBrush(T.focus)
-                for i in (-1, 0, 1):
-                    for j in (-1, 0, 1):
-                        if (n + wr * i + wu * j - self.over).Length < .1:
-                            (a0, a1), (b0, b1) = cells[i + 1], cells[j + 1]
-                            p.drawPolygon([q(a0, b0), q(a1, b0), q(a1, b1), q(a0, b1)])
-            o = q(0, 0)
-            p.save()
-            p.setTransform(QtGui.QTransform(r.x, -r.y, -u.x, u.y, o.x(), o.y()), True)
-            p.setFont(font(12, 600))
-            p.setPen(QtGui.QColor("#FFFFFF" if self.over is not None and (n - self.over).Length < .1 else ink))
-            p.setOpacity(min(1, m.z * 2.4))
-            p.drawText(QRectF(-24, -10, 48, 20), int(Qt.AlignmentFlag.AlignCenter), tr(text))
-            p.restore()
+            p.setBrush(T.focus if on else QtGui.QColor(cut if tone == 3 else tones[tone]))
+            p.drawPolygon(shape)
+            if text:
+                up = SIDES[i][1]
+                r, u, m = inv.multVec(up.cross(n)), inv.multVec(up), inv.multVec(n) * self.HALF
+                word, room = tr(text), 2 * FLAT * self.HALF - 5
+                px = max(7.5, min(12, 12 * room / max(1, text_width(word, 12, 600))))
+                p.save()
+                p.setTransform(QtGui.QTransform(r.x, -r.y, -u.x, u.y, self.SIZE / 2 + m.x, self.SIZE / 2 - m.y), True)
+                p.setFont(font(px, 600))
+                p.setPen(QtGui.QColor("#FFFFFF" if on else ink))
+                p.setOpacity(min(1, z * 2.4))
+                p.drawText(QRectF(-40, -10, 80, 20), int(Qt.AlignmentFlag.AlignCenter), word)
+                p.restore()
+        p.setPen(Qt.PenStyle.NoPen)
         if self.underMouse():
-            draw_icon(p, "ev", 2, 2, 15, self, T.mu)
+            for t in TURNS:
+                p.setBrush(T.focus if self.over == t else T.mu)
+                p.drawPolygon(self._arrow(*t))
+        if self.over == "home":
+            rounded(p, HOUSE, 7, T.hov)
+        draw_icon(p, "ev", 5, 5, 16, self, T.tx if self.over == "home" else T.mu)
 
     @guard
     def mouseMoveEvent(self, e):
@@ -247,7 +268,7 @@ class Cube(Hinted, QtWidgets.QWidget):
                 camera.orbit(d.x() * .9, d.y() * .9)
             return
         over = self._hit(e.position())
-        if (over is None) != (self.over is None) or over is not None and (over - self.over).Length > .1:
+        if over != self.over:
             self.over = over
             self.update()
 
@@ -265,12 +286,13 @@ class Cube(Hinted, QtWidgets.QWidget):
         press, self.press = self.press, None
         if press is None or self.dragged or e.button() != Qt.MouseButton.LeftButton:
             return
-        if e.position().x() < 20 and e.position().y() < 20:
+        hit = self._hit(e.position())
+        if hit == "home":
             camera.home()
-            return
-        d = self._hit(e.position())
-        if d is not None:
-            camera.face(d)
+        elif isinstance(hit, tuple):
+            camera.turn(-90 * hit[0], -45 * hit[1], 240)
+        elif hit is not None:
+            camera.face(FACETS[hit][0])
 
 
 # ---------------------------------------------------------------- bar at the bottom
@@ -278,7 +300,7 @@ STYLES = (("Std_DrawStyle:0", "Gövde ve kenarlar", "kup"), ("Std_DrawStyle:5", 
 
 
 class NavBar(Card):
-    """Home, orbit, pan, fit, display and grid: the way around for a mouse without a middle button."""
+    """Orbit, pan, fit, display and grid: the way around for a mouse without a middle button. The way home is at the cube, or here when there is no cube."""
 
     def __init__(self, stage):
         super().__init__(stage, 12)
@@ -294,7 +316,7 @@ class NavBar(Card):
             x.setCheckable(name in ("navOrbit", "navPan", "navGrid"))
             row.addWidget(x)
             return x
-        b("ev", tr("Ana görünüm"), tr("Modeli köşeden bakışa çevirir ve ekrana sığdırır."), lambda: camera.home(), name="navHome")
+        self.home = b("ev", tr("Ana görünüm"), tr("Modeli köşeden bakışa çevirir ve ekrana sığdırır."), lambda: camera.home(), name="navHome")
         self.orbit = b("orbit", tr("Döndür"), "", lambda: self.mode("orbit"), name="navOrbit")
         self.pan = b("pan", tr("Kaydır"), "", lambda: self.mode("pan"), name="navPan")
         self.fit = b("sigdir", tr("Sığdır"), tr("Bakış açısı değişmez; bütün model ekrana sığar."), lambda: camera.fit(), name="navFit")
@@ -323,7 +345,11 @@ class NavBar(Card):
         self.update()
 
     def _show(self):
-        on = camera.node() is not None
+        on, cube = camera.node() is not None, pref("Cube", True)
+        if self.home.isHidden() != cube:
+            self.home.setVisible(not cube)
+            self.adjustSize()
+            self.place()
         if on != self.isVisible():
             self.setVisible(on)
 
