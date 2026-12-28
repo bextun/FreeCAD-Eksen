@@ -42,7 +42,10 @@ def close(name, a, b, far=16):
         def number(x, i):
             return int.from_bytes(x[max(i, 0):i + 2], "big")
         return len(a) == len(b) and len(other) <= 16 and all(min(abs(number(a, j) - number(b, j)) for j in (i, i - 1)) <= far for i in other)
-    return name.startswith(("ColumnSize", "Width", "Height")) and abs(int(a) - int(b)) <= far
+    if not name.startswith(("ColumnSize", "Width", "Height", "Geometry")):
+        return False
+    a, b = str(a).split(), str(b).split()       # Geometry: four numbers
+    return len(a) == len(b) and all(abs(int(x) - int(y)) <= far for x, y in zip(a, b))
 
 
 def flat(file):
