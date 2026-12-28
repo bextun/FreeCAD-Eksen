@@ -16,6 +16,15 @@ def job():
     check("right click opens the ring", shell.ring.isVisible())
     key(v, Qt.Key.Key_Escape); yield 80
     check("Esc closes it", not shell.ring.isVisible())
+    # another program is in front: then Qt may count none of the 3D views as active
+    main = Gui.getMainWindow()
+    QtWidgets.QApplication.sendEvent(main, QtCore.QEvent(QtCore.QEvent.Type.WindowDeactivate))
+    shell.mdi.setActiveSubWindow(None); yield 100
+    gone = shell.mdi.activeSubWindow() is None
+    click(gl, 600, 380, RB); yield 150
+    check("a right click from another program opens it too", gone and shell.hands.gl is gl and shell.ring.isVisible(), gone, shell.hands.gl)
+    key(v, Qt.Key.Key_Escape); yield 80
+    QtWidgets.QApplication.sendEvent(main, QtCore.QEvent(QtCore.QEvent.Type.WindowActivate)); yield 100
     click(gl, 600, 380, RB); yield 150
     key(v, Qt.Key.Key_S); yield 200
     check("S puts the search in its place", shell.palette.isVisible() and not shell.ring.isVisible())

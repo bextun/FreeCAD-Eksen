@@ -31,7 +31,7 @@ class DocTabs(Hinted, QtWidgets.QWidget):
         bus.theme.connect(self.update)
 
     def _read(self):
-        active = self.mdi.activeSubWindow() or self.mdi.currentSubWindow()
+        active = self.mdi.currentSubWindow()
         old = {s for s, *_ in self.tabs}
         self.tabs = []
         for s in self.mdi.subWindowList():

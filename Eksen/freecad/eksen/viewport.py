@@ -18,6 +18,11 @@ from .widgets import Button, Card, Hinted, Menu, draw_icon
 V = App.Vector
 
 
+def signed(color):
+    """0xRRGGBBAA for Coin's lists of colours: on Windows they take only what fits a signed number of 32 bits."""
+    return color - (color >> 31 << 32)
+
+
 # ---------------------------------------------------------------- grid
 class Grid:
     """Fine lines on the floor. The step follows the zoom (1, 2, 5, 10, …); the lines fade out in the distance."""
@@ -57,7 +62,7 @@ class Grid:
             order = [k for g in range(0, len(pts), 8) for k in (g, g + 2, g + 4, g + 6, g + 1, g + 3, g + 5, g + 7)]
             s = coin.SoVertexProperty()
             s.vertex.setValues(0, len(pts), [pts[k] for k in order])
-            s.orderedRGBA.setValues(0, len(cols), [cols[k] for k in order])
+            s.orderedRGBA.setValues(0, len(cols), [signed(cols[k]) for k in order])
             s.materialBinding = coin.SoVertexProperty.PER_VERTEX
             self.sheets[level, T.dark] = s
         return s
@@ -84,7 +89,7 @@ class Grid:
         ax = coin.SoSeparator()
         prop, two = coin.SoVertexProperty(), coin.SoLineSet()
         prop.vertex.setValues(0, 4, [(-1000, 0, 0), (1000, 0, 0), (0, -1000, 0), (0, 1000, 0)])
-        prop.orderedRGBA.setValues(0, 4, [0xFF6F6199, 0xFF6F6199, 0x35C9A399, 0x35C9A399])
+        prop.orderedRGBA.setValues(0, 4, [signed(c) for c in (0xFF6F6199, 0xFF6F6199, 0x35C9A399, 0x35C9A399)])
         prop.materialBinding = coin.SoVertexProperty.PER_VERTEX
         two.vertexProperty = prop
         two.numVertices.setValues(0, 2, [2, 2])

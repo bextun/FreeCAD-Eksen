@@ -136,7 +136,7 @@ def pages():
 
 def open_page():
     """The sheet in front, or None."""
-    w = shell().mdi.activeSubWindow()
+    w = shell().mdi.currentSubWindow()
     if w is None or w.widget() is None or "MDIViewPage" not in w.widget().metaObject().className():
         return None
     v = Gui.ActiveDocument.ActiveView if Gui.ActiveDocument else None

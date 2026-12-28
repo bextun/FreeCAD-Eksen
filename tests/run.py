@@ -27,8 +27,9 @@ def run(name, freecad, python, out, light, seconds):
     os.makedirs(folder, exist_ok=True)
     env = {**os.environ, "OUTDIR": folder, "STARTED": repr(time.time()), "FREECAD_USER_HOME": home, "EKSEN_SCRIPT": os.path.join(ROOT, "tests", f"test_{name}.py"),
            "EKSEN_PATHS": os.pathsep.join(os.path.join(ROOT, p) for p in ("tools", "tests"))}
+    env.pop("LD_LIBRARY_PATH", None)        # on GitHub's machines it points to another Python, whose parts do not fit FreeCAD's
     with open(os.path.join(folder, "out.txt"), "w", encoding="utf-8") as f:
-        subprocess.run([*python, "-I", os.path.join(ROOT, "Eksen", "freecad", "eksen", "profile.py"), home, "--light" if light else "--dark"], stdout=f, stderr=f, check=True)
+        subprocess.run([*python, "-I", os.path.join(ROOT, "Eksen", "freecad", "eksen", "profile.py"), home, "--light" if light else "--dark"], stdout=f, stderr=f, env=env, check=True)
         cfg = os.path.join(home, "user.cfg")        # the tests read Turkish texts
         with open(cfg, encoding="utf-8") as c:
             text = c.read()

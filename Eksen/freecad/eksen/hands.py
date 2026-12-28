@@ -42,7 +42,7 @@ class Hands(QtCore.QObject):
 
     def attach(self):
         """Listens to the 3D view that is in front."""
-        s = self.shell.mdi.activeSubWindow()
+        s = self.shell.mdi.currentSubWindow()       # also while another program is in front: then none is active
         page = s.widget().findChild(QtWidgets.QGraphicsView) if s is not None and s.widget() is not None and state.view() is None else None
         if page is not None and not page.property("eksenHands"):       # on a drawing sheet: S for the search; the other keys are FreeCAD's
             page.setProperty("eksenHands", True)

@@ -1,11 +1,9 @@
-"""Fetches the official FreeCAD for this computer, checks it and unpacks it.   get_freecad.py FOLDER   prints where it is.
-The download itself is kept in FOLDER/download, so that a cache can hold it."""
+"""Fetches the official FreeCAD for this computer and checks it.   get_freecad.py FOLDER   prints the file."""
 import hashlib
 import json
 import os
 import platform
 import shutil
-import subprocess
 import sys
 import urllib.request
 
@@ -17,9 +15,9 @@ def main(folder):
         known = json.load(f)
     system = {"Linux": "linux", "Windows": "windows", "Darwin": "macos"}[platform.system()]
     machine = {"amd64": "x86_64"}.get(platform.machine().lower(), platform.machine().lower())
-    name, want = known["files"][f"{system}-{machine}"]
-    file = os.path.join(folder, "download", name)
-    os.makedirs(os.path.dirname(file), exist_ok=True)
+    name, want, _ = known["files"][f"{system}-{machine}"]
+    file = os.path.join(folder, name)
+    os.makedirs(folder, exist_ok=True)
     if not os.path.exists(file):
         with urllib.request.urlopen(known["page"] + name) as r, open(file + ".part", "wb") as f:
             shutil.copyfileobj(r, f, 1 << 20)
@@ -31,21 +29,10 @@ def main(folder):
         sys.exit(f"{name} is damaged: {have}")
     if system == "linux":
         os.chmod(file, 0o755)
-        subprocess.run([file, "--appimage-extract"], cwd=folder, stdout=subprocess.DEVNULL, check=True)
-        return os.path.join(folder, "squashfs-root", "AppRun")
-    if system == "windows":
-        subprocess.run(["7z", "x", "-y", "-bd", f"-o{folder}\\unpacked", file], stdout=subprocess.DEVNULL, check=True)
-        inside = os.path.join(folder, "unpacked")
-        return inside if os.path.isdir(os.path.join(inside, "bin")) else os.path.join(inside, os.listdir(inside)[0])
-    mount = os.path.join(folder, "mount")
-    subprocess.run(["hdiutil", "attach", "-nobrowse", "-readonly", "-mountpoint", mount, file], stdout=subprocess.DEVNULL, check=True)
-    try:
-        app = os.path.join(folder, "FreeCAD.app")
-        subprocess.run(["cp", "-R", os.path.join(mount, "FreeCAD.app"), app], check=True)
-    finally:
-        subprocess.run(["hdiutil", "detach", mount], stdout=subprocess.DEVNULL)
-    return app
+    return file
 
 
 if __name__ == "__main__":
+    if len(sys.argv) != 2 or sys.argv[1].startswith("-"):
+        sys.exit(__doc__)
     print(main(os.path.abspath(sys.argv[1])))

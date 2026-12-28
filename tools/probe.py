@@ -20,7 +20,12 @@ def tree(w, d=0, depth=6, hidden=True):
         if d < depth:
             for c in w.children():
                 if isinstance(c, QtWidgets.QWidget): tree(c, d + 1, depth, hidden)
-def finish(k=0): _f.flush(); os._exit(k)
+def finish(k=0):
+    _f.flush()
+    if os.name == "nt":     # there os._exit still lets every library say goodbye, and the graphics driver of the tests crashes at it
+        import ctypes
+        ctypes.windll.kernel32.TerminateProcess(ctypes.c_void_p(-1), k)
+    os._exit(k)
 def start(job, ms=0):
     def g():
         try: job()
@@ -36,7 +41,7 @@ def steps(gen, ms=700):
             if it[0] is None: it[0] = gen()
             QtCore.QTimer.singleShot(int(next(it[0]) or 0), go)
         except StopIteration: finish()
-        except Exception: log("ERROR", traceback.format_exc()); finish(1)
+        except Exception: log("ERROR", traceback.format_exc()); log("REPORT", report()[-3000:]); finish(1)
     QtCore.QTimer.singleShot(ms, go)
 def grab(name, w=None): (w or Gui.getMainWindow()).grab().save(f"{C}/{name}.png")
 def report():

@@ -1,0 +1,20 @@
+#!/bin/bash
+# Starts FreeCAD with the Eksen interface and its own settings. A FreeCAD you already use is not touched.
+#   EKSEN_HOME     folder for the settings (default: ~/Library/Application Support/FreeCAD-Eksen/profile)
+#   EKSEN_FREECAD  another FreeCAD 26.3 to start (FreeCAD.app)
+# exec keeps this program's name and icon in the Dock: FreeCAD's own program lies outside of a Contents/MacOS folder.
+set -eu
+HERE=$(cd "$(dirname "$0")/../Resources" && pwd); DATA="$HOME/Library/Application Support/FreeCAD-Eksen"
+PROFILE=${EKSEN_HOME:-$DATA/profile}; FC=${EKSEN_FREECAD:-$(cat "$HERE/freecad" 2>/dev/null || true)}
+stop() {
+  case $(defaults read -g AppleLocale 2>/dev/null) in tr*) set -- "$2";; esac
+  echo "$1" >&2; osascript -e 'on run a' -e 'display alert "FreeCAD Eksen" message (item 1 of a)' -e 'end run' "$1" >/dev/null 2>&1 || true
+  exit 1
+}
+[ -x "$FC/Contents/MacOS/FreeCAD" ] || stop "FreeCAD 26.3 is not here any more. Please run the line that installed FreeCAD Eksen once more." "FreeCAD 26.3 artık burada değil. FreeCAD Eksen'i kuran satırı bir kez daha çalıştırır mısın?"
+if [ ! -f "$PROFILE/user.cfg" ] || ! cmp -s "$HERE/Eksen/build" "$PROFILE/eksen.stamp"; then
+  mkdir -p "$PROFILE"
+  "$FC/Contents/Resources/bin/python" -I -X utf8 "$HERE/Eksen/freecad/eksen/profile.py" "$PROFILE" || stop "The settings folder could not be prepared." "Ayar klasörü hazırlanamadı."
+fi
+export FREECAD_USER_HOME=$PROFILE
+exec "$FC/Contents/MacOS/FreeCAD" "$@"

@@ -10,6 +10,7 @@ FREECAD=26.3
 SUM_x86_64=e2028091b1e4168ce75f62f49e9a6694932f7865911a712efed1368ee96c39b2
 SUM_aarch64=6615a77b55c613bb5b9faeff87c37ef74cd6c67458b3c2af619fa1ebdfe8c181
 RELEASE=${EKSEN_RELEASE:-https://github.com/bextun/FreeCAD-Eksen/releases/latest/download}
+PAGE=${EKSEN_FREECAD_PAGE:-https://github.com/FreeCAD/FreeCAD/releases/download/$FREECAD}
 ID=io.github.bextun.FreeCADEksen
 
 case ${LC_ALL:-${LC_MESSAGES:-${LANG:-}}} in tr*) TR=1;; *) TR=;; esac
@@ -64,16 +65,19 @@ main() {
     if [ -n "$image" ]; then say "FreeCAD $FREECAD is here already: $image" "FreeCAD $FREECAD zaten var: $image"
     else
       say "Getting FreeCAD $FREECAD from its own page (about 750 MB) …" "FreeCAD $FREECAD kendi sayfasından indiriliyor (750 MB kadar) …"
-      image=$work/FreeCAD.AppImage; get "https://github.com/FreeCAD/FreeCAD/releases/download/$FREECAD/FreeCAD_$FREECAD-Linux-$arch.AppImage" "$image"
+      image=$work/FreeCAD.AppImage; get "$PAGE/FreeCAD_$FREECAD-Linux-$arch.AppImage" "$image"
       same "$image" "$sum" || stop "The download is damaged. Please try again." "İnen dosya bozuk. Yeniden dener misin?"
     fi
     say "Unpacking …" "Açılıyor …"
-    [ -x "$image" ] || { cp "$image" "$work/FreeCAD.AppImage"; image=$work/FreeCAD.AppImage; chmod +x "$image"; }
+    if [ ! -x "$image" ]; then      # someone's own file stays as it is: a copy is made to run
+      [ "$image" = "$work/FreeCAD.AppImage" ] || cp "$image" "$work/FreeCAD.AppImage"
+      image=$work/FreeCAD.AppImage; chmod +x "$image"
+    fi
     (cd "$work" && "$image" --appimage-extract >/dev/null)
     rm -rf "$program/freecad"; mv "$work/squashfs-root" "$program/freecad"; echo "$sum" > "$program/freecad.version"
   fi
 
-  rm -rf "$program/Eksen"; cp -R "$work/eksen/." "$program/"
+  rm -rf "$program/Eksen" "$work/eksen/mac"; cp -R "$work/eksen/." "$program/"
   mkdir -p "$(dirname "$menu")" "$(dirname "$icon")" "$(dirname "$bin")"
   cp "$program/eksen.svg" "$icon"
   [ ! -e "$bin" ] || [ -L "$bin" ] && ln -sfn "$program/eksen" "$bin"

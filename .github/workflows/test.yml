@@ -1,4 +1,5 @@
 name: Tests
+# Builds the installers, installs FreeCAD Eksen with them on every system, and tests what was installed.
 on:
   push:
     branches: [main]
@@ -10,64 +11,132 @@ on:
         description: 'Which systems, for example ["windows-2025"]'
         default: '["ubuntu-24.04", "windows-2025", "macos-15"]'
       names:
-        description: Which tests (all if empty)
+        description: Which tests (all if empty, only the installation if "none")
         default: ""
 concurrency:
   group: test-${{ github.ref }}-${{ inputs.systems }}
   cancel-in-progress: true
 permissions:
   contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: 1
+  PYTHONUTF8: 1
 jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 tests/check_texts.py && python3 tests/check_install.py
+      - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends g++-mingw-w64-x86-64-posix 7zip
+      - run: install/build.sh out
+      - uses: actions/upload-artifact@v7
+        with:
+          name: installers
+          path: out/*
+          retention-days: 7
+          compression-level: 0
   test:
+    needs: build
     strategy:
       fail-fast: false
       matrix:
         os: ${{ fromJSON(inputs.systems || '["ubuntu-24.04", "windows-2025", "macos-15"]') }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
-    env:
-      PYTHONDONTWRITEBYTECODE: 1
-      PYTHONUTF8: 1
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
+      - uses: actions/download-artifact@v8
+        with:
+          name: installers
+          path: installers
       - uses: actions/cache@v6
         with:
-          path: fc/download
-          key: freecad-${{ matrix.os }}-${{ hashFiles('install/freecad.json') }}
+          path: fc
+          key: freecad-file-${{ matrix.os }}-${{ hashFiles('install/freecad.json') }}
+      - name: The official FreeCAD
+        run: python tools/get_freecad.py fc
       - name: A screen for Linux
         if: runner.os == 'Linux'
-        run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends xvfb openbox xauth libgl1-mesa-dri libegl1 libopengl0 libgl1 libglx-mesa0
-      - name: The official FreeCAD
-        shell: bash
-        run: python tools/get_freecad.py fc | tee where.txt
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends xvfb openbox xauth libgl1-mesa-dri libegl1 libopengl0 libgl1 libglx-mesa0 desktop-file-utils
+          Xvfb :9 -screen 0 1600x900x24 > /dev/null 2>&1 &
+          sleep 1; DISPLAY=:9 openbox > /dev/null 2>&1 &
+          echo DISPLAY=:9 >> "$GITHUB_ENV"
+
+      # as a person does it, only that the files come from this run and FreeCAD from the cache
+      - name: Install on Linux
+        if: runner.os == 'Linux'
+        run: |
+          export EKSEN_RELEASE=file://$PWD/installers EKSEN_FREECAD_PAGE=file://$PWD/fc
+          bash < install/linux.sh
+          desktop-file-validate ~/.local/share/applications/io.github.bextun.FreeCADEksen.desktop
+          echo "PROGRAM=$HOME/.local/bin/freecad-eksen" >> "$GITHUB_ENV"
+          echo "FREECAD=$HOME/.local/share/FreeCAD-Eksen/program/freecad/AppRun" >> "$GITHUB_ENV"
+      - name: Install on macOS
+        if: runner.os == 'macOS'
+        run: |
+          export EKSEN_RELEASE=file://$PWD/installers EKSEN_FREECAD_PAGE=file://$PWD/fc
+          bash < install/mac.sh
+          plutil -lint "/Applications/FreeCAD Eksen.app/Contents/Info.plist"
+          echo "PROGRAM=/Applications/FreeCAD Eksen.app/Contents/MacOS/eksen" >> "$GITHUB_ENV"
+          echo "FREECAD=$HOME/Library/Application Support/FreeCAD-Eksen/FreeCAD.app" >> "$GITHUB_ENV"
+      - name: Install on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          mkdir out -Force | Out-Null
+          ./tests/setup_window.ps1 installers/FreeCAD-Eksen-Setup.exe out/setup-window.png
+          $t = Get-Date
+          $p = Start-Process installers/FreeCAD-Eksen-Setup.exe -ArgumentList '/S', "/from=$PWD\fc" -PassThru -Wait
+          Get-Content "$env:TEMP\FreeCAD-Eksen-setup.log"
+          "exit $($p.ExitCode) after $([int]((Get-Date) - $t).TotalSeconds) s"
+          $d = "$env:LOCALAPPDATA\Programs\FreeCAD Eksen"
+          Get-ChildItem $d
+          Test-Path "$([Environment]::GetFolderPath('Programs'))\FreeCAD Eksen.lnk", "$([Environment]::GetFolderPath('Desktop'))\FreeCAD Eksen.lnk"
+          "PROGRAM=$d\FreeCAD Eksen.exe" >> $env:GITHUB_ENV
+          "FREECAD=$d\freecad" >> $env:GITHUB_ENV
+          exit $p.ExitCode
       - name: OpenGL for Windows without a graphics card
         if: runner.os == 'Windows'
-        shell: bash
         run: |
           curl -fsSL -o mesa.7z https://github.com/pal1000/mesa-dist-win/releases/download/26.3.3/mesa3d-26.3.3-release-msvc.7z
           echo "13e1eac06eae95235d9fc539479e76249aae620073db2a9f3724c25a4d92f48c  mesa.7z" | sha256sum -c
-          7z x -y -bd -omesa mesa.7z x64 > /dev/null && cp mesa/x64/*.dll "$(cygpath "$(cat where.txt)")/bin/"
-      - name: Texts
-        run: python tests/check_texts.py
-      - name: Tests
-        shell: bash
-        env:
-          GALLIUM_DRIVER: llvmpipe
+          7z x -y -bd -omesa mesa.7z x64 > /dev/null && cp mesa/x64/*.dll "$(cygpath "$FREECAD")/bin/"
+          echo GALLIUM_DRIVER=llvmpipe >> "$GITHUB_ENV"
+
+      - name: Start what was installed
+        run: python tests/installed.py "$PROGRAM" out/installed
+      - name: Start it from the Finder
+        if: runner.os == 'macOS' && !cancelled()
         run: |
-          where=$(cat where.txt)
-          if [ "$RUNNER_OS" = Linux ]; then
-            xvfb-run -a -s "-screen 0 1600x900x24" bash -c 'openbox & sleep 1; python tests/run.py "$0" out --jobs 2 "$@"' "$where" ${{ inputs.names }}
-          else
-            python tests/run.py "$where" out --jobs 2 ${{ inputs.names }}
-          fi
+          open "/Applications/FreeCAD Eksen.app"; sleep 20
+          lsappinfo info -only name,bundleid,pid "$(lsappinfo front)" | tee out/front.txt
+          screencapture -x out/finder.png; pkill -f Resources/bin/freecad || true
+          grep -q "FreeCAD Eksen" out/front.txt
+      - name: Tests
+        if: ${{ !cancelled() && inputs.names != 'none' }}
+        run: python tests/run.py "$FREECAD" out --jobs ${{ runner.os == 'Linux' && 2 || 1 }} ${{ inputs.names }}
+      - name: Remove it again
+        if: ${{ !cancelled() }}
+        run: |
+          case $RUNNER_OS in
+            Linux) bash -s -- remove < install/linux.sh; [ ! -e "$PROGRAM" ] && [ ! -e "$FREECAD" ];;
+            macOS) bash -s -- remove < install/mac.sh; [ ! -e "$PROGRAM" ] && [ ! -e "$FREECAD" ];;
+            Windows) "$(dirname "$(cygpath "$PROGRAM")")/Uninstall.exe" /remove /S; for i in $(seq 60); do [ -e "$PROGRAM" ] || [ -e "$FREECAD" ] || break; sleep 2; done; [ ! -e "$PROGRAM" ] && [ ! -e "$FREECAD" ];;
+          esac
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: pictures-${{ matrix.os }}
           path: |
+            out/*.png
             out/*/*.png
             out/*/*.txt
           retention-days: 7
