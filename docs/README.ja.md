@@ -6,7 +6,7 @@
 
 **Windows、macOS、Linuxで使える、わかりやすくモダンなFreeCAD UI。名前付きのツール、タイムライン、リングメニュー、ライトとダークのテーマ。**
 
-<a href="https://github.com/bextun/FreeCAD-Eksen/releases/latest/download/FreeCAD-Eksen-Setup.exe"><img src="../site/img/support/get-windows.svg" alt="Windows" height="56"></a> <a href="#インストール"><img src="../site/img/support/get-mac.svg" alt="macOS" height="56"></a> <a href="#インストール"><img src="../site/img/support/get-linux.svg" alt="Linux" height="56"></a>
+<a href="#インストール"><img src="../site/img/support/get-addon.svg" alt="Add-on" height="56"></a> <a href="https://github.com/bextun/FreeCAD-Eksen/releases/latest/download/FreeCAD-Eksen-Setup.exe"><img src="../site/img/support/get-windows.svg" alt="Windows" height="56"></a> <a href="#インストール"><img src="../site/img/support/get-mac.svg" alt="macOS" height="56"></a> <a href="#インストール"><img src="../site/img/support/get-linux.svg" alt="Linux" height="56"></a>
 
 [![Tests](https://github.com/bextun/FreeCAD-Eksen/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/bextun/FreeCAD-Eksen/actions/workflows/test.yml)
 [![Release](https://img.shields.io/github/v/release/bextun/FreeCAD-Eksen?label=Eksen&color=1f6feb)](https://github.com/bextun/FreeCAD-Eksen/releases/latest)
@@ -20,30 +20,60 @@
 
 </div>
 
-FreeCADではほとんど何でもできます。Eksenを使えば、必要なツールをすぐに見つけられます。これは [FreeCAD](https://www.freecad.org/) 26.3に新しいインターフェースを追加するアドオンです。エンジン、ファイル形式、すべてのコマンドはFreeCADのままで、通常のFreeCAD環境にも影響しません。
+FreeCADではほとんど何でもできます。Eksenを使えば、必要なツールをすぐに見つけられます。これは [FreeCAD](https://www.freecad.org/) 26.3に新しいインターフェースを追加するアドオンです。エンジン、ファイル形式、すべてのコマンドはFreeCADのままで、ワンクリックで通常のFreeCADに戻れます。
 
 ## インストール
 
-インストーラーはFreeCAD 26.3を公式ページからダウンロードし（約600 MB）、すでにFreeCADがある場合はその隣に環境を設定します。
+<table>
+<tr><th width="50%" align="left">FreeCAD 26.3を使っています</th><th width="50%" align="left">FreeCADはまだありません</th></tr>
+<tr><td valign="top">
 
-| システム | 手順 |
-| --- | --- |
-| **Windows** 10、11 | [インストーラーをダウンロード](https://github.com/bextun/FreeCAD-Eksen/releases/latest/download/FreeCAD-Eksen-Setup.exe)して開き、「インストール」を押します。まだ署名されていないため、Windowsに*詳細情報*と*実行*が表示される場合があります。 |
-| **macOS** 11以降 | `curl -fsSL https://bextun.github.io/FreeCAD-Eksen/mac.sh \| bash` |
-| **Linux** x86-64、ARM64 | `curl -fsSL https://bextun.github.io/FreeCAD-Eksen/linux.sh \| bash` |
+**アドオンを入れる。** Windows、macOS、Linuxでの手順は同じです：
+
+1. *編集、設定、Addon Manager*（macOS：*FreeCAD、設定*）：*Custom repositories*の下にある緑の **+** を押し、このアドレスを貼り付けてOKを2回押します。
+
+   ```
+   https://github.com/bextun/FreeCAD-Eksen
+   ```
+
+2. *ツール、Addon Manager*：**Eksen**を検索して開き、*Install*を押します。
+3. Addon Managerを閉じて、*Restart Now*を選びます。
+
+**通常のFreeCADに戻る：** 左上の≡をクリックし、*通常のFreeCADに戻る*を選びます。Eksenを削除するには、Addon Managerで*Uninstall*を選び、FreeCADを再起動します。自分の設定は元どおりになります。
+
+</td><td valign="top">
+
+**インストーラーを使う。** FreeCAD 26.3を公式ページからダウンロードし（約600 MB）、必要なものをすべて設定します。
+
+**Windows** 10、11：[インストーラーをダウンロード](https://github.com/bextun/FreeCAD-Eksen/releases/latest/download/FreeCAD-Eksen-Setup.exe)して開き、Installを押します。まだ署名されていないため、Windowsに*More info*と*Run anyway*が先に表示される場合があります。
+
+**macOS** 11以降、ターミナルで実行：
+
+```
+curl -fsSL https://bextun.github.io/FreeCAD-Eksen/mac.sh | bash
+```
+
+**Linux** x86-64、ARM64、ターミナルで実行：
+
+```
+curl -fsSL https://bextun.github.io/FreeCAD-Eksen/linux.sh | bash
+```
 
 アカウントも管理者パスワードも不要です。削除するには、Windowsの*設定 > アプリ*を開くか、同じコマンドの末尾に `bash -s -- remove` を付けます。
+
+</td></tr>
+</table>
 
 ## 安心して使えること
 
 <table>
 <tr><td><b>FreeCADはそのままFreeCAD</b></td><td>下では公式のFreeCAD 26.3が変更なしで動作します。設計データは通常の <code>.FCStd</code> ファイルなので、通常のFreeCADでも開けます。</td></tr>
-<tr><td><b>FreeCADに合わせて更新</b></td><td>Eksenは定期的に更新されます。新しいFreeCADがリリースされると、まず各システムでEksenとの動作をテストし、その後の更新で両方をまとめて届けます。</td></tr>
-<tr><td><b>既存のFreeCADには手を加えません</b></td><td>Eksenは専用のフォルダーと設定を使います。</td></tr>
-<tr><td><b>ダウンロードはすべて検証</b></td><td>FreeCADは公式のリリースページから入手します。インストーラーは使用前にファイルをSHA-256の検証値と照合します。</td></tr>
+<tr><td><b>FreeCADに合わせて更新</b></td><td>Eksenは定期的に更新されます。新しいFreeCADがリリースされると、まず各システムでEksenとの動作をテストし、その後に更新が届きます。</td></tr>
+<tr><td><b>設定はそのまま</b></td><td>アドオンの実行中はFreeCADの設定を退避し、終了時に元に戻します。インストーラーは専用フォルダーを使い、設定には一切触れません。</td></tr>
+<tr><td><b>ダウンロードはすべて検証</b></td><td>インストーラーはFreeCADのリリースページから取得し、使う前にSHA-256の値と照合します。</td></tr>
 <tr><td><b>公開前にテスト</b></td><td>Windows、macOS、Linuxで実際のプログラムを使った自動テストに合格した場合にのみ、バージョンを公開します。</td></tr>
 <tr><td><b>あなたの情報は送信されません</b></td><td>アカウントも統計情報の収集もありません。1日に1回、EksenはGitHubに最新バージョンの番号を問い合わせます。この確認は無効にできます。</td></tr>
-<tr><td><b>簡単にアンインストール</b></td><td>1回の操作で削除でき、設計データは保存した場所に残ります。</td></tr>
+<tr><td><b>簡単にアンインストール</b></td><td>ワンクリックで通常のFreeCADが開き、Eksenは1回の操作で削除できます。設計データは保存した場所に残ります。</td></tr>
 <tr><td><b>すべて読めます</b></td><td>ソースコード全体と、そのすべての変更をここで確認できます。</td></tr>
 </table>
 
@@ -58,7 +88,8 @@ FreeCADではほとんど何でもできます。Eksenを使えば、必要な�
 - **Sキーで検索。** `フィレット 3` と入力すると、選択したエッジに3 mmのフィレットを付けます。
 - 長いパネルの代わりに**小さなカード**を表示。FreeCADの他の設定もワンクリックで開けます。
 - **3Dプリント。** プリンターのベッド、薄肉やオーバーハングのチェック、OrcaSlicer、Bambu Studio、PrusaSlicer、Curaへの直接送信に対応。
-- ワンクリックの**図面**、アセンブリ、ツールパス、サーフェスなど、すべてのワークベンチを利用できます。
+- **すべてのワークベンチ。** BIM、FEM、Draftや自分でインストールしたアドオンが、すべてのツールとともに他のワークベンチと並ぶタブで開きます。
+- ワンクリックの**図面**、アセンブリ、ツールパス、サーフェス。
 - **ライトとダークのテーマ**、11言語に対応。
 
 | スケッチ | 印刷前にチェック |
@@ -73,11 +104,15 @@ FreeCADではほとんど何でもできます。Eksenを使えば、必要な�
 
 **フォークですか？** いいえ。下では公式のFreeCAD 26.3が動作し、設計データは通常の `.FCStd` ファイルです。
 
+**FreeCADに変更を加えますか？** Eksenを開いている間に変わるのは見た目だけです。設定への変更はFreeCADを閉じると元に戻ります。アドオンを削除した場合や、その間にFreeCADがクラッシュした場合も同じです。Windows、macOS、Linuxで設定項目ごとにテストしています。
+
+**なぜAddon Managerの一覧にありませんか？** その一覧に載るのはFreeCAD本体のインターフェースをそのまま保つアドオンだけで、Eksen自体がインターフェースだからです。アドレスを使えば同じようにインストールできます。
+
 **料金はかかりますか？** いいえ、仕事での利用も無料です。作成した設計はあなたのもので、販売することもできます。
 
 **Fusion 360やSolidWorksの無料代替になりますか？** 自分のパソコンで部品、アセンブリ、図面、ツールパスを扱う用途なら代替になり得ます。サブスクリプションもクラウドもありません。他のプログラムの設計はSTEPファイルとして読み込めます。
 
-**FreeCADの動作は遅くなりますか？** 起動が約0.1秒遅くなります。モデルの回転はこれまでと同じように滑らかです。Linuxパソコン1台で部品1つを使って測定しました。
+**FreeCADの動作は遅くなりますか？** 起動が約0.25秒遅くなります。モデルの回転はこれまでと同じように滑らかです。Linuxパソコン1台で部品1つを使って測定しました。
 
 <!-- support: made by tools/support.py -->
 <a id="support"></a>

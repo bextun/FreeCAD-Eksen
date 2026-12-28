@@ -6,7 +6,7 @@
 
 **Uma interface clara e moderna para o FreeCAD no Windows, macOS e Linux. Ferramentas identificadas, linha do tempo, menu circular e temas claro e escuro.**
 
-<a href="https://github.com/bextun/FreeCAD-Eksen/releases/latest/download/FreeCAD-Eksen-Setup.exe"><img src="../site/img/support/get-windows.svg" alt="Windows" height="56"></a> <a href="#instalação"><img src="../site/img/support/get-mac.svg" alt="macOS" height="56"></a> <a href="#instalação"><img src="../site/img/support/get-linux.svg" alt="Linux" height="56"></a>
+<a href="#instalação"><img src="../site/img/support/get-addon.svg" alt="Add-on" height="56"></a> <a href="https://github.com/bextun/FreeCAD-Eksen/releases/latest/download/FreeCAD-Eksen-Setup.exe"><img src="../site/img/support/get-windows.svg" alt="Windows" height="56"></a> <a href="#instalação"><img src="../site/img/support/get-mac.svg" alt="macOS" height="56"></a> <a href="#instalação"><img src="../site/img/support/get-linux.svg" alt="Linux" height="56"></a>
 
 [![Tests](https://github.com/bextun/FreeCAD-Eksen/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/bextun/FreeCAD-Eksen/actions/workflows/test.yml)
 [![Release](https://img.shields.io/github/v/release/bextun/FreeCAD-Eksen?label=Eksen&color=1f6feb)](https://github.com/bextun/FreeCAD-Eksen/releases/latest)
@@ -20,30 +20,60 @@
 
 </div>
 
-O FreeCAD faz quase tudo. O Eksen facilita encontrar as ferramentas. É um complemento que adiciona uma nova interface ao [FreeCAD](https://www.freecad.org/) 26.3: o mecanismo, o formato dos arquivos e todos os comandos continuam sendo do FreeCAD; sua instalação normal fica intacta.
+O FreeCAD faz quase tudo. O Eksen facilita encontrar as ferramentas. É um complemento que adiciona uma nova interface ao [FreeCAD](https://www.freecad.org/) 26.3: o mecanismo, o formato dos arquivos e todos os comandos continuam sendo do FreeCAD; um clique leva você de volta ao FreeCAD normal.
 
 ## Instalação
 
-O instalador baixa o FreeCAD 26.3 na página do próprio FreeCAD (cerca de 600 MB) e configura tudo ao lado da versão que você talvez já tenha.
+<table>
+<tr><th width="50%" align="left">Tenho o FreeCAD 26.3</th><th width="50%" align="left">Ainda não tenho FreeCAD</th></tr>
+<tr><td valign="top">
 
-| Sistema | Como |
-| --- | --- |
-| **Windows** 10, 11 | [Baixe o instalador](https://github.com/bextun/FreeCAD-Eksen/releases/latest/download/FreeCAD-Eksen-Setup.exe), abra e clique em *Instalar*. Como ainda não tem assinatura, o Windows pode mostrar primeiro *Mais informações* e *Executar assim mesmo*. |
-| **macOS** 11 ou mais recente | `curl -fsSL https://bextun.github.io/FreeCAD-Eksen/mac.sh \| bash` |
-| **Linux** x86-64, ARM64 | `curl -fsSL https://bextun.github.io/FreeCAD-Eksen/linux.sh \| bash` |
+**Instale o complemento.** Os mesmos três passos no Windows, macOS e Linux:
+
+1. *Editar, Preferências, Addon Manager* (macOS: *FreeCAD, Preferências*): pressione o **+** verde em *Custom repositories*, cole este endereço e pressione OK duas vezes.
+
+   ```
+   https://github.com/bextun/FreeCAD-Eksen
+   ```
+
+2. *Ferramentas, Addon Manager*: pesquise **Eksen**, abra-o e clique em *Install*.
+3. Feche o Addon Manager e escolha *Restart Now*.
+
+**Voltar ao FreeCAD normal:** clique em ≡ no canto superior esquerdo e escolha *Voltar ao FreeCAD normal*. Para remover o Eksen, escolha *Uninstall* no Addon Manager e reinicie o FreeCAD. Suas configurações pessoais voltarão ao que eram.
+
+</td><td valign="top">
+
+**Use o instalador.** Ele baixa o FreeCAD 26.3 na própria página (cerca de 600 MB) e configura tudo.
+
+**Windows** 10, 11: [baixe o instalador](https://github.com/bextun/FreeCAD-Eksen/releases/latest/download/FreeCAD-Eksen-Setup.exe), abra e clique em Install. Ele ainda não tem assinatura, então o Windows pode mostrar primeiro *Mais informações* e *Executar assim mesmo*.
+
+**macOS** 11 ou mais recente, no terminal:
+
+```
+curl -fsSL https://bextun.github.io/FreeCAD-Eksen/mac.sh | bash
+```
+
+**Linux** x86-64 e ARM64, no terminal:
+
+```
+curl -fsSL https://bextun.github.io/FreeCAD-Eksen/linux.sh | bash
+```
 
 Não precisa de conta nem de senha de administrador. Para remover, abra *Configurações, Aplicativos* no Windows ou acrescente `bash -s -- remove` ao fim da mesma linha.
+
+</td></tr>
+</table>
 
 ## No que você pode confiar
 
 <table>
 <tr><td><b>O FreeCAD continua sendo o FreeCAD</b></td><td>A versão oficial 26.3 roda por baixo, sem alterações. Seus projetos são arquivos <code>.FCStd</code> comuns, que também abrem no FreeCAD padrão.</td></tr>
-<tr><td><b>Sempre em dia com o FreeCAD</b></td><td>O Eksen é atualizado regularmente. Quando sai uma nova versão do FreeCAD, ela é testada primeiro com o Eksen em cada sistema; depois, uma atualização traz as duas versões.</td></tr>
-<tr><td><b>Sua instalação do FreeCAD fica intacta</b></td><td>O Eksen tem uma pasta e configurações próprias.</td></tr>
-<tr><td><b>Cada download é verificado</b></td><td>O FreeCAD vem da página oficial de lançamentos. Antes de usá-lo, o instalador compara o arquivo com sua soma de verificação SHA-256.</td></tr>
+<tr><td><b>Sempre em dia com o FreeCAD</b></td><td>O Eksen é atualizado regularmente. Quando sai uma nova versão do FreeCAD, ela é testada primeiro com o Eksen em cada sistema; depois vem a atualização.</td></tr>
+<tr><td><b>Suas configurações continuam suas</b></td><td>O complemento guarda suas configurações do FreeCAD enquanto está em execução e as restaura quando você o fecha. O instalador usa uma pasta própria e nunca toca nelas.</td></tr>
+<tr><td><b>Cada download é verificado</b></td><td>O instalador baixa o FreeCAD da própria página de lançamentos e compara o arquivo com a soma SHA-256 antes de usá-lo.</td></tr>
 <tr><td><b>Testado antes de ser publicado</b></td><td>Uma versão só é publicada depois que os testes automáticos passam com o programa real no Windows, macOS e Linux.</td></tr>
 <tr><td><b>Nenhum dado seu é enviado</b></td><td>Sem conta, sem estatísticas. Uma vez por dia, o Eksen consulta o GitHub para saber o número da versão mais recente; você pode desativar essa verificação.</td></tr>
-<tr><td><b>Fácil de desinstalar</b></td><td>A desinstalação é feita em uma etapa, e seus projetos ficam onde você os salvou.</td></tr>
+<tr><td><b>Fácil de desinstalar</b></td><td>Um clique abre o FreeCAD normal, e o Eksen pode ser removido em uma etapa. Seus projetos ficam onde você os salvou.</td></tr>
 <tr><td><b>Tudo pode ser lido</b></td><td>Todo o código-fonte está aqui, junto com cada alteração.</td></tr>
 </table>
 
@@ -58,7 +88,8 @@ Não precisa de conta nem de senha de administrador. Para remover, abra *Configu
 - **Pesquise com S.** Digite `arr 3` para aplicar o recurso Arredondar à aresta selecionada, com 3 mm.
 - **Cartões pequenos** no lugar de painéis longos. As outras opções do FreeCAD ficam a um clique.
 - **Impressão 3D.** A mesa da impressora, a verificação de paredes finas e balanços e acesso direto ao OrcaSlicer, Bambu Studio, PrusaSlicer ou Cura.
-- **Desenhos técnicos** com um clique, montagens, trajetórias de ferramenta e superfícies: todos os ambientes de trabalho estão disponíveis.
+- **Todas as bancadas.** BIM, FEM, Draft e os complementos que você instalou abrem em uma aba ao lado das outras, com todas as ferramentas.
+- **Desenhos** em um clique, montagens, trajetórias de ferramenta e superfícies.
 - **Temas claro e escuro** e 11 idiomas.
 
 | Esboço | Confira antes de imprimir |
@@ -73,11 +104,15 @@ Escolha na primeira inicialização ou depois, nas configurações. O mouse, a r
 
 **É uma versão derivada?** Não. O FreeCAD 26.3 oficial roda por baixo, e seus projetos são arquivos `.FCStd` comuns.
 
+**Ele altera o meu FreeCAD?** Só a aparência muda enquanto o Eksen está aberto. As mudanças nas configurações são desfeitas quando você fecha o FreeCAD, mesmo que o complemento tenha sido removido ou o FreeCAD tenha travado nesse meio-tempo. Os testes verificam cada configuração no Windows, macOS e Linux.
+
+**Por que ele não está na lista do Addon Manager?** Essa lista aceita apenas complementos que deixam a interface do FreeCAD como está, e o Eksen é uma interface. Com o endereço dele, a instalação funciona do mesmo jeito.
+
 **Tem algum custo?** Não, nem para uso profissional. Os projetos são seus e você também pode vendê-los.
 
 **É uma alternativa gratuita ao Fusion 360 ou ao SolidWorks?** Para peças, montagens, desenhos técnicos e trajetórias de ferramenta no seu próprio computador, pode ser. Não há assinatura nem nuvem; projetos de outros programas são abertos como arquivos STEP.
 
-**O FreeCAD fica mais lento?** Ele demora cerca de um décimo de segundo a mais para iniciar. Girar um modelo continua tão fluido quanto antes. A medição foi feita com uma peça em um computador Linux.
+**O FreeCAD fica mais lento?** Ele demora cerca de um quarto de segundo a mais para iniciar. Girar um modelo continua tão fluido quanto antes. A medição foi feita com uma peça em um computador Linux.
 
 <!-- support: made by tools/support.py -->
 <a id="support"></a>

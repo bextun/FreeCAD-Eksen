@@ -12,12 +12,14 @@
  "choose_language": "Dil",
  "hero_title": "FreeCAD için modern arayüz",
  "hero_text": "Araçların adı var, ölçü parçanın hemen yanında, her adım zaman çizelgesinde. Motor ve dosyalar FreeCAD'in kendisi.",
+ "get_addon": "Kullandığın FreeCAD için eklenti",
+ "addon": "Eklenti",
  "get_windows": "Windows için indir",
  "get_mac": "macOS için indir",
  "get_linux": "Linux için indir",
  "get": "Ücretsiz indir",
  "get_other": "Tüm sistemler",
- "hero_small": "Ücretsiz, hesap gerekmez. FreeCAD 26.3 de gelir.",
+ "hero_small": "Ücretsiz, hesap gerekmez. FreeCAD 26.3 için eklenti olarak ya da FreeCAD 26.3 ile birlikte.",
  "hint_mouse": "Döndürmek için sürükle. Halka menü için sağ tuşu basılı tut. S ile ara.",
  "hint_touch": "Döndürmek için yana kaydır. Halka menü için basılı tut.",
  "play": "Adımları oynat",
@@ -268,8 +270,19 @@
    "text": "Ne ürettiğini seç: 3B baskı parçaları, makineler, tornalanmış parçalar ya da lazer kesimler. İlgili araçlar öne çıkar; bir yüzü tek tıkla lazer için DXF olarak dışa aktarabilirsin."
   }
  ],
- "install_title": "Tek seferde kur",
- "install_text": "Kurulum programı FreeCAD 26.3’ü kendi sayfasından indirir (yaklaşık 600 MB) ve gerekli ayarları yapar. Kullandığın FreeCAD, kendi ayarlarıyla olduğu gibi kalır.",
+ "install_title": "Kurmanın iki yolu",
+ "install_text": "İkisinde de aynı Eksen var. FreeCAD 26.3 kuruluysa eklentiyi, henüz yoksa kurulum programını seç.",
+ "have_title": "FreeCAD’im var",
+ "have_for": "Windows, macOS veya Linux’ta FreeCAD 26.3",
+ "have_steps": [
+  "Düzenle, Tercihler, Addon Manager (macOS: FreeCAD, Tercihler): Custom repositories altındaki yeşil + işaretine bas, bu adresi yapıştır ve iki kez Tamam de.",
+  "Araçlar, Addon Manager: Eksen’i ara, aç ve Install düğmesine bas.",
+  "Addon Manager’ı kapat ve Restart Now’ı seç."
+ ],
+ "have_text": "Eksen çalışırken ayarların kenara alınır, kapattığında geri yüklenir. ≡ menüsünden tek tıkla normal FreeCAD açılır.",
+ "remove_addon": "Araçlar, Addon Manager: FreeCAD Eksen’i aç, Uninstall düğmesine bas ve FreeCAD’i yeniden başlat. Ayarların eski hâline döner.",
+ "none_title": "Henüz FreeCAD’im yok",
+ "none_for": "Kurulum programı FreeCAD 26.3’ü de getirir, yaklaşık 600 MB",
  "windows": "Windows",
  "windows_for": "Windows 10 ve 11, 64 bit",
  "windows_button": "Kurulum dosyasını indir",
@@ -283,7 +296,7 @@
  "copied": "Kopyalandı",
  "remove": "Kaldır",
  "remove_windows": "Ayarlar, Uygulamalar, FreeCAD Eksen, Kaldır.",
- "update_text": "Eksen günde bir kez yeni sürüm arar ve onay verirsen yükler.",
+ "update_text": "Eksen günde bir kez yeni sürüm arar. Kurulu program sen onaylayınca kendini günceller; eklenti Addon Manager’dan güncellenir.",
  "faq_title": "Sorular",
  "faq": [
   [
@@ -292,7 +305,7 @@
   ],
   [
    "FreeCAD’in bir çatalı mı?",
-   "Hayır. Kurulum programı resmi FreeCAD 26.3’ü indirip Eksen’i kendi profiliyle bir eklenti olarak ekler. Tasarımların normal .FCStd dosyalarıdır; FreeCAD’de de açılır."
+   "Hayır. Altta resmi FreeCAD 26.3 çalışır; Eksen de onun için bir eklentidir. Tasarımların normal .FCStd dosyalarıdır ve FreeCAD’de de açılır."
   ],
   [
    "Ücreti ne kadar?",
@@ -304,15 +317,19 @@
   ],
   [
    "Normal FreeCAD’im değişir mi?",
-   "Hayır. Eksen’in kendi simgesi ve ayar klasörü var; istersen kendi FreeCAD kopyasını da kullanır. Eksen’i kaldırınca her şey eski hâline döner."
+   "Eksen açıkken yalnızca görünümü değişir. Eklenti olarak çalışırken başlangıçta ayarlarını kenara alır ve FreeCAD kapanınca geri yükler; tek tıkla normal FreeCAD açılır. Kurulum programı kendi uygulamasını mevcut FreeCAD’inin yanına kurar ve ona dokunmaz."
+  ],
+  [
+   "BIM, FEM ve diğer eklentilerim çalışmaya devam eder mi?",
+   "Evet. Sekmelerin yanındaki düğme, kendi yüklediklerin de dahil tüm tezgâhları listeler. Her biri tüm araçlarıyla kendi sekmesinde açılır."
   ],
   [
    "FreeCAD’i yavaşlatır mı?",
-   "Başlangıç yaklaşık onda bir saniye daha uzun sürer. Modeli döndürme akıcılığı FreeCAD ile aynıdır, bellek kullanımı da değişmez. Ölçüm, Linux’ta tek bir bilgisayarda ve tek bir parçayla yapıldı."
+   "Başlangıç yaklaşık çeyrek saniye daha uzun sürer. Model, FreeCAD’deki kadar akıcı döner ve bellek kullanımı aynı kalır. Ölçüm Linux’ta tek bir bilgisayarda ve tek bir parçayla yapıldı."
   ],
   [
    "Yeni FreeCAD sürümü çıkınca ne olur?",
-   "Eksen düzenli olarak güncellenir. Yeni bir FreeCAD çıkınca önce Eksen'le birlikte her sistemde sınanır; sonra tek bir güncelleme ikisini de getirir."
+   "Eksen düzenli olarak güncellenir. Yeni bir FreeCAD sürümü çıktığında önce her sistemde Eksen’le sınanır; ardından güncelleme gelir."
   ],
   [
    "Hangi dillerde kullanılabilir?",

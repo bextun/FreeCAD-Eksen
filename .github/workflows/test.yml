@@ -166,4 +166,6 @@ jobs:
             out/*.png
             out/*/*.png
             out/*/*.txt
+            out/guest/*/*/*.png
+            out/guest/*/*/log.txt
           retention-days: 7

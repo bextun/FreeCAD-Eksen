@@ -1,7 +1,9 @@
 """Eksen as an add-on in somebody's own FreeCAD: it has to work there, and to leave every setting as it was.
     guest.py FREECAD OUTPUT [--jobs N] [case …]
-FREECAD is named as for run.py. Every case has a home folder of its own; what happens inside FreeCAD is in guest_steps.py."""
+FREECAD is named as for run.py. Every case has a home folder of its own; what happens inside FreeCAD is in guest_steps.py.
+The case "manager" runs only when it is named: it takes the add-on from GitHub, from the branch in EKSEN_BRANCH (dev)."""
 import argparse
+import base64
 import os
 import shlex
 import shutil
@@ -28,6 +30,14 @@ PERSON = {
     "Preferences/Shortcut": {"Std_New": "Ctrl+Alt+N"},
     "MainWindow/Toolbars": {"Macro": False, "Clipboard": False},
 }
+
+
+def close(name, a, b, far=4):
+    """Sizes of panels that differ by a few pixels at most."""
+    if name == "MainWindowState":
+        a, b = base64.b64decode(a), base64.b64decode(b)
+        return len(a) == len(b) and sum(x != y for x, y in zip(a, b)) <= 12 and all(abs(x - y) <= far for x, y in zip(a, b))
+    return name.startswith(("ColumnSize", "Width", "Height")) and abs(int(a) - int(b)) <= far
 
 
 def flat(file):
@@ -150,9 +160,12 @@ class Case:
         if "\nERROR" in log or got == "no answer":
             raise Trouble(f"{steps}: no use going on")
 
-    def same(self, what):
+    def same(self, what, but=(), measured=False):
+        """measured: FreeCAD made its window while Eksen's look was still in its settings. The panels it then measures may be some pixels off, until the next start."""
         now = flat(self.cfg)
-        d = unlike(self.before, now)
+        if measured:
+            now = {k: self.before[k] if k in self.before and close(k[1], self.before[k], v) else v for k, v in now.items()}
+        d = [x for x in unlike(self.before, now) if not x.startswith(but)] if but else unlike(self.before, now)
         self.say(not d, f"{what}: every setting is as it was ({len(now)})", *d[:40])
 
 
@@ -198,7 +211,7 @@ def fell(c):
     c.install()
     c.start("falls", code=9)
     c.start("after")
-    c.same("closed after that")
+    c.same("closed after that", measured=True)
     c.start("stays")
     c.same("closed again")
 
@@ -209,6 +222,19 @@ def gone(c):
     c.install()
     c.start("deletes")
     c.same("closed")
+    c.start("plain")
+    c.same("the next day")
+
+
+def aside(c):
+    """The Addon Manager puts our folder aside to fetch it anew, and that breaks off: without a network, or because the person uninstalls it just then."""
+    c.person()
+    c.install()
+    mod = os.path.dirname(c.addon)
+    c.start("breaks")
+    c.say(sorted(os.listdir(mod)) == ["AProbe", "FreeCAD-Eksen"], "no network: the folder has its name back", os.listdir(mod))
+    c.start("halfway")
+    c.say(os.listdir(mod) == ["AProbe"], "uninstalled: nothing of it stays", os.listdir(mod))
     c.start("plain")
     c.same("the next day")
 
@@ -230,7 +256,12 @@ def broken(c):
     c.person()
     c.install([("ribbon.py", "class Ribbon(QtWidgets.QWidget):", "raise RuntimeError('a fault')\n\n\nclass Ribbon(QtWidgets.QWidget):")])
     c.start("helpless")
-    c.same("closed")
+    c.same("closed", measured=True)
+    c.start("helpless")
+    c.same("closed again", measured=True)
+    shutil.rmtree(c.addon)
+    c.start("plain")
+    c.same("add-on taken away")
 
 
 def newer(c):
@@ -262,6 +293,22 @@ def program(c):
     c.same("there and back again")
 
 
+def manager(c):
+    """As the README tells it: the address, Install, Restart Now. Later Uninstall, from inside Eksen."""
+    own = "BaseApp/Preferences/Addons/", "BaseApp/Preferences/Workbenches/"       # what the Addon Manager writes itself
+    c.person({"Preferences/General": {"Language": "English"}})
+    c.start("gets first", seconds=100)
+    c.before = flat(c.cfg + ".before-eksen")        # OK in FreeCAD's Preferences has written down every setting of every page, before Eksen was there
+    c.same("closed", own)
+    c.start("look")
+    c.same("closed again", own)
+    c.start("takes", seconds=100)
+    c.start("plain")
+    left = [d for d in os.listdir(os.path.dirname(c.addon)) if "Eksen" in d]
+    c.say(not left, "the folder is gone, and no other name of it is there", left)
+    c.same("add-on taken away", own)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("freecad")
@@ -270,7 +317,9 @@ def main():
     p.add_argument("--jobs", type=int, default=1)
     a = p.parse_args()
     freecad, _ = programs(os.path.abspath(a.freecad))
-    cases = {f.__name__: f for f in (back, switch, fell, newer, killed, gone, fresh, broken, *((program,) if LINUX else ()))}
+    cases = {f.__name__: f for f in (back, switch, fell, newer, killed, gone, aside, fresh, broken, *((program,) if LINUX else ()))}
+    every = list(cases)
+    cases["manager"] = manager
 
     def one(name):
         c, t = Case(name, freecad, os.path.abspath(a.out)), time.time()
@@ -286,7 +335,7 @@ def main():
         return good, "\n".join([f"{'PASSED' if good else 'FAILED'}  {name}  ({n} checks, {time.time() - t:.0f} s)  {times}"] + ([] if good else ["    " + x for x in c.lines if not x.startswith(("ok", "TIME"))]))
     ok = True
     with ThreadPoolExecutor(a.jobs) as pool:
-        for good, text in pool.map(one, a.names or list(cases)):
+        for good, text in pool.map(one, a.names or every):
             print(text, flush=True)
             ok = ok and good
     sys.exit(not ok)

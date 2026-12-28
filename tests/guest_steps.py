@@ -7,6 +7,7 @@ main = Gui.getMainWindow()
 with open(C + "/log.txt", encoding="utf-8") as f:
     _steps, _n = os.environ["EKSEN_STEPS"].split(), f.read().count("CLOSED\n")
 step = _steps[min(_n, len(_steps) - 1)]
+_forgive = []        # whose errors are not ours
 QtWidgets.QApplication.instance().aboutToQuit.connect(lambda: log("\nCLOSED"))
 
 
@@ -116,7 +117,8 @@ def work():
     sample_part.build(); yield 900
     yield from all_of_it()
     corner = main.grab().toImage().pixelColor(s.box.mapTo(main, QtCore.QPoint(20, s.box.height() - 120)))
-    check("a design can be shown, on our ground", s.hands.gl is not None and s.hands.gl.isVisible() and corner.lightness() < 60, corner.name())
+    dark = settings("Preferences/Mod/Eksen", "Bool", "Dark", True)      # the first time like the desktop: light on a new Windows
+    check("a design can be shown, on our ground", s.hands.gl is not None and s.hands.gl.isVisible() and (corner.lightness() < 60 if dark else corner.lightness() > 200), corner.name(), dark)
     check("the drawings of Eksen in FreeCAD's tree", not Gui.getIcon("PartDesign_Pad").isNull() if hasattr(Gui, "getIcon") else True)
     grab("design")
     for page in ("look", "mouse", "keys", "units", "model", "files", "update", "more"):
@@ -267,6 +269,133 @@ def helpless():
     check("it is said", "FreeCAD Eksen could not start" in report(), report()[-800:])
 
 
+ADDRESS, BRANCH = "https://github.com/bextun/FreeCAD-Eksen", os.environ.get("EKSEN_BRANCH", "dev")
+
+
+def ask(name, kind=QtWidgets.QWidget, ms=8000):
+    """The box of this name, when it has come."""
+    box = [None]
+
+    def there():
+        box[0] = next((w for w in QtWidgets.QApplication.topLevelWidgets() if w.isVisible() and w.objectName() == name), None)
+        return box[0] is not None
+    yield from until(there, ms)
+    check(f"{name} is here", box[0] is not None, [(w.objectName(), w.metaObject().className()) for w in QtWidgets.QApplication.topLevelWidgets() if w.isVisible()])
+    return box[0]
+
+
+def manager():
+    """Opens the Addon Manager and finds Eksen in it, with the mouse."""
+    QtCore.QTimer.singleShot(0, lambda: Gui.runCommand("Std_AddonMgr"))
+    yield from until(lambda: QtWidgets.QApplication.activeModalWidget() is not None, 5000)
+    box = QtWidgets.QApplication.activeModalWidget()
+    if box.objectName() == "AddonManager_FirstRunDialog":
+        box.grab().save(C + "/first-run.png")
+        box.findChild(QtWidgets.QPushButton, "buttonContinue").click()
+    box = yield from ask("AddonManager_Main_Window", ms=20000)
+    m = sys.modules["AddonManager"].INSTANCE
+    yield from until(lambda: m.composite_view.package_list.isEnabled(), 30000)
+    line = next(e for e in box.findChildren(QtWidgets.QLineEdit) if e.isVisible())
+    T.keyClicks(line, "Eksen"); yield 900
+    view = m.composite_view.package_list.ui.listPackages
+    names = [view.model().index(i, 0).data(Qt.ItemDataRole.UserRole + 2) or view.model().index(i, 0).data() for i in range(view.model().rowCount())]
+    box.grab().save(C + "/found.png")
+    check("the search finds it", view.model().rowCount() >= 1, names, [r.name for r in m.item_model.repos][-5:])
+    T.mouseClick(view.viewport(), LB, NO, view.visualRect(view.model().index(0, 0)).center()); yield 2500
+    box.grab().save(C + "/details.png")
+    return m, box
+
+
+def restart(m, box):
+    """Closes the Addon Manager, which then offers the new start."""
+    QtCore.QTimer.singleShot(0, m.button_bar.close.click); yield 300     # this click ends only when the question is answered
+    q = yield from ask("AddonManager_RestartRequired")
+    q.grab().save(C + "/restart.png")
+    b = q.button(QtWidgets.QMessageBox.StandardButton.Ok)
+    check("the button has the name of the guide", b.text().replace("&", "") == "Restart Now", b.text())
+    QtCore.QTimer.singleShot(0, b.click)
+    yield 20000
+    check("it has closed", False)
+
+
+def gets():
+    """The three steps of the README."""
+    yield 600
+    QtCore.QTimer.singleShot(0, lambda: Gui.runCommand("Std_DlgPreferences"))
+    yield from until(lambda: QtWidgets.QApplication.activeModalWidget() is not None, 5000)
+    prefs = QtWidgets.QApplication.activeModalWidget(); yield 300
+    tree = prefs.findChild(QtWidgets.QTreeView)
+    row = next(tree.model().index(i, 0) for i in range(tree.model().rowCount()) if tree.model().index(i, 0).data() == "Addon Manager")
+    T.mouseClick(tree.viewport(), LB, NO, tree.visualRect(row).center()); yield 500
+    plus = prefs.findChild(QtWidgets.QWidget, "addCustomRepositoryButton")
+    check("the page with the green +", plus is not None and plus.isVisible())
+    QtCore.QTimer.singleShot(0, plus.click); yield 600
+    box = QtWidgets.QApplication.activeModalWidget()
+    T.keyClicks(box.findChild(QtWidgets.QLineEdit, "urlLineEdit"), ADDRESS)
+    if BRANCH != "main":
+        T.keyClicks(box.findChild(QtWidgets.QLineEdit, "branchLineEdit"), BRANCH)
+    box.grab().save(C + "/address.png")
+    box.accept(); yield 300
+    prefs.grab().save(C + "/preferences.png")
+    prefs.findChild(QtWidgets.QDialogButtonBox).button(QtWidgets.QDialogButtonBox.StandardButton.Ok).click(); yield 400
+    m, box = yield from manager()
+    b = m.composite_view.package_details_controller.ui.button_bar.install
+    check("the button has the name of the guide", b.isVisible() and b.text().replace("&", "") == "Install", b.text())
+    b.click()
+    done = [None]
+
+    def said():
+        done[0] = next((w for w in QtWidgets.QApplication.topLevelWidgets() if w.isVisible() and isinstance(w, QtWidgets.QMessageBox) and w.objectName() != "AddonManager_InstallingDialog"), None)
+        return done[0] is not None
+    yield from until(said, 40000)
+    check("installed", done[0] is not None and os.path.exists(os.path.join(App.getUserAppDataDir(), "Mod", "FreeCAD-Eksen", "package.xml")), done[0] and done[0].text())
+    if done[0]:
+        log("      it says:", done[0].text())
+        done[0].grab().save(C + "/installed.png"); done[0].accept()
+    yield 500
+    yield from restart(m, box)
+
+
+def takes():
+    """Uninstall, from inside Eksen."""
+    yield 2500
+    ours()
+    m, box = yield from manager()
+    b = m.composite_view.package_details_controller.ui.button_bar.uninstall
+    check("the button has the name of the guide", b.isVisible() and b.text().replace("&", "") == "Uninstall", b.text())
+    QtCore.QTimer.singleShot(0, b.click); yield 700
+    q = QtWidgets.QApplication.activeModalWidget()
+    if isinstance(q, QtWidgets.QMessageBox):
+        log("      it asks:", q.text()); q.grab().save(C + "/sure.png")
+        q.button(QtWidgets.QMessageBox.StandardButton.Yes).click()
+    yield 2500
+    q = QtWidgets.QApplication.activeModalWidget()
+    if isinstance(q, QtWidgets.QMessageBox):
+        log("      it says:", q.text()); q.accept()
+    yield 800
+    QtCore.QTimer.singleShot(0, m.button_bar.close.click); yield 1500       # no question here: Eksen goes on until FreeCAD is closed
+    ours()
+    _forgive.append("addonmanager_")     # it was still looking for updates in the folder that it has just removed, and says so
+
+
+def _aside(status):
+    """The Addon Manager was fetching our folder anew, and did not get to the end."""
+    from types import SimpleNamespace as N
+    mod = os.path.join(App.getUserAppDataDir(), "Mod")
+    yield 6000
+    os.rename(os.path.join(mod, "FreeCAD-Eksen"), os.path.join(mod, "FreeCAD-Eksen.backup1735430400.25"))
+    sys.modules["AddonManager"] = N(INSTANCE=N(item_model=N(repos=[N(name="Other", status=lambda: N(name="NOT_INSTALLED")), N(name="FreeCAD-Eksen", status=lambda: N(name=status))])))
+    ours()
+
+
+def breaks():
+    yield from _aside("UNCHECKED")
+
+
+def halfway():
+    yield from _aside("NOT_INSTALLED")
+
+
 def run():
     it, ready = globals()[step](), [False]
 
@@ -278,7 +407,9 @@ def run():
             QtCore.QTimer.singleShot(int(next(it) or 0), go)
         except StopIteration:
             if step not in ("helpless",):
-                check("no errors in the report", not errors(), report()[-1500:])
+                blocks = report().split("Traceback")[1:]
+                known = _forgive and all(any(x in b[:1500] for x in _forgive) for b in blocks) and not any("Eksen," in x for x in errors())
+                check("no errors in the report", not errors() or known, report()[-1500:])
             close()
         except Exception:
             log("ERROR", traceback.format_exc()); log("REPORT", report()[-3000:])

@@ -6,7 +6,7 @@
 
 **A clear, modern UI for FreeCAD on Windows, macOS and Linux. Tools with names, a timeline, a ring menu, dark and light.**
 
-<a href="https://github.com/bextun/FreeCAD-Eksen/releases/latest/download/FreeCAD-Eksen-Setup.exe"><img src="site/img/support/get-windows.svg" alt="Windows" height="56"></a> <a href="#install"><img src="site/img/support/get-mac.svg" alt="macOS" height="56"></a> <a href="#install"><img src="site/img/support/get-linux.svg" alt="Linux" height="56"></a>
+<a href="#install"><img src="site/img/support/get-addon.svg" alt="Add-on" height="56"></a> <a href="https://github.com/bextun/FreeCAD-Eksen/releases/latest/download/FreeCAD-Eksen-Setup.exe"><img src="site/img/support/get-windows.svg" alt="Windows" height="56"></a> <a href="#install"><img src="site/img/support/get-mac.svg" alt="macOS" height="56"></a> <a href="#install"><img src="site/img/support/get-linux.svg" alt="Linux" height="56"></a>
 
 [![Tests](https://github.com/bextun/FreeCAD-Eksen/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/bextun/FreeCAD-Eksen/actions/workflows/test.yml)
 [![Release](https://img.shields.io/github/v/release/bextun/FreeCAD-Eksen?label=Eksen&color=1f6feb)](https://github.com/bextun/FreeCAD-Eksen/releases/latest)
@@ -20,30 +20,60 @@
 
 </div>
 
-FreeCAD can do almost anything. Eksen makes it easy to find. It is an add-on that puts a new interface in front of [FreeCAD](https://www.freecad.org/) 26.3: the engine, the file format and every command stay FreeCAD's own, and your normal FreeCAD is left alone.
+FreeCAD can do almost anything. Eksen makes it easy to find. It is an add-on that puts a new interface in front of [FreeCAD](https://www.freecad.org/) 26.3: the engine, the file format and every command stay FreeCAD's own, and one click brings the normal FreeCAD back.
 
 ## Install
 
-The installer fetches FreeCAD 26.3 from its own page (about 600 MB) and sets everything up beside the FreeCAD you may already have.
+<table>
+<tr><th width="50%" align="left">I have FreeCAD 26.3</th><th width="50%" align="left">I have no FreeCAD yet</th></tr>
+<tr><td valign="top">
 
-| System | How |
-| --- | --- |
-| **Windows** 10, 11 | [Download the setup](https://github.com/bextun/FreeCAD-Eksen/releases/latest/download/FreeCAD-Eksen-Setup.exe), open it, press Install. It is not signed yet, so Windows may ask first: *More info*, *Run anyway*. |
-| **macOS** 11 or newer | `curl -fsSL https://bextun.github.io/FreeCAD-Eksen/mac.sh \| bash` |
-| **Linux** x86-64, ARM64 | `curl -fsSL https://bextun.github.io/FreeCAD-Eksen/linux.sh \| bash` |
+**Take the add-on.** The same three steps on Windows, macOS and Linux:
+
+1. *Edit, Preferences, Addon Manager* (macOS: *FreeCAD, Preferences*): press the green **+** under *Custom repositories*, paste this address and press OK twice.
+
+   ```
+   https://github.com/bextun/FreeCAD-Eksen
+   ```
+
+2. *Tools, Addon Manager*: search for **Eksen**, open it and press *Install*.
+3. Close the Addon Manager and choose *Restart Now*.
+
+**Back to the normal FreeCAD:** ≡ at the top left, *Back to the normal FreeCAD*. To take Eksen out, choose *Uninstall* in the Addon Manager and start FreeCAD again. Your own settings are then as they were before.
+
+</td><td valign="top">
+
+**Take the installer.** It fetches FreeCAD 26.3 from its own page (about 600 MB) and sets everything up.
+
+**Windows** 10, 11: [download the setup](https://github.com/bextun/FreeCAD-Eksen/releases/latest/download/FreeCAD-Eksen-Setup.exe), open it, press Install. It is not signed yet, so Windows may ask first: *More info*, *Run anyway*.
+
+**macOS** 11 or newer, in the terminal:
+
+```
+curl -fsSL https://bextun.github.io/FreeCAD-Eksen/mac.sh | bash
+```
+
+**Linux** x86-64 and ARM64, in the terminal:
+
+```
+curl -fsSL https://bextun.github.io/FreeCAD-Eksen/linux.sh | bash
+```
 
 No account, no administrator password. To take it out again: *Settings, Apps* on Windows, or the same line with `bash -s -- remove` at the end.
+
+</td></tr>
+</table>
 
 ## What you can count on
 
 <table>
 <tr><td><b>FreeCAD stays FreeCAD</b></td><td>The official version 26.3 runs underneath, unchanged. Your designs are ordinary <code>.FCStd</code> files that open in plain FreeCAD as well.</td></tr>
-<tr><td><b>It keeps up with FreeCAD</b></td><td>Eksen is updated regularly. When a new FreeCAD comes out, it is first tested with Eksen on every system; then one update brings both.</td></tr>
-<tr><td><b>Your own FreeCAD is left alone</b></td><td>Eksen has a folder and settings of its own.</td></tr>
-<tr><td><b>Every download is checked</b></td><td>FreeCAD comes from its own release page. The installer compares it with its SHA-256 sum before it uses it.</td></tr>
+<tr><td><b>It keeps up with FreeCAD</b></td><td>Eksen is updated regularly. When a new FreeCAD comes out, it is first tested with Eksen on every system; then the update follows.</td></tr>
+<tr><td><b>Your settings stay yours</b></td><td>The add-on puts your FreeCAD settings aside while it runs and puts them back when you close it. The installer makes a folder of its own and never touches them.</td></tr>
+<tr><td><b>Every download is checked</b></td><td>The installer takes FreeCAD from its own release page and compares it with its SHA-256 sum before it uses it.</td></tr>
 <tr><td><b>Tested before it goes out</b></td><td>A version is only published after tests have worked with the real program on Windows, macOS and Linux.</td></tr>
 <tr><td><b>Nothing about you is sent</b></td><td>No account, no statistics. Once a day it asks GitHub for the number of the newest version; you can switch that off.</td></tr>
-<tr><td><b>Easy to leave</b></td><td>It is removed in one step, and your designs stay where you saved them.</td></tr>
+<tr><td><b>Easy to leave</b></td><td>One click opens the normal FreeCAD, and Eksen is removed in one step. Your designs stay where you saved them.</td></tr>
 <tr><td><b>Everything can be read</b></td><td>The whole source code is here, and so is every change to it.</td></tr>
 </table>
 
@@ -58,7 +88,8 @@ No account, no administrator password. To take it out again: *Settings, Apps* on
 - **Search with S.** Type `fil 3` and the chosen edge is round by 3 mm.
 - **Small cards** instead of long panels. FreeCAD's further options are one click away.
 - **3D printing.** Your printer's plate, a check for thin walls and overhangs, and straight into OrcaSlicer, Bambu Studio, PrusaSlicer or Cura.
-- **Drawings** in one click, assemblies, toolpaths, surfaces: the workbenches are all there.
+- **Every workbench.** BIM, FEM, Draft and the add-ons you installed yourself open in a tab next to the others, with all their tools.
+- **Drawings** in one click, assemblies, toolpaths, surfaces.
 - **Dark and light**, and 11 languages.
 
 | Sketch | Ask before you print |
@@ -73,11 +104,15 @@ Choose it at the first start or later in the settings. Mouse, wheel and shortcut
 
 **Is it a fork?** No. The official FreeCAD 26.3 runs underneath, and your designs are ordinary `.FCStd` files.
 
+**Does it change my FreeCAD?** Only how it looks while Eksen is open. What it changes in your settings is put back when FreeCAD closes, also when the add-on is deleted or FreeCAD crashed in between. The tests check that entry by entry on Windows, macOS and Linux.
+
+**Why is it not in the list of the Addon Manager?** That list takes only add-ons that leave FreeCAD's own interface as it is, and Eksen is an interface. With its address it installs just the same.
+
 **Does it cost anything?** No, also not at work. What you design is yours, also to sell.
 
 **Is it a free alternative to Fusion 360 or SolidWorks?** For parts, assemblies, drawings and toolpaths on your own computer it can be. There is no subscription and no cloud; designs from other programs come in as STEP files.
 
-**Does it make FreeCAD slower?** It starts about a tenth of a second later. Turning a model is as smooth as before. Measured with one part on one Linux computer.
+**Does it make FreeCAD slower?** It starts about a quarter of a second later. Turning a model is as smooth as before. Measured with one part on one Linux computer.
 
 <!-- support: made by tools/support.py -->
 <a id="support"></a>

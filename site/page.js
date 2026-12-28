@@ -17,9 +17,9 @@ function paint() { for (const s of stages) s.colours(dark(), { blue: css('--add1
 const os = /Win/i.test(navigator.userAgentData?.platform || navigator.platform) ? 'windows' : /Mac/i.test(navigator.platform) && !navigator.maxTouchPoints ? 'mac' : /Linux/i.test(navigator.platform) && !/Android/i.test(navigator.userAgent) ? 'linux' : ''
 if (os) {
   const mine = $(`[data-os=${os}]`)
-  mine.classList.add('yours'); mine.parentNode.prepend(mine)
+  $$('.sys').forEach(d => d.open = d === mine); mine.parentNode.prepend(mine)
   const get = $(`[data-get=${os}]`)
-  get.classList.remove('quiet'); get.parentNode.prepend(get)
+  $('[data-get=addon]').after(get)
 }
 $$('.copy').forEach(b => b.onclick = async () => {
   const text = b.previousElementSibling.textContent, say = $('span', b)

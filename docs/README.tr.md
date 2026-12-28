@@ -6,7 +6,7 @@
 
 **Windows, macOS ve Linux için açık ve modern FreeCAD arayüzü. Adı olan araçlar, zaman çizelgesi, halka menü, açık ve koyu tema.**
 
-<a href="https://github.com/bextun/FreeCAD-Eksen/releases/latest/download/FreeCAD-Eksen-Setup.exe"><img src="../site/img/support/get-windows.svg" alt="Windows" height="56"></a> <a href="#kurulum"><img src="../site/img/support/get-mac.svg" alt="macOS" height="56"></a> <a href="#kurulum"><img src="../site/img/support/get-linux.svg" alt="Linux" height="56"></a>
+<a href="#kurulum"><img src="../site/img/support/get-addon.svg" alt="Add-on" height="56"></a> <a href="https://github.com/bextun/FreeCAD-Eksen/releases/latest/download/FreeCAD-Eksen-Setup.exe"><img src="../site/img/support/get-windows.svg" alt="Windows" height="56"></a> <a href="#kurulum"><img src="../site/img/support/get-mac.svg" alt="macOS" height="56"></a> <a href="#kurulum"><img src="../site/img/support/get-linux.svg" alt="Linux" height="56"></a>
 
 [![Tests](https://github.com/bextun/FreeCAD-Eksen/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/bextun/FreeCAD-Eksen/actions/workflows/test.yml)
 [![Release](https://img.shields.io/github/v/release/bextun/FreeCAD-Eksen?label=Eksen&color=1f6feb)](https://github.com/bextun/FreeCAD-Eksen/releases/latest)
@@ -20,30 +20,60 @@
 
 </div>
 
-FreeCAD ile neredeyse her şeyi yapabilirsin. Eksen, aradığın araçları bulmanı kolaylaştırır. [FreeCAD](https://www.freecad.org/) 26.3'ün önüne yeni bir arayüz ekleyen bir eklentidir: motor, dosya biçimi ve bütün komutlar FreeCAD'e aittir; kullandığın FreeCAD kurulumu olduğu gibi kalır.
+FreeCAD ile neredeyse her şeyi yapabilirsin. Eksen, aradığın araçları bulmanı kolaylaştırır. [FreeCAD](https://www.freecad.org/) 26.3'ün önüne yeni bir arayüz ekleyen bir eklentidir: motor, dosya biçimi ve bütün komutlar FreeCAD'e aittir; tek tıkla normal FreeCAD'e dönersin.
 
 ## Kurulum
 
-Kurucu, FreeCAD 26.3'ü kendi sayfasından indirir (yaklaşık 600 MB) ve varsa FreeCAD kurulumunun yanına her şeyi hazırlar.
+<table>
+<tr><th width="50%" align="left">FreeCAD 26.3 var</th><th width="50%" align="left">Henüz FreeCAD yok</th></tr>
+<tr><td valign="top">
 
-| Sistem | Nasıl |
-| --- | --- |
-| **Windows** 10, 11 | [Kurulum dosyasını indir](https://github.com/bextun/FreeCAD-Eksen/releases/latest/download/FreeCAD-Eksen-Setup.exe), aç ve Kur'a bas. Henüz imzalı olmadığı için Windows önce *Ek bilgi* ve *Yine de çalıştır* seçeneklerini gösterebilir. |
-| **macOS** 11 veya üstü | `curl -fsSL https://bextun.github.io/FreeCAD-Eksen/mac.sh \| bash` |
-| **Linux** x86-64, ARM64 | `curl -fsSL https://bextun.github.io/FreeCAD-Eksen/linux.sh \| bash` |
+**Eklentiyi kur.** Windows, macOS ve Linux'ta aynı üç adım:
+
+1. *Düzenle, Tercihler, Addon Manager* (macOS: *FreeCAD, Tercihler*): *Custom repositories* altındaki yeşil **+** düğmesine bas, bu adresi yapıştır ve iki kez Tamam de.
+
+   ```
+   https://github.com/bextun/FreeCAD-Eksen
+   ```
+
+2. *Araçlar, Addon Manager*: **Eksen**'i ara, aç ve *Install* düğmesine bas.
+3. Addon Manager'ı kapat ve *Restart Now*'ı seç.
+
+**Normal FreeCAD'e dön:** sol üstteki ≡ simgesine tıkla ve *Normal FreeCAD'e dön* komutunu seç. Eksen'i kaldırmak için Addon Manager'da *Uninstall*'ı seçip FreeCAD'i yeniden başlat. Kendi ayarların önceki haline döner.
+
+</td><td valign="top">
+
+**Kurucuyu kullan.** FreeCAD 26.3'ü kendi sayfasından indirir (yaklaşık 600 MB) ve gereken her şeyi kurar.
+
+**Windows** 10, 11: [kurucuyu indir](https://github.com/bextun/FreeCAD-Eksen/releases/latest/download/FreeCAD-Eksen-Setup.exe), aç ve Install'a bas. Henüz imzalı olmadığı için Windows önce *More info* ve *Run anyway* seçeneklerini gösterebilir.
+
+**macOS** 11 veya üstü, terminalde:
+
+```
+curl -fsSL https://bextun.github.io/FreeCAD-Eksen/mac.sh | bash
+```
+
+**Linux** x86-64 ve ARM64, terminalde:
+
+```
+curl -fsSL https://bextun.github.io/FreeCAD-Eksen/linux.sh | bash
+```
 
 Hesap gerekmez, yönetici parolası gerekmez. Kaldırmak için Windows'ta *Ayarlar, Uygulamalar* bölümünü aç ya da aynı satırın sonunu `bash -s -- remove` yap.
+
+</td></tr>
+</table>
 
 ## Neye güvenebilirsin
 
 <table>
 <tr><td><b>FreeCAD, FreeCAD olarak kalır</b></td><td>Altta resmî 26.3 sürümü değiştirilmeden çalışır. Tasarımların sıradan <code>.FCStd</code> dosyalarıdır; Eksen olmadan, düz FreeCAD'de de açılır.</td></tr>
-<tr><td><b>FreeCAD'i takip eder</b></td><td>Eksen düzenli olarak güncellenir. Yeni bir FreeCAD çıkınca önce Eksen'le birlikte her sistemde sınanır; sonra tek bir güncelleme ikisini de getirir.</td></tr>
-<tr><td><b>Kendi FreeCAD'ine dokunulmaz</b></td><td>Eksen'in kendi klasörü ve kendi ayarları var.</td></tr>
-<tr><td><b>Her indirme denetlenir</b></td><td>FreeCAD kendi yayın sayfasından gelir. Kurucu, kullanmadan önce dosyayı SHA-256 toplamıyla karşılaştırır.</td></tr>
+<tr><td><b>FreeCAD'i takip eder</b></td><td>Eksen düzenli olarak güncellenir. Yeni bir FreeCAD çıkınca önce Eksen'le birlikte her sistemde sınanır; ardından güncelleme gelir.</td></tr>
+<tr><td><b>Ayarların sana ait kalır</b></td><td>Eklenti çalışırken FreeCAD ayarlarını bir kenara alır ve kapatınca geri koyar. Kurucunun kendi klasörü vardır ve ayarlara hiç dokunmaz.</td></tr>
+<tr><td><b>Her indirme denetlenir</b></td><td>Kurucu, FreeCAD'i kendi sürüm sayfasından alır ve kullanmadan önce dosyayı SHA-256 toplamıyla karşılaştırır.</td></tr>
 <tr><td><b>Denenmeden yayımlanmaz</b></td><td>Bir sürüm ancak testler gerçek programı Windows, macOS ve Linux'ta kullandıktan sonra yayımlanır.</td></tr>
 <tr><td><b>Seninle ilgili hiçbir şey gönderilmez</b></td><td>Hesap yok, istatistik yok. Günde bir kez GitHub'a en yeni sürümün numarasını sorar; bunu kapatabilirsin.</td></tr>
-<tr><td><b>Vazgeçmek kolay</b></td><td>Tek adımda kaldırılır, tasarımların kaydettiğin yerde kalır.</td></tr>
+<tr><td><b>Vazgeçmek kolay</b></td><td>Tek tıkla normal FreeCAD açılır, Eksen ise tek adımda kaldırılır. Tasarımların kaydettiğin yerde kalır.</td></tr>
 <tr><td><b>Her şey okunabilir</b></td><td>Kaynak kodun tamamı ve yapılan her değişiklik burada.</td></tr>
 </table>
 
@@ -58,7 +88,8 @@ Hesap gerekmez, yönetici parolası gerekmez. Kaldırmak için Windows'ta *Ayarl
 - **S ile ara.** `yuv 3` yazınca seçtiğin kenar, 3 mm'lik Yuvarla aracıyla yuvarlanır.
 - Uzun paneller yerine **küçük kartlar**. FreeCAD'in diğer seçenekleri bir tık uzakta.
 - **3B baskı.** Yazıcının tablası, ince duvar ve çıkıntı denetimi; ardından doğrudan OrcaSlicer, Bambu Studio, PrusaSlicer veya Cura.
-- Tek tıkla **teknik resimler**, montajlar, takım yolları ve yüzeyler: bütün çalışma tezgâhları hazır.
+- **Her çalışma tezgâhı.** BIM, FEM, Draft ve kendi yüklediğin eklentiler tüm araçlarıyla diğerlerinin yanındaki bir sekmede açılır.
+- Tek tıkla **teknik resimler**, montajlar, takım yolları ve yüzeyler.
 - **Açık ve koyu tema**, 11 dil.
 
 | Eskiz | Baskıdan önce denetle |
@@ -73,11 +104,15 @@ Hesap gerekmez, yönetici parolası gerekmez. Kaldırmak için Windows'ta *Ayarl
 
 **FreeCAD'in bir çatallaması mı?** Hayır. Altta resmî FreeCAD 26.3 çalışır ve tasarımların sıradan `.FCStd` dosyalarıdır.
 
+**FreeCAD'imi değiştirir mi?** Eksen açıkken yalnızca görünümünü değiştirir. Ayarlarda yaptığı değişiklikler FreeCAD kapanınca geri alınır; eklenti silinmiş olsa ya da FreeCAD bu sırada çökmüş olsa da. Testler Windows, macOS ve Linux'ta ayarları tek tek kontrol eder.
+
+**Addon Manager listesinde neden yok?** Bu liste yalnızca FreeCAD'in kendi arayüzünü olduğu gibi bırakan eklentileri kabul eder; Eksen'in kendisi bir arayüzdür. Adresini kullanarak aynı şekilde kurabilirsin.
+
 **Ücretli mi?** Hayır, işte kullanmak da ücretsiz. Tasarladıkların sana ait; satabilirsin de.
 
 **Fusion 360 veya SolidWorks'e ücretsiz bir alternatif mi?** Kendi bilgisayarında parça, montaj, teknik resim ve takım yolları için olabilir. Abonelik yok, bulut yok; başka programlardan gelen tasarımlar STEP dosyası olarak açılır.
 
-**FreeCAD'i yavaşlatır mı?** Yaklaşık saniyenin onda biri kadar geç açılır. Modeli döndürmek eskisi kadar akıcıdır. Ölçüm, tek bir Linux bilgisayarda tek bir parçayla yapıldı.
+**FreeCAD'i yavaşlatır mı?** Yaklaşık çeyrek saniye daha geç açılır. Modeli döndürmek eskisi kadar akıcıdır. Ölçüm, tek bir Linux bilgisayarda tek bir parçayla yapıldı.
 
 <!-- support: made by tools/support.py -->
 <a id="support"></a>

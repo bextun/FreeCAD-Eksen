@@ -60,7 +60,10 @@ def job():
     bars = {k: [i for i in v if i != "Separator"] for k, v in Gui.getWorkbench("BIMWorkbench").getToolbarItems().items() if k not in benches.COMMON}
     count, seen = sum(map(len, bars.values())), [t for t in r.page.tools() if t.isVisible()]
     check("all its tools are in the page", len(r.page.tools()) == count, len(r.page.tools()), count)
-    check("nearly all are in sight", len(seen) > count - 12 and not any(g.folded for g in r.page.groups), len(seen), count)
+    if r.width() > 1500:
+        check("nearly all are in sight", len(seen) > count - 12 and not any(g.folded for g in r.page.groups), len(seen), count)
+    else:       # a small screen: every group keeps some of its tools in sight, the others are in its list
+        check("every group is in sight", all(g.isVisible() and any(t.isVisible() for t in g.tools) for g in r.page.groups), len(seen), count)
     check("nothing lies over the edge", all(t.geometry().right() <= g.width() and g.geometry().right() <= r.width() for g in r.page.groups for t in g.tools if t.isVisible()))
     more = next(t for t in r.page.tools() if t.more)
     more.click(); yield 150

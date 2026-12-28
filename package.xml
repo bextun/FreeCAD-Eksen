@@ -7,7 +7,7 @@
   <maintainer email="83354250+bextun@users.noreply.github.com">bextun</maintainer>
   <license file="LICENSE">SEE LICENSE IN LICENSE</license>
   <url type="repository" branch="main">https://github.com/bextun/FreeCAD-Eksen</url>
-  <url type="readme">https://github.com/bextun/FreeCAD-Eksen/blob/main/README.md</url>
+  <url type="readme">https://github.com/bextun/FreeCAD-Eksen/blob/main/docs/addon.md</url>
   <url type="website">https://bextun.github.io/FreeCAD-Eksen/</url>
   <url type="bugtracker">https://github.com/bextun/FreeCAD-Eksen/issues</url>
   <url type="discussion">https://github.com/bextun/FreeCAD-Eksen/discussions</url>

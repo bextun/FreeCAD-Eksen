@@ -16,7 +16,7 @@ EKSEN_FREECAD=/path/to/freecad install/linux.sh      # or install/mac.sh
 
 For Windows, `install/windows/build.sh` makes the setup on Linux.
 
-`freecad/eksen/` is an ordinary FreeCAD add-on. It changes nothing in FreeCAD itself; everything is done through its Python interface.
+`freecad/eksen/` is an ordinary FreeCAD add-on. It changes nothing in FreeCAD itself; everything is done through its Python interface. In somebody's own FreeCAD `freecad/eksen/guest.py` keeps the settings of both sides apart.
 
 ## Before you send a change
 
@@ -24,11 +24,23 @@ For Windows, `install/windows/build.sh` makes the setup on Linux.
 python3 tests/check_texts.py && python3 tests/check_names.py && python3 tests/check_languages.py && python3 tests/check_install.py
 tests/run.sh              # everything, in a hidden FreeCAD (Linux with kwin_wayland); tests/run.sh view for one
 tests/run.sh --light
+tools/screen.sh 600 python3 tests/guest.py /path/to/freecad out      # as an add-on in somebody's own FreeCAD: every setting has to be as it was
 ```
 
-Every pull request is tested on Ubuntu as well. A new button needs its text in `en.json` and, where it does something, a test.
+Each hidden FreeCAD takes about a gigabyte of memory; `JOBS=2 tests/run.sh` runs two at a time instead of four.
+
+Every pull request is tested on Windows, macOS and Ubuntu as well. A new button needs its text in `en.json` and, where it does something, a test.
 
 The web page is built with `python3 site/build.py out`; the pictures come from `tools/pictures.sh`.
+
+## Branches and releases
+
+Work goes to `dev`. `main` is what people have: the Addon Manager takes the add-on from there, so it moves only with a release.
+
+1. The version stands in `freecad/eksen/__init__.py` and `package.xml`, the news in `freecad/eksen/data/news.json`.
+2. When the tests of `dev` have passed: `tests/guest.py … manager` installs the add-on from `dev` with the real Addon Manager.
+3. A tag `vX.Y.Z` on `dev` builds the installers, tests them and publishes the release.
+4. After that `git push origin dev:main`. This also publishes the web page.
 
 ## What you send
 

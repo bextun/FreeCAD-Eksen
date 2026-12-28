@@ -12,6 +12,8 @@ import segno
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.ttLib import TTFont
 
+import logo
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "site", "img", "support")
 CUP = "M5 10h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 11h1.500a2.500 2.500 0 0 1 0 5H17M9 3v3M13 3v3"
@@ -59,12 +61,21 @@ def coin(id):
     return lambda x, y, s: f'<g transform="translate({x - 1:g} {y - 1:g}) scale({(s + 2) / int(size):.4f})">{inside}</g>'
 
 
+def eksen(x, y, s):
+    """Our own sign, on a dark ground."""
+    text = logo.mark(id="get")
+    a, b, w, h = map(float, re.search(r'viewBox="([^"]+)"', text)[1].split())
+    k = (s + 4) / h
+    return f'<g transform="translate({x + (s - w * k) / 2 - a * k:.2f} {y - 2 - b * k:.2f}) scale({k:.4f})">{text[text.index(">") + 1:text.rindex("</svg>")]}</g>'
+
+
 def main():
     data = json.load(open(os.path.join(ROOT, "site", "support.json"), encoding="utf-8"))
     button("coffee", "Buy me a coffee", drawn(CUP, "#111"), 52, 19, "#FFDD00", "#111", "#E3C400")
     for id, name, under, ground, ink, edge, sign in (("windows", "Windows", "10, 11", "#0067C0", "#FFF", "#0A5AA3", "#FFF"), ("mac", "macOS", "11+", "#F5F5F7", "#1D1D1F", "#C7C7CC", "#1D1D1F"),
                                                      ("linux", "Linux", "x86-64, ARM64", "#23272E", "#FFF", "#4A525E", "#FCC624")):
         button("get-" + id, name, filled(LOGOS[id], sign), 56, 19, ground, ink, edge, 200, under)
+    button("get-addon", "Add-on", eksen, 56, 19, "#14171A", "#FFF", "#4A525E", 200, "FreeCAD 26.3")
     for c in data["coins"]:
         button("button-" + c["id"], c["button"], coin(c["id"]), 36, 14, "#1B2026", "#F2F4F6", "#39414B", 148)
         f = os.path.join(OUT, f"qr-{c['id']}.svg")

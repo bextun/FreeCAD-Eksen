@@ -12,12 +12,14 @@
  "choose_language": "语言",
  "hero_title": "FreeCAD 的现代操作界面",
  "hero_text": "工具名称清晰，尺寸显示在零件旁，每一步都记录在时间轴中。建模仍由 FreeCAD 完成，设计文件使用 FreeCAD 格式。",
+ "get_addon": "适用于你所用 FreeCAD 的插件",
+ "addon": "插件",
  "get_windows": "下载 Windows 版",
  "get_mac": "获取 macOS 版",
  "get_linux": "获取 Linux 版",
  "get": "免费下载",
  "get_other": "所有系统",
- "hero_small": "免费，无需账号。附带 FreeCAD 26.3。",
+ "hero_small": "免费，无需账号。可作为 FreeCAD 26.3 的插件使用，也可选择内含 FreeCAD 26.3 的安装包。",
  "hint_mouse": "拖动可旋转模型。按住右键打开环形菜单。按 S 搜索。",
  "hint_touch": "横向滑动可旋转模型。按住可打开环形菜单。",
  "play": "播放构建过程",
@@ -268,8 +270,19 @@
    "text": "选择你制作的内容：打印件、机械、车削零件或激光切割件。相关工具会移到前面，点击一个面即可生成激光加工用 DXF。"
   }
  ],
- "install_title": "一键安装",
- "install_text": "安装程序会从 FreeCAD 官方页面下载 FreeCAD 26.3（约 600 MB）并完成配置。你已安装的 FreeCAD 及其设置保持不变。",
+ "install_title": "两种获取方式",
+ "install_text": "两种方式都是同一个 Eksen。已有 FreeCAD 26.3 就选插件，还没有 FreeCAD 就选安装程序。",
+ "have_title": "我已安装 FreeCAD",
+ "have_for": "适用于 Windows、macOS 或 Linux 的 FreeCAD 26.3",
+ "have_steps": [
+  "编辑、偏好设置、插件管理器（macOS：FreeCAD、偏好设置）：点击“自定义仓库”下方的绿色 +，粘贴此地址，然后点击两次“确定”。",
+  "工具、插件管理器：搜索 Eksen，打开后点击“安装”。",
+  "关闭插件管理器，然后选择“立即重启”。"
+ ],
+ "have_text": "Eksen 运行时会暂存你的设置，关闭后再恢复。在 ≡ 菜单中点击一次即可打开普通 FreeCAD。",
+ "remove_addon": "工具、插件管理器：打开 FreeCAD Eksen，点击“卸载”，然后重新启动 FreeCAD。设置会恢复原样。",
+ "none_title": "我还没有安装 FreeCAD",
+ "none_for": "安装程序内含 FreeCAD 26.3，约 600 MB",
  "windows": "Windows",
  "windows_for": "Windows 10 和 11，64 位",
  "windows_button": "下载安装程序",
@@ -283,7 +296,7 @@
  "copied": "已复制",
  "remove": "卸载",
  "remove_windows": "设置 > 应用 > FreeCAD Eksen > 卸载。",
- "update_text": "Eksen 每天检查一次新版本，并在你确认后安装更新。",
+ "update_text": "Eksen 每天检查一次新版本。确认后，已安装的程序会自行更新；插件可在插件管理器中更新。",
  "faq_title": "常见问题",
  "faq": [
   [
@@ -292,7 +305,7 @@
   ],
   [
    "它是 FreeCAD 的分支吗？",
-   "不是。安装程序会获取官方 FreeCAD 26.3，并以独立配置文件的插件形式添加 Eksen。你的设计仍是普通的 .FCStd 文件，也可以在 FreeCAD 中打开。"
+   "不是。底层运行的是官方 FreeCAD 26.3，Eksen 是它的一个插件。你的设计仍是普通的 .FCStd 文件，也可以在 FreeCAD 中打开。"
   ],
   [
    "需要付费吗？",
@@ -304,15 +317,19 @@
   ],
   [
    "我原来的 FreeCAD 会受影响吗？",
-   "不会。Eksen 有自己的图标和设置文件夹，也可以使用独立的 FreeCAD。卸载后，原来的环境保持不变。"
+   "只有在 Eksen 打开时，界面外观会改变。作为插件运行时，Eksen 会在启动时暂存你的设置，并在关闭 FreeCAD 时恢复；点击一次即可打开普通 FreeCAD。安装程序会在你现有的 FreeCAD 旁安装独立程序，不会改动它。"
+  ],
+  [
+   "BIM、FEM 和我的其他插件还能用吗？",
+   "可以。标签旁的按钮会列出所有工作台，包括你自行安装的工作台。每个工作台都会在自己的标签页中打开，并包含全部工具。"
   ],
   [
    "它会让 FreeCAD 变慢吗？",
-   "启动时间大约增加 0.1 秒。旋转模型和 FreeCAD 本身一样流畅，内存占用也不变。测试使用一台 Linux 电脑和一个零件。"
+   "启动时间大约增加四分之一秒。旋转模型和 FreeCAD 本身一样流畅，内存占用也不变。测试使用一台 Linux 电脑和一个零件。"
   ],
   [
    "FreeCAD 发布新版本时怎么办？",
-   "Eksen 会定期更新。FreeCAD 发布新版本后，会先在每个系统上与 Eksen 一起测试；随后通过一次更新带来两个新版本。"
+   "Eksen 会定期更新。FreeCAD 发布新版本后，会先在每个系统上与 Eksen 一起测试，然后再推出更新。"
   ],
   [
    "支持哪些语言？",

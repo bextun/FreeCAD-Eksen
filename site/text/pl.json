@@ -12,12 +12,14 @@
  "choose_language": "Język",
  "hero_title": "Nowoczesny interfejs do FreeCAD",
  "hero_text": "Narzędzia z nazwami, wymiar obok części, każdy etap na osi czasu. Silnik modelowania i pliki pozostają częścią FreeCAD.",
+ "get_addon": "Dodatek do Twojego FreeCAD",
+ "addon": "Dodatek",
  "get_windows": "Pobierz dla Windows",
  "get_mac": "Pobierz dla macOS",
  "get_linux": "Pobierz dla Linuksa",
  "get": "Pobierz za darmo",
  "get_other": "Wszystkie systemy",
- "hero_small": "Za darmo, bez konta. Zawiera FreeCAD 26.3.",
+ "hero_small": "Za darmo, bez konta. Jako dodatek do FreeCAD 26.3 lub z FreeCAD 26.3 w pakiecie.",
  "hint_mouse": "Przeciągnij, aby obrócić model. Przytrzymaj prawy przycisk, by otworzyć menu kołowe. S wyszukuje.",
  "hint_touch": "Przesuń palcem w bok, aby obrócić model. Przytrzymaj, by otworzyć menu kołowe.",
  "play": "Odtwórz etapy",
@@ -268,8 +270,19 @@
    "text": "Wybierz, co projektujesz: wydruki, maszyny, części toczone lub elementy cięte laserem. Odpowiednie narzędzia pojawią się z przodu, a ścianę wyeksportujesz do DXF dla lasera jednym kliknięciem."
   }
  ],
- "install_title": "Zainstaluj za jednym razem",
- "install_text": "Instalator pobiera FreeCAD 26.3 z oficjalnej strony (około 600 MB) i konfiguruje program. Używana już instalacja FreeCAD pozostaje bez zmian i zachowuje własne ustawienia.",
+ "install_title": "Dwa sposoby na Eksen",
+ "install_text": "W obu przypadkach dostajesz ten sam Eksen. Wybierz dodatek, jeśli masz FreeCAD 26.3, albo instalator, jeśli jeszcze go nie masz.",
+ "have_title": "Mam FreeCAD",
+ "have_for": "FreeCAD 26.3 na Windows, macOS lub Linux",
+ "have_steps": [
+  "Edycja, Preferencje, Menedżer dodatków (macOS: FreeCAD, Preferencje): kliknij zielony + pod Repozytoria użytkownika, wklej ten adres i kliknij OK dwa razy.",
+  "Przybory, Menedżer dodatków: wyszukaj Eksen, otwórz go i kliknij Zainstaluj.",
+  "Zamknij Menedżer dodatków i wybierz Uruchom ponownie teraz."
+ ],
+ "have_text": "Na czas działania Eksen ustawienia są odkładane, a po zamknięciu FreeCAD przywracane. Jedno kliknięcie w menu ≡ otwiera zwykły FreeCAD.",
+ "remove_addon": "Przybory, Menedżer dodatków: otwórz FreeCAD Eksen, kliknij Odinstaluj i uruchom ponownie FreeCAD. Ustawienia wrócą wtedy do poprzedniego stanu.",
+ "none_title": "Nie mam jeszcze FreeCAD",
+ "none_for": "Instalator zawiera FreeCAD 26.3, około 600 MB",
  "windows": "Windows",
  "windows_for": "Windows 10 i 11, 64-bitowy",
  "windows_button": "Pobierz instalator",
@@ -283,7 +296,7 @@
  "copied": "Skopiowano",
  "remove": "Odinstaluj",
  "remove_windows": "Ustawienia > Aplikacje > FreeCAD Eksen > Odinstaluj.",
- "update_text": "Eksen raz dziennie sprawdza, czy jest nowa wersja, i instaluje ją po Twojej zgodzie.",
+ "update_text": "Eksen raz dziennie sprawdza, czy jest nowa wersja. Zainstalowany program aktualizuje się po Twojej zgodzie, a dodatek aktualizujesz w Menedżerze dodatków.",
  "faq_title": "Pytania",
  "faq": [
   [
@@ -292,7 +305,7 @@
   ],
   [
    "Czy to fork FreeCAD?",
-   "Nie. Instalator pobiera oficjalny FreeCAD 26.3 i dodaje do niego Eksen z własnym profilem. Projekty są zwykłymi plikami .FCStd, które można otworzyć także w FreeCAD."
+   "Nie. Pod spodem działa oficjalny FreeCAD 26.3, a Eksen jest do niego dodatkiem. Projekty pozostają zwykłymi plikami .FCStd, które można otworzyć także w FreeCAD."
   ],
   [
    "Ile to kosztuje?",
@@ -304,15 +317,19 @@
   ],
   [
    "Czy zmieni moją zwykłą instalację FreeCAD?",
-   "Nie. Eksen ma własną ikonę i folder ustawień, a jeśli chcesz, także osobną instalację FreeCAD. Po odinstalowaniu wszystko wraca do poprzedniego stanu."
+   "Zmienia się tylko wygląd, gdy Eksen jest otwarty. Jako dodatek Eksen odkłada ustawienia przy uruchomieniu i przywraca je po zamknięciu FreeCAD; jednym kliknięciem otworzysz zwykły FreeCAD. Instalator umieszcza osobny program obok Twojego FreeCAD i go nie zmienia."
+  ],
+  [
+   "Czy BIM, FEM i moje pozostałe dodatki nadal działają?",
+   "Tak. Przycisk obok kart pokazuje wszystkie środowiska pracy, także te zainstalowane przez Ciebie. Każde otwiera się we własnej karcie ze wszystkimi narzędziami."
   ],
   [
    "Czy FreeCAD działa wolniej?",
-   "Uruchamianie trwa około 0,1 sekundy dłużej. Obracanie modelu jest tak płynne jak w samym FreeCAD, a zużycie pamięci się nie zmienia. Pomiar wykonano na jednym modelu i jednym komputerze z Linuxem."
+   "Uruchamianie trwa około ćwierć sekundy dłużej. Obracanie modelu jest tak płynne jak w samym FreeCAD, a zużycie pamięci się nie zmienia. Pomiar wykonano na jednym modelu i jednym komputerze z Linuxem."
   ],
   [
    "Co się stanie po wydaniu nowej wersji FreeCAD?",
-   "Eksen jest regularnie aktualizowany. Gdy pojawia się nowa wersja FreeCAD, najpierw jest testowana z Eksenem w każdym systemie; potem jedna aktualizacja zawiera obie wersje."
+   "Eksen jest regularnie aktualizowany. Gdy pojawia się nowa wersja FreeCAD, najpierw jest testowana z Eksen w każdym systemie; potem pojawia się aktualizacja."
   ],
   [
    "Jakie języki obsługuje?",

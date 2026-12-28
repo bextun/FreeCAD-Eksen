@@ -11,6 +11,7 @@ import json
 import os
 import re
 import shutil
+import sys
 
 import FreeCAD as App
 import FreeCADGui as Gui
@@ -170,6 +171,8 @@ def arrived():
 
 def enter():
     """Called before anything else of Eksen. False: this time it is the normal FreeCAD."""
+    if here:
+        QtWidgets.QApplication.instance().aboutToQuit.connect(guard(_tidy))
     why = "off" if pref("Off", False) else "fell" if _broke_off() else "newer" if here and _version() > TESTED and pref("Tried", "") != _name() else ""
     if why:
         _normal()
@@ -247,6 +250,22 @@ def leave():
     put(_theirs)
     p.RemString("Theirs")
     _theirs = None
+
+
+def _tidy():
+    """Where there is git, the Addon Manager puts our folder aside and fetches it anew when it looks for updates. If that breaks off, the old folder stays
+    under another name, and FreeCAD would load it from there. Uninstalled in that moment: it goes, too. No network: it gets its name back."""
+    root = os.path.normpath(path("..", ".."))
+    manager = getattr(sys.modules.get("AddonManager"), "INSTANCE", None)
+    if manager is None or os.path.exists(root):
+        return
+    mod, name = os.path.split(root)
+    aside = sorted(d for d in os.listdir(mod) if re.fullmatch(re.escape(name) + r"\.backup[\d.]+", d) and os.path.exists(os.path.join(mod, d, "freecad", "eksen", "guest.py")))
+    if any(r.name == name and r.status().name == "NOT_INSTALLED" for r in manager.item_model.repos):
+        for d in aside:
+            shutil.rmtree(os.path.join(mod, d), ignore_errors=True)
+    elif aside:
+        os.rename(os.path.join(mod, aside[-1]), root)
 
 
 def _apart():

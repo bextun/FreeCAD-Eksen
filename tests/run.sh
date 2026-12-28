@@ -1,10 +1,10 @@
 #!/bin/bash
-# Runs the tests in a hidden FreeCAD, four at a time.   run.sh [--light] [name …]
+# Runs the tests in a hidden FreeCAD, JOBS at a time (4).   run.sh [--light] [name …]
 cd "$(dirname "$0")/.." || exit 1
 [ "$1" = --light ] && { export PROFILE_ARGS=--light; T=-acik; shift; }
 export ADDON=1 OUT=${OUT:-${TMPDIR:-/tmp}/eksen-test}; mkdir -p "$OUT"
 [ $# = 0 ] && set -- $(ls tests/test_*.py | sed 's/.*test_//;s/\.py//')
-printf '%s\n' "$@" | xargs -P 4 -I{} tools/hidden.sh "{}$T" "tests/test_{}.py" 90 1600x900
+printf '%s\n' "$@" | xargs -P ${JOBS:-4} -I{} tools/hidden.sh "{}$T" "tests/test_{}.py" 90 1600x900
 r=0
 for n in "$@"; do
   l=$OUT/$n$T/log.txt; e=$(tail -1 "$OUT/$n$T/out.txt")

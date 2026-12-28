@@ -11,7 +11,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-EKSEN = os.path.join(ROOT, "Eksen", "freecad", "eksen")
+EKSEN = os.path.join(ROOT, "freecad", "eksen")
 sys.path[:0] = [EKSEN, os.path.join(ROOT, "tools")]
 import logo
 import presets
@@ -131,8 +131,9 @@ def page(lang, texts):
     tabs = "".join(f'<button role="tab" id="tab-{m["id"]}" aria-controls="pane-{m["id"]}" aria-selected="{"false" if i else "true"}">{e(m["name"])}</button>' for i, m in enumerate(t["more"]))
     panes = "".join(f'<div role="tabpanel" id="pane-{m["id"]}" aria-labelledby="tab-{m["id"]}"{" hidden" if i else ""}><p>{e(m["text"])}</p><div class="shot">{picture(t, m["id"], up, alt=m["name"] + ", FreeCAD Eksen")}</div></div>' for i, m in enumerate(t["more"]))
     term = lambda s: f'<div class="term"><code>curl -fsSL {URL}{s}.sh | bash</code><button class="copy" type="button">{line("kopya", 17)}<span>{e(t["copy"])}</span></button></div>'
+    steps = "".join(f"<li>{e(s)}" + (f'<div class="term"><code>{CODE}</code><button class="copy" type="button">{line("kopya", 17)}<span>{e(t["copy"])}</span></button></div>' if not i else "") + "</li>" for i, s in enumerate(t["have_steps"]))
     gone = lambda s: f'<details><summary>{e(t["remove"])}</summary><div class="term"><code>curl -fsSL {URL}{s}.sh | bash -s -- remove</code><button class="copy" type="button">{line("kopya", 17)}<span>{e(t["copy"])}</span></button></div></details>'
-    gets = "".join(f'<a class="btn os quiet" data-get="{n}" href="{SETUP if n == "windows" else "#install"}" aria-label="{e(t["get_" + n])}" title="{e(t["get_" + n])}">{system(n)}{e(t[n])}</a>' for n in ("windows", "mac", "linux"))
+    gets = f'<a class="btn os" data-get="addon" href="#install" aria-label="{e(t["get_addon"])}" title="{e(t["get_addon"])}">{MARK}{e(t["addon"])}</a>' + "".join(f'<a class="btn os quiet" data-get="{n}" href="{SETUP if n == "windows" else "#install"}" aria-label="{e(t["get_" + n])}" title="{e(t["get_" + n])}">{system(n)}{e(t[n])}</a>' for n in ("windows", "mac", "linux"))
     questions = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faq)
     script = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return f"""<!DOCTYPE html>
@@ -191,11 +192,13 @@ def page(lang, texts):
 <section class="wide" id="more"><h2>{e(t["more_title"])}</h2><div class="tabs" role="tablist" id="moretabs">{tabs}</div>{panes}</section>
 
 <section class="wide" id="install"><h2>{e(t["install_title"])}</h2><p class="lead">{e(t["install_text"])}</p>
-<div class="systems">
-<article data-os="windows"><h3>{system("windows", 22)}{e(t["windows"])}</h3><small>{e(t["windows_for"])}</small><a class="btn" href="{SETUP}">{line("indir", 18)}{e(t["windows_button"])}</a><p>{e(t["windows_text"])}</p><details><summary>{e(t["remove"])}</summary><p>{e(t["remove_windows"])}</p></details></article>
-<article data-os="mac"><h3>{system("mac", 22)}{e(t["mac"])}</h3><small>{e(t["mac_for"])}</small>{term("mac")}<p>{e(t["terminal_text"])}</p>{gone("mac")}</article>
-<article data-os="linux"><h3>{system("linux", 22)}{e(t["linux"])}</h3><small>{e(t["linux_for"])}</small>{term("linux")}<p>{e(t["terminal_text"])}</p>{gone("linux")}</article>
-</div><p class="small">{e(t["update_text"])}</p></section>
+<div class="two">
+<article id="addon"><h3>{e(t["have_title"])}</h3><small>{e(t["have_for"])}</small><ol>{steps}</ol><p>{e(t["have_text"])}</p><details><summary>{e(t["remove"])}</summary><p>{e(t["remove_addon"])}</p></details></article>
+<article id="program"><h3>{e(t["none_title"])}</h3><small>{e(t["none_for"])}</small><div class="systems">
+<details class="sys" name="sys" data-os="windows" open><summary>{system("windows", 21)}<span>{e(t["windows"])}<small>{e(t["windows_for"])}</small></span></summary><div><a class="btn" href="{SETUP}">{line("indir", 18)}{e(t["windows_button"])}</a><p>{e(t["windows_text"])}</p><details><summary>{e(t["remove"])}</summary><p>{e(t["remove_windows"])}</p></details></div></details>
+<details class="sys" name="sys" data-os="mac"><summary>{system("mac", 21)}<span>{e(t["mac"])}<small>{e(t["mac_for"])}</small></span></summary><div>{term("mac")}<p>{e(t["terminal_text"])}</p>{gone("mac")}</div></details>
+<details class="sys" name="sys" data-os="linux"><summary>{system("linux", 21)}<span>{e(t["linux"])}<small>{e(t["linux_for"])}</small></span></summary><div>{term("linux")}<p>{e(t["terminal_text"])}</p>{gone("linux")}</div></details>
+</div></article></div><p class="small">{e(t["update_text"])}</p></section>
 
 <section class="wide faq" id="faq"><h2>{e(t["faq_title"])}</h2>{questions}</section>
 
