@@ -329,7 +329,7 @@ def more():
 
 
 def work():
-    from . import printing
+    from . import printing, purpose
     fields = []
     size = QtWidgets.QWidget()
     line = QtWidgets.QHBoxLayout(size)
@@ -351,12 +351,19 @@ def work():
     show()
     found = printing.slicers()
     slicer = combo([("", tr("Birden çoksa sor"))] + [(n, n) for n in found], pref("Slicer", "") if pref("Slicer", "") in found else "", lambda n: set_pref("Slicer", n), "setSlicer")
+    printers = Group(tr("3B baskı"), [
+        Row(tr("Yazıcı"), printer, tr("Tablası yerde görünür; tasarım büyük gelirse kırmızı olur."), "printer bed bambu prusa creality ender", 230),
+        own,
+        Row(tr("Dilimleyici"), slicer, tr("Bu bilgisayarda bulunanlar.") if found else tr("Bu bilgisayarda dilimleyici bulamadım."), "slicer orca cura bambu prusa", 210)])
+
+    def needed():
+        printers.off = not purpose.prints() and not pref("BedOn", False)
+        printers.look([])
+    bus.purpose.connect(Later(needed, 0, printers))
+    needed()
     return [
         Free(tr("Ne yapıyorsun?"), Purposes(), tr("İlgili sekmeler ve araçlar öne gelir; hiçbiri kaybolmaz."), "purpose 3d print metal lathe laser baskı torna freze lazer amaç"),
-        Group(tr("3B baskı"), [
-            Row(tr("Yazıcı"), printer, tr("Tablası yerde görünür; tasarım büyük gelirse kırmızı olur."), "printer bed bambu prusa creality ender", 230),
-            own,
-            Row(tr("Dilimleyici"), slicer, tr("Bu bilgisayarda bulunanlar.") if found else tr("Bu bilgisayarda dilimleyici bulamadım."), "slicer orca cura bambu prusa", 210)]),
+        printers,
         Group(tr("Ağırlık"), [
             Row(tr("Malzeme"), stuff_combo(), tr("Bir gövde seçince altta ağırlığı da yazar."), "weight material density kütle yoğunluk", 210)]),
     ]

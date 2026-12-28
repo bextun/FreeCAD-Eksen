@@ -164,6 +164,7 @@ class Group(QtWidgets.QWidget):
 
     def __init__(self, title, rows):
         super().__init__()
+        self.off = False
         box = QtWidgets.QVBoxLayout(self)
         box.setContentsMargins(0, 0, 0, 0)
         box.setSpacing(8)
@@ -174,7 +175,10 @@ class Group(QtWidgets.QWidget):
         box.addWidget(self.frame)
 
     def look(self, words):
-        """Shows only the rows that fit; tells whether there are any."""
+        """Shows only the rows that fit; tells whether there are any. A group that is `off` can still be searched for."""
+        if self.off and not words:
+            self.hide()
+            return False
         any_ = False
         for r in self.frame.rows:
             on = (not words or r.fits(words)) and not getattr(r, "off", False)

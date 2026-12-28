@@ -7,7 +7,7 @@ from kit import *
 
 
 def job():
-    from freecad.eksen import commands, core, flat, measures, printing, purpose, state
+    from freecad.eksen import commands, core, flat, measures, printing, purpose, settings, state
     from freecad.eksen.camera import camera
     from freecad.eksen.shell import shell
     import Part
@@ -197,6 +197,26 @@ def job():
     near("100 cm³ of steel weigh 785 g", float(purpose.weight(100000).split()[0].replace(",", ".")), 785)
     purpose.choose("flat"); shell.ribbon.show_page("make"); yield 40
     check("the laser comes first", shell.ribbon.page.groups[0].tools[0].cmd.id == "y.facedxf")
+    # ---- the plate belongs to the printing
+    purpose.choose("print"); printing.choose_bed("Bambu Lab A1 mini"); yield 150
+    root = state.view().getSceneGraph()
+    plate = lambda: [n for n in map(root.getChild, range(root.getNumChildren())) if n.getName().getString() == "EksenPlate"]     # noqa: E731
+    s = settings.Settings(shell.box); s.open("purpose"); yield 150
+    rows = lambda: s.findChild(QtWidgets.QWidget, "setPrinter").isVisible()      # noqa: E731
+    check("3D printing: the plate and the choice of the printer", len(plate()) == 1 and rows())
+    purpose.choose("metal"); yield 150
+    check("turning and milling: neither", not plate() and not rows() and not core.pref("BedOn", True), len(plate()), rows())
+    grab("ayar_torna")
+    s.find.setText("yazıcı" if core.turkish() else "printer"); yield 100
+    check("the search still finds the printer", rows())
+    s.find.clear(); yield 50
+    purpose.choose("print"); yield 150
+    check("back to printing: the plate is back", len(plate()) == 1 and rows())
+    s.shut(); yield 50
+    printing.show_bed(False); purpose.choose("metal"); purpose.choose("print"); yield 100
+    check("a plate that was put away stays away", not plate())
+    purpose.choose("metal"); printing.choose_bed("Prusa MINI"); yield 100
+    check("who wants the plate all the same gets it", len(plate()) == 1)
     core.set_pref("Stuff", "Bakır"); purpose.choose("all")
     check("a material of one's own stays", core.pref("Stuff", "") == "Bakır")
 

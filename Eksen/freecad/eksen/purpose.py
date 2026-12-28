@@ -23,9 +23,20 @@ def current():
     return PURPOSES.get(pref("Purpose", "all"), PURPOSES["all"])
 
 
+def prints():
+    """Does this work have to do with a 3D printer?"""
+    return current().id in ("print", "all")
+
+
 def choose(id):
     was = current()
     set_pref("Purpose", id)
+    if not prints() and pref("BedOn", False):       # nobody turns steel on the plate of a printer; it comes back with the printing
+        set_pref("BedOn", False)
+        set_pref("BedBack", True)
+    elif prints() and pref("BedBack", False):
+        set_pref("BedOn", True)
+        set_pref("BedBack", False)
     if pref("Stuff", "") == was.stuff:       # a material someone chose for themselves stays
         set_pref("Stuff", current().stuff)
     bus.purpose.emit()

@@ -69,6 +69,7 @@ def choose_bed(name):
 
 def show_bed(on):
     set_pref("BedOn", bool(on) and bed() is not None)
+    set_pref("BedBack", False)      # what a person says counts more than what the kind of work brings along
     shell().plate.update()
 
 
@@ -95,8 +96,7 @@ def bed_menu():
 
 
 def own_size():
-    if pref("Bed", "") != OWN:
-        choose_bed(OWN)
+    choose_bed(OWN)
     from .settings import Settings
     Settings(shell().box).open("purpose")
 
@@ -134,7 +134,7 @@ class Plate:
     def __init__(self):
         self.key = None
         self.later = Later(self.update)
-        for s in (bus.view, bus.document, bus.theme, bus.recomputed, bus.editing):
+        for s in (bus.view, bus.document, bus.theme, bus.recomputed, bus.editing, bus.purpose):
             s.connect(self.later)
 
     @guard
