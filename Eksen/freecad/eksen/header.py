@@ -209,6 +209,7 @@ class Header(QtWidgets.QWidget):
         for s in (bus.title, bus.document, bus.recomputed, bus.structure, bus.editing):
             s.connect(self._state)
         bus.theme.connect(self._theme)
+        bus.keys.connect(self.search.update)
         self._undo_state()
 
     def _undo_state(self):

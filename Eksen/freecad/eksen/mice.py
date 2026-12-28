@@ -5,7 +5,7 @@ from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QPointF, QRectF, Qt, Signal
 
 from . import layouts
-from .core import Later, keys, paints, tr
+from .core import Later, keys, paints, params, tr
 from .events import bus
 from .theme import T, text_width
 from .widgets import draw_icon, draw_text, rounded
@@ -26,8 +26,8 @@ def spoken(way):
     return tr("{} ile {}").format(" + ".join(map(keys, held)), text) if held else text
 
 
-def lines(layout, freecad=None):
-    """[(buttons, held keys, how, what), …] in the order of the hand."""
+def lines(layout=None, freecad=None):
+    """[(buttons, held keys, how, what), …] in the order of the hand; without a layout: what is chosen now, own changes included."""
     table = layouts.mouse(layout, freecad)
     out = [("L", [], tr("Tıkla"), "select"), ("L", [], tr("Boşlukta sürükle"), table["L"])]
     for way, what in table.items():
@@ -78,7 +78,7 @@ class Ways(QtWidgets.QWidget):
         self.fade = Later(lambda: self.light(None), 900, self)
         bus.theme.connect(self.update)
 
-    def show_layout(self, layout, freecad=None):
+    def show_layout(self, layout=None, freecad=None):
         self.lines, self.on = lines(layout, freecad), None
         self.setMinimumHeight(len(self.lines) * self.ROW)
         self.setMaximumHeight(len(self.lines) * self.ROW)
@@ -115,7 +115,8 @@ class Ways(QtWidgets.QWidget):
             draw_text(p, QRectF(x + 3, y, self.width() - x, self.ROW), how, T.mu, 13)
             w = text_width(tr(name), 13, 600)
             draw_text(p, QRectF(self.width() - w - 10, y, w + 6, self.ROW), tr(name), T.tx, 13, 600)
-            draw_icon(p, icon, self.width() - w - 34, y + 7, 16, self, T.mu)
+            if x + 3 + text_width(how, 13) + 8 < self.width() - w - 34:
+                draw_icon(p, icon, self.width() - w - 34, y + 7, 16, self, T.mu)
 
 
 FACES = (((0, 0, 1), 0), ((0, 0, -1), 3), ((1, 0, 0), 2), ((-1, 0, 0), 1), ((0, 1, 0), 2), ((0, -1, 0), 1))
@@ -132,7 +133,7 @@ class TryIt(QtWidgets.QWidget):
         self.setCursor(Qt.CursorShape.OpenHandCursor)
         self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.setAccessibleName(tr("Denemek için bir küp"))
-        self.layout_, self.freecad = layouts.LAYOUTS["fusion"], None
+        self.layout_, self.freecad = None, None
         self.home()
         self.ring = self.box = None
         self.picked, self.held, self.what = False, "", None
@@ -149,7 +150,7 @@ class TryIt(QtWidgets.QWidget):
     def home(self):
         self.yaw, self.pitch, self.roll, self.scale, self.off = 45.0, 32.0, 0.0, 1.0, QPointF()
 
-    def show_layout(self, layout, freecad=None):
+    def show_layout(self, layout=None, freecad=None):
         self.layout_, self.freecad = layout, freecad
         self.ring = self.box = None
         self.home()
@@ -232,7 +233,8 @@ class TryIt(QtWidgets.QWidget):
 
     def wheelEvent(self, e):
         up = e.angleDelta().y() > 0
-        self._zoom(1.12 if up == (self.layout_.forward == "in") else 1 / 1.12)
+        near = params("View").GetBool("InvertZoom", True) if self.layout_ is None else self.layout_.forward == "in"
+        self._zoom(1.12 if up == near else 1 / 1.12)
         self.held, self.what = "W", "zoom"
         self.used.emit(("W", [], "zoom"))
         self.update()

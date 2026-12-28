@@ -1,8 +1,7 @@
 """Measures with names. They live in FreeCAD's variable set; in our fields one writes just the name."""
 import re
 
-from . import state
-from .core import tr
+from . import measures, state
 
 _word = re.compile(r"(?<![\w.<>#])([A-Za-z_ıİşŞğĞüÜöÖçÇ][\wıİşŞğĞüÜöÖçÇ]*)(?![\w(.])")
 UNITS = {"mm", "cm", "m", "km", "um", "nm", "in", "ft", "yd", "mil", "deg", "rad", "gon", "kg", "g", "s", "min", "h", "pi", "e", "N", "Pa"}
@@ -30,12 +29,13 @@ def _own(s):
 
 def text(s, prop):
     """The value of a variable the way people read it."""
-    from .widgets import shown
     v = getattr(s, prop)
     if hasattr(v, "Value"):
-        unit = {"Length": " mm", "Angle": "°", "Area": " mm²", "Volume": " mm³"}.get(v.Unit.Type, "")
-        return shown(v.Value, 3) + unit
-    return shown(v, 3) if isinstance(v, float) else str(v)
+        kind = v.Unit.Type
+        if kind in ("Length", "Area"):
+            return {"Length": measures.length, "Area": measures.area}[kind](v.Value, 3)
+        return measures.volume(v.Value) if kind == "Volume" else measures.number(v.Value, 3) + ("°" if kind == "Angle" else "")
+    return measures.number(v, 3) if isinstance(v, float) else str(v)
 
 
 def expand(text):

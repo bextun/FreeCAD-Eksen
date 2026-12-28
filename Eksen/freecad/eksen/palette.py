@@ -126,9 +126,9 @@ class Palette(Card):
     def close(self):
         if self.isVisible():
             self.hide()
-            v = self.window().findChild(QtWidgets.QGraphicsView)
-            if v is not None:
-                v.setFocus()
+            from .shell import shell
+            if shell.hands.viewer is not None:
+                shell.hands.viewer.setFocus()
 
     # ---- hits
     def fill(self):

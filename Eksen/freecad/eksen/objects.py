@@ -1,8 +1,8 @@
 """How FreeCAD's objects look and read in our tree and time line."""
 import re
 
+from . import measures
 from .core import tr
-from .widgets import shown
 
 ICONS = {
     "Sketcher::SketchObject": "eskiz", "PartDesign::Body": "govde", "PartDesign::FeatureBase": "govde", "PartDesign::Pad": "uzat", "PartDesign::Pocket": "kes",
@@ -100,8 +100,8 @@ def summary(o):
         elif prop == "Length" and getattr(o, "Type", "Length") not in ("Length", "TwoLengths"):
             text += f" · {tr('sonuna kadar')}"
         else:
-            unit = "°" if prop == "Angle" else " mm"
-            text += f" · {'ø' if prop == 'Diameter' else ''}{shown(float(getattr(v, 'Value', v)))}{unit}"
+            n = float(getattr(v, "Value", v))
+            text += f" · {'ø' if prop == 'Diameter' else ''}{f'{measures.number(n)}°' if prop == 'Angle' else measures.length(n)}"
     if o.TypeId == "Sketcher::SketchObject":
         text += f" · {o.GeometryCount} {tr('çizgi')}"
     return label(o), text

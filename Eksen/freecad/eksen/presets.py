@@ -60,14 +60,16 @@ FIRST = {
     "General": {"AutoloadModule": "PartDesignWorkbench", "ShowSplasher": True},
     "Mod/Start": {"ShowOnStartup": False, "FirstStart2024": False, "CloseStart": True},
     "MainWindow": {"QtStyle": "FreeCAD", "StatusBar": False, "TiledBackground": False, "OverlayActiveStyleSheet": ""},
-    "View": {"NavigationStyle": "Gui::RevitNavigationStyle", "OrbitStyle": 0, "ShowNaviCube": False, "CornerCoordSystem": False,
+    "View": {"NavigationStyle": "Gui::CADNavigationStyle", "OrbitStyle": 0, "ShowNaviCube": False, "CornerCoordSystem": False,
              "Gradient": False, "RadialGradient": True, "Simple": False, "UseNavigationAnimations": True, "ZoomAtCursor": True,
+             "AntiAliasing": 3,      # edges without steps (4x); FreeCAD leaves it off
              "DefaultShapeLineWidth": 2, "DefaultShapePointSize": 3, "ShowRotationCenter": False, "MarkerSize": 7},
     "Mod/PartDesign": {"SwitchToTask": True},
     "Mod/Assembly": {"GroundFirstPart": 1},     # the first part stays where it is; no question
     "Mod/Part/STEP": {"VisibleImportDialog": False, "VisibleExportDialog": False},     # no questions; still to be found in FreeCAD's settings
     "Mod/Sketcher": {"ShowGrid": True, "AutoRecompute": False},
-    "Document": {"CreateBackupFiles": True, "SaveThumbnail": True, "ThumbnailSize": 512, "DuplicateLabels": False},
+    "RecentFiles": {"RecentFiles": 12},
+    "Document": {"CreateBackupFiles": True, "MaxUndoSize": 50, "SaveThumbnail": True, "ThumbnailSize": 512, "DuplicateLabels": False},
     "DockWindows": {"ComboView": True},
     "TreeView": {"SyncSelection": True},
 }

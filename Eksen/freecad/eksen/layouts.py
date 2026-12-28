@@ -131,7 +131,7 @@ def set_left(what):
     apply()
 
 
-_writing = [False]
+_writing, _known = [False], [None]
 
 
 def _write(style):
@@ -140,6 +140,7 @@ def _write(style):
         params("View").SetString("NavigationStyle", style)     # drawings follow it; the 3D view has our own hands
     finally:
         _writing[0] = False
+        _known[0] = style
 
 
 class _Watch:
@@ -147,7 +148,8 @@ class _Watch:
 
     @guard
     def onChange(self, group, name):
-        if name == "NavigationStyle" and not _writing[0]:
+        if name == "NavigationStyle" and not _writing[0] and group.GetString(name) != _known[0]:      # FreeCAD's settings window writes everything, changed or not
+            _known[0] = group.GetString(name)
             set_pref("Layout", "freecad")
             set_pref("LeftDrag", "")
             QtCore.QTimer.singleShot(0, guard(apply))
@@ -158,6 +160,7 @@ _watch, _group = _Watch(), []     # FreeCAD forgets who listens as soon as the g
 
 def start():
     _group[:] = [params("View")]
+    _known[0] = _group[0].GetString("NavigationStyle")
     _group[0].Attach(_watch)
     apply()
 

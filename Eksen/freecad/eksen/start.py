@@ -5,12 +5,12 @@ import zipfile
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QRectF, Qt
 
-from . import icons, layouts
+from . import layouts
 from .commands import trigger
 from .core import Later, complain, keys, paints, soon, tr
 from .events import bus
 from .theme import T, elide
-from .widgets import Hinted, draw_icon, draw_text, rounded
+from .widgets import draw_icon, draw_text, rounded
 
 WAYS = (("y.sketch", "eskiz", "Yeni tasarım", "Bir düzlem seç ve çizmeye başla."), ("Std_Open", "klasor", "Dosya aç", "FreeCAD tasarımı aç."),
         ("Std_Import", "step", "İçe al", "STEP, STL, DXF, SVG …"))
@@ -28,6 +28,7 @@ class Start(QtWidgets.QWidget):
             s.connect(self.check)
         mdi.subWindowActivated.connect(self.check)
         bus.theme.connect(self.update)
+        bus.keys.connect(self.update)
         self.load = Later(self._load, 30, self)
         self.hide()
         self.check()

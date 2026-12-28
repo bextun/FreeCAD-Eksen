@@ -4,7 +4,7 @@ import FreeCADGui as Gui
 
 from .core import tr
 from .events import bus
-from .widgets import shown
+from .measures import area, length, volume
 
 
 def doc():
@@ -182,11 +182,6 @@ def flat(o, name):
     return s is not None and s.ShapeType == "Face" and s.Surface.TypeId == "Part::GeomPlane"
 
 
-def big(volume):
-    """Volume in the unit people read it in."""
-    return f"{shown(volume / 1000, 1)} cm³" if abs(volume) >= 1000 else f"{shown(volume, 1)} mm³"
-
-
 def describe():
     """One line about the selection for the right end of the time line."""
     p = Picked()
@@ -200,26 +195,25 @@ def describe():
         c = getattr(s, "Curve", None)
         if c is not None and c.TypeId == "Part::GeomCircle":
             whole = s.isClosed()
-            return f"{tr('Daire') if whole else tr('Yay')} · {tr('çap') if whole else tr('yarıçap')} {shown(c.Radius * (2 if whole else 1))} mm · {tr('uzunluk')} {shown(s.Length, 1)} mm"
-        return f"{tr('Kenar')} · {shown(s.Length)} mm"
+            return f"{tr('Daire') if whole else tr('Yay')} · {tr('çap') if whole else tr('yarıçap')} {length(c.Radius * (2 if whole else 1))} · {tr('uzunluk')} {length(s.Length, 1)}"
+        return f"{tr('Kenar')} · {length(s.Length)}"
     if len(f) == 1 and not e and not v:
         s = shape_of(*f[0])
         if s is None:
             return ""
         if s.Surface.TypeId == "Part::GeomCylinder":
-            return f"{tr('Silindir yüz')} · {tr('çap')} {shown(s.Surface.Radius * 2)} mm"
-        return f"{tr('Yüz')} · {shown(s.Area, 1)} mm²"
+            return f"{tr('Silindir yüz')} · {tr('çap')} {length(s.Surface.Radius * 2)}"
+        return f"{tr('Yüz')} · {area(s.Area)}"
     if len(v) == 1 and not e and not f:
         q = shape_of(*v[0])
-        return f"{tr('Nokta')} · {shown(q.X)}, {shown(q.Y)}, {shown(q.Z)} mm" if q is not None else ""
+        return f"{tr('Nokta')} · {length(q.X, unit=False)}, {length(q.Y, unit=False)}, {length(q.Z)}" if q is not None else ""
     parts = []
     if p.regions:
-        area = sum(getattr(region(*x), "Area", 0) for x in p.regions)
-        parts.append(f"{len(p.regions)} {tr('bölge')} · {shown(area, 1)} mm²")
+        parts.append(f"{len(p.regions)} {tr('bölge')} · {area(sum(getattr(region(*x), 'Area', 0) for x in p.regions))}")
     if e:
-        parts.append(f"{len(e)} {tr('kenar')} · {tr('toplam')} {shown(sum(getattr(shape_of(*x), 'Length', 0) for x in e), 1)} mm")
+        parts.append(f"{len(e)} {tr('kenar')} · {tr('toplam')} {length(sum(getattr(shape_of(*x), 'Length', 0) for x in e), 1)}")
     if f:
-        parts.append(f"{len(f)} {tr('yüz')} · {tr('toplam')} {shown(sum(getattr(shape_of(*x), 'Area', 0) for x in f), 1)} mm²")
+        parts.append(f"{len(f)} {tr('yüz')} · {tr('toplam')} {area(sum(getattr(shape_of(*x), 'Area', 0) for x in f))}")
     if v:
         parts.append(f"{len(v)} {tr('nokta')}")
     if not parts and len(p.objects) == 1:
@@ -230,7 +224,7 @@ def describe():
             n = o.GeometryCount
             return f"{name} · {n} {tr('çizgi')}"
         if s is not None and not s.isNull() and 1e-6 < s.Volume < 1e30:      # a plane has no end
-            return f"{name} · {big(s.Volume)}"
+            return f"{name} · {volume(s.Volume)}"
         return name
     if not parts:
         parts.append(f"{len(p.objects)} {tr('öğe seçili')}")

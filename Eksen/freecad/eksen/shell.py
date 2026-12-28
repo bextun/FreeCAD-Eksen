@@ -6,11 +6,11 @@ import FreeCADGui as Gui
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QEvent, Qt
 
-from . import layouts, state, theme, words
-from .core import Later, complain, guard, path, soon, tr
+from . import commands, layouts, preferences, state, theme, words
+from .core import Later, complain, guard, keys, path, soon, tr
 from .events import bus
 from .theme import T
-from .widgets import TipCard, Toast
+from .widgets import Toast
 
 shell = None    # the one shell of this program
 ID = "io.github.bextun.FreeCADEksen"
@@ -150,7 +150,8 @@ class Shell(QtCore.QObject):
         if sketch.GeometryCount and not state.users(sketch):
             Gui.Selection.addSelection(sketch)
             if self.flows.closed(sketch):
-                self.say(tr("Eskiz hazır."), "tamam", action=tr("Uzat (E)"), run=lambda: self.flows.run("y.extrude"), ms=6000)
+                c = commands.get("y.extrude")
+                self.say(tr("Eskiz hazır."), "tamam", action=f"{c.name} ({keys(c.key)})" if c.key else c.name, run=lambda: self.flows.run("y.extrude"), ms=6000)
 
     def _task(self):
         self.flows.card_opened(self.card.panel)
@@ -192,9 +193,12 @@ class Shell(QtCore.QObject):
         self.palette.open(QtCore.QPoint(p - 420, 36))
 
     def window(self, name):
-        from . import sheets
+        from . import settings, sheets
         if name == "classictree":
             sheets.dock("Model")
+            return
+        if name in ("settings", "keys"):
+            settings.close() or settings.Settings(self.box).open("keys" if name == "keys" else None)
             return
         if name not in self.sheets:
             self.sheets[name] = self.stage.add(sheets.SHEETS[name](self.stage))
@@ -240,8 +244,11 @@ def begin():
         import ctypes
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(ID)
     QtWidgets.QApplication.setWindowIcon(QtGui.QIcon(path("brand", "eksen.ico" if sys.platform == "win32" else "eksen.svg")))
+    theme.follow()
+    QtGui.QGuiApplication.styleHints().colorSchemeChanged.connect(guard(lambda _: theme.follow()))
     theme.apply_app(T.dark)
     words.Words(mw)
+    preferences.watch()
     shell = Shell(mw)
     try:
         shell.build()

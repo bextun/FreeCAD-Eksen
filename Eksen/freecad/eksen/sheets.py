@@ -3,15 +3,15 @@ import FreeCAD as App
 import FreeCADGui as Gui
 from pivy import coin
 from PySide6 import QtCore, QtGui, QtWidgets
-from PySide6.QtCore import QRectF, Qt
+from PySide6.QtCore import Qt
 
-from . import commands, state, variables
+from . import commands, measures, state, variables
 from .commands import trigger
-from .core import Later, guard, paints, params, pref, set_pref, soon, tr
+from .core import Later, guard, paints, params, soon, tr
 from .events import bus
 from .theme import T
-from .widgets import (Button, Card, Combo, Label, Line, Menu, NumberField, Paragraph, Segment, Switch, TextField, draw_icon, draw_keycap,
-                      draw_text, dress_menu, keycap_width, read_number)
+from .widgets import (Button, Card, Combo, Label, Menu, NumberField, Paragraph, Segment, Switch, TextField, draw_icon,
+                      dress_menu, read_number)
 
 V = App.Vector
 
@@ -110,81 +110,6 @@ class Sheet(Card):
         draw_icon(QtGui.QPainter(self), self.icon, 16, 13, 22, self, T.tx)
 
 
-# ---------------------------------------------------------------- settings
-MICE = (("Fusion gibi", "Gui::RevitNavigationStyle", "Orta tuş kaydırır, Shift ile döndürür."), ("SolidWorks gibi", "Gui::SolidWorksNavigationStyle", "Orta tuş döndürür, Ctrl ile kaydırır."),
-        ("Blender gibi", "Gui::BlenderNavigationStyle", "Orta tuş döndürür, Shift ile kaydırır."), ("FreeCAD (CAD)", "Gui::CADNavigationStyle", "Orta tuş kaydırır; orta ve sol tuş birlikte döndürür."),
-        ("Dokunmatik yüzey", "Gui::TouchpadNavigationStyle", "Shift ile kaydırır, Alt ile döndürür."))
-
-
-class Settings(Sheet):
-    title, icon, width_ = "Ayarlar", "ayar", 400
-
-    def build(self):
-        self.head(tr("Görünüm"))
-        self.dark = self.row(tr("Tema"), Segment([(True, tr("Koyu"), "ay"), (False, tr("Açık"), "gunes")], T.dark, name="setTheme"), 200)
-        self.dark.changed.connect(guard(lambda v: v != T.dark and trigger("y.theme")))
-        g = self.grid = Switch(tr("Yer ızgarası"), pref("Grid", True), name="setGrid")
-        g.toggled.connect(guard(self._grid))
-        b = Switch(tr("Modelin yanında ölçü kutusu"), pref("ValueBox", True), name="setBox")
-        b.toggled.connect(guard(lambda on: set_pref("ValueBox", on)))
-        for w in (g, b):
-            self.inner.addWidget(w)
-        self.inner.addWidget(Line())
-        self.head(tr("Fare ve dokunmatik yüzey"))
-        view = params("View")
-        now = view.GetString("NavigationStyle", MICE[0][1])
-        known = {self._class(n) for n in Gui.ActiveDocument.ActiveView.listNavigationTypes()} if state.view() is not None else None
-        self.mice = [m for m in MICE if known is None or m[1] in known or m is MICE[0]]
-        c = self.mouse = self.row(tr("Fare düzeni"), Combo(name="setMouse"), 200)
-        c.addItems([tr(m[0]) for m in self.mice])
-        c.setCurrentIndex(next((i for i, m in enumerate(self.mice) if m[1] == now), -1))
-        self.about = Paragraph("", 12, "mu")
-        self.inner.addWidget(self.about)
-        c.activated.connect(guard(self._mouse))
-        self._say()
-        z = Switch(tr("Tekerlek yönünü çevir"), not view.GetBool("InvertZoom", True), name="setZoom")
-        z.toggled.connect(guard(lambda on: view.SetBool("InvertZoom", not on)))
-        t = Switch(tr("İki parmakla kaydır, sıkıştırarak yakınlaş"), pref("TouchPad", True), name="setPad")
-        t.toggled.connect(guard(lambda on: set_pref("TouchPad", on)))
-        for w in (z, t):
-            self.inner.addWidget(w)
-        ways = (("hover", tr("Üstüne gelince açılsın")), ("always", tr("Hep açık dursun")), ("click", tr("Tıklayınca açılsın")))
-        q = self.ring_list = self.row(tr("Sağ tık menüsü"), Combo(name="setRing"), 200)
-        q.addItems([w[1] for w in ways])
-        q.setCurrentIndex([w[0] for w in ways].index(pref("RingList", "hover")))
-        q.activated.connect(guard(lambda i: set_pref("RingList", ways[i][0])))
-        self.inner.addWidget(Line())
-        row = QtWidgets.QHBoxLayout()
-        row.addWidget(Button(tr("Kısayollar"), "klavye", "plain", 34, 16, radius=9, clicked=lambda: (self.shut(), trigger("y.keys")), name="setKeys"))
-        row.addWidget(Button(tr("FreeCAD'in bütün ayarları"), "ayar", "plain", 34, 16, radius=9, clicked=lambda: (self.shut(), soon(lambda: trigger("Std_DlgPreferences"))), name="setAll"), 1)
-        self.inner.addLayout(row)
-
-    @staticmethod
-    def _class(name):
-        return name if name.startswith("Gui::") else f"Gui::{name}"
-
-    def _say(self):
-        i = self.mouse.currentIndex()
-        self.about.setText(tr(self.mice[i][2]) if i >= 0 else "")
-
-    def _mouse(self, i):
-        params("View").SetString("NavigationStyle", self.mice[i][1])
-        self._say()
-
-    def _grid(self, on):
-        nav = self.parentWidget().findChild(QtWidgets.QWidget, "navGrid")
-        if nav is not None and nav.isChecked() != on:
-            nav.click()
-
-    def refresh(self):
-        self.dark.set_value(T.dark)
-        self.grid.setChecked(pref("Grid", True))
-
-    def _theme(self):
-        super()._theme()
-        self.dark.set_value(T.dark)
-
-
 # ---------------------------------------------------------------- variables
 KINDS = (("mm", "App::PropertyLength"), ("°", "App::PropertyAngle"), ("sayı", "App::PropertyFloat"))
 
@@ -201,7 +126,7 @@ class Variables(Sheet):
         row.setSpacing(6)
         self.name, self.value = TextField(hint=tr("Ad"), name="varName"), TextField(hint=tr("Değer"), name="varValue")
         self.kind = Combo(name="varKind")
-        self.kind.addItems([tr(k[0]) for k in KINDS])
+        self.kind.addItems([measures.now().name if k[0] == "mm" else tr(k[0]) for k in KINDS])
         self.kind.setFixedWidth(74)
         self.value.setFixedWidth(92)
         add = Button(icon="arti", kind="primary", height=32, icon_size=16, radius=9, tip=tr("Ekle"), key="Enter", clicked=self.add, name="varAdd")
@@ -407,50 +332,7 @@ class Section(Sheet):
         self.view = None
 
 
-# ---------------------------------------------------------------- keys
-class _KeyList(QtWidgets.QWidget):
-    ROW = 27
-
-    def __init__(self, groups):
-        super().__init__()
-        self.groups = groups
-        rows = [sum(len(items) + 1.4 for _, items in col) for col in groups]
-        self.setFixedHeight(round(max(rows) * self.ROW))
-
-    @paints
-    def paintEvent(self, _):
-        p = QtGui.QPainter(self)
-        w = self.width() / len(self.groups)
-        for i, col in enumerate(self.groups):
-            y = 0
-            for title, items in col:
-                draw_text(p, QRectF(i * w, y, w - 20, self.ROW), title, T.tx, 12, 600)
-                y += self.ROW
-                for key, text in items:
-                    draw_keycap(p, i * w + max(34, keycap_width(key)), y + self.ROW / 2, key)
-                    draw_text(p, QRectF(i * w + max(34, keycap_width(key)) + 10, y, w - 60, self.ROW), text, T.mu, 13)
-                    y += self.ROW
-                y += self.ROW * .4
-
-
-class Keys(Sheet):
-    title, icon, width_ = "Kısayollar", "klavye", 760
-
-    def build(self):
-        def some(ids):
-            return [(c.key, c.name) for c in map(commands.get, ids) if c is not None and c.key]
-        solid = some(("y.sketch", "y.extrude", "PartDesign_Hole", "PartDesign_Fillet", "PartDesign_Chamfer", "y.move", "Std_Measure", "Std_SetAppearance", "y.visible"))
-        draw = some(("y.line", "Sketcher_CreateRectangle", "Sketcher_CreateCircle", "Sketcher_Create3PointArc", "Sketcher_Dimension", "Sketcher_Trimming", "Sketcher_Offset", "Sketcher_Translate", "Sketcher_Projection", "Sketcher_ToggleConstruction"))
-        view = some(("Std_ViewFitAll", "Std_ViewFront", "Std_ViewTop", "Std_ViewRight"))
-        file = some(("Std_New", "Std_Open", "Std_Save", "Std_Undo", "Std_Redo", "Std_Delete"))
-        mouse = [(tr("Sağ tuş"), tr("Halka menü")), (tr("Orta tuş"), tr("Kaydır")), ("Shift + orta", tr("Döndür")), (tr("Tekerlek"), tr("Yakınlaş"))]
-        self.inner.addWidget(_KeyList([[(tr("Katı"), [("S", tr("Ara ve başlat"))] + solid), ], [(tr("Eskiz içinde"), draw)], [(tr("Görünüm"), view), (tr("Dosya"), file)], [(tr("Fare"), mouse), (tr("İşlem açıkken"), [("Enter", tr("Tamam")), ("Esc", tr("Vazgeç"))])]]))
-
-    def spot(self, r):
-        return (r.width() - self.width()) // 2, max(12, (r.height() - self.height()) // 2)
-
-
-SHEETS = {"settings": Settings, "params": Variables, "section": Section, "keys": Keys}
+SHEETS = {"params": Variables, "section": Section}
 
 
 # ---------------------------------------------------------------- the menu behind the three lines

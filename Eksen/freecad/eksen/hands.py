@@ -8,7 +8,7 @@ from PySide6.QtCore import QEvent, Qt
 
 from . import commands, layouts, state
 from .camera import V, camera, dpr
-from .core import Later, complain, guard, pref, soon
+from .core import Later, alive, complain, guard, pref, soon
 from .events import bus
 
 E, B, M, K = QEvent.Type, Qt.MouseButton, Qt.KeyboardModifier, Qt.Key
@@ -57,21 +57,24 @@ class Hands(QtCore.QObject):
     def attach(self):
         """Listens to the 3D view that is in front."""
         s = self.shell.mdi.currentSubWindow()       # also while another program is in front: then none is active
-        page = s.widget().findChild(QtWidgets.QGraphicsView) if s is not None and s.widget() is not None and state.view() is None else None
-        if page is not None and not page.property("eksenHands"):       # on a drawing sheet: the search; the other keys are FreeCAD's
+        w = s.widget() if s is not None else None
+        page = alive(lambda: w.findChild(QtWidgets.QGraphicsView)) if w is not None else None
+        gl = alive(page.viewport) if page is not None else None
+        model = state.view() is not None
+        if page is not None and not model and not page.property("eksenHands"):       # on a drawing sheet: the search; the other keys are FreeCAD's
             page.setProperty("eksenHands", True)
             page.installEventFilter(self.sheet)
-            page.viewport().installEventFilter(self.sheet)
-        viewer = s.widget().findChild(QtWidgets.QGraphicsView) if s is not None and s.widget() is not None and state.view() is not None else None
+            gl.installEventFilter(self.sheet)
+        viewer = page if model else None
         if viewer is self.viewer:
             return
         self._let_go()
-        self.viewer, self.gl = viewer, viewer.viewport() if viewer is not None else None
+        self.viewer, self.gl = viewer, gl if model else None
         if viewer is not None and not viewer.property("eksenHands"):
             viewer.setProperty("eksenHands", True)
             viewer.installEventFilter(self)
-            viewer.viewport().installEventFilter(self)
-            viewer.viewport().setMouseTracking(True)
+            gl.installEventFilter(self)
+            gl.setMouseTracking(True)
             state.view().setPopupMenuEnabled(False)
             state.view().setNavigationType("Gui::RevitNavigationStyle")     # what we leave to FreeCAD: clicks, dragging things, the selection box
 

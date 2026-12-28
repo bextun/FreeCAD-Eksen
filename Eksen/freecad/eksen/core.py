@@ -112,12 +112,23 @@ class Later(QtCore.QTimer):
             self.start()
 
 
+def alive(get):
+    """What `get` finds in FreeCAD's windows. Python may still keep the shell of an older window that lay at the same place in memory, and
+    hand that out: then it is dropped and `get` asked again."""
+    for _ in range(3):
+        w = get()
+        if w is None or shiboken6.isValid(w):
+            return w
+        shiboken6.invalidate(w)
+    return None
+
+
 def soon(fn, ms=0):
     QtCore.QTimer.singleShot(ms, guard(fn))
 
 
 # ---- texts: the source is Turkish; other languages come from data/en.json
-_table = None
+_table, misses = None, set()        # texts that were asked for and have no English (the tests look here)
 
 
 def turkish():
@@ -128,6 +139,8 @@ def turkish():
 def tr(text):
     """The text in the user's language: Turkish as it is written here, English for everyone else."""
     _load_table()
+    if text not in _table["texts"] and _table is not _TURKISH:
+        misses.add(text)
     text = _table["texts"].get(text, text)
     return text.replace("Ctrl", "⌘") if MAC else text
 

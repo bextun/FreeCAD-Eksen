@@ -4,11 +4,11 @@ import time
 import FreeCAD as App
 import FreeCADGui as Gui
 import Part
-from PySide6 import QtCore, QtGui, QtWidgets
+from PySide6 import QtCore, QtGui
 
-from . import commands, jobs, objects, state, viewport
+from . import commands, jobs, objects, preferences, state, viewport
 from .camera import camera
-from .core import guard, set_pref, soon, tr
+from .core import guard, soon, tr
 from .events import bus
 from .theme import T
 from .widgets import Menu, TipCard
@@ -896,8 +896,8 @@ def repeat_last():
 
 
 def switch_theme():
-    from .theme import switch
-    switch(not T.dark, bus)
+    from .theme import choose
+    choose("light" if T.dark else "dark")
 
 
 def window(name):
@@ -915,6 +915,7 @@ OWN = {
     "y.home": lambda: camera.home(), "Std_ViewFitAll": lambda: camera.fit(), "Std_ViewFitSelection": fit_selection, "y.theme": switch_theme, "Std_New": new_design,
     **{n: repeat(n) for n in ("PartDesign_Mirrored", "PartDesign_LinearPattern", "PartDesign_PolarPattern", "PartDesign_CircularPattern", "PartDesign_PathPattern", "PartDesign_PointPattern", "PartDesign_MultiTransform")},
     **{f"y.{n}": window(n) for n in ("settings", "params", "section", "keys", "classictree")},
+    "Std_DlgPreferences": lambda: preferences.show(),
 }
 OWN |= jobs.table()
 commands.set_hook(run)

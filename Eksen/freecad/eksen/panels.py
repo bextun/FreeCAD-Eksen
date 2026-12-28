@@ -6,7 +6,7 @@ import shiboken6
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QObject, SIGNAL, Signal
 
-from . import objects, state, variables
+from . import measures, objects, state, variables
 from .core import Later, complain, guard, params, soon, tr
 from .events import bus
 from .theme import T
@@ -86,6 +86,13 @@ class Link(QObject):
                 f.set_value(self.get())
         self.changed.emit(self.get())
 
+    def begin(self):
+        """A new step: 0.5 in rather than the 10 mm of FreeCAD, for those who work in inches."""
+        if not self.whole and self.fields and self.fields[0].unit == "mm" and not self.expression():
+            v = measures.rounded(self.get())
+            if v != self.get():
+                self.put(v)
+
     def formula(self, text):
         """Something that is not a number: maths with the names of variables."""
         if self.obj is None or self.prop is None or not shiboken6.isValid(self.native):
@@ -133,6 +140,9 @@ class Panel(QtWidgets.QWidget):
         self.box.setSpacing(11)
         self.setAttribute(QtCore.Qt.WidgetAttribute.WA_NoSystemBackground)
         self.build()
+        if d.creating:
+            for k in self.links.values():
+                k.begin()
         self.refresh()
 
     def build(self):

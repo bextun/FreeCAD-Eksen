@@ -7,7 +7,7 @@ from . import commands
 from .commands import trigger
 from .core import complain, guard, paints, soon, tr
 from .events import bus
-from .theme import T, elide, text_width
+from .theme import T, text_width
 from .widgets import Button, Hinted, Menu, draw_icon, draw_text, rounded
 
 HEIGHT, TABS_H, TOOL_H = 116, 34, 56

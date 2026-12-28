@@ -1,4 +1,5 @@
 """All tabs, saving and opening, the start page, a narrow window."""
+import shiboken6
 from kit import *
 
 
@@ -23,6 +24,13 @@ def job():
     check("file opens", App.ActiveDocument is not None and not shell.start.isVisible())
     near("same part", state.bodies()[0].Shape.Volume, vol, 1)
     check("steps are there", len(shell.timeline.strip.items) == 13, len(shell.timeline.strip.items))
+    deaf = 0        # a new window often lies where an old one lay in memory; mouse and keys have to find it each time
+    for _ in range(16):
+        n = App.newDocument(); yield 130
+        h = shell.hands
+        deaf += h.viewer is None or not shiboken6.isValid(h.viewer) or h.gl is None or not shiboken6.isValid(h.gl)
+        App.closeDocument(n.Name); yield 30
+    check("mouse and keys find every new design", deaf == 0, deaf)
     mw.resize(1000, 680); yield 350
     g = shell.ribbon.stack.currentWidget().groups if hasattr(shell.ribbon, "stack") else []
     check("narrow window folds groups", not g or any(x.folded for x in g))

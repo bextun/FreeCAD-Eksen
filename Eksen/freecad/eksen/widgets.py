@@ -5,7 +5,7 @@ import FreeCAD as App
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QEvent, QPointF, QRect, QRectF, QSize, Qt, Signal
 
-from . import icons
+from . import icons, measures
 from .core import guard, keys, Later, paints
 from .theme import T, elide, font, text_width
 
@@ -101,16 +101,16 @@ class Shade(QtWidgets.QWidget):
 class Card(QtWidgets.QWidget):
     """A floating, rounded sheet with a shadow. With `movable` it can be dragged by its empty parts."""
 
-    def __init__(self, parent, radius=12, movable=False):
+    def __init__(self, parent, radius=12, movable=False, ground="pan"):
         super().__init__(parent)
-        self.radius, self.movable, self.moved, self._grab = radius, movable, False, None
+        self.radius, self.movable, self.moved, self._grab, self.ground = radius, movable, False, None, ground
         self.shade = Shade(self, radius)
         self.hide()
 
     @paints
     def paintEvent(self, _):
         p = QtGui.QPainter(self)
-        rounded(p, self.rect(), self.radius, T.pan, T.ln)
+        rounded(p, self.rect(), self.radius, getattr(T, self.ground), T.ln)
 
     def event(self, e):
         t = e.type()
@@ -437,30 +437,26 @@ class Line(QtWidgets.QWidget):
 _plain = re.compile(r"^\s*([-+]?\d*[.,]?\d+)\s*$")
 
 
-def shown(value, digits=2):
-    """24.0 → 24, 9.50 → 9,5 (decimal sign of the language)."""
-    s = f"{value:.{digits}f}"
-    if "." in s:
-        s = s.rstrip("0").rstrip(".")
-    if s in ("-0", ""):
-        s = "0"
-    return s.replace(".", QtCore.QLocale().decimalPoint())
+shown = measures.number
 
 
 def read_number(text, unit="mm"):
-    """The number in `text` in the base unit, or None. Understands 24, 24,5, 2*12+3, 1 in, 30°."""
+    """The number in `text` in the base unit, or None. Understands 24, 24,5, 2*12+3, 1 in, 30°. "mm" stands for any length:
+    a number without a unit is one in the unit that is shown."""
+    each = measures.now().mm if unit == "mm" else 1.0
     m = _plain.match(text)
     if m:
-        return float(m[1].replace(",", "."))
+        return float(m[1].replace(",", ".")) * each
     t = re.sub(r"(?<=\d),(?=\d)", ".", text).strip()
+    t = re.sub(r"(?<![\d./*])(\d+)\s+(\d+)\s*/\s*(\d+)", r"(\1+\2/\3)", t)       # 1 1/2 is one and a half
     if not t:
         return None
     try:
         q = App.Units.parseQuantity(t)
     except Exception:
         return None
-    if q.Unit.Type == "" and unit:
-        return float(q.Value)
+    if q.Unit == App.Units.Unit() and unit:
+        return float(q.Value) * each
     want = App.Units.Quantity(1, App.Units.Unit("mm" if unit == "mm" else "deg")) if unit else None
     if want is not None and q.Unit != want.Unit:
         return None
@@ -476,15 +472,18 @@ class NumberField(QtWidgets.QLineEdit):
 
     def __init__(self, unit="mm", value=0.0, parent=None, big=False, minimum=None, step=1.0, digits=2, name=None):
         super().__init__(parent)
-        self.unit, self.big, self.minimum, self.step, self.digits, self.bad, self.bound = unit, big, minimum, step, digits, False, ""
+        u = measures.now() if unit == "mm" else None        # inside, a length stays in millimetres; the field reads and writes the unit of the design
+        self.unit, self.sign, self.each = unit, u.name if u else unit, u.mm if u else 1.0
+        self.big, self.minimum, self.step, self.digits, self.bad, self.bound = big, minimum, step, digits, False, ""
+        self.hop, self.places = step * (u.step if u else 1), digits + (u.more if u else 0)
         self._value = value
         h = 40 if big else 32
         self.setFixedHeight(h)
         self.setFont(font(20 if big else 13, 700 if big else 500))
         self.setFrame(False)
         self.setStyleSheet(f"QLineEdit{{background:transparent;border:0;padding:0;margin:0;min-height:{h}px;max-height:{h}px}}")
-        self.setTextMargins(11, 0, round(text_width(unit, 13)) + 16 if unit else 8, 0)
-        self.setText(shown(value, digits))
+        self.setTextMargins(11, 0, round(text_width(self.sign, 13)) + 16 if unit else 8, 0)
+        self.setText(self.text_of(value))
         self._apply = Later(self._read, 140, self)
         self.textEdited.connect(self._apply.again)
         self.setAccessibleName(name or "")
@@ -494,14 +493,17 @@ class NumberField(QtWidgets.QLineEdit):
     def value(self):
         return self._value
 
+    def text_of(self, v):
+        return shown(v / self.each, self.places)
+
     def set_value(self, v, force=False):
         """From outside (gizmo, FreeCAD). While the user is typing, their text stays."""
-        same = abs(v - self._value) < 10 ** -self.digits / 2
+        same = abs(v - self._value) < self.each * 10 ** -self.places / 2
         self._value = v
         if self.bound:
             self.bound = ""
         if (force or not self.hasFocus() or not self.isModified()) and not (same and read_number(self.text(), self.unit) is not None and not force):
-            self.setText(shown(v, self.digits))
+            self.setText(self.text_of(v))
             if self.hasFocus():
                 self.selectAll()
 
@@ -530,12 +532,12 @@ class NumberField(QtWidgets.QLineEdit):
 
     def nudge(self, n):
         fine = QtWidgets.QApplication.keyboardModifiers() & Qt.KeyboardModifier.ShiftModifier
-        v = self._value + n * self.step * (.1 if fine else 1)
+        v = self._value + n * self.hop * self.each * (.1 if fine else 1)
         if self.minimum is not None:
             v = max(self.minimum, v)
-        v = round(v, 6)
+        v = round(v / self.each, 6) * self.each
         self._value = v
-        self.setText(shown(v, self.digits))
+        self.setText(self.text_of(v))
         self.selectAll()
         self.edited.emit(v)
 
@@ -572,7 +574,7 @@ class NumberField(QtWidgets.QLineEdit):
         self.flush()
         super().focusOutEvent(e)
         if not self.bad:
-            self.setText(self.bound or shown(self._value, self.digits))
+            self.setText(self.bound or self.text_of(self._value))
         self.update()
 
     @paints
@@ -581,7 +583,7 @@ class NumberField(QtWidgets.QLineEdit):
         focus = self.hasFocus()
         rounded(p, self.rect(), 9, T.fld, T.bad if self.bad else T.focus if focus else T.ln, 2 if focus or self.bad else 1)
         if self.unit:
-            draw_text(p, QRectF(0, 0, self.width() - 11, self.height()), self.unit, T.mu, 13, 400, Qt.AlignmentFlag.AlignRight)
+            draw_text(p, QRectF(0, 0, self.width() - 11, self.height()), self.sign, T.mu, 13, 400, Qt.AlignmentFlag.AlignRight)
         p.end()
         super().paintEvent(e)
 

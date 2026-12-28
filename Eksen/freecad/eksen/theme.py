@@ -83,6 +83,31 @@ def apply_app(dark):
     app.setPalette(pal)
 
 
+def choice():
+    """What was chosen: "dark", "light", or "system" for whatever the rest of the desktop has."""
+    return "system" if core.pref("FollowSystem", False) else "dark" if T.dark else "light"
+
+
+def system_dark():
+    return QtGui.QGuiApplication.styleHints().colorScheme() != QtGui.Qt.ColorScheme.Light
+
+
+def choose(which):
+    core.set_pref("FollowSystem", which == "system")
+    follow(system_dark() if which == "system" else which == "dark")
+
+
+def follow(dark=None):
+    """Without an argument: the desktop has changed, or the program has just started."""
+    from .events import bus
+    if dark is None:
+        if not core.pref("FollowSystem", False):
+            return
+        dark = system_dark()
+    if dark != T.dark:
+        switch(dark, bus)
+
+
 def switch(dark, bus):
     """Changes the theme everywhere at once."""
     core.set_pref("Dark", dark)

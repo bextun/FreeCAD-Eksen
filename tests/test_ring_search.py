@@ -85,11 +85,14 @@ def job():
     check("and another one closes it", not box.isVisible())
     key(v, Qt.Key.Key_Escape); yield 60
     # the settings
-    from freecad.eksen import commands as cs
-    cs.trigger("y.settings"); yield 300
-    pick = shell.stage.findChild(QtWidgets.QComboBox, "setRing")
-    grab("ayar")
-    def choose(i): pick.setCurrentIndex(i); pick.activated.emit(i)
+    from freecad.eksen import commands as cs, settings
+    def choose(i):
+        cs.trigger("y.settings")
+        page = settings._open[0]
+        page.show_part("mouse")
+        pick = page.findChild(QtWidgets.QComboBox, "setRing")
+        pick.setCurrentIndex(i); pick.activated.emit(i)
+        page.shut()
     choose(2); click(gl, 600, 200, RB); yield 120
     on(bar.all); yield 60
     still = box.isVisible()

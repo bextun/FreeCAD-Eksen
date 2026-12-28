@@ -7,7 +7,7 @@ from pivy import coin
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QPointF, QRectF, Qt
 
-from . import commands, state
+from . import commands, measures, state
 from .camera import camera, dpr
 from .commands import trigger
 from .core import guard, paints, pref, set_pref, tr
@@ -121,9 +121,10 @@ class Grid:
         if not pref("Grid", True) or state.in_sketch():
             level = 0
         height, target = camera.height(cam), camera.target(cam)
-        want = height / max(1, v.getSize()[1]) * dpr(v) * 40
+        each = measures.now().mm        # the lines stand at round numbers of the unit in use
+        want = height / max(1, v.getSize()[1]) * dpr(v) * 40 / each
         e = 10 ** math.floor(math.log10(max(want, 1e-6)))
-        step = next(m * e for m in (1, 2, 5, 10) if m * e >= want)
+        step = next(m * e for m in (1, 2, 5, 10) if m * e >= want) * each
         t = target.z / z.z if tilt > .04 else 0
         t = max(-30 * step, min(30 * step, t))
         c = target - z * t

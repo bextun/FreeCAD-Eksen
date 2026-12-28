@@ -137,3 +137,11 @@ QSint--ActionGroup QFrame[class="content"] { background: transparent; border: 0;
 QSint--ActionGroup QFrame[class="content"] > QWidget { background: transparent; }
 Gui--StatefulLabel { background: @Field; border-radius: 6px; padding: 5px 8px; }
 Gui--ColorButton, Gui--PrefColorButton { min-width: 44px; padding: 3px; }
+
+/* FreeCAD's settings window: our list at the left, and groups as cards with their names above */
+Gui--Dialog--DlgPreferencesImp QFrame#sidebar { background: @Bar; border: 0; border-right: 1px solid @Line; }
+Gui--Dialog--DlgPreferencesImp QLabel#headerLabel { font-size: 21px; font-weight: 700; }
+Gui--Dialog--DlgPreferencesImp QLineEdit#searchBox { min-height: 26px; border-radius: 9px; padding: 3px 12px; }
+Gui--Dialog--DlgPreferencesImp QGroupBox { background: @Card; border: 1px solid @Line; border-radius: 12px; margin-top: 28px; padding: 12px 12px 12px 12px; font-weight: 500; }
+Gui--Dialog--DlgPreferencesImp QGroupBox::title { subcontrol-origin: margin; subcontrol-position: top left; left: 2px; top: 6px; padding: 0; color: @Muted; }
+Gui--Dialog--DlgPreferencesImp QGroupBox QGroupBox { background: transparent; }

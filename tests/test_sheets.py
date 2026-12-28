@@ -1,4 +1,4 @@
-"""Settings, variables, section, keys, main menu, theme."""
+"""Variables, section, main menu, theme."""
 from kit import *
 
 
@@ -10,7 +10,7 @@ def job():
     import sample_part
     d, b, r = sample_part.build(); yield 250
     camera.home(0); yield 200
-    for n in ("settings", "keys", "section", "params"):
+    for n in ("section", "params"):
         flows.run("y." + n); yield 200
         w = shell.sheets[n]
         check(n + " opens", w.isVisible() and w.height() > 80 and shell.stage.rect().contains(w.geometry()), w.geometry())

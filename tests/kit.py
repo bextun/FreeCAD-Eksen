@@ -76,5 +76,7 @@ def test(job, ms=600, layout="fusion"):
         yield from job()
         e = errors()
         check("no errors in the report", not e, report()[-1500:])
+        from freecad.eksen import core
+        check("every text has its English", not core.misses, sorted(core.misses))
         log("RESULT", "FAILED " + ", ".join(bad) if bad else "PASSED")
     probe.steps(end, ms)
