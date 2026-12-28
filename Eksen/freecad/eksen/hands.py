@@ -206,7 +206,7 @@ class Hands(QtCore.QObject):
         elif what == "orbit":
             if h.around is None:
                 h.around = self._pivot(h.start)
-            if mods & (M.ControlModifier | M.AltModifier) & ~h.held:       # pressed while turning: from one straight view to the next
+            if any(mods & k and not h.held & k for k in (M.ControlModifier, M.AltModifier)):      # pressed while turning: from one straight view to the next. No "~": on Windows it takes the keys away
                 self._straight(h, d)
             else:
                 h.free = None

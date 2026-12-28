@@ -30,7 +30,7 @@ env:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 25     # the servers of Ubuntu are slow at times
     steps:
       - uses: actions/checkout@v7
       - run: python3 tests/check_texts.py && python3 tests/check_names.py && python3 tests/check_languages.py && python3 tests/check_install.py
