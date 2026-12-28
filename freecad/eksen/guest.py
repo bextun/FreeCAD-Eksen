@@ -131,12 +131,10 @@ def _today(ours):
     return {**ours, "Preferences/MainWindow": rows + [[name, "String", value] for name, value in fixed.items()]}
 
 
-def _pictures():
+def _pictures(ours=True):
     """Where FreeCAD looks for pictures: with us first. Nothing is written into the person's folders."""
     for kind, place in (("icons", path("native")), ("qss", path("style"))):
-        now = QtCore.QDir.searchPaths(kind)
-        if place not in now:
-            QtCore.QDir.setSearchPaths(kind, [place, *now])
+        QtCore.QDir.setSearchPaths(kind, [place] * ours + [x for x in QtCore.QDir.searchPaths(kind) if x != place])
 
 
 # ---------------------------------------------------------------- coming and going
@@ -275,9 +273,18 @@ def _apart():
 
 def _give_back(theirs):
     """The same while FreeCAD goes on running. Its consoles hear of the other style only when the window runs, and write the colour down then."""
+    late = [("Preferences/Editor", "Preferences/OutputWindow")]
+
+    def consoles():
+        while late:
+            put(theirs, late.pop())
     put(theirs)
     params(KEPT).RemString("Theirs")
-    soon(lambda: put(theirs, ("Preferences/Editor", "Preferences/OutputWindow")), 1500)
+    if not any(name == "QtStyle" and value for name, _, value in theirs.get("Preferences/MainWindow", ())):
+        proxy = QtWidgets.QProxyStyle()     # without a style of its own it takes that of the desktop. FreeCAD would keep ours until the next start
+        QtWidgets.QApplication.setStyle(proxy.baseStyle().name())
+    soon(consoles, 1500)
+    QtWidgets.QApplication.instance().aboutToQuit.connect(guard(consoles))      # closed before that
 
 
 def give_up():
@@ -285,6 +292,8 @@ def give_up():
     global _theirs
     arrived()
     _apart()
+    if here:
+        _pictures(False)
     _normal()
     _theirs = None
     if _before is not None:

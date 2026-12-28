@@ -32,8 +32,8 @@ PERSON = {
 }
 
 
-def close(name, a, b, far=6):
-    """Sizes of panels that differ by a few pixels at most, no more than the line between two of them is wide."""
+def close(name, a, b, far=16):
+    """Sizes of panels that differ by a few pixels at most. (MainWindowState holds the smallest size of every panel, too.)"""
     if name == "MainWindowState":
         a, b = base64.b64decode(a), base64.b64decode(b)
         other = [i for i in range(min(len(a), len(b))) if a[i] != b[i]]
@@ -132,6 +132,8 @@ class Case:
         os.makedirs(folder)
         env = {**os.environ, "OUTDIR": folder, "STARTED": repr(time.time()), "FREECAD_USER_HOME": self.home, "XDG_CONFIG_HOME": os.path.join(self.home, "cfg"), "XDG_DATA_HOME": os.path.join(self.home, "data"),
                "EKSEN_STEPS": steps, "EKSEN_SCRIPT": os.path.join(ROOT, "tests", "guest_steps.py"), "EKSEN_PATHS": os.pathsep.join(os.path.join(ROOT, p) for p in ("tools", "tests")), "PYTHONDONTWRITEBYTECODE": "1"}
+        if LINUX:
+            env["QT_STYLE_OVERRIDE"] = "windows"        # a desktop with a style of its own, as Windows and KDE have; without one this is Fusion, like Eksen
         for k in ("LD_LIBRARY_PATH", "EKSEN_START"):
             env.pop(k, None)
         run = self.freecad
@@ -175,6 +177,7 @@ class Case:
         """measured: FreeCAD made its window while Eksen's look was still in its settings. The panels it then measures may be some pixels off, until the next start."""
         now = flat(self.cfg)
         if measured:
+            self.lines += [f"NOTE {what}, some pixels off: {x}" for x in unlike(self.before, now)]
             now = {k: self.before[k] if k in self.before and close(k[1], self.before[k], v) else v for k, v in now.items()}
         d = [x for x in unlike(self.before, now) if not x.startswith(but)] if but else unlike(self.before, now)
         self.say(not d, f"{what}: every setting is as it was ({len(now)})", *d[:40])
@@ -342,8 +345,8 @@ def main():
         n = sum(x.startswith("ok") for x in c.lines)
         with open(os.path.join(c.folder, "result.txt"), "w", encoding="utf-8") as f:
             f.write("\n".join(c.lines) + "\n")
-        times = "  ".join(x for x in c.lines if x.startswith("TIME"))
-        return good, "\n".join([f"{'PASSED' if good else 'FAILED'}  {name}  ({n} checks, {time.time() - t:.0f} s)  {times}"] + ([] if good else ["    " + x for x in c.lines if not x.startswith(("ok", "TIME"))]))
+        times = "  ".join(x for x in c.lines if x.startswith("TIME")) + "".join("\n    " + x for x in c.lines if x.startswith("NOTE"))
+        return good, "\n".join([f"{'PASSED' if good else 'FAILED'}  {name}  ({n} checks, {time.time() - t:.0f} s)  {times}"] + ([] if good else ["    " + x for x in c.lines if not x.startswith(("ok", "TIME", "NOTE"))]))
     ok = True
     with ThreadPoolExecutor(a.jobs) as pool:
         for good, text in pool.map(one, a.names or every):

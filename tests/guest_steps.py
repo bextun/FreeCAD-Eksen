@@ -38,6 +38,10 @@ def classic():
     bar, menus = main.menuBar(), sum(a.isVisible() and a.menu() is not None for a in main.menuBar().actions())
     check("FreeCAD's menus are here", menus > 5 and (bar.isNativeMenuBar() or bar.isVisible() and bar.height() > 10), menus, bar.isNativeMenuBar(), bar.height())     # macOS shows them at the top of the screen
     check("FreeCAD's own style", "eksen" not in str(main.property("fc_currentStyleSheet")).lower(), main.property("fc_currentStyleSheet"))
+    proxy = QtWidgets.QProxyStyle()      # without a style of its own it takes that of the desktop
+    now, usual = QtWidgets.QApplication.style(), proxy.baseStyle().name()
+    kind = now.metaObject().className()     # with a style sheet of theirs it has no name
+    check("the buttons and bars of this desktop", now.name() == usual or kind == "QStyleSheetStyle", now.name(), usual, kind)
     check("the panels are here", any(d.isVisible() for d in main.findChildren(QtWidgets.QDockWidget)))
     check("FreeCAD's area is here", main.centralWidget() is not None and main.centralWidget().inherits("QMdiArea"))
 
