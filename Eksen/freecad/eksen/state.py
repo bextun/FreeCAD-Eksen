@@ -2,7 +2,7 @@
 import FreeCAD as App
 import FreeCADGui as Gui
 
-from .core import tr
+from .core import soon, tr
 from .events import bus
 from .measures import area, length, volume
 
@@ -19,7 +19,10 @@ def view():
 
 
 def is_a(o, *types):
-    return o is not None and any(o.isDerivedFrom(t) for t in types)
+    try:
+        return o is not None and any(o.isDerivedFrom(t) for t in types)
+    except ReferenceError:      # it was deleted a moment ago
+        return False
 
 
 def is_sketch(o):
@@ -40,6 +43,40 @@ def open_object():
         return next((o for o in doc().Objects if o.ViewObject == vp), None) if doc() else None
     except (ReferenceError, RuntimeError):
         return None
+
+
+_leaving = [False]
+
+
+def leave_assembly():
+    """Ends the work on the assembly that is open. FreeCAD marks an assembly as "to be opened again" when one leaves it. It would then come back
+    after the next step; and if it is gone by then, FreeCAD crashes (26.3). Taking away its place as the active assembly ends it without the mark."""
+    o = open_object()
+    if not is_a(o, "Assembly::AssemblyObject"):
+        return False
+    _leaving[0] = True
+    try:
+        for v in Gui.getDocument(o.Document.Name).mdiViewsOfType("Gui::MDIView"):      # it is noted in the view that was in front, which may be a drawing
+            if hasattr(v, "getActiveObject") and v.getActiveObject("assembly") is not None:
+                v.setActiveObject("assembly", None)
+    finally:
+        _leaving[0] = False
+    return bus.open is None
+
+
+def assembly_left(o):
+    """An assembly was closed. If FreeCAD did it (Esc in the view), the mark is still there; opened and left once more, it is not."""
+    if not _leaving[0]:
+        soon(lambda: _unmark(o))
+
+
+def _unmark(o):
+    try:
+        if bus.open is None and o.Document is doc() and Gui.ActiveDocument is not None and Gui.ActiveDocument.ActiveView is not None:
+            Gui.ActiveDocument.setEdit(o)
+            leave_assembly()
+    except ReferenceError:      # it is gone
+        pass
 
 
 def in_sketch():

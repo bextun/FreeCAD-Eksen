@@ -269,7 +269,7 @@ Std_AlignToSelection | on | | Yüze dik bak | Seçili yüze tam karşıdan bakar
 Std_PerspectiveCamera | perspektif | | Perspektif | Uzaktakini küçük gösterir. | perspective
 Std_OrthographicCamera | paralelbak | | Paralel | Ölçüleri olduğu gibi gösterir. | orthographic
 Std_ViewScreenShot | enstantane | | Resim kaydet | Görünümü resim olarak kaydeder. | screenshot capture image
-Std_ViewFullscreen | sigdir | F11 | Tam ekran | Pencereyi tam ekran yapar. | fullscreen
+y.fullscreen | sigdir | F11 | Tam ekran | Pencereyi bütün ekrana yayar, aynı tuş geri getirir. | fullscreen
 Std_DlgPreferences | ayar | | FreeCAD ayarları | FreeCAD'in bütün ayarlarını açar. | preferences settings
 Std_AddonMgr | arti | | Eklentiler | Eklenti kurar ve kaldırır. | addons extensions
 Std_DlgMacroExecute | oynat | | Makrolar | Kayıtlı makroları açar. | macros scripts

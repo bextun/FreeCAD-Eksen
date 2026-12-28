@@ -35,10 +35,15 @@ def run(name, freecad, python, out, light, seconds):
         tree = ET.parse(cfg)
         ET.SubElement(tree.find("./FCParamGroup/*[@Name='BaseApp']/*[@Name='Preferences']/*[@Name='General']"), "FCText", Name="Language").text = "Turkish"
         tree.write(cfg, encoding="UTF-8", xml_declaration=True)
-        try:
-            code = subprocess.run([*freecad, os.path.join(ROOT, "tools", "boot.py")], env=env, stdout=f, stderr=f, stdin=subprocess.DEVNULL, timeout=seconds).returncode
-        except subprocess.TimeoutExpired:
-            code = "no answer"
+        with open(env["EKSEN_SCRIPT"], encoding="utf-8") as s:
+            starts = "12" if "\nTWICE = True" in s.read() else "1"      # a second start with the same settings
+        for n in starts:
+            try:
+                code = subprocess.run([*freecad, os.path.join(ROOT, "tools", "boot.py")], env={**env, "EKSEN_START": n}, stdout=f, stderr=f, stdin=subprocess.DEVNULL, timeout=seconds).returncode
+            except subprocess.TimeoutExpired:
+                code = "no answer"
+            if code:
+                break
     try:
         with open(os.path.join(folder, "log.txt"), encoding="utf-8", errors="replace") as f:
             log = f.read()

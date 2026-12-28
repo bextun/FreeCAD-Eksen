@@ -27,8 +27,16 @@ class Dialog:
     in memory, Python takes it for the old one: the next panel fails to open, or FreeCAD crashes (tests/test_often.py)."""
 
     def __init__(self, page, box, obj, command, creating):
-        self.page, self.box, self.obj, self.command, self.creating = page, box, obj, command, creating
+        self.page, self.box, self._obj, self.command, self.creating = page, box, obj, command, creating
         self.root = page.findChild(QtWidgets.QScrollArea).widget()
+
+    @property
+    def obj(self):
+        """What it is about; None if that is gone, for instance after an undo."""
+        try:
+            return self._obj if self._obj is not None and self._obj.Name else None
+        except ReferenceError:
+            return None
 
     def find(self, name, nth=0):
         """One of FreeCAD's fields by its name."""
@@ -37,6 +45,10 @@ class Dialog:
 
     def groups(self):
         return [w for w in self.root.children() if isinstance(w, QtWidgets.QWidget) and w.inherits("QSint::ActionGroup")]
+
+    def there(self):
+        """False when FreeCAD has just closed it and we have not looked yet."""
+        return shiboken6.isValid(self.box) and shiboken6.isValid(self.root)
 
     def button(self, accept):
         """OK (or its like) or Cancel (or Close)."""
@@ -92,16 +104,15 @@ class Host(QObject):
 
     def attach(self, mw):
         """FreeCAD makes its task panel after us; as soon as it is there we take it over."""
-        dock = mw.findChild(QtWidgets.QDockWidget, "Tasks")
-        if self.dock is not None or dock is None or dock.widget() is None:
-            return False
+        dock = mw.findChild(QtWidgets.QDockWidget, "Tasks") if self.dock is None else None
+        if dock is None or dock.widget() is None:
+            return
         self.dock, self.view = dock, dock.widget()
         QObject.connect(self.view, SIGNAL("taskUpdate()"), self.check)
         self.view.currentChanged.connect(self.check)
         bus.document.connect(self.check)
         bus.editing.connect(self.check)
         self.check()
-        return True
 
     def note_command(self, command):
         """The command that is starting now: a dialog that opens next belongs to it."""
@@ -172,12 +183,14 @@ class Native(QtWidgets.QWidget):
         super().__init__()
         self.box = QtWidgets.QVBoxLayout(self)
         self.box.setContentsMargins(9, 0, 5, 0)
+        self.bare = QtWidgets.QWidget()      # instead of its title bar
 
     def take(self, dock):
-        dock.setParent(self)
-        dock.setTitleBarWidget(QtWidgets.QWidget())
-        dock.setProperty("eksenKeep", True)
-        self.box.addWidget(dock)
+        if dock.parentWidget() is not self:
+            dock.setParent(self)
+            dock.setTitleBarWidget(self.bare)
+            dock.setProperty("eksenKeep", True)
+            self.box.addWidget(dock)
         dock.show()
 
 
@@ -231,8 +244,11 @@ class TaskCard(Card):
         bus.theme.connect(self._theme)
 
     def attach(self, mw):
-        if self.host.attach(mw):
-            self.native.take(self.host.dock)
+        """Takes FreeCAD's task panel into the card; again if something has put it back into the window or hidden it."""
+        self.host.attach(mw)
+        dock = self.host.dock
+        if dock is not None and (dock.parentWidget() is not self.native or dock.isHidden()):
+            self.native.take(dock)
 
     # ---- coming and going
     def _opened(self, d):
@@ -322,11 +338,13 @@ class TaskCard(Card):
     # ---- buttons
     def accept(self):
         d = self.dialog
-        if d is None:
+        if d is None or not d.there():
             return
         if state.is_sketch(d.obj):
             from . import flows
             flows.finish()
+            return
+        if d.button(True) is None and state.leave_assembly():       # its own card has only "Close"
             return
         if self.panel is not None:
             self.panel.flush()
@@ -344,10 +362,12 @@ class TaskCard(Card):
 
     def reject(self):
         d = self.dialog
-        if d is None:
+        if d is None or not d.there():
             return
         if state.is_sketch(d.obj):      # a sketch has nothing to give up; its lines are there already
             self.accept()
+            return
+        if d.button(True) is None and state.leave_assembly():       # its own card has only "Close"
             return
         if d.placed():
             self._give_up(d)

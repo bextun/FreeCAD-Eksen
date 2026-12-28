@@ -14,6 +14,8 @@ SEMANTIC = {
                mod=("#FFE59A", "#FFC93D", "#D39A12"), ref=("#94EBD3", "#35C9A3", "#1C9477"), ln=("#C3CBD6",)),
     False: dict(n=("#E9EDF2", "#BCC6D2", "#8E9AAA"), add=("#8CBEFF", "#2F7DF0", "#1C58B8"), cut=("#FFA79B", "#EE5344", "#B33327"),
                 mod=("#FFDD7A", "#F2B41C", "#B37F08"), ref=("#7FDCC2", "#17A683", "#0D7359"), ln=("#4A5665",))}
+# The arrows one pulls on the model: as it lies there, and in the hand.
+HANDLE = {True: ("#FF8A2B", "#FFC65C"), False: ("#F26A0A", "#B84700")}
 
 
 def packed(color):

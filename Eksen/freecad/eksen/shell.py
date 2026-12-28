@@ -7,7 +7,7 @@ from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QEvent, Qt
 
 from . import commands, layouts, preferences, state, theme, updates, words
-from .core import Later, complain, guard, keys, path, soon, tr
+from .core import Later, complain, guard, keys, params, path, soon, tr
 from .events import bus
 from .theme import T
 from .widgets import Toast
@@ -47,8 +47,7 @@ class Shell(QtCore.QObject):
     def __init__(self, mw):
         super().__init__(mw)
         self.mw, self.box, self.ready = mw, None, False
-        self._hide = Later(self.hide_classic, 0, self)
-        self.last_command, self._hint, self._tool = None, None, None
+        self.last_command, self._hint, self._tool, self._assembly = None, None, None, None
 
     # ---- building
     def build(self):
@@ -80,7 +79,7 @@ class Shell(QtCore.QObject):
         self._thin_tabs()
         self.toast = self.stage.add(Toast(self.stage))
         self.parts()
-        mw.workbenchActivated.connect(guard(self._workbench))
+        self.hear()
         mdi.subWindowActivated.connect(guard(lambda *_: bus.view.emit()))
         mdi.subWindowActivated.connect(lambda sub: self.flows.jobs.fit_page(sub))
         bus.theme.connect(self._thin_tabs)
@@ -89,8 +88,8 @@ class Shell(QtCore.QObject):
 
     def parts(self):
         """Everything that floats over the model."""
-        from . import cards, chooser, flows, hands, palette, printing, ring, sheets, start, valuebox, viewport, voice
-        self.flows = flows
+        from . import cards, chooser, classic, flows, handles, hands, palette, printing, ring, sheets, start, valuebox, viewport, voice
+        self.flows, self.classic = flows, classic.Classic(self)
         self.cube, self.nav = viewport.begin(self.stage)
         self.plate = printing.Plate()
         self.prompt = self.stage.add(chooser.Prompt(self.stage))
@@ -102,6 +101,7 @@ class Shell(QtCore.QObject):
         self.start = self.stage.add(start.Start(self.stage, self.mdi))
         self.sheets = {}
         self.hands, self.voice = hands.Hands(self), voice.Voice(self)
+        self.arrows = handles.begin(self)
         self.header.menu_wanted.connect(guard(sheets.main_menu))
         self.header.search_wanted.connect(guard(self.search_top))
         bus.editing.connect(guard(self._editing))
@@ -118,33 +118,32 @@ class Shell(QtCore.QObject):
     def greet(self):
         """The window is there: the first time a welcome, after a restart of our own the designs that were open."""
         from . import welcome
+        self.classic.quiet()
         updates.reopen()
         welcome.first()
         soon(self.updates.begin, 4000)
 
-    # ---- keeping the classic window out of sight
-    def hide_classic(self):
-        mw = self.mw
-        self.card.attach(mw)
-        mw.menuBar().setFixedHeight(0)      # still there, so that every shortcut keeps working
-        mw.statusBar().hide()
-        for bar in mw.findChildren(QtWidgets.QToolBar, options=Qt.FindChildOption.FindDirectChildrenOnly):
-            if bar.isVisibleTo(mw):
-                bar.hide()
-        for dock in mw.findChildren(QtWidgets.QDockWidget, options=Qt.FindChildOption.FindDirectChildrenOnly):
-            if dock.isVisibleTo(mw) and not dock.property("eksenKeep"):
-                dock.hide()
+    def hear(self):
+        """Tells us when another workbench is there. Every time an assembly was open, FreeCAD 26.3 leaves a listener of its own behind, which outlives
+        the assembly and then crashes FreeCAD; so this is called again whenever one was closed. Apart from us only FreeCAD's menu of workbenches
+        listens, and that we keep right ourselves."""
+        QtCore.QObject.disconnect(self.mw, QtCore.SIGNAL("workbenchActivated(QString)"), None, None)
+        self.mw.workbenchActivated.connect(guard(self._workbench))
 
     def _workbench(self, name):
-        self.hide_classic()
-        self._hide()    # once more when FreeCAD is done: some bars come late
+        c = Gui.Command.get("Std_Workbench")
+        for a in c.getAction() or () if c is not None else ():
+            if a.objectName() == name:
+                a.setChecked(True)
+        self.classic.hide()
+        self.classic.again()    # once more when FreeCAD is done: some bars come late
         bus.workbench.emit(name)
 
     # ---- small services for the commands
     def recent(self, command):
         """Remembers what is used: for the ring, the search and the highlight in the ribbon."""
         if command.id == "Std_Measure" or not command.id.startswith("Std_") and command.id not in (
-                "y.finish", "y.home", "y.visible", "y.settings", "y.keys", "y.theme", "y.params", "y.classictree", "y.views", "y.orbit", "y.pan", "y.projection", "y.origin", "y.sketches",
+                "y.finish", "y.home", "y.fullscreen", "y.visible", "y.settings", "y.keys", "y.theme", "y.params", "y.classictree", "y.views", "y.orbit", "y.pan", "y.projection", "y.origin", "y.sketches",
                 "y.edit", "y.repeat", "y.shapes", "y.bed", "y.printcheck", "y.slicer", "y.stl", "y.3mf", "y.facedxf", "y.facesvg", "y.welcome", "y.update"):       # worth doing once more
             self.last_command = command
         if not command.id.startswith(("Std_View", "Std_Undo", "Std_Redo")):
@@ -173,6 +172,10 @@ class Shell(QtCore.QObject):
             soon(self.flows.card_closed)
 
     def _editing(self, vp):
+        if vp is None and self._assembly is not None:
+            self.hear()
+            state.assembly_left(self._assembly)
+        self._assembly = state.open_object() if vp is not None and vp.TypeId == "AssemblyGui::ViewProviderAssembly" else None
         if state.in_sketch():
             soon(self.flows.show_modes)
         if vp is None:
@@ -223,8 +226,8 @@ class _FirstShow(QtCore.QObject):
     def eventFilter(self, w, e):
         if e.type() == QEvent.Type.Show and not e.spontaneous():
             w.removeEventFilter(self)
-            shell.hide_classic()
-            QtCore.QTimer.singleShot(0, shell.hide_classic)
+            shell.classic.hide()
+            shell.classic.again()
             soon(shell.greet, 60)
             self.deleteLater()
         return False
@@ -247,6 +250,8 @@ class _Title(QtCore.QObject):
 
 def begin():
     """Called once by init_gui.py, before the main window is shown."""
+    for name in ("Colors", "Decorations", "Dimensions", "Files", "General", "Labels", "PAT", "Standards", "debug"):
+        params("Mod/TechDraw/" + name)      # FreeCAD computes drawings beside the program and would make these groups there; two at once make it crash
     global shell
     mw = Gui.getMainWindow()
     QtGui.QGuiApplication.setDesktopFileName(ID)     # so that the task bar shows our icon

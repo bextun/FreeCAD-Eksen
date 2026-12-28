@@ -7,6 +7,7 @@ from PySide6.QtCore import QPointF, QRectF, QSize, Qt
 
 from . import measures, purpose, theme
 from .core import Later, guard, keys, paints, params, path, pref, set_pref, soon, tr
+from .credit import Credit
 from .events import bus
 from .mice import draw_mouse
 from .pages import Bare, Choice, Frame, Page, Programs, Purposes, Row, printer_combo, stuff_combo
@@ -241,7 +242,11 @@ class Welcome(Page):
         box.setContentsMargins(34, 0, 34, 0)
         box.setSpacing(6)
         if mark:
-            box.addWidget(Mark(46))
+            row = QtWidgets.QHBoxLayout()
+            row.addWidget(Mark(46))
+            row.addStretch(1)
+            row.addWidget(Credit())
+            box.addLayout(row)
             box.addSpacing(4)
         box.addWidget(Label(title, "tx", 25, 700))
         box.addWidget(Paragraph(text, 14))

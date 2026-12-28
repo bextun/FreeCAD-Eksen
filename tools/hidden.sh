@@ -2,6 +2,7 @@
 # Runs FreeCAD on a hidden screen with its own profile. Nothing appears on the real screen.
 #   hidden.sh NAME SCRIPT.py [SECONDS] [WIDTHxHEIGHT]
 # Environment: ADDON=1 loads Eksen, CLEAN=0 keeps the profile of the last run, X11=1 goes through Xwayland, FC=other binary, OUT=output root.
+# A script that says TWICE = True is started a second time with the same profile, as soon as the first FreeCAD has ended (EKSEN_START=1, 2).
 NAME=$1; SCRIPT=$(realpath "$2"); SECS=${3:-45}; SIZE=${4:-1440x900}
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 OUT=${OUT:-${TMPDIR:-/tmp}/eksen-hidden}; C=$OUT/$NAME; mkdir -p "$C"
@@ -32,7 +33,10 @@ END
 fi
 kwin_wayland --virtual --width "${SIZE%x*}" --height "${SIZE#*x}" --no-lockscreen --socket "$S" & KW=$!
 for _ in $(seq 100); do [ -S "$XDG_RUNTIME_DIR/$S" ] && break; sleep 0.05; done
-export STARTED=$(date +%s.%N)
-env -u DISPLAY WAYLAND_DISPLAY="$S" XDG_CONFIG_HOME=$C/home/cfg XDG_DATA_HOME=$C/home/data FREECAD_QT_QPA_PLATFORM=wayland timeout -k 2 "$SECS" "$FC" $FCARG "$ROOT/tools/boot.py" >"$C/out.txt" 2>&1
-echo "exit $?" >>"$C/out.txt"
+: >"$C/out.txt"
+for EKSEN_START in 1 $(grep -q "^TWICE = True" "$SCRIPT" && echo 2); do
+  export EKSEN_START STARTED=$(date +%s.%N)
+  env -u DISPLAY WAYLAND_DISPLAY="$S" XDG_CONFIG_HOME=$C/home/cfg XDG_DATA_HOME=$C/home/data FREECAD_QT_QPA_PLATFORM=wayland timeout -k 2 "$SECS" "$FC" $FCARG "$ROOT/tools/boot.py" >>"$C/out.txt" 2>&1
+  R=$?; echo "exit $R" >>"$C/out.txt"; [ $R = 0 ] || break
+done
 kill "$KW"

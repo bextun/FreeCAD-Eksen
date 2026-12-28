@@ -1,12 +1,11 @@
 """The value box beside the model: the main measure of the open step, big, with OK and cancel. Typing works without clicking first."""
 import FreeCAD as App
-from pivy import coin
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QPoint, QRect, Qt
 
-from . import state
+from . import handles, state
 from .camera import camera, dpr
-from .core import Later, guard, paints, pref, soon, tr
+from .core import Later, complain, guard, paints, pref, soon, tr
 from .events import bus
 from .widgets import Button, Card, Line, Menu, NumberField
 
@@ -17,7 +16,7 @@ class ValueBox(Card):
     def __init__(self, stage, card):
         super().__init__(stage, 14, movable=True)
         self.setObjectName("eksenValue")
-        self.card, self.panel, self.field, self.path = card, None, None, None
+        self.card, self.panel, self.field, self.paths, self.side = card, None, None, None, 0
         row = self.row = QtWidgets.QHBoxLayout(self)
         row.setContentsMargins(8, 8, 8, 8)
         row.setSpacing(6)
@@ -35,7 +34,9 @@ class ValueBox(Card):
         self.follow = Later(self.place, 0, self)
         bus.task.connect(guard(self._task))
         camera.moved.connect(self.follow)
-        bus.recomputed.connect(self.follow)
+        self.settle = Later(self.place, 80, self)       # the arrows keep their size on the screen, which they find out only when they are drawn
+        camera.moved.connect(self.settle.again)
+        bus.recomputed.connect(guard(self._computed))
         bus.theme.connect(self._theme)
 
     def _theme(self):
@@ -45,7 +46,8 @@ class ValueBox(Card):
 
     # ---- which step
     def _task(self):
-        old, self.field, self.panel, self.path = self.field, None, self.card.panel, None
+        old, self.field, self.panel, self.side = self.field, None, self.card.panel, 0
+        self._forget()
         if old is not None:
             self.row.removeWidget(old)
             old.hide()
@@ -100,45 +102,33 @@ class ValueBox(Card):
         s.changed.emit(v)
 
     # ---- where
-    def _arrow(self, v):
-        """End of FreeCAD's arrow for this measure, in the model."""
-        if self.path is None:
-            root = v.getSceneGraph()
-            coin.SoBaseKit.setSearchingChildren(True)
-            a = coin.SoSearchAction()
-            for name in ("SoLinearDraggerContainer", "SoRotationDraggerContainer"):
-                a.reset()
-                a.setType(coin.SoType.fromName(name))
-                a.setInterest(coin.SoSearchAction.FIRST)
-                a.setSearchingAll(False)
-                a.apply(root)
-                if a.getPath() is not None:
-                    self.path = a.getPath().copy()
-                    self.path.ref()
-                    self.linear = name.startswith("SoLinear")
-                    break
-            coin.SoBaseKit.setSearchingChildren(False)
-        if self.path is None:
-            return None
-        node = self.path.getTail()
-        w, h = v.getSize()
-        m = coin.SoGetMatrixAction(coin.SbViewportRegion(w, h))
-        head = self.path.copy(0, self.path.getLength() - 1)
-        m.apply(head)
-        base = coin.SbVec3f(node.getField("translation").getValue())
-        if self.linear:
-            d = node.getPart("dragger", False).getField("translation").getValue().getValue()[1]
-            s = node.getPart("dragger", False).getField("geometryScale").getValue().getValue()[1]
-            up = node.getField("rotation").getValue().multVec(coin.SbVec3f(0, 1, 0))
-            k = d + (5.4 * s if d >= 0 else -5.4 * s)
-            base = coin.SbVec3f(*[a + b * k for a, b in zip(base.getValue(), up.getValue())])
-        return V(*m.getMatrix().multVecMatrix(base).getValue())
+    def _handles(self, v):
+        """FreeCAD's arrows and arcs of this step, each as points in the view. The first point of the first one is where the box belongs."""
+        if self.paths is not None and any(not handles.alive(p, k) for k, p in self.paths):
+            self._forget()
+        if self.paths is None:
+            self.paths = [(k, p) for k in (handles.LINEAR, handles.TURNING) for p in handles.paths(v.getSceneGraph(), k)]
+        found = [handles.points(v, p, k) for k, p in self.paths]
+        return [[self._on_screen(v, q) for q in points] for points in found if points]
+
+    @staticmethod
+    def _on_screen(v, p):
+        k = dpr(v)
+        x, y = v.getPointOnViewport(p)
+        return QPoint(round(x / k), round((v.getSize()[1] - y) / k))
+
+    def _forget(self, *_):
+        for _, p in self.paths or ():
+            p.unref()
+        self.paths = None
+
+    def _computed(self):
+        self._forget()      # another way of making the step may have other arrows
+        self.follow()
 
     def _fallback(self):
         """No arrow: the middle of what the step works on."""
         o = self.panel.o
-        if hasattr(self.panel, "anchor"):
-            return self.panel.anchor()
         s = getattr(o, "Shape", None)
         b = s.BoundBox if s is not None and not s.isNull() else None
         return V(b.Center.x, b.Center.y, b.ZMax) if b is not None and b.isValid() else None
@@ -148,38 +138,58 @@ class ValueBox(Card):
         if self.panel is None or v is None:
             self.hide()
             return
-        r = self.parentWidget().rect()
         if not self.moved:
+            hands = []
             try:
-                p = not hasattr(self.panel, "anchor") and self._arrow(v) or self._fallback()
+                hands = self._handles(v)
             except ReferenceError:      # the step was just given up
                 return
             except Exception:
-                p = self._fallback()
-            if p is None:
-                at = QPoint(r.width() // 2, r.height() // 3)
+                complain("the arrows")
+            try:
+                anchor = self.panel.anchor() if hasattr(self.panel, "anchor") else None
+            except ReferenceError:
+                return
+            r = self.parentWidget().rect()
+            if hands and anchor is None:
+                at = hands[0][0]
             else:
-                k = dpr(v)
-                x, y = v.getPointOnViewport(p)
-                at = QPoint(round(x / k), round((v.getSize()[1] - y) / k))
-            spot = QRect(at.x() + 18 - self.width(), at.y() - 16 - self.height(), self.width(), self.height())
-            spot = self._clear_of(spot, r, at)
+                try:
+                    p = anchor or self._fallback()
+                except ReferenceError:
+                    return
+                at = self._on_screen(v, p) if p is not None else QPoint(r.width() // 2, r.height() // 3)
+            spot = self._free_spot(at, r, [self._around(h) for h in hands])
             if spot != self.geometry():
                 self.setGeometry(spot)
         if not self.isVisible():
             self.show()
             self.lift()
 
-    def _clear_of(self, spot, r, at):
-        """Inside the view and not over the card, the cube or the bar."""
-        card = self.card.zone()
-        right = (card.left() - 10) if not card.isNull() and spot.bottom() > card.top() - 6 else r.width() - 10
-        if spot.top() < 60:     # no room above the arrow: beside it
-            spot.moveTop(max(60, at.y() - self.height() // 2))
-            spot.moveRight(at.x() - 26)
-        spot.moveLeft(max(10, min(spot.left(), right - spot.width())))
-        spot.moveTop(max(10, min(spot.top(), r.height() - spot.height() - 62)))
-        return spot
+    @staticmethod
+    def _around(points):
+        """The room a hand needs at an arrow."""
+        x, y = [p.x() for p in points], [p.y() for p in points]
+        return QRect(QPoint(min(x), min(y)), QPoint(max(x), max(y))).adjusted(-14, -14, 14, 14)
+
+    def _free_spot(self, at, r, taken):
+        """Beside the arrow, where the box covers neither an arrow nor the card, the cube or the bar. It keeps to the side it is on as long as that is free."""
+        from .shell import shell
+        w, h, x, y = self.width(), self.height(), at.x(), at.y()
+        sides = [(x + 18 - w, y - 16 - h), (x - 18, y - 16 - h), (x - w - 26, y - h // 2), (x + 26, y - h // 2), (x + 18 - w, y + 18), (x - 18, y + 18)]
+        for far in (70, 120, 180):
+            sides += [(x - w // 2, y - far - h), (x - w - far, y - h // 2), (x + far, y - h // 2), (x - w // 2, y + far), (x - w - far, y - far - h), (x + far, y - far - h)]
+        taken = taken + [q for q in (self.card.zone(), shell.cube.geometry() if shell.cube.isVisible() else QRect(), shell.nav.geometry()) if not q.isNull()]
+        best = None
+        for n in [self.side] + [i for i in range(len(sides)) if i != self.side]:
+            q = QRect(max(10, min(sides[n][0], r.width() - w - 10)), max(10, min(sides[n][1], r.height() - h - 10)), w, h)
+            over = sum(c.width() * c.height() for c in (q.intersected(t) for t in taken) if not c.isEmpty())
+            if best is None or over < best[0]:
+                best = over, n, q
+            if not over:
+                break
+        self.side = best[1]
+        return best[2]
 
 
 class _Operation(Button):

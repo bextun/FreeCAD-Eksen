@@ -16,7 +16,7 @@ from .widgets import Menu, TipCard
 V = App.Vector
 # Commands that may run while a step or a sketch is open.
 FREE = ("Std_View", "Std_Draw", "Std_Persp", "Std_Ortho", "Std_Save", "Std_Undo", "Std_Redo", "Std_Align", "Std_DlgP", "Std_DlgC", "Std_Select",
-        "Std_Toggle", "Std_Copy", "Std_Paste", "Std_Refresh", "Std_DlgMacro", "Std_AddonMgr", "y.home", "y.views", "y.orbit", "y.pan", "y.projection", "y.origin", "y.sketches", "y.edit", "y.repeat", "y.section", "y.theme", "y.settings", "y.keys", "y.visible", "y.params", "y.classictree", "y.finish")
+        "Std_Toggle", "Std_Copy", "Std_Paste", "Std_Refresh", "Std_DlgMacro", "Std_AddonMgr", "y.home", "y.views", "y.orbit", "y.pan", "y.projection", "y.origin", "y.sketches", "y.edit", "y.repeat", "y.section", "y.theme", "y.settings", "y.keys", "y.visible", "y.params", "y.classictree", "y.finish", "y.fullscreen")
 IN_SKETCH = ("Sketcher_", "y.line", "Std_Delete", "Std_Cut", "Std_Measure")
 DRAW = ("Sketcher_Create", "y.line")
 
@@ -143,6 +143,8 @@ def settle(c):
             return True
         finish()
         return True
+    if not c.id.startswith("Assembly_") and state.leave_assembly():
+        return True
     d = card.dialog
     if d is None:
         return True
@@ -241,6 +243,8 @@ def edit(o):
         class _C:
             id = "y.edit"
         settle(_C)
+    elif state.is_sketch(o) or state.body_of(o) is not None:        # an assembly is open without a card; what belongs to a part is not edited in it
+        state.leave_assembly()
     shell().card.host.note_command(None)
     b = state.body_of(o)
     with shell().card.host.opening():
@@ -677,10 +681,14 @@ def hole_on(s):
 
 def hole_at(o, sub, at):
     """A small sketch with one point where the user clicked, then the hole."""
-    b = state.body_of(o)
+    b, d, face = state.body_of(o), o.Document, o.getSubObject(sub)
+    if b is None:       # a solid from a file
+        if not loose_solid(o):
+            say(tr("Delik açmak için önce bir gövde gerekir."), "uyari")
+            return
+        b = take_in(o)
+        o = b.Tip
     state.activate(b)
-    d = o.Document
-    face = o.getSubObject(sub)
     at = at or face.CenterOfMass
     d.openTransaction(tr("Delik"))
     s = b.newObject("Sketcher::SketchObject", "Sketch")
@@ -777,6 +785,34 @@ def repeat(native):
                 select([(t, [])])
         commands.run_native(native)
     return go
+
+
+def undo():
+    """FreeCAD's command remembers what an undo has brought back until the next redo. If that has been given up for good by then, the redo
+    crashes (26.3): delete, undo twice, do something else, undo, redo. The undo of the document itself is the same work without that list."""
+    card = shell().card
+    if card.dialog is not None and not state.in_sketch():
+        card.reject()       # a step that is open is given up. Undone under its panel, it would be gone while the panel goes on asking for it
+        return
+    d, g = state.doc(), Gui.ActiveDocument
+    names = d.UndoNames if d is not None else []
+    shared = names and any(o.UndoNames[:1] == names[:1] for o in App.listDocuments().values() if o is not d)
+    if not names or shared or g is None or g.ActiveView is None:        # a step that spans several designs: only the command knows how
+        native(commands.get("Std_Undo"))
+        return
+    d.undo()
+
+
+def rings():
+    """FreeCAD starts this one with 37 copies, 25 mm apart; on a small part that takes seconds before anything is seen. Seven are enough to begin."""
+    def few(o):
+        if o.TypeId == "PartDesign::CircularPattern":
+            o.NumberCircles, o.TangentialDistance = 2, 50
+    bus.fresh.connect(few)
+    try:
+        repeat("PartDesign_CircularPattern")()
+    finally:
+        bus.fresh.disconnect(few)
 
 
 def dress(native):
@@ -914,10 +950,10 @@ OWN = {
     "y.views": views, "y.shapes": shapes, "y.projection": projection, "y.origin": lambda: viewport.toggle_origin(), "y.sketches": lambda: viewport.toggle_sketches(),
     "y.orbit": lambda: shell().nav.mode("orbit"), "y.pan": lambda: shell().nav.mode("pan"), "y.edit": open_chosen, "y.repeat": repeat_last,
     "y.home": lambda: camera.home(), "Std_ViewFitAll": lambda: camera.fit(), "Std_ViewFitSelection": fit_selection, "y.theme": switch_theme, "Std_New": new_design,
-    **{n: repeat(n) for n in ("PartDesign_Mirrored", "PartDesign_LinearPattern", "PartDesign_PolarPattern", "PartDesign_CircularPattern", "PartDesign_PathPattern", "PartDesign_PointPattern", "PartDesign_MultiTransform")},
+    **{n: repeat(n) for n in ("PartDesign_Mirrored", "PartDesign_LinearPattern", "PartDesign_PolarPattern", "PartDesign_PathPattern", "PartDesign_PointPattern", "PartDesign_MultiTransform")}, "PartDesign_CircularPattern": rings, "Std_Undo": undo,
     **{f"y.{n}": window(n) for n in ("settings", "params", "section", "keys", "classictree")},
     "Std_DlgPreferences": lambda: preferences.show(),
-    "y.welcome": welcome.show, "y.update": updates.show,
+    "y.welcome": welcome.show, "y.update": updates.show, "y.fullscreen": lambda: shell().classic.large(),
     "y.bed": printing.bed_menu, "y.laydown": printing.lay_down, "y.seat": printing.seat, "y.printcheck": window("printcheck"), "y.slicer": printing.to_slicer,
     "y.stl": lambda: printing.save("stl"), "y.3mf": lambda: printing.save("3mf"), "y.facedxf": lambda: flat.save("dxf"), "y.facesvg": lambda: flat.save("svg"),
 }

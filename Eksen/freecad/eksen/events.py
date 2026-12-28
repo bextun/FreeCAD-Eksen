@@ -13,6 +13,7 @@ FACE = {"Label", "Visibility", "Suppressed", "Label2"}
 class Bus(QtCore.QObject):
     structure = Signal()        # objects of the active document came, went or changed places
     gone = Signal(object)       # this object is about to be deleted, at once; None: a whole document
+    fresh = Signal(object)       # an object was just made; FreeCAD has not computed it yet
     faces = Signal(set)         # names whose label or visibility changed
     recomputed = Signal()       # the model was computed anew
     selection = Signal()
@@ -67,11 +68,16 @@ class _AppSide:
     def __init__(self, b):
         self.b = b
 
+    @guard
     def slotCreatedObject(self, o):
+        self.b.fresh.emit(o)
         self.b._structure()
 
     @guard
     def slotDeletedObject(self, o):
+        if o.TypeId == "Assembly::AssemblyObject" and self.b.open is not None and self.b.open == o.ViewObject:      # for instance undone while it is open; FreeCAD's own side hears of it after us
+            from .state import leave_assembly
+            leave_assembly()
         self.b.gone.emit(o)
         self.b._structure()
 

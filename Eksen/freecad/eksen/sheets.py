@@ -406,6 +406,7 @@ def dock(name, on=None):
 
 
 def main_menu(button):
+    from .shell import shell
     m = Menu(button.window())
     m.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
     has = state.doc() is not None
@@ -434,9 +435,13 @@ def main_menu(button):
     w.menuAction().setIcon(commands.icons.icon("panel", T.mu, (18,)))
     m.addMenu(w)
     f = Menu(m, tr("FreeCAD menüleri"))
+    f.triggered.connect(guard(shell.classic.chosen))
     for a in Gui.getMainWindow().menuBar().actions():
         if a.menu() is not None and a.isVisible() and a.text():
             dress_menu(a.menu())
+            for b in a.menu().actions():        # nothing left in it of what fits here
+                if b.menu() is not None and b.menu().actions() and not any(c.isVisible() for c in b.menu().actions()):
+                    b.setVisible(False)
             f.addAction(a)
     f.menuAction().setIcon(commands.icons.icon("menu", T.mu, (18,)))
     m.addMenu(f)

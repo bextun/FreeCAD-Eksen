@@ -15,7 +15,7 @@ from .core import guard, params, path, pref, set_pref
 from .events import bus
 
 B, M, K = Qt.MouseButton, Qt.KeyboardModifier, Qt.Key
-ALWAYS = "S=search Ctrl+K=search F6=Std_ViewFitAll Ctrl+Y=Std_Redo Left=turn:-15:0 Right=turn:15:0 Up=turn:0:-15 Down=turn:0:15"
+ALWAYS = "S=search Ctrl+K=search F6=Std_ViewFitAll F11=y.fullscreen Ctrl+Z=Std_Undo Ctrl+Y=Std_Redo Left=turn:-15:0 Right=turn:15:0 Up=turn:0:-15 Down=turn:0:15"
 SOLID = "E=y.extrude H=PartDesign_Hole F=PartDesign_Fillet C=PartDesign_Chamfer M=y.move K=y.sketch I=Std_Measure V=y.visible A=Std_SetAppearance"
 DRAW = ("L=y.line R=Sketcher_CreateRectangle C=Sketcher_CreateCircle A=Sketcher_Create3PointArc D=Sketcher_Dimension T=Sketcher_Trimming O=Sketcher_Offset "
         "M=Sketcher_Translate P=Sketcher_Projection X=Sketcher_ToggleConstruction I=Std_Measure")
@@ -80,7 +80,7 @@ LAYOUTS = {x.id: x for x in (
            sketch=f"{DRAW} R=Sketcher_CreateRectangle", native="Gui::TinkerCADNavigationStyle"),
     Layout("slicer", "Bambu, PrusaSlicer", "Boşlukta sol tuş döndürür, sağ tuş kaydırır.", {"R": "pan", "M": "pan"}, left="orbit",
            both="0=y.home", solid=f"{SOLID} Shift+A=y.shapes", native="Gui::GestureNavigationStyle"),
-    Layout("freecad", "FreeCAD", "Fare ve tuşlar FreeCAD'deki gibi.", {}, both="F6= Space=y.visible Ctrl+D=Std_SetAppearance F5=Std_Refresh Home=y.home Left= Right= Up= Down=",
+    Layout("freecad", "FreeCAD", "Fare ve tuşlar FreeCAD'deki gibi.", {}, both="F6= Alt+F11=y.fullscreen Space=y.visible Ctrl+D=Std_SetAppearance F5=Std_Refresh Home=y.home Left= Right= Up= Down=",
            solid="E=y.extrude H=PartDesign_Hole F=PartDesign_Fillet C=PartDesign_Chamfer M=y.move K=y.sketch I=Std_Measure", sketch="S= Space=", native="Gui::CADNavigationStyle"),
 )}
 # FreeCAD's own mouse styles, by the names of its settings: (mouse, left button on empty space)

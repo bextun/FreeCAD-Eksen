@@ -8,7 +8,7 @@ from PySide6.QtCore import QEvent, Qt
 
 from . import commands, layouts, state
 from .camera import V, camera, dpr
-from .core import Later, alive, complain, guard, pref, soon
+from .core import Later, alive, complain, guard, params, pref, soon
 from .events import bus
 
 E, B, M, K = QEvent.Type, Qt.MouseButton, Qt.KeyboardModifier, Qt.Key
@@ -17,15 +17,25 @@ DOWN = (E.MouseButtonPress, E.MouseButtonDblClick)
 STILL, WAIT = 4, 220        # pixels a hand may shake; ms until a button held still means the ring
 
 
+def reach(v=None):
+    """How near the mouse has to come to an edge to get it. FreeCAD's 5 are few, and it counts the fine dots of a sharp screen."""
+    v = v or state.view()
+    p, want = params("View"), float(pref("Reach", 7)) * (dpr(v) if v is not None else 1)
+    if abs(p.GetFloat("PickRadius", 5) - want) > .01:
+        p.SetFloat("PickRadius", want)
+
+
 class SheetKeys(QtCore.QObject):
-    """On a drawing sheet only the key of the search is ours."""
+    """On a drawing sheet only the search and the full screen are ours."""
 
     def eventFilter(self, w, e):
-        if e.type() in (E.ShortcutOverride, E.KeyPress) and pref("Letters", True) and layouts.table(False).get(layouts.pressed(e)) == "search":
-            e.accept()
-            if e.type() == E.KeyPress and not e.isAutoRepeat():
-                self.parent().shell.search_here()
-            return True
+        if e.type() in (E.ShortcutOverride, E.KeyPress) and pref("Letters", True):
+            id = layouts.table(False).get(layouts.pressed(e))
+            if id in ("search", "y.fullscreen"):
+                e.accept()
+                if e.type() == E.KeyPress and not e.isAutoRepeat():
+                    self.parent().shell.search_here() if id == "search" else commands.trigger(id)
+                return True
         return False
 
 
@@ -70,6 +80,8 @@ class Hands(QtCore.QObject):
             return
         self._let_go()
         self.viewer, self.gl = viewer, gl if model else None
+        if viewer is not None:
+            reach()
         if viewer is not None and not viewer.property("eksenHands"):
             viewer.setProperty("eksenHands", True)
             viewer.installEventFilter(self)
@@ -292,10 +304,10 @@ class Hands(QtCore.QObject):
 
     def _right(self, t, e):
         """Right button: the ring, as soon as the button is down. Pulled to a command it starts there; let go at once, it stays.
-        While a tool is drawing the button ends the tool, as FreeCAD does it."""
+        While a tool is drawing the button ends the tool, as FreeCAD does it. A key held with it that means nothing in this layout changes nothing."""
         ring, at = self.shell.ring, QtCore.QPointF(self.gl.mapTo(self.shell.stage, e.position().toPoint()))
         if t in DOWN:
-            if e.buttons() != B.RightButton or e.modifiers() or self.shell.flows.tool_active():
+            if e.buttons() != B.RightButton or self.shell.flows.tool_active():
                 return False
             self.right = at
             ring.open(at, pulling=True)

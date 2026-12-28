@@ -3,7 +3,10 @@ import os, time, traceback
 import FreeCAD as App, FreeCADGui as Gui
 from PySide6 import QtCore, QtGui, QtWidgets, QtTest
 C = os.environ["OUTDIR"]; T0 = float(os.environ["STARTED"])
-_f = open(C + "/log.txt", "w", buffering=1, encoding="utf-8")
+import faulthandler
+_crash = open(C + "/python.txt", "w")      # where Python was when FreeCAD fell over
+faulthandler.enable(_crash)
+_f = open(C + "/log.txt", "a" if os.environ.get("EKSEN_START") == "2" else "w", buffering=1, encoding="utf-8")
 def log(*a): _f.write(" ".join(str(x) for x in a) + "\n")
 def elapsed(): return time.time() - T0
 def wait(ms=50):

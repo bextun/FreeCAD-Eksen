@@ -8,6 +8,7 @@ from PySide6.QtCore import QRectF, Qt
 from . import layouts
 from .commands import trigger
 from .core import Later, complain, keys, paints, soon, tr
+from .credit import HIGH, Credit
 from .events import bus
 from .theme import T, elide
 from .widgets import draw_icon, draw_text, rounded
@@ -23,6 +24,7 @@ class Start(QtWidgets.QWidget):
         self.setObjectName("eksenStart")
         self.mdi, self.files, self.pictures, self.over, self.spots = mdi, [], {}, None, []
         self.setMouseTracking(True)
+        self.credit = Credit(self)
         self.check = Later(self._check, 0, self)
         for s in (bus.document, bus.view):
             s.connect(self.check)
@@ -88,6 +90,8 @@ class Start(QtWidgets.QWidget):
             self.spots.append((QRectF(left + i * (ww + GAP), top + 86, ww, 96), "way", i))
         for i in range(min(len(self.files), rows * cols)):
             self.spots.append((QRectF(left + (i % cols) * (TILE_W + GAP), self.below + 44 + (i // cols) * (TILE_H + GAP), TILE_W, TILE_H), "file", i))
+        self.credit.move(left, h - HIGH - 36)
+        self.credit.setVisible(max(s[0].bottom() for s in self.spots) + HIGH < self.credit.y())
 
     # ---- mouse
     def _at(self, pos):

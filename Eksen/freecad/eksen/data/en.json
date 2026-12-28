@@ -732,10 +732,6 @@
 "Front",
 "View the model from the front."
 ],
-"Std_ViewFullscreen": [
-"Full screen",
-"Make the window fill the screen."
-],
 "Std_ViewLeft": [
 "Left",
 "View the model from the left."
@@ -923,6 +919,10 @@
 "y.finish": [
 "Finish sketch",
 "Close the sketch and return to the model."
+],
+"y.fullscreen": [
+"Full screen",
+"Spreads the window over the whole screen; the same key brings it back."
 ],
 "y.groove": [
 "Revolve cut",
@@ -1343,6 +1343,7 @@
 "Gelişmiş": "Advanced",
 "Genel": "General",
 "Geniş": "Wide",
+"Geniş olunca kenara yaklaşman yeter, çok küçük yüzleri seçmek zorlaşır.": "Wide: coming near an edge is enough, but very small faces are harder to pick.",
 "Genişlik, derinlik, yükseklik.": "Width, depth, height.",
 "Geri": "Back",
 "Geri al": "Undo",
@@ -1431,6 +1432,7 @@
 "Kenar yumuşatma": "Edge smoothing",
 "Kenarlar": "Edges",
 "Kenarlar, tel kafes, perspektif, göster ve gizle.": "Edges, wireframe, perspective, show, and hide.",
+"Kenarı yakalama mesafesi": "Reach for edges",
 "Kendi ölçüm": "My own size",
 "Kendi ölçüm …": "My own size …",
 "Kendiliğinden": "Automatic",
@@ -1467,6 +1469,7 @@
 "Kılavuz çekilecek": "Tapped",
 "Kırmızı yerler {} altında": "Red is under {}",
 "Kırılacak görünüme tıkla, sonra yeniden bas.": "Click the view to break, then press again.",
+"Kısa": "Short",
 "Kısa görünüm": "Fewer options",
 "Kısa yol: {}.": "Quicker: {}.",
 "Kısayollar": "Shortcuts",
@@ -1522,6 +1525,7 @@
 "Olmadı: {}": "That did not work: {}",
 "Oluştur": "Create",
 "Onshape": "Onshape",
+"Orta": "Medium",
 "Orta tuş": "Middle mouse button",
 "Orta tuş döndürür, Ctrl ile kaydırır.": "Middle-click to rotate, or Ctrl+middle-click to pan.",
 "Orta tuş döndürür, Shift ile kaydırır.": "Middle-click to rotate, or Shift+middle-click to pan.",
@@ -1644,6 +1648,7 @@
 "Tablo": "Spreadsheet",
 "Takımlar": "Tools",
 "Tam belirli: hiçbir çizgi kendiliğinden kaymaz.": "Fully constrained: no line can move on its own.",
+"Tam ekran. F11 ile geri dönersin.": "Full screen. F11 brings you back.",
 "Tamam": "Done",
 "Taslak": "Draft",
 "Taşınacak gövdeyi seç, sonra yeniden dene.": "Select a body to move, then try again.",
@@ -1761,6 +1766,7 @@
 "company şirket": "company organisation",
 "dark light koyu açık renk": "dark light colour color mode night",
 "değişken": "variable",
+"freecad.org sayfasını aç": "Open freecad.org",
 "gövde": "body",
 "kenar": "edge",
 "köşe": "corner",

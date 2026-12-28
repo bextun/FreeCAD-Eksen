@@ -91,6 +91,13 @@ def run_native(native, index=0):
 # ---- search
 _others = None
 _index = None
+# Commands of FreeCAD that do not fit into our window. These take the 3D view out of it, where our cards could not follow
+# (for a large view the whole window grows: y.fullscreen), or lay FreeCAD's panels, of which there are none here, over the model.
+OFF, OFF_ALL = {"Std_ViewDockUndockFullscreen", "Std_ViewDock", "Std_ViewUndock", "Std_ViewFullscreen", "Std_MainFullscreen"}, ("Std_DockOverlay",)
+
+
+def usable(id):
+    return id not in OFF and not id.startswith(OFF_ALL)
 
 
 def everything():
@@ -107,7 +114,7 @@ def everything():
         for id, (name, help, words) in _others.items():
             if not turkish():
                 name, help, words = words, "", name
-            if id not in BY_ID:
+            if id not in BY_ID and usable(id):
                 c = Command(id, "", "", name, help, words)
                 _index.append((c, _words(name, words, help)))
     return _index

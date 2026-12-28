@@ -39,13 +39,24 @@ def grid(color):
             '<rect width=100% height=100% fill="url(#p)"/></svg>')
 
 
-def splash(dark, cube=True):
-    ink, soft, back, line = ("#F2F4F5", "#A6AEB4", "radial-gradient(120% 140% at 72% 40%,#24292E,#0E1012 70%)", "#ffffff0a") if dark else (
-        "#14171A", "#5B6369", "radial-gradient(120% 140% at 72% 40%,#FFFFFF,#ECECE7 80%)", "#0000000b")
-    return (f'<div class=a style="inset:0;background:{back}">{grid(line)}'
-            + (f'<div class=a style="left:400px;top:86px;width:172px">{logo.mark() if dark else logo.mark_light()}</div>' if cube else "") +
-            f'<div class=a style="left:50px;top:116px;color:{soft};font-size:22px;font-weight:500;letter-spacing:-.01em">FreeCAD</div>'
-            f'<div class=a style="left:47px;top:138px;color:{ink};font-size:76px;line-height:1.05;font-weight:700;letter-spacing:-.045em">Eksen</div></div>')
+def splash(dark, whole=True):
+    """The start picture. The logo of FreeCAD below is the original from its logo kit (https://fpa.freecad.org/handbook/process/logo.html):
+    a credit, unchanged, on a quiet ground, with free space around it and no words of ours beside it.
+    FreeCAD itself writes its version on the picture: near black, 11 points, from 241 on the line at 68. So "FreeCAD" stands on that line,
+    and a small plate lies where the number comes."""
+    ink, soft, back, line = ("#F2F4F5", "#C3C9CD", "radial-gradient(120% 140% at 72% 40%,#24292E,#0E1012 70%)", "#ffffff0a") if dark else (
+        "#14171A", "#454C52", "radial-gradient(120% 140% at 72% 40%,#FFFFFF,#ECECE7 80%)", "#0000000b")
+    up = 0 if whole else 62
+    text = (f'<div class=a style="left:50px;top:{28 + up}px;color:{soft};font-size:44px;line-height:1.1;font-weight:500;letter-spacing:-.035em">FreeCAD</div>'
+            f'<div class=a style="left:46px;top:{70 + up}px;color:{ink};font-size:88px;line-height:1.05;font-weight:700;letter-spacing:-.05em">Eksen</div>')
+    if not whole:
+        return f'<div class=a style="inset:0;background:{back}">{grid(line)}{text}</div>'
+    plate = "#AEB6BB" if dark else "#0000000f"
+    credit = os.path.join(BRAND, "freecad", f"FreeCAD-wordmark{'-light' if dark else ''}.svg")
+    return (f'<div class=a style="inset:0;background:{back}"><div class=a style="inset:0;-webkit-mask:linear-gradient(100deg,transparent 40%,#000 72%)">{grid(line)}</div>'
+            f'<div class=a style="left:400px;top:80px;width:178px">{logo.mark() if dark else logo.mark_light()}</div>{text}'
+            f'<div class=a style="left:233px;top:52px;width:61px;height:22px;border-radius:11px;background:{plate}"></div>'
+            f'<img class=a style="left:50px;top:276px;height:42px" src="file://{credit}"></div>')
 
 
 def icns(pngs, out):

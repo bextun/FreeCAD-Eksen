@@ -10,6 +10,7 @@ from PySide6 import QtCore, QtWidgets
 from PySide6.QtCore import QEvent
 
 from .core import guard, path, turkish
+from .events import bus
 
 
 class Words(QtCore.QTranslator):
@@ -21,7 +22,7 @@ class Words(QtCore.QTranslator):
         self.seen = set()
         if turkish() and self.load(path("translations", "Eksen_tr.qm")):
             self.top("")
-            mw.workbenchActivated.connect(guard(self.top))
+            bus.workbench.connect(guard(self.top))
 
     def top(self, workbench):
         if workbench not in self.seen:

@@ -4,6 +4,7 @@ import re
 
 import FreeCAD as App
 import FreeCADGui as Gui
+import Part
 
 from . import commands, objects, state
 from .camera import camera
@@ -213,7 +214,7 @@ def shown_solids():
     out = []
     for o in p.objects + [x for x, _ in p.faces + p.edges]:
         o = state.body_of(o) or o
-        if o not in out and hasattr(o, "Shape") and not o.TypeId.startswith("TechDraw::"):
+        if o not in out and hasattr(o, "Shape") and not o.Shape.isNull() and not o.TypeId.startswith("TechDraw::"):
             out.append(o)
     return out or solids()
 
@@ -221,7 +222,7 @@ def shown_solids():
 def solids():
     """Every part that is in sight; an assembly counts as one."""
     f, d = flows(), state.doc()
-    whole = [o for o in d.Objects if state.is_a(o, "Assembly::AssemblyObject")]
+    whole = [o for o in d.Objects if state.is_a(o, "Assembly::AssemblyObject") and not Part.getShape(o).isNull()]      # an empty one is nothing to draw
     return whole or [o for o in d.Objects if o.Visibility and (state.is_body(o) and o not in state.tools(d) and f.solid(o) or f.loose_solid(o))]
 
 
@@ -238,7 +239,7 @@ def three_views():
     d = p.Document
     box = App.BoundBox()
     for o in solids:
-        box.add(o.Shape.BoundBox)
+        box.add(Part.getShape(o).BoundBox)      # an assembly has no shape of its own
     w, dep, h = box.XLength, box.YLength, box.ZLength
     pw, ph = float(p.PageWidth), float(p.PageHeight)
     left, right, low, high, gap = 24, 14, 46, 14, 16      # millimetres on paper; the title block sits below

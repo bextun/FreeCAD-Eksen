@@ -6,8 +6,11 @@ SHA-256. FreeCAD is licensed under LGPL-2.1-or-later; its source code is at
 [github.com/FreeCAD/FreeCAD](https://github.com/FreeCAD/FreeCAD) and its home is [freecad.org](https://www.freecad.org).
 
 FreeCAD Eksen is an independent project. It is not made, endorsed or supported by the FreeCAD project or by the FreeCAD
-Project Association. "FreeCAD" and the FreeCAD logo are trademarks of the FreeCAD Project Association; the logo is not
-used here.
+Project Association. "FreeCAD" and the FreeCAD logo are trademarks of the FreeCAD Project Association. The logo
+stands on the start picture and on two pages of the program as credit, and there it leads to freecad.org. The files in
+`Eksen/freecad/eksen/brand/freecad` are unaltered from the [logo kit](https://fpa.freecad.org/handbook/process/logo.html),
+© The FreeCAD Team, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The licence of this repository does not
+apply to them.
 
 **Texts of FreeCAD.** `tools/language/*.json` and `Eksen/freecad/eksen/translations/Eksen_tr.qm` hold English texts of
 FreeCAD next to their Turkish translation. These files are under LGPL-2.1-or-later, like FreeCAD itself

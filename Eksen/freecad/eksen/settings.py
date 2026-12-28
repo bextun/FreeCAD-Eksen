@@ -6,7 +6,7 @@ import FreeCADGui as Gui
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QRectF, Qt, Signal
 
-from . import commands, layouts, measures, state, theme
+from . import commands, hands, layouts, measures, state, theme
 from .commands import trigger
 from .core import Later, fold, guard, keys, paints, params, pref, set_pref, soon, tr, turkish
 from .events import bus
@@ -198,8 +198,11 @@ def modelling():
     now = params("Mod/Part").GetFloat("MeshDeviation", .5)
     fine = Segment([("fast", tr("Hızlı"), None), ("even", tr("Dengeli"), None), ("fine", tr("İnce"), None)], min(FINE, key=lambda k: abs(FINE[k][0] - now)), name="setFine")
     fine.changed.connect(guard(set_fineness))
+    near = Segment([(5, tr("Kısa"), None), (7, tr("Orta"), None), (10, tr("Geniş"), None)], nearest(pref("Reach", 7), (5, 7, 10)), name="setReach")
+    near.changed.connect(guard(lambda n: (set_pref("Reach", n), hands.reach())))
     return [
         Group(tr("Katı"), [
+            Row(tr("Kenarı yakalama mesafesi"), near, tr("Geniş olunca kenara yaklaşman yeter, çok küçük yüzleri seçmek zorlaşır."), "pick radius selection edge snap", 240),
             Row(tr("Yuvarlak yüzeylerin inceliği"), fine, tr("Yalnızca ekrandaki görüntü; modelin kendisi hep tam yuvarlaktır."), "tessellation deviation mesh", 240),
             Row(tr("Modelin üstündeki oklar"), switch("Gui/Gizmos", "EnableGizmos", True), tr("Uzatırken ya da yuvarlarken ölçüyü okla çekersin."), "gizmo dragger arrow"),
             Row(tr("Değişen yeri saydam göster"), switch("Mod/PartDesign/Preview", "ShowTransparentPreview", True), "", "preview önizleme"),

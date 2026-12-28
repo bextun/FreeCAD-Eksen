@@ -1,0 +1,112 @@
+"""The arrows and arcs of FreeCAD on the model, with which a measure is pulled: a colour of their own that stands out from the part, the blue
+preview and both backgrounds, and a head that is easy to see and to take hold of."""
+import math
+
+import FreeCAD as App
+from pivy import coin
+
+from . import state
+from .core import Later, guard
+from .events import bus
+from .presets import HANDLE
+from .theme import T
+
+V = App.Vector
+LINEAR, TURNING = "SoLinearDraggerContainer", "SoRotationDraggerContainer"
+ARROW = {"coneBottomRadius": 1.35, "coneHeight": 3.4, "cylinderHeight": 3.1, "cylinderRadius": .3}      # FreeCAD has .8, 2.5, 3.5, .2
+ARC = {"sphereRadius": 1.25, "arcThickness": 5.0}      # .8, 4
+
+
+def rgb(color):
+    return coin.SbColor(*(int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)))
+
+
+def paths(root, kind, first=False):
+    """Paths to the handles that are in the view now."""
+    coin.SoBaseKit.setSearchingChildren(True)
+    try:
+        a = coin.SoSearchAction()
+        a.setType(coin.SoType.fromName(kind))
+        a.setInterest(coin.SoSearchAction.FIRST if first else coin.SoSearchAction.ALL)
+        a.setSearchingAll(False)
+        a.apply(root)
+        if first:
+            found = [a.getPath()] if a.getPath() is not None else []
+        else:
+            all_ = a.getPaths()
+            found = [all_[i] for i in range(all_.getLength())]
+        out = []
+        for p in found:
+            p = p.copy()
+            p.ref()
+            out.append(p)
+        return out
+    finally:
+        coin.SoBaseKit.setSearchingChildren(False)
+
+
+def alive(path, kind):
+    """Is the handle still there? A path ends earlier when what it led to was taken away."""
+    return path.getTail().getTypeId().getName().getString() == kind
+
+
+def points(v, path, kind):
+    """What of a handle has to stay free, in the model: foot and tip of an arrow, or the knob of an arc and its two sides. The tip or knob comes first.
+    Nothing for a handle that is switched off."""
+    node = path.getTail()
+    f = node.getField("visible")
+    if f is not None and not f.getValue():
+        return []
+    d = node.getPart("dragger", False)
+    w, h = v.getSize()
+    m = coin.SoGetMatrixAction(coin.SbViewportRegion(w, h))
+    head = path.copy(0, path.getLength() - 1)
+    head.ref()
+    m.apply(head)
+    foot, turn, s = coin.SbVec3f(node.getField("translation").getValue()), node.getField("rotation").getValue(), d.getField("geometryScale").getValue().getValue()[1]
+
+    def at(x, y, z=0):
+        p = coin.SbVec3f(*[a + b for a, b in zip(foot.getValue(), turn.multVec(coin.SbVec3f(x, y, z)).getValue())])
+        return V(*m.getMatrix().multVecMatrix(p).getValue())
+    if kind == LINEAR:
+        y = d.getField("translation").getValue().getValue()[1]
+        out = [at(0, y + (ARROW["coneHeight"] + ARROW["cylinderHeight"]) * s), at(0, y)]
+    else:
+        r = d.getPart("rotator", False)
+        turned = d.getField("rotation").getValue()
+        x, y, z = r.getField("pivotPosition").getValue().getValue()
+        wide = r.getField("arcAngle")      # some have a shape of another kind
+        half, far = wide.getValue() / 2 if wide is not None else math.pi / 6, math.hypot(x, y)
+        mid = math.atan2(y, x)
+        out = [at(*turned.multVec(coin.SbVec3f(far * s * math.cos(a), far * s * math.sin(a), z * s)).getValue()) for a in (mid, mid - half, mid + half)]
+    head.unref()
+    return out
+
+
+def dress():
+    v = state.view()
+    if v is None:
+        return
+    base, active = map(rgb, HANDLE[T.dark])
+    for kind, part, sizes in ((LINEAR, "arrow", ARROW), (TURNING, "rotator", ARC)):
+        for p in paths(v.getSceneGraph(), kind):
+            d = p.getTail().getPart("dragger", False)
+            if d is not None:
+                d.getField("color").setValue(base)
+                d.getField("activeColor").setValue(active)
+                foot = d.getPart("baseGeom", False)      # the thin line from where the arrow started
+                if foot is not None and foot.getField("color") is not None:
+                    foot.getField("color").setValue(base)
+                shape = d.getPart(part, False)
+                for name, size in sizes.items() if shape is not None else ():
+                    f = shape.getField(name)
+                    if f is not None and abs(f.getValue() - size) > 1e-6:
+                        f.setValue(size)
+            p.unref()
+
+
+def begin(shell):
+    later = Later(dress, 0, shell)
+    for s in (bus.task, bus.recomputed, bus.theme):      # some steps get their arrows only when something was chosen
+        s.connect(later)
+    return later

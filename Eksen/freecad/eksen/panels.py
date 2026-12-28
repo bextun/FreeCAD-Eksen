@@ -587,6 +587,14 @@ class Hole(Panel):
         for n in ("ThreadType", "HoleCutType"):
             self.d.find(n).currentIndexChanged.connect(self._later)
 
+    def anchor(self):
+        """Where the value box stands: at the mouth of the first hole; the hole itself may go far through the part."""
+        sketch = next((x for x in (self.o.Profile[0] if self.o.Profile else None,) if state.is_sketch(x)), None)
+        for i, g in enumerate(sketch.Geometry if sketch is not None else ()):
+            if hasattr(g, "Center") and not sketch.getConstruction(i):
+                return sketch.getGlobalPlacement().multVec(g.Center)
+        return None
+
     def _heads(self):
         names = {"None": tr("Düz"), "Counterbore": tr("Silindir başlı"), "Countersink": tr("Havşa başlı"), "Counterdrill": tr("Kademeli")}
         n = self.d.find("HoleCutType")
