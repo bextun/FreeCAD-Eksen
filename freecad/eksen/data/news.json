@@ -1,4 +1,19 @@
 {
+ "0.2.3": {
+  "date": "2026-12-29",
+  "en": [
+   "The arrows on the model are slim now, and just as easy to take hold of. So are the ones that move a part.",
+   "Pulling an arrow follows your hand in small round steps, 1 mm in a normal view and finer when you are close. Before, it jumped by 5 mm.",
+   "If you choose FreeCAD's mouse and keys, they now do what they do in FreeCAD: all twelve mouse styles, free orbiting, and its keys for joints in an assembly. The right button still opens the ring; FreeCAD's own menu is at the end of its list.",
+   "Settings > Mouse: the model stays upright while orbiting or turns freely, whichever you like. Going back to FreeCAD's mouse brings back the style you had."
+  ],
+  "tr": [
+   "Modelin üstündeki oklar artık ince, tutması ise eskisi kadar kolay. Parçayı taşıyan oklar da öyle.",
+   "Oku çekince ölçü elini küçük, yuvarlak adımlarla izler: normal bakışta 1 mm, yakından daha ince. Eskiden 5 mm atlıyordu.",
+   "FreeCAD'in faresini ve tuşlarını seçersen artık FreeCAD'deki işi yaparlar: on iki fare biçiminin hepsi, serbest dönüş ve montajdaki bağlantı tuşları. Sağ tuş yine halkayı açar, FreeCAD'in kendi menüsü listesinin sonunda.",
+   "Ayarlar > Fare: döndürürken model dik kalsın ya da serbest dönsün, sen seç. FreeCAD'in faresine dönünce eski biçimin geri gelir."
+  ]
+ },
  "0.2.2": {
   "date": "2026-12-29",
   "en": [
