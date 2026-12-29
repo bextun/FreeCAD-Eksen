@@ -1,4 +1,15 @@
 {
+ "0.2.1": {
+  "date": "2026-12-29",
+  "en": [
+   "Uninstall now removes Eksen completely, also when the Addon Manager is still looking for updates or the network is slow.",
+   "The card of a cutting operation now also opens every time on slow Windows computers."
+  ],
+  "tr": [
+   "Kaldırınca Eksen artık tamamen gider; eklenti yöneticisi o sırada güncelleme arıyorsa ya da internet yavaşsa da.",
+   "Kesim işlemlerinin kartı yavaş Windows bilgisayarlarda da artık her seferinde açılır."
+  ]
+ },
  "0.2.0": {
   "date": "2026-12-29",
   "en": [

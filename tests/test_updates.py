@@ -21,7 +21,7 @@ def job():
     from freecad.eksen.shell import shell
     u, B = shell.updates, updates.WINDOWS
     check("newer or not", updates.newer("0.10.0", "0.9.9") and updates.newer("1.0", "0.9.9") and not updates.newer("0.1", "0.1.0") and not updates.newer("0.1.0", "0.1.0"))
-    check("the news of this version", len(updates.notes()) > 2, updates.notes())
+    check("the news of this version", len(updates.notes()) > 0, updates.notes())
     check("running from its source nothing is offered", not updates.own()[1] and not u.possible())
     updates.own = lambda: ("0.1.0", "abc")
     os.environ["EKSEN_START"] = __file__ if "__file__" in globals() else os.environ["EKSEN_SCRIPT"]
