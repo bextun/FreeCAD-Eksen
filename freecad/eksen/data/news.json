@@ -1,4 +1,19 @@
 {
+ "0.2.2": {
+  "date": "2026-12-29",
+  "en": [
+   "Orbiting is calmer, about as fast as in FreeCAD if you use its mouse style. Settings > Mouse has a new orbit speed: slow, medium or fast.",
+   "Where the right button moves the view (Onshape, Tinkercad, Bambu and others), it now does so even if you hold it for a moment first. It no longer starts a command by accident.",
+   "Zooming with two fingers on a touchpad no longer jumps back, and the wheel also counts while the view is still moving to a new place.",
+   "Where the left button orbits, it now also does when you start on the part. A click still selects."
+  ],
+  "tr": [
+   "Model daha sakin dönüyor; FreeCAD'in fare biçimini kullanıyorsan hızı da ona yakın. Ayarlar > Fare'ye döndürme hızı geldi: yavaş, orta ya da hızlı.",
+   "Sağ tuşun görünümü hareket ettirdiği düzenlerde (Onshape, Tinkercad, Bambu ve başkaları) tuşu önce biraz bekletsen de artık görünüm hareket eder, yanlışlıkla komut başlamaz.",
+   "Dokunmatik yüzeyde iki parmakla yakınlaşınca görüntü artık geri sıçramaz. Görünüm yeni yerine giderken çevirdiğin tekerlek de sayılır.",
+   "Sol tuşla dönen düzenlerde artık parçanın üstünden başlayınca da döner. Tıklamak yine seçer."
+  ]
+ },
  "0.2.1": {
   "date": "2026-12-29",
   "en": [
