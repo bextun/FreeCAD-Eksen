@@ -190,7 +190,9 @@ class Case:
             raise Trouble(f"{steps}: no use going on")
 
     def same(self, what, but=(), measured=False):
-        """measured: FreeCAD measured its panels anew, or while Eksen's look was still in its settings. They may be some pixels off, until the next start."""
+        """What Eksen leaves behind has to be the same to the last entry.
+        measured: since then the normal FreeCAD has run, and it measures its panels anew. They may be some pixels off: on macOS now and then by themselves,
+        on every system when Eksen's look was still in the settings while the window was made."""
         now = flat(self.cfg)
         if measured:
             self.lines += [f"NOTE {what}, some pixels off: {x}" for x in unlike(self.before, now)]
@@ -210,7 +212,7 @@ def back(c):
     c.same("closed a second time")
     shutil.rmtree(c.addon)
     c.start("plain")
-    c.same("add-on taken away")
+    c.same("add-on taken away", measured=True)
 
 
 def fresh(c):
@@ -245,7 +247,7 @@ def fell(c):
     c.start("after")
     c.same("closed after that", measured=True)
     c.start("stays")
-    c.same("closed again")
+    c.same("closed again", measured=True)
 
 
 def gone(c):
@@ -255,7 +257,7 @@ def gone(c):
     c.start("deletes")
     c.same("closed")
     c.start("plain")
-    c.same("the next day")
+    c.same("the next day", measured=True)
 
 
 def aside(c):
@@ -267,8 +269,9 @@ def aside(c):
     c.say(sorted(os.listdir(mod)) == ["AProbe", "FreeCAD-Eksen"], "no network: the folder has its name back", os.listdir(mod))
     c.start("halfway")
     c.say(os.listdir(mod) == ["AProbe"], "uninstalled: nothing of it stays", os.listdir(mod))
+    c.same("uninstalled")
     c.start("plain")
-    c.same("the next day")
+    c.same("the next day", measured=True)
 
 
 def switch(c):
@@ -280,7 +283,10 @@ def switch(c):
     c.before = flat(c.cfg)
     c.install()
     c.start("off normal on")
-    c.same("there and back")
+    c.same("there and back", measured=True)
+    c.before = flat(c.cfg)
+    c.start("look")
+    c.same("the next day")
 
 
 def broken(c):
@@ -293,7 +299,7 @@ def broken(c):
     c.same("closed again", measured=True)
     shutil.rmtree(c.addon)
     c.start("plain")
-    c.same("add-on taken away")
+    c.same("add-on taken away", measured=True)
 
 
 def newer(c):
@@ -301,13 +307,14 @@ def newer(c):
     c.person()
     c.install([("guest.py", "_version() > TESTED", "_version() > (0, 0)")])
     c.start("after")
-    c.same("no was said")
+    c.same("no was said", measured=True)
     c.start("stays")
-    c.same("the next day")
+    c.same("the next day", measured=True)
     shutil.rmtree(c.addon)
     c.install([("guest.py", "_version() > TESTED", "_version() > (0, 0)")])
     c.start("yes first")
-    c.same("yes was said")
+    c.same("yes was said", measured=True)
+    c.before = flat(c.cfg)
     c.start("look")
     c.same("no question the next day")
 
