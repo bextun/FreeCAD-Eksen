@@ -133,10 +133,10 @@ def job():
     check("X is the X of the design", (App.Rotation(V(1, 0, 0), 30).multVec(V(1, 0, 0)) - V(1, 0, 0)).Length < 1e-9 and [round(t.value()) for t in turns.values()] == [30, 0, 90], q, [t.value() for t in turns.values()])
     h = shell.hands.mover
     ten = lambda: h.node.getField("autoScaleResult").getValue() * 10 * shell.hands.gl.height() / camera.height(camera.node())        # noqa: E731
-    size, wide = shell.mw.size(), ten()
-    shell.mw.resize(size.width() - 500, size.height() - 220); yield 400
-    small = ten()
-    shell.mw.resize(size); yield 400
+    size, wide, high = shell.mw.size(), ten(), shell.hands.gl.height()      # a slow computer takes its time for another size
+    shell.mw.resize(size.width() - 500, size.height() - 220); yield from until(lambda: shell.hands.gl.height() < high and abs(ten() - 100) < 3)
+    small, low = ten(), shell.hands.gl.height()
+    shell.mw.resize(size); yield from until(lambda: shell.hands.gl.height() > low and abs(ten() - 100) < 3)
     check("the handle is as large in a small window", abs(wide - 100) < 3 and abs(small - 100) < 3 and abs(ten() - 100) < 3, wide, small, ten())
     check("the handle stands straight", h.turn.Angle < 1e-5 and App.Rotation(*h.node.getField("rotation").getValue().getValue()).Angle < 1e-5)
     yield typed("x", "0")

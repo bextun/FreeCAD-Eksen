@@ -108,11 +108,11 @@ def job():
     spots = card.solid.thinnest()[1]
     check("exactly there", len(spots) and 19.9 < spots[:, :, 0].min() and spots[:, :, 0].max() < 20.7 and spots[:, :, 2].min() > 4.9, len(spots))
     grab("ince")
-    o.Shape = Part.makeCone(10, 0.5, 15); e.recompute(); yield 500
-    while card.lines["Wall"].sign == "busy" and time.perf_counter() - t < 12:
-        yield 10
+    o.Shape = Part.makeCone(10, 0.5, 15); e.recompute()
+    yield from until(lambda: line("Wall")[0] == "ok" and line("Support")[0] == "ok", 12000)
     check("the card follows the design", line("Wall")[0] == "ok" and line("Support")[0] == "ok", line("Wall"), line("Support"))
-    o.Shape = Part.makeSphere(10); o.Placement.Base = V(0, 0, 10); e.recompute(); yield 500
+    o.Shape = Part.makeSphere(10); o.Placement.Base = V(0, 0, 10); e.recompute()
+    yield from until(lambda: line("Contact")[0] == "warn", 12000)
     check("a ball hardly touches the plate", line("Contact")[0] == "warn", line("Contact"))
     commands.trigger("y.printcheck"); yield 60
 
