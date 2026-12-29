@@ -3,6 +3,7 @@ Frequent steps get a short panel of ours (panels.py) that drives FreeCAD's field
 import gc
 import time
 from contextlib import contextmanager
+from functools import partial
 
 import FreeCADGui as Gui
 import shiboken6
@@ -67,16 +68,10 @@ class Dialog:
         return [b for b in self.box.buttons() if b is not a and b is not r and b.text() and self.box.buttonRole(b) != Box.ButtonRole.HelpRole]
 
 
-def sweep(w):
-    """Lets go of the Python sides of parts that are gone. The Python side of the task panel, which stays, holds on to those of its
-    former children; when Qt puts a new part in the same place in memory, Python would hand out the dead one for it."""
-    todo, seen = [w], set()
-    while todo:
-        x = todo.pop()
-        if id(x) in seen:
-            continue
-        seen.add(id(x))
-        todo += [c for c in gc.get_referents(x) if isinstance(c, QtWidgets.QWidget)]
+def sweep():
+    """Lets go of the Python sides of parts that are gone. As long as somebody holds on to one, it stands in Python's book; when Qt puts a new part
+    in the same place in memory, Python would hand out the dead one for it. The book has 1000 to 2000 entries: about 1 ms."""
+    for x in shiboken6.getAllValidWrappers():       # they are not all valid
         if not shiboken6.isValid(x):
             shiboken6.invalidate(x)
 
@@ -99,6 +94,7 @@ class Host(QObject):
         params("General").SetBool("ShowTaskWatcher", False)     # the lists of commands that FreeCAD shows while nothing is open
         self.dock, self.view = None, None
         self.current, self.key, self.last, self.known = None, None, (None, 0.0), set()
+        self.parts = {}         # of the dialog that is open, by their place in memory
         self.busy = False       # FreeCAD is in the middle of opening something
         self.check = Later(self._check, 0, self)
 
@@ -116,6 +112,7 @@ class Host(QObject):
 
     def note_command(self, command):
         """The command that is starting now: a dialog that opens next belongs to it."""
+        sweep()
         d = state.doc()
         self.last, self.known = (command, time.monotonic()), {o.Name for o in d.Objects} if d else set()
 
@@ -129,13 +126,22 @@ class Host(QObject):
             self.busy = False
             self.check()
 
-    def _gone(self, *_):
-        self.key = None
-        self.check()
+    @guard
+    def _gone(self, part):
+        """Qt says so while it takes the part apart. For Python it is still alive then, and would be given out for a new one in the same place
+        until somebody sweeps; FreeCAD may open the next panel before that."""
+        w = self.parts.pop(part, None)
+        if w is not None:
+            shiboken6.invalidate(w)
+        QtCore.QCoreApplication.postEvent(self, QEvent(QEvent.Type.User), Qt.EventPriority.HighEventPriority.value)     # its neighbours go next
+        if part == self.key:
+            self.key = None
+            self.check()
 
     @guard
-    def _sweep(self, *_):
-        sweep(self.view)
+    def customEvent(self, e):
+        """All of the panel is gone, and nothing else has had its turn yet."""
+        sweep()
 
     @staticmethod
     def _buttons(page):
@@ -147,7 +153,7 @@ class Host(QObject):
     def _check(self):
         if self.view is None or self.busy:
             return
-        self._sweep()
+        sweep()
         page, box = self.view.currentWidget(), None
         if page is not None and Gui.ActiveDocument is not None and Gui.Control.activeDialog():
             box = self._buttons(page)
@@ -166,13 +172,15 @@ class Host(QObject):
         if same:        # opened by FreeCAD itself, which tells only now what it is about
             command, fresh = before.command, before.command is not None
         else:
-            box.destroyed.connect(self._gone)
             command, when = self.last
             fresh = time.monotonic() - when < 8
         self.last = (None, 0.0)
         self.current = Dialog(page, box, obj, command if fresh else None, fresh and obj is not None and obj.Name not in self.known)
-        for w in (box, *self.current.groups()):     # FreeCAD may open the next one before we are asked again
-            w.destroyed.connect(self._sweep)
+        for w in (box, box.parentWidget(), *self.current.groups()):
+            part = shiboken6.getCppPointer(w)[0]
+            if part not in self.parts:
+                self.parts[part] = w
+                QObject.connect(w, SIGNAL("destroyed()"), partial(self._gone, part))
         self.opened.emit(self.current)
 
 
