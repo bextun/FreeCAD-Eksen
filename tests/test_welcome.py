@@ -61,6 +61,13 @@ def job():
     key(w, Qt.Key.Key_Right); key(w, Qt.Key.Key_Right); yield 200
     check("the last page", w.at == 3 and find("welcomeNext").isHidden() and not find("welcomeSample").isHidden())
     grab("4")
+    told = lambda: {c.text() for c in w.stack.currentWidget().findChildren(QtWidgets.QLabel)}        # noqa: E731
+    hold, press = core.tr("En çok gerekenler imlecin çevresinde açılır; istediğine doğru kaydırıp bırak."), core.tr("En çok gerekenler imlecin çevresinde açılır; istediğine tıkla.")
+    check("the tip speaks of the right button that one holds", hold in told() and press not in told(), told())
+    layouts.choose("onshape"); w.go(2); w.go(3); yield 60
+    check("or clicks, where it turns the view", press in told() and hold not in told(), told())
+    grab("4_onshape")
+    layouts.choose("fusion"); w.go(2); w.go(3); yield 60
     sw = find("welcomeUpdates")
     click(sw); yield 40
     check("the question about new versions", core.pref("UpdateCheck", True) is False)

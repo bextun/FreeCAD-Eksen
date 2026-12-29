@@ -1,11 +1,13 @@
 """Every program people come from: its mouse, its keys, and what the left button does on empty space."""
+import math
+
 from kit import *
 
 ALT = Qt.KeyboardModifier.AltModifier
 
 
 def job():
-    from freecad.eksen import commands, layouts, state
+    from freecad.eksen import commands, core, layouts, state
     from freecad.eksen.camera import camera
     from freecad.eksen.shell import shell
     import sample_part
@@ -49,9 +51,21 @@ def job():
         check(f"{id}: a right click opens the ring", shell.ring.isVisible())
         shell.ring.close()
         T.mousePress(gl, RB, NO, pt(600, 300)); yield 330
-        check(f"{id}: the button held still as well", shell.ring.isVisible() and shell.ring.pulling)
+        turns = layouts.mouse()["R"] != "ring"
+        check(f"{id}: the button held still as well", shell.ring.isVisible() and shell.ring.pulling != turns)
         T.mouseRelease(gl, RB, NO, pt(600, 300)); yield 30
+        check(f"{id}: let go in place it stays", shell.ring.isVisible())
         shell.ring.close()
+        if turns:       # whoever thinks for a moment before pulling wants to move the view, and not to start a command
+            r0, t0, h0 = look()
+            T.mousePress(gl, RB, NO, pt(600, 300)); yield 330
+            for i in range(1, 9):
+                move(gl, 600 + 12 * i, 300 + 6 * i, RB)
+            got = "orbit" if r0.inverted().multiply(look()[0]).Angle > .1 else "pan" if (look()[1] - t0).Length > 1 else ""
+            hidden = not shell.ring.isVisible()
+            T.mouseRelease(gl, RB, NO, pt(696, 348)); yield 60
+            check(f"{id}: held still and then pulled it moves the view", got == layouts.mouse()["R"] and hidden and not shell.ring.isVisible() and not done, got, hidden, done)
+            camera.home(0); yield 40
         # what is chosen by a click
         Gui.Selection.clearSelection()
         x, y = pixel(App.Vector(0, 0, 58))
@@ -59,6 +73,32 @@ def job():
         check(f"{id}: a click chooses", bool(Gui.Selection.getSelection()))
         click(gl, 50, 50); yield 60
         check(f"{id}: a click on empty space lets go", not Gui.Selection.getSelection())
+
+    # the left button turns the view wherever it takes hold; a click still chooses, and twice is twice
+    for id, own in (("easy", None), ("slicer", None), ("freecad", "Gesture"), ("freecad", "Inventor")):
+        layouts.choose(id, own); camera.home(0); Gui.Selection.clearSelection(); yield 60
+        x, y = pixel(App.Vector(0, 0, 58))
+        check(f"{own or id}: the left button on the part turns it", moved(LB, a=(x, y), z=(x + 80, y + 30)) == "orbit" and not Gui.Selection.getSelection())
+        camera.home(0); yield 60
+        click(gl, x, y); yield 60
+        check(f"{own or id}: and a click chooses", bool(Gui.Selection.getSelection()))
+        Gui.Selection.clearSelection()
+    layouts.choose("freecad", "CAD")
+
+    # how fast it turns
+    def degrees(px=100):
+        r0 = look()[0]
+        drag(gl, 60, 60, 60 + px, 60, button=MB, mods=SHIFT, n=10)
+        return math.degrees(r0.inverted().multiply(look()[0]).Angle)
+    layouts.choose("fusion"); camera.home(0); yield 60
+    got = []
+    for way in ("slow", "even", "fast"):
+        core.set_pref("TurnSpeed", way); got.append(degrees())
+    core.params().RemString("TurnSpeed")
+    check("three speeds of turning", all(abs(a - b) < .5 for a, b in zip(got, (24, 40, 60))), got)
+    layouts.choose("freecad", "Revit"); camera.home(0); yield 60
+    check("with FreeCAD's mouse about as fast as FreeCAD", abs(degrees() - 25) < .5)
+    layouts.choose("freecad", "CAD")
 
     # keys
     KEY = Qt.Key
@@ -100,7 +140,7 @@ def job():
     layouts.set_left("orbit"); camera.home(0); yield 40
     check("the left button turns the view when one says so", moved(LB) == "orbit")
     x, y = pixel(App.Vector(0, 0, 58))
-    check("but not from a face", moved(LB, a=(x, y), z=(x + 60, y + 40)) == "")
+    check("from a face as well, and nothing is chosen by it", moved(LB, a=(x, y), z=(x + 60, y + 40)) == "orbit" and not Gui.Selection.getSelection())
     layouts.set_left("pan")
     check("or moves it", moved(LB) == "pan")
     layouts.set_key("y.extrude", "Z")

@@ -68,6 +68,12 @@ def job():
         e.setTimestamp(t)
         QtWidgets.QApplication.sendEvent(gl if y % 120 or x else shell.hands.viewer, e)      # a wheel goes on to the frame around the view
 
+    def fine(x, y, t):
+        """As it comes from a touch pad on Windows; what we leave goes on to the frame around the view."""
+        e = QtGui.QWheelEvent(QtCore.QPointF(500, 400), QtCore.QPointF(gl.mapToGlobal(pt(500, 400))), QtCore.QPoint(), QtCore.QPoint(x, y), NO_BUTTON, NO, Qt.ScrollPhase.NoScrollPhase, False)
+        e.setTimestamp(t)
+        QtWidgets.QApplication.sendEvent(shell.hands.viewer, e)
+
     def state_():
         c = camera.node()
         return camera.rotation(c), camera.target(c), camera.height(c)
@@ -87,6 +93,34 @@ def job():
         check("the pushed button moves the picture" if mine else "two fingers move the picture", abs(h1 / h0 - 1) < 1e-4 and (t1 - t0).Length > .5 and r0.isSame(r1, 1e-5), (h1 / h0, (t1 - t0).Length))
         right = r1.multVec(Vec(1, 0, 0))
         check("in the direction of the hand" if mine else "in the direction of a page", (t1 - t0).dot(right) * (1 if mine else -1) > 0, (t1 - t0).dot(right))
+    # two fingers: up and down stays a wheel until they rest, also when they stray a little
+    camera.home(0); yield 60
+    seen = [state_()[2]]
+    for i, (x, y) in enumerate([(0, 24)] * 6 + [(3, 0), (0, 24), (-14, 20), (0, 24), (30, 0), (0, 24)]):
+        roll(x, y, 20000 + i * 12) if not y else fine(x, y, 20000 + i * 12)
+        seen.append(state_()[2])
+    check("two fingers up come nearer all the way, without a leap back", all(b <= a + 1e-6 for a, b in zip(seen, seen[1:])) and seen[-1] < seen[0] * .75, [round(x / seen[0], 2) for x in seen])
+    # a wheel that turns while the view is still flying
+    for name, go in (("fit", camera.fit), ("home", camera.home), ("front", lambda: camera.face(Vec(0, -1, 0)))):
+        camera.home(0); camera.zoom(3); yield 60
+        go(); yield 600
+        r0, t0, h0 = state_()
+        camera.home(0); camera.zoom(3); yield 60
+        go(); yield 60
+        for i in range(3):
+            roll(0, -120, 30000 + i * 400); yield 20
+        yield 450
+        r1, t1, h1 = state_()
+        check(f"{name}: a wheel in the middle of the flight counts, and the view is the one it leads to", abs(h1 / h0 - 1.2 ** 3) < .15 and r0.isSame(r1, 1e-4), h1 / h0)
+    camera.home(0); yield 60
+    camera.face(Vec(0, -1, 0)); yield 60
+    drag(gl, 500, 400, 540, 430, button=MB); yield 400
+    check("moving the picture during a flight leaves nothing askew", is_(0, -1, 0), look())
+    camera.home(); yield 60
+    camera.fit(); yield 600
+    r0 = state_()[0]
+    camera.home(0)
+    check("fitting it, too", r0.isSame(state_()[0], 1e-4))
     layouts._wheels[:] = [True]
     layouts.choose("blender"); camera.home(0); yield 60
     r0, t0, h0 = state_()

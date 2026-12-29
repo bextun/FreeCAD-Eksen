@@ -106,6 +106,13 @@ def job():
     click(find("setLeft").button("orbit")); yield 30
     check("the left button turns the view", layouts.mouse()["L"] == "orbit" and ("L", "orbit") in way())
     click(find("setLeft").button("box")); yield 30
+    grab("speed", find("setTurnSpeed").parentWidget().parentWidget())
+    from freecad.eksen import hands
+    was = hands.speed()
+    click(find("setTurnSpeed").button("slow")); yield 30
+    check("the view turns more slowly when one says so", hands.speed() < was * .7 and core.pref("TurnSpeed", "even") == "slow", was, hands.speed())
+    click(find("setTurnSpeed").button("even")); yield 30
+    check("and as before", hands.speed() == was)
     # every line can be changed; then it is one's own, and the list has a line more: the right button may move the view as well
     n = len(ways().lines)
     i = ways().ways.index("M")

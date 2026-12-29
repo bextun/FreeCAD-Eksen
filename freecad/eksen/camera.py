@@ -21,7 +21,7 @@ class Camera(QtCore.QObject):
 
     def __init__(self):
         super().__init__()
-        self._sensor, self._node, self._flight, self._goal = None, None, None, None
+        self._sensor, self._node, self._flight, self._goal, self._end = None, None, None, None, None
         self._moved = Later(self.moved.emit, 0, self)
         self._follow = Later(self.follow, 0, self)
         bus.view.connect(self._follow)
@@ -101,6 +101,7 @@ class Camera(QtCore.QObject):
                 self.put(cam, r1, t1, h1, reach)
             else:
                 self.put(cam, r0.slerp(r1, k), t0 + (t1 - t0) * k, h0 * (h1 / h0) ** k, reach)
+        self._end = r1, t1, h1, reach
         a = self._flight = QtCore.QVariantAnimation(self)
         a.setStartValue(0.0)
         a.setEndValue(1.0)
@@ -112,16 +113,24 @@ class Camera(QtCore.QObject):
 
     def _landed(self, a):
         if self._flight is a:
-            self._flight = self._goal = None
+            self._flight = self._goal = self._end = None
         a.deleteLater()
 
     def stop(self):
-        a, self._flight, self._goal = self._flight, None, None
+        a, self._flight, self._goal, self._end = self._flight, None, None, None
         try:
             if a is not None and a.state() != QtCore.QAbstractAnimation.State.Stopped:
                 a.stop()
         except RuntimeError:    # already gone
             pass
+
+    def land(self):
+        """Whoever zooms or moves the picture during a flight means the view it leads to: we are there at once. Stopped on the way, the picture
+        would stand askew; flown on, it would forget what the hand did."""
+        end = self._end
+        self.stop()
+        if end is not None and self.node() is not None:
+            self.put(self.node(), *end)
 
     def orbit(self, dx, dy, around=None):
         """Turns like a globe on a table: sideways about the vertical, up and down over the pole at most."""
@@ -204,7 +213,7 @@ class Camera(QtCore.QObject):
         cam, v = self.node(), state.view()
         if cam is None:
             return
-        self.stop()
+        self.land()
         px = self.height(cam) / max(1, v.getSize()[1]) * dpr(v)
         m = self.rotation(cam).multVec(V(-dx * px, dy * px, 0))
         p = cam.position.getValue().getValue()
@@ -215,7 +224,7 @@ class Camera(QtCore.QObject):
         cam, v = self.node(), state.view()
         if cam is None:
             return
-        self.stop()
+        self.land()
         r, t, h = self.rotation(cam), self.target(cam), self.height(cam)
         if at is not None:
             w, hh = v.getSize()
@@ -303,8 +312,9 @@ class Camera(QtCore.QObject):
     def fit(self, box=None, ms=260, margin=1.18):
         cam = self.node()
         if cam is not None:
-            t, h, reach = self.frame(self.rotation(cam), box, margin)
-            self.fly(None, t, h, ms, reach)
+            r = self._end[0] if self._end is not None else self.rotation(cam)      # in the middle of a flight: the view it leads to
+            t, h, reach = self.frame(r, box, margin)
+            self.fly(r, t, h, ms, reach)
 
     def face(self, direction, up=None, box=None, ms=300):
         """Looks from `direction` and keeps the model in the middle."""

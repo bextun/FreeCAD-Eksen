@@ -3,8 +3,8 @@ from kit import *
 
 
 def job():
-    from freecad.eksen import handles, sample, state
-    from freecad.eksen.camera import camera
+    from freecad.eksen import handles, layouts, sample, state
+    from freecad.eksen.camera import camera, dpr as camera_dpr
     from freecad.eksen.core import tr
     from freecad.eksen.presets import HANDLE
     from freecad.eksen.shell import shell
@@ -65,6 +65,23 @@ def job():
     drag(gl, 60, 60, 120, 90); yield 60
     check("and beside it the view moves", (camera.target(camera.node()) - at).Length > 1)
     shell.nav.mode("pan")
+    # a left button that turns the view: on the arrow it pulls the arrow, on the part beside it it turns
+    layouts.choose("easy"); camera.home(0); yield 200
+    tip, foot = box._handles(state.view())[0]
+    x, y, long, was = tip.x(), tip.y() + 10, float(pad.Length), camera.rotation(camera.node())
+    T.mouseMove(gl, pt(x, y)); yield 60
+    T.mousePress(gl, LB, NO, pt(x, y)); yield 40
+    for i in range(1, 9):
+        move(gl, x, y - 5 * i, LB); yield 15
+    T.mouseRelease(gl, LB, NO, pt(x, y - 40)); yield 300
+    check("where the left button turns the view the arrow is still pulled", float(pad.Length) > long + 3 and was.isSame(camera.rotation(camera.node()), 1e-6), long, pad.Length)
+    c = pad.Shape.BoundBox.Center
+    px, py = state.view().getPointOnViewport(c)
+    px, py, long = px / camera_dpr(state.view()), gl.height() - py / camera_dpr(state.view()), float(pad.Length)
+    check("the middle of the part is no arrow", not shell.hands.on_handle(QtCore.QPointF(px, py)) and not shell.hands._empty(QtCore.QPointF(px, py)), px, py)
+    drag(gl, px, py, px + 60, py + 20); yield 60
+    check("and the part beside it turns the view", not was.isSame(camera.rotation(camera.node()), 1e-3) and float(pad.Length) == long)
+    layouts.choose("fusion")
     shell.card.reject(); yield 150
     near("Cancel brings the old measure back", pad.Length, before)
 

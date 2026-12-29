@@ -224,6 +224,10 @@ class Welcome(Page):
         if not 0 <= i < len(self.makers):
             return
         self.at = i
+        if self.makers[i] == self._ready and i in self.made:       # it speaks of the mouse, and that may be another one now
+            old = self.made.pop(i)
+            self.stack.removeWidget(old)
+            old.deleteLater()
         if i not in self.made:
             self.made[i] = self.makers[i]()
             self.stack.addWidget(self.made[i])
@@ -318,7 +322,8 @@ class Welcome(Page):
         line = QtWidgets.QHBoxLayout()
         line.setSpacing(12)
         for x in (Tile(tr("Aradığını yaz"), tr("{} tuşuna bas, adını yazmaya başla: her komut bir satır uzakta.").format(keys(layouts.search_key())), draw_search),
-                  Tile(tr("Sağ tuşu basılı tut"), tr("En çok gerekenler imlecin çevresinde açılır; istediğine doğru kaydırıp bırak."), draw_ring),
+                  Tile(tr("Sağ tuşu basılı tut"), tr("En çok gerekenler imlecin çevresinde açılır; istediğine doğru kaydırıp bırak."), draw_ring) if layouts.mouse()["R"] == "ring" else
+                  Tile(tr("Sağ tıkla"), tr("En çok gerekenler imlecin çevresinde açılır; istediğine tıkla."), draw_ring),
                   Tile(tr("Oku çek ya da sayıyı yaz"), tr("Ölçü modelin yanında durur. 3/4 in ya da 2*12+3 de yazabilirsin."), draw_pull)):
             line.addWidget(x, 1)
         box.addLayout(line)

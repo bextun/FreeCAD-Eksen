@@ -19,6 +19,8 @@ WHILE_DRAWING = "LCDTX"     # the other letters belong to the tool that is drawi
 DOWN = (E.MouseButtonPress, E.MouseButtonDblClick)
 OURS = DOWN + (E.MouseButtonRelease, E.MouseMove, E.Wheel, E.NativeGesture, E.ShortcutOverride, E.KeyPress, E.KeyRelease)
 STILL, WAIT = 4, 220        # pixels a hand may shake; ms until a button held still means the ring
+FAR = 60                    # how much of a wheel (120 is a notch) two fingers may have gone up or down and still turn to moving the picture
+SPEED = {"slow": .6, "even": 1, "fast": 1.5}
 
 
 def reach(v=None):
@@ -27,6 +29,11 @@ def reach(v=None):
     p, want = params("View"), float(pref("Reach", 7)) * (dpr(v) if v is not None else 1)
     if abs(p.GetFloat("PickRadius", 5) - want) > .01:
         p.SetFloat("PickRadius", want)
+
+
+def speed():
+    """Degrees that the view turns for a pixel of the hand. FreeCAD itself turns .1 to .35, by the size of the window and the direction; Blender .4."""
+    return (.25 if layouts.current().base == "freecad" else .4) * SPEED.get(pref("TurnSpeed", "even"), 1)
 
 
 class SheetKeys(QtCore.QObject):
@@ -51,7 +58,7 @@ class Hold:
 
     def __init__(self, button, what, pos, held, twice, key=""):
         self.button, self.what, self.start, self.last, self.held, self.twice, self.key = button, what, QtCore.QPointF(pos), QtCore.QPointF(pos), held, twice, key
-        self.moved, self.wheeled, self.around = False, False, None
+        self.moved, self.wheeled, self.ringed, self.around = False, False, False, None
         self.free, self.shown, self.far, self.need = None, None, QtCore.QPointF(), 45     # a turn that keeps to the straight views: where the hand is, what is shown
 
 
@@ -233,7 +240,7 @@ class Hands(QtCore.QObject):
         if b == B.LeftButton:
             if sh.nav.active and not mods and not key and not self.on_handle(e.position()):      # the buttons under the model; an arrow under the pointer is still pulled
                 what = sh.nav.active
-            elif what in (None, "box") and not click or sh.flows.tool_active() and not key or not mods and not key and not sh.planes.active and not self._empty(e.position()):
+            elif what in (None, "box") and not click or sh.flows.tool_active() and not key or not mods and not key and not sh.planes.active and self._pulled_there(e.position()):
                 return False
             elif what == "orbit" and not mods and not key and state.in_sketch():
                 what = "pan"        # a sketch stays flat
@@ -258,9 +265,12 @@ class Hands(QtCore.QObject):
                 self._let_go()
                 return False
             if not h.moved:
-                if (pos - h.start).manhattanLength() < STILL:
+                if (pos - h.start).manhattanLength() < STILL * (2 if h.ringed else 1):
                     return True
                 h.moved = True
+                if h.ringed:            # the hand only thought for a moment: the button turns and moves the view after all
+                    self.shell.ring.close()
+                    h.last = QtCore.QPointF(pos)
                 self.wait.stop()
                 QtWidgets.QApplication.setOverrideCursor(Qt.CursorShape.ClosedHandCursor if h.what == "pan" else Qt.CursorShape.ArrowCursor if h.what == "none" else Qt.CursorShape.SizeAllCursor)
             d, h.last = pos - h.last, QtCore.QPointF(pos)
@@ -272,7 +282,7 @@ class Hands(QtCore.QObject):
             h.what = self._means(e.buttons(), e.modifiers()) or h.what
         else:
             self._let_go()
-            if not h.moved and not h.wheeled:
+            if not h.moved and not h.wheeled and not h.ringed:
                 self._clicked(h, e)
         return True
 
@@ -286,7 +296,7 @@ class Hands(QtCore.QObject):
                 self._straight(h, d)
             else:
                 h.free = None
-                camera.orbit(d.x() * .5, d.y() * .5, h.around)
+                camera.orbit(d.x() * speed(), d.y() * speed(), h.around)
         elif what == "step":
             h.far += d
             x, y = h.far.x(), h.far.y()
@@ -304,7 +314,7 @@ class Hands(QtCore.QObject):
         if h.free is None:
             cam = camera.node()
             h.free, h.shown = (camera.rotation(cam), camera.target(cam)), None
-        h.free = camera._orbited(*h.free, d.x() * .5, d.y() * .5, h.around)
+        h.free = camera._orbited(*h.free, d.x() * speed(), d.y() * speed(), h.around)
         r, t = camera.snap(h.free, h.around)
         if h.shown is None or not r.isSame(h.shown, 1e-4):
             h.shown = r
@@ -330,18 +340,24 @@ class Hands(QtCore.QObject):
         elif h.button == B.RightButton and not sh.flows.tool_active():
             sh.ring.open(QtCore.QPointF(self.gl.mapTo(sh.stage, e.position().toPoint())))
         else:
-            self._pass(h.button, e.position(), h.held)
+            self._pass(h.button, e.position(), h.held, h.twice)
             if h.button == B.LeftButton and sh.value.isVisible():
                 QtCore.QTimer.singleShot(0, sh.value.take_focus)
 
     def _held_still(self):
-        """In a layout whose right button moves the view, holding it still brings the ring."""
+        """In a layout whose right button moves the view, holding it still brings the ring as a click does. Whoever then pulls wants to move the
+        view, and never starts what happens to lie in that direction."""
         h = self.hold
         if h is None or h.moved or self.shell.flows.tool_active() or self.shell.planes.active:
             return
+        at = QtCore.QPointF(self.gl.mapTo(self.shell.stage, h.start.toPoint()))
+        if h.what != "none":
+            h.ringed = True
+            self.shell.ring.open(at)
+            return
         self._let_go()
-        self.right = QtCore.QPointF(self.gl.mapTo(self.shell.stage, h.start.toPoint()))
-        self.shell.ring.open(self.right, pulling=True)
+        self.right = at
+        self.shell.ring.open(at, pulling=True)
 
     def _bare(self, e):
         """FreeCAD's touch pad style: keys alone move the view."""
@@ -377,6 +393,10 @@ class Hands(QtCore.QObject):
     def _empty(self, pos):
         return self._hit(pos) is None
 
+    def _pulled_there(self, pos):
+        """Does the left button pull something here, where it otherwise turns the view? The points of a sketch, the parts of an assembly, an arrow."""
+        return not self._empty(pos) if state.in_sketch() or state.is_a(state.open_object(), "Assembly::AssemblyObject") else self.on_handle(pos)
+
     def _pivot(self, pos):
         """The point the view turns around: what the hand took hold of, else the middle of what is there, else the middle of the picture."""
         way = pref("Pivot", "pointer")
@@ -396,11 +416,11 @@ class Hands(QtCore.QObject):
             return c
         return t + look * (c - t).dot(look)
 
-    def _pass(self, button, pos, mods=M.NoModifier):
+    def _pass(self, button, pos, mods=M.NoModifier, twice=False):
         """Gives FreeCAD a click that we had kept."""
         self.passing = True
         try:
-            for t, down in ((E.MouseButtonPress, button), (E.MouseButtonRelease, B.NoButton)):
+            for t, down in ((E.MouseButtonDblClick if twice else E.MouseButtonPress, button), (E.MouseButtonRelease, B.NoButton)):
                 QtWidgets.QApplication.sendEvent(self.gl, QtGui.QMouseEvent(t, pos, QtCore.QPointF(self.gl.mapToGlobal(pos.toPoint())), button, down, mods))
         finally:
             self.passing = False
@@ -449,12 +469,14 @@ class Hands(QtCore.QObject):
         if e.phase() == Qt.ScrollPhase.NoScrollPhase and self._rolled(e):
             return True
         if e.phase() == Qt.ScrollPhase.NoScrollPhase or e.pixelDelta().isNull() or not pref("TouchPad", True):
+            if e.angleDelta().y():
+                camera.land()       # FreeCAD zooms from where the picture is
             return False
         d = e.pixelDelta()
         if e.modifiers() & M.ControlModifier:
             camera.zoom(1.0 - max(-.5, min(.5, d.y() * .006)), e.position())
         elif e.modifiers() & M.ShiftModifier:
-            camera.orbit((d.x() or 0) * .5, d.y() * .5)
+            camera.orbit(d.x() * speed(), d.y() * speed())
         else:
             camera.pan(d.x(), d.y())
         return True
@@ -479,14 +501,20 @@ class Hands(QtCore.QObject):
 
     def _rolled(self, e):
         """A wheel that is no wheel: the middle button that the desktop turned into scrolling, or two fingers on a touch pad under X11. A wheel only
-        goes up and down in whole notches; these also go sideways. What they had zoomed until then is taken back."""
+        goes up and down in whole notches; these also go sideways. The first bit of the way decides, and until the fingers rest it stays with that:
+        up and down zooms like a wheel, sideways takes hold of the picture. What had been zoomed by then, very little, is taken back."""
         d, cam, mine = e.angleDelta(), camera.node(), layouts.middle_scrolls()
         s = self.rolling
         if s is None or abs(e.timestamp() - s["last"]) > 300:
-            s = self.rolling = dict(hold=None, view=(camera.rotation(cam), camera.target(cam), camera.height(cam)))
+            camera.land()
+            s = self.rolling = dict(hold=None, x=0, y=0, view=(camera.rotation(cam), camera.target(cam), camera.height(cam)))
         s["last"] = e.timestamp()
         if s["hold"] is None:
             if not d.x() % 120 and not (mine and d.y() % 120) or not mine and not pref("TouchPad", True):
+                s["y"] += abs(d.y())
+                return False
+            s["x"], far, s["y"] = s["x"] + abs(d.x()), s["y"] > FAR, s["y"] + abs(d.y())
+            if not mine and (far or s["x"] <= s["y"]):
                 return False
             s["hold"] = Hold(B.NoButton, "pan", e.position(), e.modifiers(), False)
             camera.stop()

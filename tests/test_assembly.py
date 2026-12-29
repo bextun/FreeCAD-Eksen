@@ -3,7 +3,7 @@ from kit import *
 
 
 def job():
-    from freecad.eksen import flows, state
+    from freecad.eksen import flows, layouts, state
     from freecad.eksen.camera import camera, dpr
     from freecad.eksen.shell import shell
     import sample_part
@@ -39,6 +39,11 @@ def job():
     spots = [pixel(c.Center) for c in (x, y)]
     check("both are in sight", all(0 < a < w and 0 < b < h for a, b in spots), spots, w, h)
     grab("iki")
+    layouts.choose("easy")      # the left button turns the view: here the parts are pulled with it all the same, as FreeCAD does it
+    on = [QtCore.QPointF(p, q) for p, q in ((spots[0][0] + i * 6, spots[0][1] + j * 6) for i in range(-8, 9) for j in range(-8, 9)) if not shell.hands._empty(QtCore.QPointF(p, q))]
+    check("in an open assembly a part is pulled and the view stays", bool(on) and state.open_object() is m[0] and all(map(shell.hands._pulled_there, on)), len(on), state.open_object())
+    check("beside the parts the view turns", not shell.hands._pulled_there(QtCore.QPointF(20, 20)))
+    layouts.choose("fusion")
     flows.run("Assembly_CreateJointRevolute"); yield 900
     check("joint opens", shell.card.dialog is not None, shell.card.title.text())
     grab("baglanti")

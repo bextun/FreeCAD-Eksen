@@ -94,6 +94,8 @@ def mouse():
     wheel = Segment([(True, tr("Yakınlaş"), None), (False, tr("Uzaklaş"), None)], view.GetBool("InvertZoom", True), name="setWheel")
     wheel.changed.connect(guard(lambda near: (view.SetBool("InvertZoom", near), programs.again())))
     around = combo([("pointer", tr("İmlecin altındaki nokta")), ("model", tr("Modelin ortası")), ("screen", tr("Ekranın ortası"))], pref("Pivot", "pointer"), lambda v: set_pref("Pivot", v), "setPivot")
+    turn = Segment([("slow", tr("Yavaş"), None), ("even", tr("Orta"), None), ("fast", tr("Hızlı"), None)], pref("TurnSpeed", "even"), name="setTurnSpeed")
+    turn.changed.connect(guard(lambda n: set_pref("TurnSpeed", n)))
     ring = combo([("hover", tr("Üstüne gelince açılsın")), ("always", tr("Hep açık dursun")), ("click", tr("Tıklayınca açılsın"))], pref("RingList", "hover"), lambda v: set_pref("RingList", v), "setRing")
 
     def again():
@@ -110,9 +112,10 @@ def mouse():
         first,
         Group(tr("Ayrıca"), [
             fine,
-            Row(tr("Boşlukta sol tuşla sürükleyince"), left, tr("Modelin üstünde sol tuş her zaman seçer."), "left drag select", 290),
+            Row(tr("Boşlukta sol tuşla sürükleyince"), left, tr("Tıklamak her zaman seçer."), "left drag select", 290),
             Row(tr("Tekerleği ileri çevirince"), wheel, "", "wheel zoom invert tekerlek yön", 200),
             Row(tr("İmlecin olduğu yere yakınlaş"), switch("View", "ZoomAtCursor", True), "", "zoom cursor"),
+            Row(tr("Döndürme hızı"), turn, "", "orbit rotation speed sensitivity fast slow hassasiyet", 240),
             Row(tr("Döndürme merkezi"), around, "", "pivot orbit center rotation", 210),
             Row(tr("Dokunmatik yüzeyde iki parmakla kaydır"), own_switch("TouchPad", True), tr("Sıkıştırınca yakınlaşır."), "touchpad trackpad"),
             Row(tr("Sağ tık menüsündeki liste"), ring, tr("Halkanın altındaki uzun liste ne zaman açılsın."), "right click ring marking menu", 210)]),
