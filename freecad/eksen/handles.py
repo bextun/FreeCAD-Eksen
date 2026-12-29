@@ -14,7 +14,7 @@ from .theme import T
 
 V = App.Vector
 LINEAR, TURNING, MOVING = "SoLinearDraggerContainer", "SoRotationDraggerContainer", "SoTransformDragger"
-# Ten units are about 100 pixels. FreeCAD has .8, 2.5, 3.5, .2 and .7 for a ball in place of the arrow
+# In units of ten pixels, on every screen: see `unit`. FreeCAD has .8, 2.5, 3.5, .2 and .7 for a ball in place of the arrow
 ARROW = {"coneBottomRadius": .62, "coneHeight": 2.1, "cylinderHeight": 3.6, "cylinderRadius": .1, "sphereRadius": .6}
 ARC = {"sphereRadius": .6, "arcThickness": 2.5}        # .8, 4 pixels
 FOOT = .07              # the line from where the arrow started; .15
@@ -76,7 +76,7 @@ def points(v, path, kind):
         return V(*m.getMatrix().multVecMatrix(p).getValue())
     if kind == LINEAR:
         y = d.getField("translation").getValue().getValue()[1]
-        out = [at(0, y + (ARROW["coneHeight"] + ARROW["cylinderHeight"]) * s), at(0, y)]
+        out = [at(0, y + (ARROW["coneHeight"] + ARROW["cylinderHeight"]) * unit(v) * s), at(0, y)]
     else:
         r = d.getPart("rotator", False)
         turned = d.getField("rotation").getValue()
@@ -109,12 +109,27 @@ def fine(v, least=2):
         p.unref()
 
 
+def unit(v):
+    """How many of FreeCAD's units are ten pixels. One is worth 1.5 % of the height of the view, so that by itself an arrow is
+    twice as thick on a large screen as in a small window."""
+    return 10 / (.015 * max(200, v.getSize()[1] / dpr(v)))
+
+
+def steady(node, v):
+    """The same for the handle that moves a part: it is as large on every screen."""
+    size, f = App.ParamGet("User parameter:BaseApp/Preferences/View").GetFloat("DraggerScale", .03) * unit(v), node.getField("draggerSize")
+    if f is not None and abs(f.getValue() - size) > 1e-5:
+        f.setValue(size)
+        cam = v.getCameraNode()
+        (cam.getField("height") or cam.position).touch()        # FreeCAD looks at it when the camera moves
+
+
 def inside(kit):
     """The group in which a part of FreeCAD's keeps its shapes."""
     return kit.getChildren()[0]
 
 
-def grip(shape):
+def grip(shape, k=1):
     """Unseen room around an arrow or a knob, in which it is taken hold of as well."""
     group, size = inside(shape), lambda name: shape.getField(name) and shape.getField(name).getValue()
     g = next((group.getChild(i) for i in range(group.getNumChildren()) if group.getChild(i).getName().getString() == GRIP), None)
@@ -132,28 +147,29 @@ def grip(shape):
         first = next((i for i in range(group.getNumChildren()) if group.getChild(i).isOfType(coin.SoTranslation.getClassTypeId()) or group.getChild(i).isOfType(coin.SoShape.getClassTypeId())), group.getNumChildren())
         group.insertChild(g, first)     # before what is drawn: every piece of FreeCAD's arrow moves on the next one
     if not size("coneHeight"):
-        g.getChild(2).radius.setValue(ROOM)
+        g.getChild(2).radius.setValue(ROOM * k)
         return
     shaft, head = size("cylinderHeight"), size("coneHeight")
     for i, r, high, up in ((1, SHAFT, shaft, shaft / 2), (3, ROOM, head, (shaft + head) / 2)):
         g.getChild(i).translation.setValue(0, up, 0)
-        g.getChild(i + 1).radius.setValue(r)
+        g.getChild(i + 1).radius.setValue(r * k)
         g.getChild(i + 1).height.setValue(high)
 
 
-def shape_of(shape, sizes):
+def shape_of(shape, sizes, k):
     for name, size in sizes.items():
         f = shape.getField(name)
-        if f is not None and abs(f.getValue() - size) > 1e-6:
-            f.setValue(size)
-    grip(shape)
+        if f is not None and abs(f.getValue() - size * k) > 1e-6:
+            f.setValue(size * k)
+    grip(shape, k)
 
 
 def dress():
     v = state.view()
     if v is None:
         return
-    arc = {**ARC, "arcThickness": ARC["arcThickness"] * dpr(v)}
+    k, thick = unit(v), ARC["arcThickness"] * dpr(v)        # this one is in pixels anyway
+    arc = {**ARC, "arcThickness": thick / k}
     base, active = map(rgb, HANDLE[T.dark])
     for kind, part, sizes in ((LINEAR, "arrow", ARROW), (TURNING, "rotator", arc)):
         for p in paths(v.getSceneGraph(), kind):
@@ -164,14 +180,15 @@ def dress():
                 foot = d.getPart("baseGeom", False)      # the thin line from where the arrow started
                 if foot is not None and foot.getField("color") is not None:
                     foot.getField("color").setValue(base)
-                    foot.getField("cylinderRadius").setValue(FOOT)
+                    foot.getField("cylinderRadius").setValue(FOOT * k)
                 shape = d.getPart(part, False)
                 if shape is not None:
-                    shape_of(shape, sizes)
+                    shape_of(shape, sizes, k)
             p.unref()
     for p in paths(v.getSceneGraph(), MOVING):
+        steady(p.getTail(), v)
         if not busy(p.getTail()):
-            cross(p.getTail(), arc)
+            cross(p.getTail(), {**ARC, "arcThickness": thick})
         p.unref()
 
 
@@ -193,7 +210,7 @@ def cross(node, arc):
             d.getField("color").setValue(rgb(color.name()))
             shape = d.getPart(part, False)
             if shape:
-                shape_of(shape, sizes)
+                shape_of(shape, sizes, 1)
         flat = node.getPart(f"{plane}PlanarTranslatorColor", False)
         if flat:
             flat.rgb.setValue(rgb(color.name()))
@@ -201,6 +218,6 @@ def cross(node, arc):
 
 def begin(shell):
     later = Later(dress, 0, shell)
-    for s in (bus.task, bus.recomputed, bus.theme):      # some steps get their arrows only when something was chosen
+    for s in (bus.task, bus.recomputed, bus.theme, bus.resized):      # some steps get their arrows only when something was chosen
         s.connect(later)
     return later

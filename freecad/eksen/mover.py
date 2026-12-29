@@ -86,6 +86,8 @@ class Mover(QtCore.QObject):
         self.rings = {a: get(f"{a}RotatorDragger") for a in AXES}
         self.plates = {p: (get(f"{p}PlanarTranslatorDragger"), get(f"{p}PlanarTranslatorColor")) for p in PLANES}
         self.marks, self.panes, self.corner = {}, {p: [] for p in PLANES}, {}
+        shapes = {**{a: n.getPart("dragger", False).getPart("arrow", False) for a, n in self.arrows.items()}, **{"@" + a: n.getPart("dragger", False).getPart("rotator", False) for a, n in self.rings.items()}}
+        self.picks = {**{n: [c for c in handles.inside(s).getChildren() if c.isOfType(coin.SoPickStyle.getClassTypeId())] for n, s in shapes.items()}, **{p: [] for p in PLANES}}
         turned = lambda n: R(*n.getField("rotation").getValue().getValue())      # noqa: E731
         self.bases = [(n, turned(n)) for n in (*self.arrows.values(), *self.rings.values(), *(get(f"{p}PlanarTranslatorRotation") for p in PLANES))]
         for a, box in self.arrows.items():
@@ -140,6 +142,7 @@ class Mover(QtCore.QObject):
         for n in (at, pick, flat, glass, cube, solid, wide, points, edge):
             there.addChild(n)
         self.panes[p].append((there, glass, at))
+        self.picks[p].append(pick)
         return g
 
     # ---- how it looks
@@ -181,6 +184,8 @@ class Mover(QtCore.QObject):
         """The colours, and what is large because the hand is there."""
         if not self.there:
             return
+        if not self.held:
+            handles.steady(self.node, self.view)
         k, front = dpr(self.view), self.held or self.over
         far = "#565E68" if T.dark else "#A3ABB5"
 
@@ -296,7 +301,7 @@ class Mover(QtCore.QObject):
         w, h = v.getSize()
         a = coin.SoRayPickAction(coin.SbViewportRegion(w, h))
         a.setPoint(coin.SbVec2s(round(pos.x() * dpr(v)), round(h - 1 - pos.y() * dpr(v))))
-        a.setRadius(6 * dpr(v))
+        a.setRadius(.85 * v.getViewer().getPickRadius())        # a little less than FreeCAD reaches: what lights up it surely takes
         a.apply(v.getViewer().getSoRenderManager().getSceneGraph())
         p = a.getPickedPoint()
         if p is None:
@@ -329,6 +334,9 @@ class Mover(QtCore.QObject):
     def grab(self, name):
         """The hand has taken hold: a ring is seen whole now, and everything else steps back. None: it has let go."""
         self._light(not name)
+        for piece, styles in self.picks.items():        # where two of them are close FreeCAD has to take the one that is lit, too
+            for s in styles:
+                s.style.setValue(coin.SoPickStyle.SHAPE_ON_TOP if name in (None, piece) else coin.SoPickStyle.UNPICKABLE)
         if name and name[0] == "@":
             self._ring(name[1], self.rings[name[1]], self._eye(), whole=True)
         self.held = name

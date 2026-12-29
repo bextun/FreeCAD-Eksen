@@ -35,6 +35,7 @@ class Bus(QtCore.QObject):
     document = Signal()         # another document is active, or none
     title = Signal()            # name, path or "modified" of a document changed
     view = Signal()             # another window (3D view, drawing, table) is active
+    resized = Signal()          # the 3D view has another size
     workbench = Signal(str)
     task = Signal()             # a task panel opened or closed
     theme = Signal()

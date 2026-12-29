@@ -132,6 +132,12 @@ def job():
     q = b.Placement.Rotation.multVec(V(0, 0, 1))
     check("X is the X of the design", (App.Rotation(V(1, 0, 0), 30).multVec(V(1, 0, 0)) - V(1, 0, 0)).Length < 1e-9 and [round(t.value()) for t in turns.values()] == [30, 0, 90], q, [t.value() for t in turns.values()])
     h = shell.hands.mover
+    ten = lambda: h.node.getField("autoScaleResult").getValue() * 10 * shell.hands.gl.height() / camera.height(camera.node())        # noqa: E731
+    size, wide = shell.mw.size(), ten()
+    shell.mw.resize(size.width() - 500, size.height() - 220); yield 400
+    small = ten()
+    shell.mw.resize(size); yield 400
+    check("the handle is as large in a small window", abs(wide - 100) < 3 and abs(small - 100) < 3 and abs(ten() - 100) < 3, wide, small, ten())
     check("the handle stands straight", h.turn.Angle < 1e-5 and App.Rotation(*h.node.getField("rotation").getValue().getValue()).Angle < 1e-5)
     yield typed("x", "0")
     yield typed("y", "120")
@@ -146,6 +152,7 @@ def job():
     check("the fields say so at once", w.text() == "0" and fields["x"].text() == "0", w.text(), fields["x"].text())
 
     # ---- the handle: only rings or only arrows, one colour and one letter for each axis
+    every = {}
     def find(*names):
         """A place on each of these pieces of the handle."""
         got, (cx, cy) = {}, pixel(h.where)
@@ -154,6 +161,7 @@ def job():
                 n = h.under(QtCore.QPointF(x, y))
                 if n:
                     got.setdefault(n, []).append((x, y))
+        every.update(got)
         return [got[n][len(got[n]) // 2] for n in names] if set(names) == set(got) else got
 
     def moving(a, z):
@@ -173,6 +181,22 @@ def job():
     seen = find("@x", "@y", "@z")
     check("only rings", isinstance(seen, list), seen)
     grab("rings")
+    # where the rings come close to each other FreeCAD has to take the one that is lit
+    at_ = lambda x, y: h.under(QtCore.QPointF(x, y))        # noqa: E731
+    spots = [q for n in ("@x", "@y", "@z") for q in every[n] if len({at_(q[0] + dx, q[1] + dy) for dx in (-8, 0, 8) for dy in (-8, 0, 8)} - {None}) > 1]
+    lit_, wrong, spots = 0, [], spots[::max(1, len(spots) // 6)][:7]
+    for q in spots:
+        T.mouseMove(gl, pt(*q)); yield 80
+        one = h.over
+        T.mousePress(gl, LB, NO, pt(*q)); yield 20
+        took = ["@" + a for a, box in h.rings.items() if box.getPart("dragger", False).getField("isActive").getValue()]
+        T.mouseRelease(gl, LB, NO, pt(*q)); yield 520       # sooner it would be a double click
+        lit_ += bool(one)
+        if took != ([one] if one else []):
+            wrong.append((q, one, took))
+    check("the ring that is lit is the one that is taken", lit_ > 3 and not wrong, len(spots), lit_, wrong)
+    T.mouseMove(gl, pt(5, 5)); yield 60
+    over.clear(); said.clear(); lit.clear()
     x, y = seen[2]
     yield from moving((x, y), (x - 60, y + 20))
     turned = b.Placement.Rotation

@@ -145,6 +145,8 @@ class Hands(QtCore.QObject):
                 return self._mouse(t, e)
             if t == E.Wheel:
                 return self._wheel(e)
+            if t == E.Resize:
+                bus.resized.emit()
             if t == E.NativeGesture:
                 return self._pinch(e)
             if t == E.ShortcutOverride:
@@ -226,8 +228,9 @@ class Hands(QtCore.QObject):
                 soon(lambda: m.pulled(QtCore.QPointF(self.gl.mapTo(self.shell.stage, pos.toPoint()))))
         elif t == E.MouseMove and not e.buttons() and not e.modifiers():
             m.hover(m.under(pos))
+            m.at = pos
         elif t in DOWN and e.button() == B.LeftButton and not e.modifiers():
-            m.grab(m.under(pos))
+            m.grab(m.over if m.over and m.at == pos else m.under(pos))
 
     @guard
     def _mover_free(self, m, pos):
@@ -392,7 +395,7 @@ class Hands(QtCore.QObject):
         w, h = v.getSize()
         a = coin.SoRayPickAction(coin.SbViewportRegion(w, h))
         a.setPoint(coin.SbVec2s(round(pos.x() * dpr(v)), round(h - 1 - pos.y() * dpr(v))))
-        a.setRadius(5)
+        a.setRadius(v.getViewer().getPickRadius())       # as far as FreeCAD reaches: see reach()
         a.apply(v.getViewer().getSoRenderManager().getSceneGraph())
         p = a.getPickedPoint()
         return None if p is None else look(p)

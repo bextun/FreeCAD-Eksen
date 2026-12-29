@@ -66,8 +66,6 @@ def job():
     check("and beside it the view moves", (camera.target(camera.node()) - at).Length > 1)
     shell.nav.mode("pan")
     # slim to look at, wide to take hold of
-    arrow = handles.paths(state.view().getSceneGraph(), handles.LINEAR, first=True)[0].getTail().getPart("dragger", False).getPart("arrow", False)
-    check("the arrow is no thicker than FreeCAD's own", arrow.getField("coneBottomRadius").getValue() < .8 and arrow.getField("cylinderRadius").getValue() < .2)
     hand, foot = box._handles(state.view())[0][:2]
     dx, dy = hand.x() - foot.x(), hand.y() - foot.y()
     long = (dx * dx + dy * dy) ** .5
@@ -77,6 +75,18 @@ def job():
     check("around its head the hand has room", all(10 <= -a <= 18 and 10 <= b <= 18 for a, b in room), room)
     check("along its shaft a little", 2 <= len(wide(long - 6)) <= 16, wide(long - 6))
     check("beside it there is nothing", not shell.hands.on_handle(QtCore.QPointF(hand.x() + 26, hand.y())))
+
+    # in a small window and on a large screen an arrow is as large
+    def thick():
+        node = state.view().getCameraNode()
+        s = handles.paths(state.view().getSceneGraph(), handles.LINEAR, first=True)[0].getTail().getPart("dragger", False)
+        return 2 * s.getPart("arrow", False).getField("coneBottomRadius").getValue() * s.getField("geometryScale").getValue().getValue()[1] * gl.height() / camera.height(node)
+    size, high, wide_ = shell.mw.size(), gl.height(), thick()
+    shell.mw.resize(size.width() - 500, size.height() - 220); yield 400
+    small = gl.height(), thick()
+    shell.mw.resize(size); yield 400
+    check("the arrow is as thick in a small window", small[0] < high - 100 and abs(small[1] - wide_) < .3 and 11 <= wide_ <= 14 and abs(thick() - wide_) < .1, high, wide_, small, thick())
+    hand, foot = box._handles(state.view())[0][:2]
     # the measure follows the hand: small round steps, by how near one is
     def pulled(o, name, far=30):
         """All values on the way, pulled along the arrow."""
@@ -96,7 +106,7 @@ def job():
     values = []
     steps_ = lambda: sorted({round(b - a, 4) for a, b in zip(values, values[1:]) if b != a})        # noqa: E731
     whole = lambda each: all(abs(v / each - round(v / each)) < 1e-3 for v in values[2:])        # noqa: E731
-    camera.home(0); yield 200
+    camera.home(0); camera.zoom(min(1, gl.height() / 655)); yield 200       # as near as on a large screen
     yield from pulled(pad, "Length")
     check("pulled over 30 pixels the length goes on by one millimetre", steps_() == [1] and whole(1) and len(set(values)) >= 6, values)
     camera.zoom(.25); yield 300
@@ -116,6 +126,8 @@ def job():
     yield from pulled(pad, "Length")
     check("in inches the steps are round there", whole(25.4 * .05), values)
     measures.choose(0); yield 100
+    shell.card.reject(); yield 300
+    camera.home(0); pad.ViewObject.doubleClicked(); yield 450
     # a left button that turns the view: on the arrow it pulls the arrow, on the part beside it it turns
     layouts.choose("easy"); camera.home(0); yield 200
     tip, foot = box._handles(state.view())[0]
