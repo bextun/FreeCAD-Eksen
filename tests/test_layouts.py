@@ -1,9 +1,25 @@
 """Every program people come from: its mouse, its keys, and what the left button does on empty space."""
+import functools
 import math
 
 from kit import *
 
 ALT = Qt.KeyboardModifier.AltModifier
+# What FreeCAD 26.3 itself does in each of its mouse styles: measured without Eksen, one movement after the other. "M>L": first the one, then the other as well.
+NATIVE = {
+    "CAD": "M=pan Alt+M=pan Shift+R=orbit Ctrl+R=pan M>L=orbit M>R=orbit Ctrl+Shift+R=zoom",
+    "Blender": "M=orbit Shift+M=pan Ctrl+M=zoom Alt+M=orbit M>L=orbit M>R=orbit L>R=pan Ctrl+Shift+R=zoom",
+    "Gesture": "L=orbit Ctrl+L=orbit M=pan Shift+M=pan Ctrl+M=pan Alt+M=pan R=pan Shift+R=pan Ctrl+R=pan Alt+R=pan M>L=pan M>R=pan L>R=roll Ctrl+Shift+M=pan Ctrl+Shift+R=pan",
+    "MayaGesture": "Alt+L=orbit M=pan Shift+M=pan Ctrl+M=pan Alt+M=pan Alt+R=zoom M>L=pan M>R=pan Ctrl+Shift+M=pan",
+    "OpenCascade": "Ctrl+L=zoom M=pan Ctrl+M=pan Alt+M=pan Ctrl+R=orbit M>L=pan M>R=orbit",
+    "Inventor": "L=orbit Alt+L=orbit M=pan Ctrl+M=zoom Alt+M=pan M>L=zoom M>R=pan Ctrl+Shift=pan Ctrl+Shift+R=zoom",
+    "OpenSCAD": "L=orbit Alt+L=orbit M=zoom Shift+M=zoom Alt+M=zoom R=pan Shift+R=zoom Alt+R=pan M>L=zoom M>R=orbit L>R=orbit",
+    "Revit": "M=pan Shift+M=orbit Ctrl+M=zoom Alt+M=pan M>L=orbit M>R=orbit L>R=pan Ctrl+Shift+R=zoom",
+    "SiemensNX": "M=orbit Shift+M=pan Ctrl+M=orbit Alt+M=orbit M>L=zoom M>R=pan Ctrl+Shift+M=pan",
+    "SolidWorks": "M=orbit Shift+M=zoom Ctrl+M=pan Alt+M=orbit M>L=orbit M>R=orbit",
+    "TinkerCAD": "M=pan Alt+M=pan R=orbit Alt+R=orbit M>L=pan M>R=pan",
+    "Touchpad": "Shift+M=pan Alt+M=orbit Shift=pan Alt=orbit Ctrl+Shift=zoom Ctrl+Shift+M=zoom",
+}
 
 
 def job():
@@ -84,6 +100,63 @@ def job():
         check(f"{own or id}: and a click chooses", bool(Gui.Selection.getSelection()))
         Gui.Selection.clearSelection()
     layouts.choose("freecad", "CAD")
+
+    # FreeCAD's twelve styles do what they do in FreeCAD
+    kinds, buttons, none = QtCore.QEvent.Type, {"L": LB, "M": MB, "R": RB}, Qt.MouseButton.NoButton
+    held = {"Shift": SHIFT, "Ctrl": CTRL, "Alt": ALT}
+
+    def send(kind, i, button, down, mods):
+        p = QtCore.QPointF(60 + 9 * i, 420 - 7 * i)
+        QtWidgets.QApplication.sendEvent(gl, QtGui.QMouseEvent(kind, p, QtCore.QPointF(gl.mapToGlobal(p.toPoint())), button, down, mods))
+
+    def does(way):
+        *mods, last = way.split("+")
+        press = [buttons[b] for b in last.split(">")] if last[0] in buttons and last not in held else []
+        mods = [held[m] for m in (mods if press else [*mods, last])]
+        mods, down = functools.reduce(lambda a, b: a | b, mods, NO), none
+        send(kinds.MouseMove, 0, none, none, mods if not press else NO)
+        r0, t0, h0 = look()
+        for b in press:
+            down |= b; send(kinds.MouseButtonPress, 0, b, down, mods)
+        for i in range(1, 9):
+            send(kinds.MouseMove, i, none, down, mods)
+        r1, t1, h1 = look()
+        for b in reversed(press):
+            down &= ~b; send(kinds.MouseButtonRelease, 8, b, down, mods)
+        send(kinds.MouseMove, 8, none, none, NO)
+        shell.ring.close()
+        same = r0.multVec(App.Vector(0, 0, 1)).getAngle(r1.multVec(App.Vector(0, 0, 1))) < 1e-4
+        return "zoom" if abs(h1 / h0 - 1) > 1e-3 else ("roll" if same else "orbit") if r0.inverted().multiply(r1).Angle > 1e-3 else "pan" if (t1 - t0).Length > 1e-3 else ""
+    check("all of FreeCAD's styles are tested", set(NATIVE) == set(layouts.FREECAD) == set(layouts.ALSO))
+    for style, text in NATIVE.items():
+        layouts.choose("freecad", style); yield 20
+        other = {}
+        for way, want_ in (x.rsplit("=", 1) for x in text.split()):
+            camera.home(0)
+            got = does(way); yield 5
+            if got != want_:
+                other[way] = (got, want_)
+        check(f"FreeCAD's {style}: every movement does what it does there", not other, other)
+    Gui.Selection.clearSelection()
+    # whoever only looks around finds the own mouse again
+    layouts.choose("freecad", "Blender"); view = App.ParamGet("User parameter:BaseApp/Preferences/View"); view.SetBool("InvertZoom", False)
+    layouts.choose("fusion"); near_ = view.GetBool("InvertZoom", False); layouts.choose("freecad")
+    check("back at FreeCAD's mouse it is the one that was there", layouts.style() == "Blender" and near_ and not view.GetBool("InvertZoom", True), layouts.style(), near_)
+    view.SetBool("InvertZoom", True)
+
+    # like a ball in the hand, as in FreeCAD; or with the bottom at the bottom
+    horizon = lambda: abs(look()[0].multVec(App.Vector(1, 0, 0)).z)        # noqa: E731
+    camera.home(0); drag(gl, 60, 60, 460, 60, button=MB, n=10)
+    check("FreeCAD's mouse turns to every side", layouts.free() and horizon() > .1, horizon())
+    camera.home(0); drag(gl, 60, 60, 60, 560, button=MB, n=10)
+    check("and over the pole", look()[0].multVec(App.Vector(0, 1, 0)).z < -.02, look()[0])
+    core.set_pref("Orbit", "level"); camera.home(0); drag(gl, 60, 60, 460, 60, button=MB, n=10)
+    check("unless one says otherwise", horizon() < 1e-4)
+    layouts.choose("blender"); camera.home(0); drag(gl, 60, 60, 460, 60, button=MB, n=10)
+    check("in the other programs the model stays upright", not layouts.free() and horizon() < 1e-4)
+    core.set_pref("Orbit", "free"); camera.home(0); drag(gl, 60, 60, 460, 60, button=MB, n=10)
+    check("where one can have it free as well", horizon() > .1)
+    core.params().RemString("Orbit"); camera.home(0)
 
     # how fast it turns
     def degrees(px=100):

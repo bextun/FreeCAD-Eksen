@@ -113,6 +113,12 @@ def job():
     check("the view turns more slowly when one says so", hands.speed() < was * .7 and core.pref("TurnSpeed", "even") == "slow", was, hands.speed())
     click(find("setTurnSpeed").button("even")); yield 30
     check("and as before", hands.speed() == was)
+    click(find("setOrbit").button("free")); yield 30
+    check("the model turns freely when one says so", layouts.free() and core.pref("Orbit", "") == "free")
+    layouts.choose("freecad"); yield 30
+    check("FreeCAD's way is free", find("setOrbit").value() == "free")
+    layouts.choose("fusion"); yield 30
+    check("Fusion's is not", find("setOrbit").value() == "level" and not layouts.free())
     # every line can be changed; then it is one's own, and the list has a line more: the right button may move the view as well
     n = len(ways().lines)
     i = ways().ways.index("M")

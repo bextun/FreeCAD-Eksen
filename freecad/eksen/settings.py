@@ -96,6 +96,8 @@ def mouse():
     around = combo([("pointer", tr("İmlecin altındaki nokta")), ("model", tr("Modelin ortası")), ("screen", tr("Ekranın ortası"))], pref("Pivot", "pointer"), lambda v: set_pref("Pivot", v), "setPivot")
     turn = Segment([("slow", tr("Yavaş"), None), ("even", tr("Orta"), None), ("fast", tr("Hızlı"), None)], pref("TurnSpeed", "even"), name="setTurnSpeed")
     turn.changed.connect(guard(lambda n: set_pref("TurnSpeed", n)))
+    free = Segment([("level", tr("Dik kalsın"), None), ("free", tr("Serbest dönsün"), None)], "free" if layouts.free() else "level", name="setOrbit")
+    free.changed.connect(guard(lambda way: set_pref("Orbit", way)))
     ring = combo([("hover", tr("Üstüne gelince açılsın")), ("always", tr("Hep açık dursun")), ("click", tr("Tıklayınca açılsın"))], pref("RingList", "hover"), lambda v: set_pref("RingList", v), "setRing")
 
     def again():
@@ -104,6 +106,7 @@ def mouse():
         left.set_value(layouts.mouse()["L"])
         wheel.set_value(view.GetBool("InvertZoom", True))
         own.setCurrentIndex(list(layouts.FREECAD).index(layouts.style()))
+        free.set_value("free" if layouts.free() else "level")
     later = Later(again, 0, programs)
     bus.keys.connect(later)
     first = Free(tr("Hangi programa alışıksın?"), programs, tr("Fare, tekerlek ve kısayollar birlikte değişir. Seçince hemen geçerli olur."), "fusion solidworks blender onshape inventor mouse fare")
@@ -116,6 +119,7 @@ def mouse():
             Row(tr("Tekerleği ileri çevirince"), wheel, "", "wheel zoom invert tekerlek yön", 200),
             Row(tr("İmlecin olduğu yere yakınlaş"), switch("View", "ZoomAtCursor", True), "", "zoom cursor"),
             Row(tr("Döndürme hızı"), turn, "", "orbit rotation speed sensitivity fast slow hassasiyet", 240),
+            Row(tr("Döndürürken model"), free, tr("Dik kalınca altı hep altta durur, serbestken her yöne döner."), "orbit style turntable trackball free arcball ufuk", 270),
             Row(tr("Döndürme merkezi"), around, "", "pivot orbit center rotation", 210),
             Row(tr("Dokunmatik yüzeyde iki parmakla kaydır"), own_switch("TouchPad", True), tr("Sıkıştırınca yakınlaşır."), "touchpad trackpad"),
             Row(tr("Sağ tık menüsündeki liste"), ring, tr("Halkanın altındaki uzun liste ne zaman açılsın."), "right click ring marking menu", 210)]),

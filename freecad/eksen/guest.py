@@ -90,6 +90,11 @@ def _kept(name):
         return None
 
 
+def had(group, name):
+    """What the person had chosen here before Eksen came, or None. Our own installation knows no such time."""
+    return next((value for n, _, value in (_theirs or {}).get(group, ()) if n == name), None)
+
+
 # ---------------------------------------------------------------- what Eksen starts with
 def _dark(theirs):
     """As FreeCAD looked until now; where that says nothing, like the rest of the desktop."""

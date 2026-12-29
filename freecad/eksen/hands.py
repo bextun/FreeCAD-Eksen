@@ -296,7 +296,7 @@ class Hands(QtCore.QObject):
                 self._straight(h, d)
             else:
                 h.free = None
-                camera.orbit(d.x() * speed(), d.y() * speed(), h.around)
+                camera.orbit(d.x() * speed(), d.y() * speed(), h.around, layouts.free())
         elif what == "step":
             h.far += d
             x, y = h.far.x(), h.far.y()
@@ -395,7 +395,7 @@ class Hands(QtCore.QObject):
 
     def _pulled_there(self, pos):
         """Does the left button pull something here, where it otherwise turns the view? The points of a sketch, the parts of an assembly, an arrow."""
-        return not self._empty(pos) if state.in_sketch() or state.is_a(state.open_object(), "Assembly::AssemblyObject") else self.on_handle(pos)
+        return not self._empty(pos) if state.in_sketch() or state.in_assembly() else self.on_handle(pos)
 
     def _pivot(self, pos):
         """The point the view turns around: what the hand took hold of, else the middle of what is there, else the middle of the picture."""
@@ -476,7 +476,7 @@ class Hands(QtCore.QObject):
         if e.modifiers() & M.ControlModifier:
             camera.zoom(1.0 - max(-.5, min(.5, d.y() * .006)), e.position())
         elif e.modifiers() & M.ShiftModifier:
-            camera.orbit(d.x() * speed(), d.y() * speed())
+            camera.orbit(d.x() * speed(), d.y() * speed(), free=layouts.free())
         else:
             camera.pan(d.x(), d.y())
         return True
@@ -539,7 +539,7 @@ class Hands(QtCore.QObject):
         if not pref("Letters", True):
             return None
         k, drawing = layouts.pressed(e), self.shell.flows.tool_active()
-        if not k or drawing and len(k) == 1 and k.isalpha() and k not in WHILE_DRAWING:
+        if not k or drawing and len(k) == 1 and k.isalpha() and k not in WHILE_DRAWING or layouts.gives_way(k, state.in_assembly()):
             return None
         return layouts.table(state.in_sketch()).get(k)
 

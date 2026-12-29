@@ -132,12 +132,12 @@ class Camera(QtCore.QObject):
         if end is not None and self.node() is not None:
             self.put(self.node(), *end)
 
-    def orbit(self, dx, dy, around=None):
-        """Turns like a globe on a table: sideways about the vertical, up and down over the pole at most."""
+    def orbit(self, dx, dy, around=None, free=False):
+        """Turns like a globe on a table: sideways about the vertical, up and down over the pole at most. `free`: like a ball in the hand, to every side."""
         cam = self.node()
         if cam is not None:
             self.stop()
-            self.put(cam, *self._orbited(self.rotation(cam), self.target(cam), dx, dy, around), self.height(cam))
+            self.put(cam, *self._orbited(self.rotation(cam), self.target(cam), dx, dy, around, free), self.height(cam))
 
     def turn(self, dx, dy, ms=140):
         """The same as a small flight, for the arrow keys. A key pressed in the middle of one goes on from its end."""
@@ -197,10 +197,13 @@ class Camera(QtCore.QObject):
             self.put(cam, R(r.multVec(V(0, 0, 1)), angle).multiply(r), self.target(cam), self.height(cam))
 
     @staticmethod
-    def _orbited(r, t, dx, dy, around=None):
+    def _orbited(r, t, dx, dy, around=None, free=False):
         c = around or t
         right = r.multVec(V(1, 0, 0))
         up = r.multVec(V(0, 1, 0))
+        if free:
+            q = R(up, -dx).multiply(R(right, -dy))
+            return q.multiply(r), c + q.multVec(t - c)
         turn = R(V(0, 0, 1), -dx * (1 if up.z >= -1e-6 else -1))
         look = r.multVec(V(0, 0, 1))
         now = math.degrees(math.asin(max(-1, min(1, look.z))))

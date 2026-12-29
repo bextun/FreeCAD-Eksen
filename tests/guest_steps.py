@@ -117,6 +117,13 @@ def work():
     grab("start")
     ours()
     check("the mouse they are used to", layouts.current().id == "freecad" and layouts.style() == "Blender", layouts.current().id, layouts.style())
+    from freecad.eksen import guest
+    was = guest._theirs
+    turns = [layouts.free()]
+    guest._theirs = {"Preferences/View": [["OrbitStyle", "Int", 0]]}; turns.append(layouts.free())
+    guest._theirs = {}; turns.append(layouts.free())
+    guest._theirs = was
+    check("and the view turns as it did for them: freely, unless they had chosen the turntable", guest.had("Preferences/View", "OrbitStyle") == 1 and turns == [True, False, True], turns)
     check("their workbench is open", Gui.activeWorkbench().name() == "PartWorkbench", Gui.activeWorkbench().name())
     yield from welcome_away()
     sample_part.build(); yield 900

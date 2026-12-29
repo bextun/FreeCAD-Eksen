@@ -95,17 +95,26 @@ LAYOUTS = {x.id: x for x in (
     Layout("freecad", "FreeCAD", "Fare ve tuşlar FreeCAD'deki gibi.", {}, both="F6= Alt+F11=y.fullscreen Space=y.visible Ctrl+D=Std_SetAppearance F5=Std_Refresh Home=y.home Left= Right= Up= Down=",
            solid="E=y.extrude H=PartDesign_Hole F=PartDesign_Fillet C=PartDesign_Chamfer M=y.move K=y.sketch I=Std_Measure", sketch="S= Space=", native="Gui::CADNavigationStyle"),
 )}
-# FreeCAD's own mouse styles, by the names of its settings: (mouse, left button on empty space)
+# FreeCAD's own mouse styles, by the names of its settings: (mouse, left button on empty space). Measured in FreeCAD 26.3 itself, movement by movement.
 FREECAD = {
     "CAD": ({"M": "pan", "M+L": "orbit", "M+R": "orbit", "Shift+R": "orbit", "Ctrl+R": "pan"}, "box"), "Blender": ({"M": "orbit", "Shift+M": "pan"}, "box"),
-    "Gesture": ({"R": "pan", "M": "orbit"}, "orbit"), "MayaGesture": ({"Alt+M": "pan", "Alt+L": "orbit", "Alt+R": "zoom"}, "box"),
-    "OpenCascade": ({"Ctrl+M": "pan", "Ctrl+R": "orbit", "Ctrl+L": "zoom"}, "box"), "Inventor": ({"M": "pan"}, "orbit"),
-    "OpenSCAD": ({"R": "pan", "M": "zoom", "Shift+R": "zoom"}, "orbit"), "Revit": ({"M": "pan", "Shift+M": "orbit"}, "box"),
-    "SiemensNX": ({"M": "orbit", "M+R": "pan", "Shift+M": "pan"}, "box"), "SolidWorks": ({"M": "orbit", "Ctrl+M": "pan", "Shift+M": "zoom"}, "box"),
+    "Gesture": ({"R": "pan", "M": "pan", "L+R": "roll"}, "orbit"), "MayaGesture": ({"M": "pan", "Alt+L": "orbit", "Alt+R": "zoom"}, "box"),
+    "OpenCascade": ({"M": "pan", "Ctrl+R": "orbit", "Ctrl+L": "zoom"}, "box"), "Inventor": ({"M": "pan", "M+L": "zoom"}, "orbit"),
+    "OpenSCAD": ({"R": "pan", "M": "zoom", "Shift+R": "zoom"}, "orbit"), "Revit": ({"M": "pan", "Shift+M": "orbit", "M+L": "orbit"}, "box"),
+    "SiemensNX": ({"M": "orbit", "M+R": "pan", "Shift+M": "pan", "M+L": "zoom"}, "box"), "SolidWorks": ({"M": "orbit", "Ctrl+M": "pan", "Shift+M": "zoom"}, "box"),
     "TinkerCAD": ({"R": "orbit", "M": "pan"}, "box"), "Touchpad": ({"Shift": "pan", "Alt": "orbit", "Ctrl+Shift": "zoom"}, "box"),
 }
+# What they do besides. It works as well, but a list of it all would help nobody.
+ALSO = {style: dict(pair.rsplit("=", 1) for pair in text.split()) for style, text in {
+    "CAD": "Alt+M=pan Ctrl+Shift+R=zoom", "Blender": "Ctrl+M=zoom Alt+M=orbit Ctrl+Shift+R=zoom",
+    "Gesture": "Shift+M=pan Ctrl+M=pan Alt+M=pan Ctrl+Shift+M=pan Shift+R=pan Ctrl+R=pan Alt+R=pan Ctrl+Shift+R=pan Ctrl+L=orbit M+L=pan M+R=pan",
+    "MayaGesture": "Shift+M=pan Ctrl+M=pan Alt+M=pan Ctrl+Shift+M=pan M+L=pan M+R=pan", "OpenCascade": "Ctrl+M=pan Alt+M=pan M+L=pan M+R=orbit",
+    "Inventor": "Ctrl+M=zoom Alt+M=pan Alt+L=orbit Ctrl+Shift=pan Ctrl+Shift+R=zoom M+R=pan", "OpenSCAD": "Shift+M=zoom Alt+M=zoom Alt+R=pan Alt+L=orbit M+L=zoom M+R=orbit L+R=orbit",
+    "Revit": "Ctrl+M=zoom Alt+M=pan Ctrl+Shift+R=zoom M+R=orbit", "SiemensNX": "Ctrl+M=orbit Alt+M=orbit Ctrl+Shift+M=pan", "SolidWorks": "Alt+M=orbit M+L=orbit M+R=orbit",
+    "TinkerCAD": "Alt+M=pan Alt+R=orbit M+L=pan M+R=pan", "Touchpad": "Shift+M=pan Alt+M=orbit Ctrl+Shift+M=zoom"}.items()}
 with open(path("data", "freecad_keys.json"), encoding="utf-8") as _f:
     NATIVE = json.load(_f)      # the keys FreeCAD gives to its commands
+_ASSEMBLY = {k for id, k in NATIVE.items() if id.startswith("Assembly_")}
 
 
 OWN = "own"      # a mouse one has put together oneself
@@ -179,10 +188,21 @@ def choose(id, freecad=None):
         _write(_own().native)
         apply()
         return
-    x = LAYOUTS[id]
+    x, was, view = LAYOUTS[id], current().id, params("View")
+    near = view.GetBool("InvertZoom", True)
+    if was == "freecad" and id != was:      # one may only be looking around; whoever comes back finds the mouse as it was in FreeCAD
+        set_pref("FreecadMouse", f"{style()} {int(near)}")
+    if id != "freecad":
+        near = x.forward == "in"
+    elif id != was:
+        kept, _, forward = pref("FreecadMouse", "").partition(" ")
+        freecad, near = freecad or (kept if kept in FREECAD else "CAD"), forward != "0"
+    else:
+        freecad = freecad or style()
     set_pref("Layout", id)
+    params().RemString("Orbit")     # how the view turns belongs to the program, too
     _write(f"Gui::{freecad}NavigationStyle" if freecad else x.native)
-    params("View").SetBool("InvertZoom", x.forward == "in")
+    view.SetBool("InvertZoom", near)
     apply()
 
 
@@ -500,4 +520,17 @@ def taken():
 def action(buttons, modifiers, key="", kind=DRAG):
     """What this does with the view: "orbit", "pan", "zoom", "roll", "step", "ring", "box"; "none" if it shall do nothing, None if nobody said.
     A click answers with a command."""
-    return mouse().get(gestures.name(buttons, modifiers, key, kind))
+    way = gestures.name(buttons, modifiers, key, kind)
+    what = mouse().get(way)
+    return ALSO[style()].get(way) if what is None and current().id == "freecad" else what
+
+
+def free():
+    """Does the view turn to every side, or does the bottom of the model stay at the bottom? FreeCAD turns freely unless one has chosen otherwise there."""
+    way = pref("Orbit", "")
+    return way == "free" if way else current().base == "freecad" and guest.had("Preferences/View", "OrbitStyle") not in (0, 2)
+
+
+def gives_way(key, assembly):
+    """With the keys of FreeCAD, those of an open assembly are FreeCAD's as well, unless one has given the key to something oneself."""
+    return assembly and current().base == "freecad" and key in _ASSEMBLY and key not in own_keys().values()

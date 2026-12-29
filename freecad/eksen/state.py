@@ -95,6 +95,10 @@ def in_sketch():
     return is_sketch(open_object())
 
 
+def in_assembly():
+    return is_a(open_object(), "Assembly::AssemblyObject")
+
+
 def body_of(o):
     while o is not None:
         if is_body(o):

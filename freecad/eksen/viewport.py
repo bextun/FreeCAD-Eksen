@@ -7,7 +7,7 @@ from pivy import coin
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QPointF, QRectF, Qt
 
-from . import commands, measures, state
+from . import commands, layouts, measures, state
 from .camera import camera, dpr
 from .commands import trigger
 from .core import guard, paints, pref, set_pref, tr
@@ -265,7 +265,7 @@ class Cube(Hinted, QtWidgets.QWidget):
             if self.dragged or d.manhattanLength() > 4:
                 self.dragged = True
                 self.press = e.position()
-                camera.orbit(d.x() * .9, d.y() * .9)
+                camera.orbit(d.x() * .9, d.y() * .9, free=layouts.free())
             return
         over = self._hit(e.position())
         if over != self.over:

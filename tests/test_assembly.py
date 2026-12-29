@@ -43,6 +43,20 @@ def job():
     on = [QtCore.QPointF(p, q) for p, q in ((spots[0][0] + i * 6, spots[0][1] + j * 6) for i in range(-8, 9) for j in range(-8, 9)) if not shell.hands._empty(QtCore.QPointF(p, q))]
     check("in an open assembly a part is pulled and the view stays", bool(on) and state.open_object() is m[0] and all(map(shell.hands._pulled_there, on)), len(on), state.open_object())
     check("beside the parts the view turns", not shell.hands._pulled_there(QtCore.QPointF(20, 20)))
+    # with FreeCAD's keys the joints have theirs, too
+    from freecad.eksen import commands
+    hook, ours, keys = commands._hook, [], {}
+    commands.set_hook(lambda id, value=None: ours.append(id))
+    actions = {k: [x for x in shell.mw.findChildren(QtGui.QAction) if any(s.toString() == k for s in x.shortcuts()) and x.objectName().startswith("Assembly_")] for k in "FCMSEI"}
+    for id in ("fusion", "freecad"):
+        layouts.choose(id)
+        for k in "FCMSEI":
+            e = QtGui.QKeyEvent(QtCore.QEvent.Type.KeyPress, getattr(Qt.Key, "Key_" + k), NO, k.lower())
+            keys[id, k] = shell.hands._command(e)
+    check("with other keys the letters are ours", all(keys["fusion", k] for k in "FCMSEI"), keys)
+    check("with FreeCAD's keys they make FreeCAD's joints", not any(keys["freecad", k] for k in "FCMSEI") and all(actions.values()), keys, actions)
+    check("and the search says which key is left to it", layouts.search_key(layouts.gives_way("S", state.in_assembly())) == "Ctrl+K")
+    commands.set_hook(hook)
     layouts.choose("fusion")
     flows.run("Assembly_CreateJointRevolute"); yield 900
     check("joint opens", shell.card.dialog is not None, shell.card.title.text())

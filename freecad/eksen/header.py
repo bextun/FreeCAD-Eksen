@@ -160,7 +160,7 @@ class SearchBox(Hinted, QtWidgets.QAbstractButton):
         draw_icon(p, "ara", 11, 7.5, 15, self, T.mu)
         room = self.width() - 34 - 34
         draw_text(p, QRectF(34, 0, room, self.height()), elide(tr("Komut ya da parça ara"), room), T.mu)
-        draw_keycap(p, self.width() - 8, self.height() / 2, layouts.search_key(state.in_sketch()))
+        draw_keycap(p, self.width() - 8, self.height() / 2, layouts.search_key(state.in_sketch() or layouts.gives_way("S", state.in_assembly())))
 
 
 class SaveButton(Button):
