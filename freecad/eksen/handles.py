@@ -1,5 +1,5 @@
 """The arrows and arcs of FreeCAD on the model, with which a measure is pulled: a colour of their own that stands out from the part, the blue
-preview and both backgrounds, and a head that is easy to see and to take hold of."""
+preview and both backgrounds. They are slim, and all the same easy to take hold of: there is unseen room around them."""
 import math
 
 import FreeCAD as App
@@ -14,8 +14,11 @@ from .theme import T
 
 V = App.Vector
 LINEAR, TURNING, MOVING = "SoLinearDraggerContainer", "SoRotationDraggerContainer", "SoTransformDragger"
-ARROW = {"coneBottomRadius": 1.35, "coneHeight": 3.4, "cylinderHeight": 3.1, "cylinderRadius": .3}      # FreeCAD has .8, 2.5, 3.5, .2
-ARC = {"sphereRadius": 1.25, "arcThickness": 5.0}      # .8, 4
+# Ten units are about 100 pixels. FreeCAD has .8, 2.5, 3.5, .2 and .7 for a ball in place of the arrow
+ARROW = {"coneBottomRadius": .62, "coneHeight": 2.1, "cylinderHeight": 3.6, "cylinderRadius": .1, "sphereRadius": .6}
+ARC = {"sphereRadius": .6, "arcThickness": 2.5}        # .8, 4 pixels
+FOOT = .07              # the line from where the arrow started; .15
+GRIP, ROOM, SHAFT = "EksenGrip", 1.35, .4       # how far from the middle of a head or a knob, and of a shaft, the hand may be
 
 
 def rgb(color):
@@ -106,12 +109,53 @@ def fine(v, least=2):
         p.unref()
 
 
+def inside(kit):
+    """The group in which a part of FreeCAD's keeps its shapes."""
+    return kit.getChildren()[0]
+
+
+def grip(shape):
+    """Unseen room around an arrow or a knob, in which it is taken hold of as well."""
+    group, size = inside(shape), lambda name: shape.getField(name) and shape.getField(name).getValue()
+    g = next((group.getChild(i) for i in range(group.getNumChildren()) if group.getChild(i).getName().getString() == GRIP), None)
+    if g is None:
+        g, unseen, at = coin.SoSeparator(), coin.SoDrawStyle(), shape.getField("pivotPosition")
+        g.setName(GRIP)
+        unseen.style.setValue(coin.SoDrawStyle.INVISIBLE)
+        g.addChild(unseen)
+        for body in (coin.SoCylinder(), coin.SoCylinder()) if size("coneHeight") else (coin.SoSphere(),):
+            move = coin.SoTranslation()
+            if at is not None:          # the knob of an arc
+                move.translation.connectFrom(at)
+            g.addChild(move)
+            g.addChild(body)
+        first = next((i for i in range(group.getNumChildren()) if group.getChild(i).isOfType(coin.SoTranslation.getClassTypeId()) or group.getChild(i).isOfType(coin.SoShape.getClassTypeId())), group.getNumChildren())
+        group.insertChild(g, first)     # before what is drawn: every piece of FreeCAD's arrow moves on the next one
+    if not size("coneHeight"):
+        g.getChild(2).radius.setValue(ROOM)
+        return
+    shaft, head = size("cylinderHeight"), size("coneHeight")
+    for i, r, high, up in ((1, SHAFT, shaft, shaft / 2), (3, ROOM, head, (shaft + head) / 2)):
+        g.getChild(i).translation.setValue(0, up, 0)
+        g.getChild(i + 1).radius.setValue(r)
+        g.getChild(i + 1).height.setValue(high)
+
+
+def shape_of(shape, sizes):
+    for name, size in sizes.items():
+        f = shape.getField(name)
+        if f is not None and abs(f.getValue() - size) > 1e-6:
+            f.setValue(size)
+    grip(shape)
+
+
 def dress():
     v = state.view()
     if v is None:
         return
+    arc = {**ARC, "arcThickness": ARC["arcThickness"] * dpr(v)}
     base, active = map(rgb, HANDLE[T.dark])
-    for kind, part, sizes in ((LINEAR, "arrow", ARROW), (TURNING, "rotator", ARC)):
+    for kind, part, sizes in ((LINEAR, "arrow", ARROW), (TURNING, "rotator", arc)):
         for p in paths(v.getSceneGraph(), kind):
             d = p.getTail().getPart("dragger", False)
             if d is not None:
@@ -120,15 +164,14 @@ def dress():
                 foot = d.getPart("baseGeom", False)      # the thin line from where the arrow started
                 if foot is not None and foot.getField("color") is not None:
                     foot.getField("color").setValue(base)
+                    foot.getField("cylinderRadius").setValue(FOOT)
                 shape = d.getPart(part, False)
-                for name, size in sizes.items() if shape is not None else ():
-                    f = shape.getField(name)
-                    if f is not None and abs(f.getValue() - size) > 1e-6:
-                        f.setValue(size)
+                if shape is not None:
+                    shape_of(shape, sizes)
             p.unref()
     for p in paths(v.getSceneGraph(), MOVING):
         if not busy(p.getTail()):
-            cross(p.getTail())
+            cross(p.getTail(), arc)
         p.unref()
 
 
@@ -139,20 +182,18 @@ def busy(node):
     return m is not None and m.there and m.node == node
 
 
-def cross(node):
+def cross(node, arc):
     """The arrows and arcs that move a whole part: three axes in the colours the card has for them, thick enough to take hold of."""
     for axis, plane, color in (("x", "yz", T.ax), ("y", "zx", T.ay), ("z", "xy", T.az)):
-        for kind, part, sizes in (("Translator", "arrow", {"coneBottomRadius": 1.2, "cylinderRadius": .3}), ("Rotator", "rotator", ARC)):
+        for kind, part, sizes in (("Translator", "arrow", {"coneBottomRadius": .8, "cylinderRadius": .12}), ("Rotator", "rotator", arc)):
             box = node.getPart(f"{axis}{kind}Dragger", False)
             d = box and box.getPart("dragger", False)
             if not d:
                 continue
             d.getField("color").setValue(rgb(color.name()))
             shape = d.getPart(part, False)
-            for name, size in sizes.items() if shape else ():
-                f = shape.getField(name)
-                if f is not None and abs(f.getValue() - size) > 1e-6:
-                    f.setValue(size)
+            if shape:
+                shape_of(shape, sizes)
         flat = node.getPart(f"{plane}PlanarTranslatorColor", False)
         if flat:
             flat.rgb.setValue(rgb(color.name()))

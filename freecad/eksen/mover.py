@@ -20,9 +20,9 @@ V, R = App.Vector, App.Rotation
 AXES = "xyz"
 PLANES = {"yz": "x", "zx": "y", "xy": "z"}      # each plate has the colour of the axis that stands on it
 SIDES = {"yz": "zy", "zx": "xz", "xy": "xy"}    # the axes along its own two sides, as FreeCAD has turned it
-SHAFT, HEAD, WIDE, THIN = 10.5, 3.3, 1.2, .24   # an arrow, in the units of FreeCAD's dragger; ten of them are about 100 pixels
+SHAFT, HEAD, WIDE, THIN = 10.8, 2.6, .8, .12   # an arrow, in the units of FreeCAD's dragger; ten of them are about 100 pixels
 PLATE, OUT = 2.5, 5.4                           # the size of a plate and how far it is from the middle
-RING, LINE, FINE = 10.5, 4.0, 48                # a ring: how far out, how thick (pixels), out of how many pieces
+RING, LINE, FINE = 10.5, 2.6, 48                # a ring: how far out, how thick (pixels), out of how many pieces
 AWAY = .955                                     # an arrow that points at the eye like this is only in the way
 MOVE, TURN = "move", "turn"
 
@@ -31,11 +31,6 @@ def mix(a, b, k):
     """The colour a, k parts of it replaced by b."""
     a, b = handles.rgb(a), handles.rgb(b)
     return coin.SbColor(*(x + (y - x) * k for x, y in zip(a.getValue(), b.getValue())))
-
-
-def inside(kit):
-    """The group in which a part of FreeCAD's keeps its shapes."""
-    return kit.getChildren()[0]
 
 
 def letter(text):
@@ -97,6 +92,7 @@ class Mover(QtCore.QObject):
             s = box.getPart("dragger", False).getPart("arrow", False)
             for f, x in (("cylinderHeight", SHAFT), ("coneHeight", HEAD)):
                 s.getField(f).setValue(x)
+            handles.grip(s)
         for a, box in self.rings.items():
             s = box.getPart("dragger", False).getPart("rotator", False)
             s.getField("sphereRadius").setValue(.01)        # instead of the knob: the letter
@@ -105,10 +101,10 @@ class Mover(QtCore.QObject):
             g, at = coin.SoSeparator(), coin.SoTranslation()
             g.addChild(at)
             g.addChild(letter(a.upper()))
-            inside(s).addChild(g)
+            handles.inside(s).addChild(g)
             self.marks[a] = at
             if a == "x":
-                self._edge(inside(s))
+                self._edge(handles.inside(s))
         for p, (box, _) in self.plates.items():
             for part in ("planarTranslator", "planarTranslatorActive"):
                 box.setPart(part, self._plate(p))
@@ -117,7 +113,7 @@ class Mover(QtCore.QObject):
         """A thin circle at which the front halves of the three rings end: together they look like a ball."""
         g, pick, self.edge_color, thin, self.edge, line = coin.SoSeparator(), coin.SoPickStyle(), coin.SoBaseColor(), coin.SoDrawStyle(), coin.SoCoordinate3(), coin.SoLineSet()
         pick.style.setValue(coin.SoPickStyle.UNPICKABLE)
-        thin.lineWidth.setValue(1.4 * dpr(self.view))
+        thin.lineWidth.setValue(1.2 * dpr(self.view))
         line.numVertices.setValue(FINE + 1)
         for n in (pick, self.edge_color, thin, self.edge, line):
             g.addChild(n)
@@ -138,7 +134,7 @@ class Mover(QtCore.QObject):
         solid, wide, points, edge = coin.SoMaterial(), coin.SoDrawStyle(), coin.SoCoordinate3(), coin.SoLineSet()
         solid.diffuseColor.setIgnored(True)
         solid.transparency.setValue(0)
-        wide.lineWidth.setValue(2 * dpr(self.view))
+        wide.lineWidth.setValue(1.4 * dpr(self.view))
         points.point.setValues(0, 5, [(-h, -h, 0), (h, -h, 0), (h, h, 0), (-h, h, 0), (-h, -h, 0)])
         edge.numVertices.setValue(5)
         for n in (at, pick, flat, glass, cube, solid, wide, points, edge):

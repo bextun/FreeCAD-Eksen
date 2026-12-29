@@ -65,6 +65,18 @@ def job():
     drag(gl, 60, 60, 120, 90); yield 60
     check("and beside it the view moves", (camera.target(camera.node()) - at).Length > 1)
     shell.nav.mode("pan")
+    # slim to look at, wide to take hold of
+    arrow = handles.paths(state.view().getSceneGraph(), handles.LINEAR, first=True)[0].getTail().getPart("dragger", False).getPart("arrow", False)
+    check("the arrow is no thicker than FreeCAD's own", arrow.getField("coneBottomRadius").getValue() < .8 and arrow.getField("cylinderRadius").getValue() < .2)
+    hand, foot = box._handles(state.view())[0][:2]
+    dx, dy = hand.x() - foot.x(), hand.y() - foot.y()
+    long = (dx * dx + dy * dy) ** .5
+    dx, dy = dx / long, dy / long
+    wide = lambda back: [k for k in range(-30, 31) if shell.hands.on_handle(QtCore.QPointF(hand.x() - dx * back - dy * k, hand.y() - dy * back + dx * k))]        # noqa: E731
+    room = [(min(w), max(w)) if w else (0, 0) for w in map(wide, (3, 10, 17))]
+    check("around its head the hand has room", all(10 <= -a <= 18 and 10 <= b <= 18 for a, b in room), room)
+    check("along its shaft a little", 2 <= len(wide(long - 6)) <= 16, wide(long - 6))
+    check("beside it there is nothing", not shell.hands.on_handle(QtCore.QPointF(hand.x() + 26, hand.y())))
     # the measure follows the hand: small round steps, by how near one is
     def pulled(o, name, far=30):
         """All values on the way, pulled along the arrow."""
