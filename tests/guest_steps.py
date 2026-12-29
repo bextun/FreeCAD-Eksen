@@ -358,8 +358,9 @@ def gets():
         log("      it says:", done[0].text())
         # The Addon Manager notes that a new start is needed a moment after this box has come, and forgets it if the box is closed sooner. Nobody is that quick.
         addon, since = m.composite_view.package_details_controller.addon, elapsed()
+        first = addon.status().name
         yield from until(lambda: "RESTART" in addon.status().name, 5000)
-        log(f"TIME noted {elapsed() - since:.2f}")
+        log(f"      first {first}, noted after {elapsed() - since:.2f} s")
         done[0].grab().save(C + "/installed.png"); done[0].accept()
     yield 500
     yield from restart(m, box)
@@ -458,9 +459,9 @@ def run():
             QtCore.QTimer.singleShot(int(next(it) or 0), go)
         except StopIteration:
             if step not in ("helpless",):
-                blocks = report().split("Traceback")[1:]
+                blocks = [b for b in report().split("Traceback")[1:] if len(b) > 60]        # FreeCAD writes the first line of one on its own, too
                 known = _forgive and all(any(x in b[:1500] for x in _forgive) for b in blocks) and not any("Eksen," in x for x in errors())
-                check("no errors in the report", not errors() or known, report()[-1500:])
+                check("no errors in the report", not errors() or known, errors(), [b[:300] for b in blocks if not any(x in b[:1500] for x in _forgive)], report()[-1500:])
             close()
         except Exception:
             log("ERROR", traceback.format_exc()); log("REPORT", report()[-3000:])
