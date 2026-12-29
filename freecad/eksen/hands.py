@@ -1,5 +1,6 @@
 """Mouse and keys over the model: turning and moving the view the way the chosen program does it, the ring, picking a plane, one-key commands."""
 import math
+import time
 
 import FreeCADGui as Gui
 import shiboken6
@@ -7,7 +8,7 @@ from pivy import coin
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QEvent, Qt
 
-from . import commands, layouts, state
+from . import commands, handles, layouts, state
 from .camera import V, camera, dpr
 from .core import Later, complain, guard, params, pref, soon
 from .events import bus
@@ -20,6 +21,7 @@ DOWN = (E.MouseButtonPress, E.MouseButtonDblClick)
 OURS = DOWN + (E.MouseButtonRelease, E.MouseMove, E.Wheel, E.NativeGesture, E.ShortcutOverride, E.KeyPress, E.KeyRelease)
 STILL, WAIT = 4, 220        # pixels a hand may shake; ms until a button held still means the ring
 FAR = 60                    # how much of a wheel (120 is a notch) two fingers may have gone up or down and still turn to moving the picture
+SLOW = .15                  # seconds for a new shape of the part from which the arrow goes on in larger steps
 SPEED = {"slow": .6, "even": 1, "fast": 1.5}
 
 
@@ -66,7 +68,7 @@ class Hands(QtCore.QObject):
     def __init__(self, shell):
         super().__init__(shell)
         self.shell, self.viewer, self.gl, self.press, self.right, self.hold = shell, None, None, None, None, None
-        self.passing, self.bare, self.rolling = False, None, None
+        self.passing, self.bare, self.rolling, self.pulls = False, None, None, False
         self.mover = None       # the handle of the card that moves a part
         self.key, self.used, self.late, self.handing = "", False, None, False       # a key that one's own mouse uses: is it down, did the mouse use it, what it does alone
         NumberField.keeper = guard(self._number_key)
@@ -180,8 +182,14 @@ class Hands(QtCore.QObject):
                 return True
             if mover is not None and b == B.LeftButton and not mover.held:
                 return True     # beside the handle there is nothing to choose now
+            self.pulls = mover is None and b == B.LeftButton and sh.card.dialog is not None and self.on_handle(pos)
+            if self.pulls:
+                handles.fine(state.view())
         elif t == E.MouseMove and not e.buttons() and (self._bare(e) or mover is not None):
             return True         # … and no face lights up
+        elif t == E.MouseMove and self.pulls and e.buttons() & B.LeftButton:
+            began = time.perf_counter()
+            soon(lambda: self._heavy(time.perf_counter() - began))      # after FreeCAD has made the part anew
         if sh.planes.active:
             if t == E.MouseMove and not e.buttons():
                 return sh.planes.move(pos)
@@ -200,6 +208,13 @@ class Hands(QtCore.QObject):
         if t == E.MouseButtonRelease and b == B.LeftButton and sh.value.isVisible():
             QtCore.QTimer.singleShot(0, sh.value.take_focus)
         return False
+
+    @guard
+    def _heavy(self, seconds):
+        """A part that takes long to make goes on in larger steps, so that it keeps up with the hand."""
+        if self.pulls and seconds > SLOW:
+            self.pulls = False      # once is enough until the arrow is taken hold of again
+            handles.fine(state.view(), 12)
 
     def _over_mover(self, m, t, e):
         """Only looks, the pulling itself is FreeCAD's."""

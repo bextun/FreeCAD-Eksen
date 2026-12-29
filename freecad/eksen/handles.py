@@ -5,7 +5,8 @@ import math
 import FreeCAD as App
 from pivy import coin
 
-from . import state
+from . import measures, state
+from .camera import camera, dpr
 from .core import Later, guard
 from .events import bus
 from .presets import HANDLE
@@ -83,6 +84,26 @@ def points(v, path, kind):
         out = [at(*turned.multVec(coin.SbVec3f(far * s * math.cos(a), far * s * math.sin(a), z * s)).getValue()) for a in (mid, mid - half, mid + half)]
     head.unref()
     return out
+
+
+ROUND, FIVE = (.1, .5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000), 5      # steps worth stopping at; FreeCAD goes on by five of its increments at a time
+
+
+def fine(v, least=2):
+    """Takes hold of an arrow: the measure goes on in the smallest round steps that the hand can tell apart, `least` pixels long. Left alone, FreeCAD
+    takes 0.5 or 5 mm, by how near one is. It writes its own value again whenever the view changes, so this is done for every pull."""
+    unit, seen, high = measures.now(), v.getPointOnViewport, camera.height(v.getCameraNode())
+    flat = v.getSize()[1] / dpr(v) / high       # pixels for a millimetre
+    for p in paths(v.getSceneGraph(), LINEAR):
+        ends = points(v, p, LINEAR)
+        if ends and (ends[0] - ends[1]).Length > 1e-6:
+            along = (ends[0] - ends[1]).normalize() * high * .2
+            (x0, y0), (x1, y1) = seen(ends[1]), seen(ends[1] + along)
+            pixels = max(flat / 4, math.hypot(x1 - x0, y1 - y0) / dpr(v) / along.Length)      # the same as the arrow lies in the picture
+            each = unit.mm * unit.step
+            step = next((s for s in ROUND if s * each * pixels >= least), ROUND[-1]) * each
+            p.getTail().getPart("dragger", False).getField("translationIncrement").setValue(step / FIVE)
+        p.unref()
 
 
 def dress():

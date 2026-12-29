@@ -3,7 +3,7 @@ from kit import *
 
 
 def job():
-    from freecad.eksen import handles, layouts, sample, state
+    from freecad.eksen import handles, layouts, measures, sample, state
     from freecad.eksen.camera import camera, dpr as camera_dpr
     from freecad.eksen.core import tr
     from freecad.eksen.presets import HANDLE
@@ -65,6 +65,45 @@ def job():
     drag(gl, 60, 60, 120, 90); yield 60
     check("and beside it the view moves", (camera.target(camera.node()) - at).Length > 1)
     shell.nav.mode("pan")
+    # the measure follows the hand: small round steps, by how near one is
+    def pulled(o, name, far=30):
+        """All values on the way, pulled along the arrow."""
+        hand, foot = box._handles(state.view())[0][:2]
+        dx, dy = hand.x() - foot.x(), hand.y() - foot.y()
+        long = max(1, (dx * dx + dy * dy) ** .5)
+        dx, dy, back = dx / long, dy / long, min(10, long / 4)
+        x, y, out = hand.x() - dx * back, hand.y() - dy * back, []
+        T.mouseMove(gl, pt(x, y)); yield 60
+        check("the hand is on the arrow", shell.hands.on_handle(QtCore.QPointF(round(x), round(y))), x, y)
+        T.mousePress(gl, LB, NO, pt(x, y)); yield 40
+        for i in range(1, far + 1):
+            move(gl, x + dx * i, y + dy * i, LB); yield 5
+            out.append(round(float(getattr(o, name)), 4))
+        T.mouseRelease(gl, LB, NO, pt(x + dx * far, y + dy * far)); yield 120
+        values[:] = out
+    values = []
+    steps_ = lambda: sorted({round(b - a, 4) for a, b in zip(values, values[1:]) if b != a})        # noqa: E731
+    whole = lambda each: all(abs(v / each - round(v / each)) < 1e-3 for v in values[2:])        # noqa: E731
+    camera.home(0); yield 200
+    yield from pulled(pad, "Length")
+    check("pulled over 30 pixels the length goes on by one millimetre", steps_() == [1] and whole(1) and len(set(values)) >= 6, values)
+    camera.zoom(.25); yield 300
+    yield from pulled(pad, "Length")
+    check("from near in finer steps", max(steps_()) <= .5 and whole(.1) and len(set(values)) >= 4, values)
+    camera.home(0); camera.zoom(4); yield 300
+    yield from pulled(pad, "Length")
+    check("from far away in larger ones", min(steps_()) >= 2 and whole(1), values)
+    # a part that takes its time
+    camera.home(0); yield 200
+    from freecad.eksen import hands
+    quick, hands.SLOW = hands.SLOW, 0
+    yield from pulled(pad, "Length")
+    check("a part that is slow to make goes on in larger steps", max(steps_()) >= 5, values)
+    hands.SLOW = quick
+    measures.choose(3); yield 100
+    yield from pulled(pad, "Length")
+    check("in inches the steps are round there", whole(25.4 * .05), values)
+    measures.choose(0); yield 100
     # a left button that turns the view: on the arrow it pulls the arrow, on the part beside it it turns
     layouts.choose("easy"); camera.home(0); yield 200
     tip, foot = box._handles(state.view())[0]
@@ -84,6 +123,14 @@ def job():
     layouts.choose("fusion")
     shell.card.reject(); yield 150
     near("Cancel brings the old measure back", pad.Length, before)
+    camera.home(0); yield 60
+    f = steps_with("Fillet")[0]
+    f.ViewObject.doubleClicked(); yield 450
+    was = float(f.Radius)
+    yield from pulled(f, "Radius", far=24)
+    log("radius", was, values)
+    check("a radius follows the hand as well", len(set(values)) >= 4 and max(abs(s) for s in steps_()) < 2.5, was, values)
+    shell.card.reject(); yield 150
 
 
 test(job)
