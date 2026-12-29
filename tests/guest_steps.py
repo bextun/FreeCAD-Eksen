@@ -356,6 +356,10 @@ def gets():
     check("installed", done[0] is not None and os.path.exists(os.path.join(App.getUserAppDataDir(), "Mod", "FreeCAD-Eksen", "package.xml")), done[0] and done[0].text())
     if done[0]:
         log("      it says:", done[0].text())
+        # The Addon Manager notes that a new start is needed a moment after this box has come, and forgets it if the box is closed sooner. Nobody is that quick.
+        addon, since = m.composite_view.package_details_controller.addon, elapsed()
+        yield from until(lambda: "RESTART" in addon.status().name, 5000)
+        log(f"TIME noted {elapsed() - since:.2f}")
         done[0].grab().save(C + "/installed.png"); done[0].accept()
     yield 500
     yield from restart(m, box)
@@ -390,6 +394,48 @@ def _aside(status):
     yield 6000
     os.rename(os.path.join(mod, "FreeCAD-Eksen"), os.path.join(mod, "FreeCAD-Eksen.backup1735430400.25"))
     sys.modules["AddonManager"] = N(INSTANCE=N(item_model=N(repos=[N(name="Other", status=lambda: N(name="NOT_INSTALLED")), N(name="FreeCAD-Eksen", status=lambda: N(name=status))])))
+    ours()
+
+
+def _half():
+    """What git has fetched when it is stopped."""
+    root = os.path.join(App.getUserAppDataDir(), "Mod", "FreeCAD-Eksen")
+    for d in (".git", "docs", "freecad"):
+        os.makedirs(os.path.join(root, d))
+    open(os.path.join(root, ".git", "config"), "w").close()
+
+
+def stopped():
+    """Slow network: the Addon Manager stops git after ten seconds."""
+    yield from _aside("CANNOT_CHECK")
+    _half()
+
+
+def stuck():
+    """And FreeCAD was gone before anybody could tidy up."""
+    yield 3000
+    from freecad.eksen import guest
+    check("it runs from the folder that was put aside", ".backup" in guest.__file__, guest.__file__)
+    ours()
+
+
+def refused():
+    """Uninstall while git is writing: the Addon Manager says that it could not remove everything. Its own code but for the folder."""
+    from types import SimpleNamespace as N
+    import AddonManager, addonmanager_utilities
+    from Addon import Addon
+    yield 6000
+    mod, m = os.path.join(App.getUserAppDataDir(), "Mod"), AddonManager.INSTANCE
+    os.rename(os.path.join(mod, "FreeCAD-Eksen"), os.path.join(mod, "FreeCAD-Eksen.backup1735430400.25")); _half()
+    addon = Addon("FreeCAD-Eksen", "https://example.org/x", Addon.Status.CANNOT_CHECK, "main")
+    m.item_model = N(repos=[addon], reload_item=lambda r: None)
+    m.composite_view = N(package_details_controller=N(show_addon=lambda r: None))
+    addonmanager_utilities.rmdir = lambda p: False
+    QtCore.QTimer.singleShot(0, lambda: m.remove(addon))
+    q = yield from ask("AddonManager_ConfirmUninstallDialog")
+    q.button(QtWidgets.QMessageBox.StandardButton.Yes).click()
+    q = yield from ask("AddonManager_UninstallFailedDialog")
+    q.accept(); yield 800
     ours()
 
 

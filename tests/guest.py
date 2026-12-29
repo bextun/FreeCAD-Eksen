@@ -274,6 +274,24 @@ def aside(c):
     c.same("the next day", measured=True)
 
 
+def slow(c):
+    """The same with a slow network. The Addon Manager stops git after ten seconds, and half a folder stands where ours was."""
+    def back(what):
+        c.say(sorted(os.listdir(mod)) == ["AProbe", "FreeCAD-Eksen"] and os.path.exists(os.path.join(c.addon, "package.xml")), what, os.listdir(mod))
+    c.person()
+    c.install()
+    mod = os.path.dirname(c.addon)
+    c.start("stopped")
+    back("the whole folder has its name back")
+    os.rename(c.addon, c.addon + ".backup1735430400.25")
+    os.makedirs(os.path.join(c.addon, ".git"))
+    c.start("stuck")
+    back("the same one start later")
+    c.start("refused")
+    c.say(os.listdir(mod) == ["AProbe"], "uninstalled, though the Addon Manager could not: nothing of it stays", os.listdir(mod))
+    c.same("uninstalled", ("BaseApp/Preferences/Workbenches/",))        # the Addon Manager writes there itself
+
+
 def switch(c):
     """To the normal FreeCAD and back, with a design open. FreeCAD remembers its panels with a design otherwise than without: so they had one before, too."""
     c.person()
@@ -356,7 +374,7 @@ def main():
     p.add_argument("--jobs", type=int, default=1)
     a = p.parse_args()
     freecad, _ = programs(os.path.abspath(a.freecad))
-    cases = {f.__name__: f for f in (back, switch, fell, newer, killed, gone, aside, fresh, broken, *((program,) if LINUX else ()))}
+    cases = {f.__name__: f for f in (back, switch, fell, newer, killed, gone, aside, slow, fresh, broken, *((program,) if LINUX else ()))}
     every = list(cases)
     cases["manager"] = manager
 

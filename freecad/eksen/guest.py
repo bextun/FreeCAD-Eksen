@@ -25,7 +25,9 @@ KEPT = "Mod/Eksen/Guest"
 TESTED = (26, 3)        # the newest FreeCAD that went through all of our tests
 here = not os.path.exists(os.path.join(App.getUserAppDataDir(), "eksen.stamp"))     # our installers stamp the settings folder they make; any other belongs to somebody
 closing = []        # called before everything goes back: whoever watches these settings stops watching
+ASIDE = r"\.backup[\d.]+"      # what the Addon Manager adds to the name of a folder that it puts aside
 _theirs = _lock = _before = None
+_told = set()       # add-ons that the person has told the Addon Manager to remove
 
 
 # ---------------------------------------------------------------- taking and putting: {group: [[name, kind, value], …]}
@@ -173,6 +175,7 @@ def enter():
     """Called before anything else of Eksen. False: this time it is the normal FreeCAD."""
     if here:
         QtWidgets.QApplication.instance().aboutToQuit.connect(guard(_tidy))
+        guard(_listen)()
     why = "off" if pref("Off", False) else "fell" if _broke_off() else "newer" if here and _version() > TESTED and pref("Tried", "") != _name() else ""
     if why:
         _normal()
@@ -252,20 +255,56 @@ def leave():
     _theirs = None
 
 
-def _tidy():
-    """Where there is git, the Addon Manager puts our folder aside and fetches it anew when it looks for updates. If that breaks off, the old folder stays
-    under another name, and FreeCAD would load it from there. Uninstalled in that moment: it goes, too. No network: it gets its name back."""
-    root = os.path.normpath(path("..", ".."))
+def _listen():
+    """The Addon Manager keeps no note of it when it was told to remove an add-on and could not. For us that is a note worth keeping."""
     manager = getattr(sys.modules.get("AddonManager"), "INSTANCE", None)
-    if manager is None or os.path.exists(root):
+    if manager is None:
         return
-    mod, name = os.path.split(root)
-    aside = sorted(d for d in os.listdir(mod) if re.fullmatch(re.escape(name) + r"\.backup[\d.]+", d) and os.path.exists(os.path.join(mod, d, "freecad", "eksen", "guest.py")))
-    if any(r.name == name and r.status().name == "NOT_INSTALLED" for r in manager.item_model.repos):
-        for d in aside:
-            shutil.rmtree(os.path.join(mod, d), ignore_errors=True)
+    does = manager.remove
+
+    @guard
+    def note(addon):
+        box = manager.installer_gui
+        if getattr(box, "addon_to_remove", None) is addon and (box.worker_thread.isRunning() or box.worker_thread.isFinished()):       # the person said yes
+            _told.add(addon.name)
+
+    def remove(addon):
+        does(addon)
+        note(addon)
+    manager.remove = remove     # its window connects to this one when it is made
+
+
+def _whole(folder):
+    """Git writes the index last."""
+    git = os.path.join(folder, ".git")
+    return all(os.path.exists(os.path.join(folder, *x)) for x in (("package.xml",), ("freecad", "eksen", "guest.py"))) and (
+        not os.path.exists(git) or os.path.exists(os.path.join(git, "index")) and not os.path.exists(os.path.join(git, "index.lock")))
+
+
+def _tidy():
+    """Where there is git, the Addon Manager puts our folder aside and fetches it anew when it looks for updates, and gives up after ten seconds. Then the
+    old folder stays under another name, FreeCAD loads it from there, and Uninstall takes away only the half that has come. So: uninstalled, all of it
+    goes; broken off, the old folder gets its name back."""
+    mod, name = os.path.split(os.path.normpath(path("..", "..")))
+    name = re.sub(ASIDE + "$", "", name)
+    root, own = os.path.join(mod, name), os.path.join(App.getUserAppDataDir(), "Mod")
+    if not os.path.isdir(own) or not os.path.samefile(mod, own):
+        return
+    aside = sorted(os.path.join(mod, d) for d in os.listdir(mod) if re.fullmatch(re.escape(name) + ASIDE, d) and _whole(os.path.join(mod, d)))
+    repos = getattr(getattr(getattr(sys.modules.get("AddonManager"), "INSTANCE", None), "item_model", None), "repos", None) or ()
+    status = next((r.status().name for r in repos if r.name == name), "")
+    if status == "NOT_INSTALLED" or name in _told and status != "PENDING_RESTART":      # that one: installed again after it
+        olds = [root, *aside]
+    elif _whole(root):
+        olds = aside
     elif aside:
-        os.rename(os.path.join(mod, aside[-1]), root)
+        shutil.rmtree(root, ignore_errors=True)
+        os.rename(aside.pop(), root)
+        olds = aside
+    else:
+        olds = ()
+    for d in olds:
+        shutil.rmtree(d, ignore_errors=True)        # a link stays what it is
 
 
 def _apart():
