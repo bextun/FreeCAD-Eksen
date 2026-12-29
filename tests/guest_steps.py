@@ -403,7 +403,10 @@ def _half():
     root = os.path.join(App.getUserAppDataDir(), "Mod", "FreeCAD-Eksen")
     for d in (".git", "docs", "freecad"):
         os.makedirs(os.path.join(root, d))
-    open(os.path.join(root, ".git", "config"), "w").close()
+    file = os.path.join(root, ".git", "pack")
+    open(file, "w").close()
+    os.chmod(file, 0o444)                               # as git does; Windows does not delete such a file
+    os.chmod(os.path.join(root, "freecad"), 0o200)      # as the Addon Manager leaves it when it could not delete it
 
 
 def stopped():

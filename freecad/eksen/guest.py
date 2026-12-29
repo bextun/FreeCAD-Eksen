@@ -12,6 +12,7 @@ import os
 import re
 import shutil
 import sys
+from contextlib import suppress
 
 import FreeCAD as App
 import FreeCADGui as Gui
@@ -178,6 +179,7 @@ def enter():
         guard(_listen)()
     why = "off" if pref("Off", False) else "fell" if _broke_off() else "newer" if here and _version() > TESTED and pref("Tried", "") != _name() else ""
     if why:
+        arrived()       # Eksen does not start this time, so nothing that happens now is its fault
         _normal()
         _offer(why)
         return False
@@ -281,6 +283,21 @@ def _whole(folder):
         not os.path.exists(git) or os.path.exists(os.path.join(git, "index")) and not os.path.exists(os.path.join(git, "index.lock")))
 
 
+def _away(folder):
+    """Also what nobody may read any more (the Addon Manager leaves such folders when it could not delete them) or write (the files of git)."""
+    def free(x):
+        if not os.path.islink(x):
+            with suppress(OSError):
+                os.chmod(x, 0o700)
+    if os.path.islink(folder):
+        return
+    free(folder)
+    for top, folders, files in os.walk(folder):
+        for x in (*folders, *(files if os.name == "nt" else ())):
+            free(os.path.join(top, x))
+    shutil.rmtree(folder, ignore_errors=True)
+
+
 def _tidy():
     """Where there is git, the Addon Manager puts our folder aside and fetches it anew when it looks for updates, and gives up after ten seconds. Then the
     old folder stays under another name, FreeCAD loads it from there, and Uninstall takes away only the half that has come. So: uninstalled, all of it
@@ -298,13 +315,13 @@ def _tidy():
     elif _whole(root):
         olds = aside
     elif aside:
-        shutil.rmtree(root, ignore_errors=True)
+        _away(root)
         os.rename(aside.pop(), root)
         olds = aside
     else:
         olds = ()
     for d in olds:
-        shutil.rmtree(d, ignore_errors=True)        # a link stays what it is
+        _away(d)
 
 
 def _apart():
